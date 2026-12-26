@@ -96,7 +96,7 @@
     .badge-ng { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
     @media print {
       body { background: #ffffff !important; color: #0f172a !important; overflow: visible !important; height: auto !important; }
-      header, aside, #view-3d, #view-plan, #view-elev, #view-tables, #view-charts, #view-advanced, #view-projects, .no-print, #toast, #installModal { display: none !important; }
+      header, aside, #view-3d, #view-plan, #view-elev, #view-tables, #view-charts, #view-advanced, #view-projects, #view-special, .no-print, #toast, #installModal { display: none !important; }
       #view-drawings { display: block !important; overflow: visible !important; background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
       #view-drawings .print-card { background: #ffffff !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; box-shadow: none !important; }
       #view-drawings .text-white, #view-drawings .text-slate-100, #view-drawings .text-slate-200, #view-drawings .text-slate-300 { color: #0f172a !important; }
@@ -510,6 +510,9 @@
           <button class="view-tab px-3 py-2 text-xs font-bold text-purple-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="projects">
             <span>المشاريع والتسعير (BOQ)</span>
           </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-teal-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="special">
+            <span>سلم · لبشة · استنادي</span>
+          </button>
         </div>
 
         <!-- Contextual Selector (Story for Plan / Grid for Elevation) -->
@@ -675,7 +678,7 @@
         <!-- Action Toolbar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
           <div>
-            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v4.0 (DSM + BOQ)</span></h2>
+            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v5.0 (Full Suite)</span></h2>
             <p class="text-[11px] text-slate-400">مقاطع تفصيلية قياسية + جدول تفريد حديد + ملف <span class="ltr">AutoCAD DXF</span> + تقرير جاهز للطباعة/PDF</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -793,6 +796,66 @@
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2 text-xs">
           <h3 class="text-sm font-bold text-cyan-300 border-b border-slate-800 pb-2">تقرير نظام البلاطة وتداخل القواعد (<span class="ltr">Slab Design &amp; Combined Footings</span>)</h3>
           <div id="slabAndCombSummary" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] text-slate-300"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 9: SPECIAL STRUCTURAL ELEMENTS (STAIRCASE, MAT, RETAINING WALL, FULL BOQ EXPORT) -->
+      <div id="view-special" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
+          <div>
+            <h2 class="text-sm font-bold text-teal-300">حقيبة العناصر الإنشائية الخاصة — <span class="ltr">v5.0</span></h2>
+            <p class="text-[11px] text-slate-400">تصميم السلالم، واللبشة/الحصيرة، والجدران الاستنادية مع تصدير <span class="ltr">Excel/CSV</span> شامل للمقاول</p>
+          </div>
+          <button id="btnExportFullBOQ" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow transition">
+            تصدير ملف التسليم الشامل (Excel CSV)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- 1. STAIRCASE DESIGNER -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-sky-300 border-b border-slate-800 pb-2">1. مصمم السلالم الخرسانية (<span class="ltr">Staircase Designer</span>)</h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div><label class="block text-[10px] text-slate-400 mb-1">المجاز L (m)</label><input id="stL" type="number" step="0.1" value="3.8" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">ارتفاع الدور H (m)</label><input id="stH" type="number" step="0.1" value="3.6" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">سماكة البلاطة (cm)</label><input id="stWaist" type="number" step="1" value="18" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">القائمة r (cm)</label><input id="stRiser" type="number" step="0.5" value="16" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">النائمة t (cm)</label><input id="stTread" type="number" step="1" value="28" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">حمل حي (kN/m²)</label><input id="stLL" type="number" step="0.5" value="4.0" class="eng-input text-center" /></div>
+            </div>
+            <svg id="svgStair" viewBox="0 0 420 140" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800"></svg>
+            <div id="stairResult" class="text-[11px] bg-slate-800/50 rounded-lg p-2.5 border border-slate-700/60 space-y-1"></div>
+          </div>
+
+          <!-- 2. RETAINING WALL DESIGNER -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-amber-300 border-b border-slate-800 pb-2">2. مصمم الجدار الاستنادي (<span class="ltr">Retaining Wall</span>)</h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div><label class="block text-[10px] text-slate-400 mb-1">ارتفاع الجدار H (m)</label><input id="rwH" type="number" step="0.2" value="3.5" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">عرض القاعدة B (m)</label><input id="rwB" type="number" step="0.1" value="2.4" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">زاوية الاحتكاك φ°</label><input id="rwPhi" type="number" step="1" value="30" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">كثافة التربة (kN/m³)</label><input id="rwGamma" type="number" step="0.5" value="18" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">سماكة الجدار (cm)</label><input id="rwT" type="number" step="5" value="30" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">معامل احتكاك μ</label><input id="rwMu" type="number" step="0.05" value="0.50" class="eng-input text-center" /></div>
+            </div>
+            <svg id="svgRetaining" viewBox="0 0 420 140" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800"></svg>
+            <div id="retainingResult" class="text-[11px] bg-slate-800/50 rounded-lg p-2.5 border border-slate-700/60 space-y-1"></div>
+          </div>
+        </div>
+
+        <!-- 3. MAT / RAFT FOUNDATION DESIGNER -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-bold text-rose-300">3. تصميم اللبشة / الحصيرة للمبنى الحالي (<span class="ltr">Mat / Raft Foundation</span>)</h3>
+            <span class="text-[10px] text-slate-400">مرتبط تلقائياً بأحمال المبنى</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div><label class="block text-[10px] text-slate-400 mb-1">بروز اللبشة حول المبنى (m)</label><input id="matProj" type="number" step="0.1" value="0.8" class="eng-input text-center" /></div>
+            <div><label class="block text-[10px] text-slate-400 mb-1">سماكة اللبشة (cm)</label><input id="matH" type="number" step="5" value="60" class="eng-input text-center" /></div>
+            <div><label class="block text-[10px] text-slate-400 mb-1">قدرة التربة qa (kN/m²)</label><input id="matQaView" type="text" readonly class="eng-input text-center text-cyan-300" /></div>
+            <div><label class="block text-[10px] text-slate-400 mb-1">نسبة الأمان</label><input id="matStatusView" type="text" readonly class="eng-input text-center font-bold" /></div>
+          </div>
+          <div id="matResult" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px] bg-slate-800/40 rounded-lg p-3 border border-slate-700/60"></div>
         </div>
       </div>
 
@@ -2820,6 +2883,148 @@
     }
 
     // =========================================================================
+    // v5.0 SPECIAL ELEMENTS: STAIRCASE, RETAINING WALL, MAT FOUNDATION & FULL BOQ
+    // =========================================================================
+    function renderSpecialElements() {
+      if (!model) return;
+      const fc = state.fc, fy = state.fy;
+
+      // 1. Staircase Calculation
+      const stL = Math.max(1.5, parseFloat($('stL').value) || 3.8);
+      const stH = Math.max(1.8, parseFloat($('stH').value) || 3.6);
+      const stWaist = Math.max(12, parseFloat($('stWaist').value) || 18); // cm
+      const stR = Math.max(12, parseFloat($('stRiser').value) || 16); // cm
+      const stT = Math.max(22, parseFloat($('stTread').value) || 28); // cm
+      const stLL = Math.max(1, parseFloat($('stLL').value) || 4.0);
+      const theta = Math.atan(stR / stT);
+      const hEqM = (stWaist / 100) / Math.cos(theta) + (stR / 200);
+      const wD = hEqM * state.gammaC + 1.5; // +1.5 finishes
+      const wU = getSpec().fD * wD + getSpec().fL * stLL;
+      const muSt = wU * stL * stL / 8; // kN·m/m
+      const dSt = stWaist * 10 - 30;
+      const AsSt = Math.max(0.0018 * 1000 * stWaist * 10, (muSt * 1e6) / (0.90 * fy * 0.90 * dSt));
+      const diaSt = AsSt > 950 ? 14 : 12;
+      const sSt = Math.max(100, Math.min(200, Math.floor(((Math.PI * diaSt * diaSt / 4) * 1000 / AsSt) / 25) * 25));
+
+      $('stairResult').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-400">زاوية الميل / عدد الدرجات (نصف دور):</span><span class="num text-white font-semibold">${fmt(theta * 180 / Math.PI, 1)}° · ${Math.ceil((stH / 2) / (stR / 100))} درجة</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">الحمل المصعد / العزم الأقصى:</span><span class="num text-sky-300 font-bold">${fmt(wU, 1)} kN/m² · Mu = ${fmt(muSt, 1)} kN·m/m</span></div>
+        <div class="flex justify-between"><span class="text-slate-300 font-bold">التسليح الرئيسي / التوزيع:</span><span class="ltr text-amber-300 font-bold">Φ${diaSt}@${sSt}mm / Φ10@200mm</span></div>
+      `;
+
+      // Stair SVG
+      let stepsPath = 'M 40 112 ';
+      const nDraw = 7;
+      for (let i = 0; i < nDraw; i++) {
+        const x = 40 + i * 38;
+        const y = 112 - i * 13;
+        stepsPath += `L ${x} ${y - 13} L ${x + 38} ${y - 13} `;
+      }
+      stepsPath += `L 360 ${112 - nDraw * 13} L 360 ${126 - nDraw * 13} L 306 ${126 - nDraw * 13} L 40 126 Z`;
+      $('svgStair').innerHTML = `
+        <path d="${stepsPath}" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="48" y1="120" x2="306" y2="${120 - nDraw * 13}" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="210" y="135" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="Inter">L = ${fmt(stL, 1)}m · Waist = ${stWaist}cm · Main: Φ${diaSt}@${sSt}mm</text>
+      `;
+
+      // 2. Retaining Wall Calculation (Rankine Active Pressure)
+      const rwH = Math.max(1.5, parseFloat($('rwH').value) || 3.5);
+      const rwB = Math.max(1.0, parseFloat($('rwB').value) || 2.4);
+      const rwPhi = Math.max(15, Math.min(45, parseFloat($('rwPhi').value) || 30));
+      const rwGamma = Math.max(14, parseFloat($('rwGamma').value) || 18);
+      const rwT = Math.max(20, parseFloat($('rwT').value) || 30) / 100; // m
+      const rwMu = Math.max(0.25, parseFloat($('rwMu').value) || 0.50);
+      const Ka = (1 - Math.sin(rwPhi * Math.PI / 180)) / (1 + Math.sin(rwPhi * Math.PI / 180));
+      const Pa = 0.5 * Ka * rwGamma * rwH * rwH; // kN/m
+      const M_ot = Pa * (rwH / 3); // overturning moment
+      const wStem = rwT * (rwH - 0.4) * state.gammaC;
+      const wBase = rwB * 0.4 * state.gammaC;
+      const heelW = rwB * 0.6;
+      const wSoil = heelW * (rwH - 0.4) * rwGamma;
+      const sumW = wStem + wBase + wSoil;
+      const M_res = wStem * (rwB * 0.35) + wBase * (rwB * 0.5) + wSoil * (rwB * 0.70);
+      const fosOT = M_res / Math.max(M_ot, 0.1);
+      const fosSL = (rwMu * sumW) / Math.max(Pa, 0.1);
+      const muStem = 1.6 * M_ot;
+      const AsStem = Math.max(0.0018 * 1000 * rwT * 1000, (muStem * 1e6) / (0.90 * fy * 0.90 * (rwT * 1000 - 50)));
+      const dRw = AsStem > 1200 ? 16 : 14;
+      const sRw = Math.max(100, Math.min(200, Math.floor(((Math.PI * dRw * dRw / 4) * 1000 / AsStem) / 25) * 25));
+
+      $('retainingResult').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-400">معامل Ka / الدفع الجانبي Pa:</span><span class="num text-white">${fmt(Ka, 3)} · Pa = ${fmt(Pa, 1)} kN/m</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">أمان الانقلاب (≥2.0) / الانزلاق (≥1.5):</span><span class="num font-bold ${fosOT >= 2 && fosSL >= 1.5 ? 'text-emerald-400' : 'text-red-400'}">${fmt(fosOT, 2)} / ${fmt(fosSL, 2)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-300 font-bold">تسليح الجدار الخلفي:</span><span class="ltr text-amber-300 font-bold">Φ${dRw}@${sRw}mm</span></div>
+      `;
+
+      $('svgRetaining').innerHTML = `
+        <polygon points="100,115 290,115 290,98 180,98 180,22 156,22 156,98 100,98" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="180" y="28" width="108" height="70" fill="rgba(245,158,11,0.16)" stroke="none"/>
+        <polygon points="288,98 288,28 245,98" fill="rgba(244,63,94,0.28)"/>
+        <text x="195" y="132" text-anchor="middle" fill="#fcd34d" font-size="10" font-family="Inter">B = ${fmt(rwB, 1)}m · H = ${fmt(rwH, 1)}m · FOS(OT)=${fmt(fosOT, 2)}</text>
+      `;
+
+      // 3. Mat / Raft Foundation
+      const matProj = Math.max(0.2, parseFloat($('matProj').value) || 0.8);
+      const matH = Math.max(35, parseFloat($('matH').value) || 60); // cm
+      const matB = model.totalLx + 2 * matProj;
+      const matL = model.totalLy + 2 * matProj;
+      const matArea = matB * matL;
+      const matSW = matArea * (matH / 100) * state.gammaC;
+      const qServ = (model.totalDead + model.totalLive + matSW) / matArea;
+      const qUlt = (model.totalFactored + 1.2 * matSW) / matArea;
+      const matOK = qServ <= state.soilQa;
+      const avgSpan = (Math.max(...model.sx) + Math.max(...model.sy)) / 2;
+      const muMat = qUlt * avgSpan * avgSpan / 10;
+      const dMat = matH * 10 - 85;
+      const AsMat = Math.max(0.0018 * 1000 * matH * 10, (muMat * 1e6) / (0.90 * fy * 0.90 * dMat));
+      const diaMat = AsMat > 1500 ? 18 : 16;
+      const sMat = Math.max(100, Math.min(200, Math.floor(((Math.PI * diaMat * diaMat / 4) * 1000 / AsMat) / 25) * 25));
+
+      $('matQaView').value = `${fmt(state.soilQa, 0)} kN/m²`;
+      $('matStatusView').value = matOK ? 'آمن OK' : 'يتجاوز التحمل NG';
+      $('matStatusView').style.color = matOK ? '#4ade80' : '#f87171';
+      $('matResult').innerHTML = `
+        <div><div class="text-slate-400">أبعاد اللبشة والمساحة</div><div class="num text-white font-bold text-xs">${fmt(matB, 1)} × ${fmt(matL, 1)} m (${fmt(matArea, 0)} m²)</div></div>
+        <div><div class="text-slate-400">إجهاد التربة الفعلي / المصعد</div><div class="num font-bold text-xs ${matOK ? 'text-emerald-400' : 'text-red-400'}">qs = ${fmt(qServ, 1)} · qu = ${fmt(qUlt, 1)} kN/m²</div></div>
+        <div><div class="text-slate-400">شبكة التسليح المقترحة</div><div class="ltr text-amber-300 font-bold text-xs">Φ${diaMat}@${sMat}mm (علوي + سفلي بالاتجاهين)</div></div>
+      `;
+    }
+
+    function exportFullBOQ() {
+      if (!model) return;
+      const concTotal = model.totalConcrete;
+      const steelTons = model.estSteelKg / 1000;
+      const rows = [
+        '﻿القسم,البند,القيمة,الوحدة,ملاحظات',
+        `ملخص المشروع,الأبعاد الكلية,${fmt(model.totalLx, 1)}x${fmt(model.totalLy, 1)}x${fmt(model.totalH, 1)},m,${state.stories} طوابق`,
+        `ملخص المشروع,كود التصميم,${getSpec().short},-,${getSpec().comboText}`,
+        `BOQ والتسعير,خرسانة البلاطات,${fmt(model.concreteVolSlabs, 2)},m3,${state.slabSystem}`,
+        `BOQ والتسعير,خرسانة الجوائز,${fmt(model.concreteVolBeams, 2)},m3,B${state.beamB}x${state.beamH}`,
+        `BOQ والتسعير,خرسانة الأعمدة,${fmt(model.concreteVolCols, 2)},m3,`,
+        `BOQ والتسعير,خرسانة الأساسات,${fmt(model.concreteVolFootings, 2)},m3,`,
+        `BOQ والتسعير,إجمالي الخرسانة,${fmt(concTotal, 2)},m3,التكلفة=${fmt(concTotal * state.priceConcrete, 0)}`,
+        `BOQ والتسعير,إجمالي حديد التسليح,${fmt(steelTons, 2)},ton,التكلفة=${fmt(steelTons * state.priceSteel, 0)}`,
+        `BOQ والتسعير,التكلفة التقديرية الكلية,${fmt(concTotal * state.priceConcrete + steelTons * state.priceSteel, 0)},currency,`,
+        '---,---,---,---,---',
+        'الأعمدة,المقطع,Pu(kN),D/C,التسليح',
+        ...model.columns.map(c => `${c.id},${c.label},${fmt(c.pU, 1)},${fmt(c.dc, 2)},${c.bars.text}`),
+        '---,---,---,---,---',
+        'القواعد المنفصلة,الأبعاد,P خدمة(kN),qu(kN/m2),التسليح',
+        ...model.footings.map(f => `${f.id},${fmt(f.B, 1)}x${fmt(f.L, 1)}x${fmt(f.H, 2)},${fmt(f.pServ, 0)},${fmt(f.qu, 1)},${f.rebarText}`)
+      ];
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `StructLab_v5_Full_BOQ_${state.designCode}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف التسليم الشامل (BOQ + الأعمدة + الأساسات)');
+    }
+
+    // =========================================================================
     // RIGHT INSPECTOR PANEL
     // =========================================================================
     function renderInspector() {
@@ -3115,12 +3320,13 @@
       else if (state.activeView === 'advanced') renderAdvanced();
       else if (state.activeView === 'drawings') renderDrawings();
       else if (state.activeView === 'projects') renderProjectsAndBOQ();
+      else if (state.activeView === 'special') renderSpecialElements();
     }
 
     function switchView(v) {
       state.activeView = v;
       document.querySelectorAll('.view-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === v));
-      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings', 'projects'].forEach(id => {
+      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings', 'projects', 'special'].forEach(id => {
         $(`view-${id}`).classList.toggle('hidden', id !== v);
       });
       $('selStoryPlan').classList.toggle('hidden', v !== 'plan');
@@ -3268,6 +3474,10 @@
         renderProjectsAndBOQ();
         showToast(`تم حفظ المشروع: ${name}`);
       });
+      ['stL', 'stH', 'stWaist', 'stRiser', 'stTread', 'stLL', 'rwH', 'rwB', 'rwPhi', 'rwGamma', 'rwT', 'rwMu', 'matProj', 'matH'].forEach(id => {
+        if ($(id)) $(id).addEventListener('input', () => renderSpecialElements());
+      });
+      if ($('btnExportFullBOQ')) $('btnExportFullBOQ').addEventListener('click', exportFullBOQ);
       if ($('btnExportJSON')) $('btnExportJSON').addEventListener('click', () => {
         readInputsToState();
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
