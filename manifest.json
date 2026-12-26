@@ -1,0 +1,21 @@
+{
+  "name": "StructLab ETABS - التحليل الإنشائي",
+  "short_name": "StructLab",
+  "description": "تطبيق التحليل الإنشائي وتصميم الإطارات الخرسانية ثلاثية الأبعاد (ACI 318 / BS 8110 / Eurocode 2)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
