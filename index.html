@@ -94,6 +94,14 @@
     .badge-ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
     .badge-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
     .badge-ng { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; overflow: visible !important; height: auto !important; }
+      header, aside, #view-3d, #view-plan, #view-elev, #view-tables, #view-charts, #view-advanced, .no-print, #toast, #installModal { display: none !important; }
+      #view-drawings { display: block !important; overflow: visible !important; background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
+      #view-drawings .print-card { background: #ffffff !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; box-shadow: none !important; }
+      #view-drawings .text-white, #view-drawings .text-slate-100, #view-drawings .text-slate-200, #view-drawings .text-slate-300 { color: #0f172a !important; }
+      #view-drawings .text-slate-400 { color: #475569 !important; }
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen lg:h-screen lg:overflow-hidden">
@@ -115,7 +123,7 @@
             <option value="EC2" class="bg-slate-900 text-white">Eurocode 2 (أوروبي)</option>
           </select>
         </div>
-        <p class="text-[11px] text-slate-400 leading-tight hidden sm:block">تطبيق التحليل الإنشائي وتصميم الإطارات الخرسانية ثلاثية الأبعاد</p>
+        <p class="text-[11px] text-slate-400 leading-tight hidden sm:block">تطبيق التحليل المصفوفي (DSM) والمخططات التنفيذية (DXF / PDF)</p>
       </div>
     </div>
 
@@ -477,6 +485,9 @@
           <button class="view-tab px-3 py-2 text-xs font-bold text-amber-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="advanced">
             <span>P-M والزلازل والأساسات</span>
           </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-emerald-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="drawings">
+            <span>المخططات التنفيذية (CAD/PDF)</span>
+          </button>
         </div>
 
         <!-- Contextual Selector (Story for Plan / Grid for Elevation) -->
@@ -633,6 +644,82 @@
               </thead>
               <tbody id="ftgTableBody" class="divide-y divide-slate-800"></tbody>
             </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 7: SHOP DRAWINGS (SVG + DXF EXPORT), BBS & PRINTABLE CALC REPORT -->
+      <div id="view-drawings" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
+        <!-- Action Toolbar -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
+          <div>
+            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v3.0 (DSM Solver)</span></h2>
+            <p class="text-[11px] text-slate-400">مقاطع تفصيلية قياسية + جدول تفريد حديد + ملف <span class="ltr">AutoCAD DXF</span> + تقرير جاهز للطباعة/PDF</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportDXF" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+              <span>تصدير AutoCAD (.DXF)</span>
+            </button>
+            <button id="btnPrintReport" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+              <span>طباعة المذكرة الحسابية (PDF)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Shop Drawings Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="print-card bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold text-slate-100">مخطط تسليح الجائز التفصيلي (Beam Detailing)</h3>
+              <span id="dwgBeamTitle" class="text-[10px] font-bold text-cyan-300 ltr bg-cyan-500/15 px-2 py-0.5 rounded"></span>
+            </div>
+            <svg id="svgBeamDetail" viewBox="0 0 640 240" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800"></svg>
+          </div>
+
+          <div class="print-card bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold text-slate-100">مقطع العمود والقاعدة المنفصلة (Column &amp; Footing Detail)</h3>
+              <span id="dwgColTitle" class="text-[10px] font-bold text-amber-300 ltr bg-amber-500/15 px-2 py-0.5 rounded"></span>
+            </div>
+            <svg id="svgColFtgDetail" viewBox="0 0 640 240" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800"></svg>
+          </div>
+        </div>
+
+        <!-- Scaled Foundation Layout Plan -->
+        <div class="print-card bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+          <h3 class="text-xs font-bold text-slate-100 mb-2">مخطط المحاور والأساسات المنفصلة (Foundation Layout Plan)</h3>
+          <svg id="svgFtgPlan" viewBox="0 0 760 400" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800"></svg>
+        </div>
+
+        <!-- Bar Bending / Reinforcement Schedule -->
+        <div class="print-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-slate-800/70 border-b border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold text-amber-300">جدول تفريد الحديد القياسي (<span class="ltr">Reinforcement &amp; Bar Bending Schedule — BBS</span>)</h3>
+            <span id="lblLapInfo" class="text-[10px] text-slate-300 ltr"></span>
+          </div>
+          <div class="overflow-x-auto max-h-72">
+            <table class="w-full text-right text-xs whitespace-nowrap">
+              <thead class="bg-slate-800/90 text-slate-300 sticky top-0">
+                <tr>
+                  <th class="p-2">العنصر</th>
+                  <th class="p-2">النوع</th>
+                  <th class="p-2">التسليح الرئيسي</th>
+                  <th class="p-2">طول التراكب ld (mm)</th>
+                  <th class="p-2">الكانات / الشبك</th>
+                  <th class="p-2">الوزن التقديري (kg)</th>
+                </tr>
+              </thead>
+              <tbody id="bbsTableBody" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Printable Engineering Calculation Note Summary -->
+        <div class="print-card bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2 text-xs leading-relaxed">
+          <h3 class="text-sm font-bold text-blue-300 border-b border-slate-700 pb-2">المذكرة الحسابية التنفيذية — ملخص التحليل المصفوفي (<span class="ltr">DSM</span>)</h3>
+          <div id="calcReportBody" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] text-slate-300"></div>
+          <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v3.0 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -920,6 +1007,61 @@
     // =========================================================================
     // STRUCTURAL MODELING, ANALYSIS & ACI 318 DESIGN ENGINE
     // =========================================================================
+
+    // =========================================================================
+    // DIRECT STIFFNESS METHOD (DSM) 1D CONTINUOUS BEAM MATRIX SOLVER
+    // Solves [K]{theta} = {M_fef} using Gaussian elimination with partial pivoting
+    // =========================================================================
+    function solveLinearSystem(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let i = 0; i < n; i++) {
+        let maxR = i;
+        for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[maxR][i])) maxR = r;
+        [M[i], M[maxR]] = [M[maxR], M[i]];
+        const piv = M[i][i] || 1e-12;
+        for (let j = i; j <= n; j++) M[i][j] /= piv;
+        for (let r = 0; r < n; r++) {
+          if (r === i) continue;
+          const fac = M[r][i];
+          for (let j = i; j <= n; j++) M[r][j] -= fac * M[i][j];
+        }
+      }
+      return M.map(row => row[n]);
+    }
+
+    function solveContinuousBeamDSM(spanList, wList, EI, colStiffList) {
+      // nSpans spans -> nNodes = nSpans + 1 rotational DOFs
+      const nS = spanList.length;
+      const nN = nS + 1;
+      const K = Array.from({ length: nN }, () => Array(nN).fill(0));
+      const F = Array(nN).fill(0);
+      for (let i = 0; i < nS; i++) {
+        const L = spanList[i], w = wList[i];
+        const k = 4 * EI / L;
+        const c = 2 * EI / L;
+        K[i][i] += k; K[i][i + 1] += c;
+        K[i + 1][i] += c; K[i + 1][i + 1] += k;
+        const fem = w * L * L / 12;
+        F[i] += -fem; // fixed-end moment action on joint
+        F[i + 1] += fem;
+      }
+      // Add rotational stiffness of framing columns (upper + lower) at each joint
+      for (let i = 0; i < nN; i++) K[i][i] += (colStiffList[i] || 0);
+      const theta = solveLinearSystem(K, F);
+      // Member end moments (sagging positive convention in span center)
+      return spanList.map((L, i) => {
+        const w = wList[i];
+        const fem = w * L * L / 12;
+        const mLeft = -fem + (2 * EI / L) * (2 * theta[i] + theta[i + 1]);
+        const mRight = fem + (2 * EI / L) * (theta[i] + 2 * theta[i + 1]);
+        const mNegEnd = Math.max(Math.abs(mLeft), Math.abs(mRight));
+        const mPos = Math.max(w * L * L / 24, (w * L * L / 8) - (Math.abs(mLeft) + Math.abs(mRight)) / 2);
+        const vMax = (w * L / 2) + Math.abs(mLeft + mRight) / L;
+        return { mLeft, mRight, mNegEnd, mPos, vMax };
+      });
+    }
+
     function analyzeModel() {
       const s = state;
       const sx = s.spacingsX.length ? s.spacingsX : [4.1, 5.2, 4.1];
@@ -1228,6 +1370,65 @@
           cumDead: 0, cumLive: 0, cumFactored: 0,
           maxMuNeg, maxMuPos
         });
+      }
+
+      // Refine every continuous beam line using Direct Stiffness Method (DSM) Matrix Solver
+      const EIbeam = (Ec * Ie) / 1e9; // kN·m²
+      for (let k = 0; k < s.stories; k++) {
+        const colStiffK = (() => {
+          const hk = storyHeights[k];
+          const cW = s.colIntD * 10;
+          const Icol = Math.PI * Math.pow(cW, 4) / 64;
+          return (4 * Ec * 0.70 * Icol / 1e9) / hk;
+        })();
+        // Group X beams by axisName
+        for (let j = 0; j < ny; j++) {
+          const lineBeams = beams.filter(b => b.story === k && b.dir === 'X' && b.j1 === j).sort((a, b) => a.i1 - b.i1);
+          if (lineBeams.length) {
+            const spans = lineBeams.map(b => b.L);
+            const ws = lineBeams.map(b => b.wU);
+            const cStiff = Array(spans.length + 1).fill(colStiffK * (k === s.stories - 1 ? 1.0 : 1.8));
+            const res = solveContinuousBeamDSM(spans, ws, EIbeam, cStiff);
+            lineBeams.forEach((b, idx) => {
+              b.muNegDSM = res[idx].mNegEnd;
+              b.muPosDSM = res[idx].mPos;
+              b.vuDSM = res[idx].vMax;
+              b.muNeg = res[idx].mNegEnd;
+              b.muPos = res[idx].mPos;
+              b.vu = res[idx].vMax;
+              b.top = designBeamFlex(b.muNeg);
+              b.bot = designBeamFlex(b.muPos);
+              b.stir = suggestStirrups(b.vu, phiVcKN, bwMm, dMm, s.fyt);
+              b.dc = Math.max(b.top.dc, b.bot.dc, b.vu / Math.max(phiVcKN * 2.5, 1));
+            });
+          }
+        }
+        // Group Y beams by axisName
+        for (let i = 0; i < nx; i++) {
+          const lineBeams = beams.filter(b => b.story === k && b.dir === 'Y' && b.i1 === i).sort((a, b) => a.j1 - b.j1);
+          if (lineBeams.length) {
+            const spans = lineBeams.map(b => b.L);
+            const ws = lineBeams.map(b => b.wU);
+            const cStiff = Array(spans.length + 1).fill(colStiffK * (k === s.stories - 1 ? 1.0 : 1.8));
+            const res = solveContinuousBeamDSM(spans, ws, EIbeam, cStiff);
+            lineBeams.forEach((b, idx) => {
+              b.muNegDSM = res[idx].mNegEnd;
+              b.muPosDSM = res[idx].mPos;
+              b.vuDSM = res[idx].vMax;
+              b.muNeg = res[idx].mNegEnd;
+              b.muPos = res[idx].mPos;
+              b.vu = res[idx].vMax;
+              b.top = designBeamFlex(b.muNeg);
+              b.bot = designBeamFlex(b.muPos);
+              b.stir = suggestStirrups(b.vu, phiVcKN, bwMm, dMm, s.fyt);
+              b.dc = Math.max(b.top.dc, b.bot.dc, b.vu / Math.max(phiVcKN * 2.5, 1));
+            });
+          }
+        }
+        // Refresh story max moments
+        const sb = beams.filter(b => b.story === k);
+        storyStats[k].maxMuNeg = Math.max(0, ...sb.map(b => b.muNeg));
+        storyStats[k].maxMuPos = Math.max(0, ...sb.map(b => b.muPos));
       }
 
       // Accumulate cumulative axial loads from top story DOWN to ground story
@@ -2187,6 +2388,215 @@
     }
 
     // =========================================================================
+    // SHOP DRAWINGS (SVG), BAR BENDING SCHEDULE, DXF EXPORT & PRINT REPORT
+    // =========================================================================
+    function calcLapLengthMm(diaMm) {
+      // Simplified ACI 318 / EC2 / BS tension lap splice length (mm)
+      const factor = state.designCode === 'BS' ? 40 : state.designCode === 'EC2' ? 45 : 42;
+      return Math.ceil((factor * diaMm) / 50) * 50;
+    }
+
+    function renderDrawings() {
+      if (!model || state.activeView !== 'drawings') return;
+      const selCol = (state.selectedElement?.kind === 'col' && model.columns.find(c => c.id === state.selectedElement.id))
+        || model.columns.find(c => c.story === 0 && c.kind === 'interior')
+        || model.columns[0];
+      const selBeam = (state.selectedElement?.kind === 'beam' && model.beams.find(b => b.id === state.selectedElement.id))
+        || model.beams.find(b => b.story === 0)
+        || model.beams[0];
+      const selFtg = model.footings.find(f => f.colId === selCol.id.replace(/-S\d+$/, '-S1')) || model.footings[0];
+
+      // --- 1. BEAM LONGITUDINAL SHOP DRAWING SVG ---
+      $('dwgBeamTitle').textContent = `${selBeam.id} (B ${state.beamB}×${state.beamH} · L=${fmt(selBeam.L, 2)}m)`;
+      const confZone = Math.min(2 * state.beamH / 100, selBeam.L * 0.25);
+      const bx1 = 70, bx2 = 570, bwPx = bx2 - bx1, by1 = 68, bhPx = 68;
+      const czPx = (confZone / selBeam.L) * bwPx;
+      $('svgBeamDetail').innerHTML = `
+        <rect x="${bx1 - 18}" y="22" width="18" height="165" fill="#334155" stroke="#64748b"/>
+        <rect x="${bx2}" y="22" width="18" height="165" fill="#334155" stroke="#64748b"/>
+        <rect x="${bx1}" y="${by1}" width="${bwPx}" height="${bhPx}" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+        <!-- Seismic confinement zones (2h at both ends) -->
+        <rect x="${bx1}" y="${by1}" width="${czPx}" height="${bhPx}" fill="rgba(245,158,11,0.14)" stroke="none"/>
+        <rect x="${bx2 - czPx}" y="${by1}" width="${czPx}" height="${bhPx}" fill="rgba(245,158,11,0.14)" stroke="none"/>
+        <!-- Top rebar -->
+        <line x1="${bx1 - 10}" y1="${by1 + 10}" x2="${bx2 + 10}" y2="${by1 + 10}" stroke="#f87171" stroke-width="3.2"/>
+        <!-- Bottom rebar -->
+        <line x1="${bx1 - 10}" y1="${by1 + bhPx - 10}" x2="${bx2 + 10}" y2="${by1 + bhPx - 10}" stroke="#38bdf8" stroke-width="3.2"/>
+        <!-- Stirrups -->
+        ${Array.from({ length: 18 }, (_, i) => {
+          const t = i / 17;
+          const x = bx1 + 8 + t * (bwPx - 16);
+          return `<line x1="${x}" y1="${by1 + 6}" x2="${x}" y2="${by1 + bhPx - 6}" stroke="#fbbf24" stroke-width="1" opacity="0.8"/>`;
+        }).join('')}
+        <!-- Labels -->
+        <text x="${(bx1 + bx2) / 2}" y="${by1 - 12}" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700" font-family="Inter">Top: ${selBeam.top.bars.text}  |  ld = ${calcLapLengthMm(selBeam.top.bars.dia)}mm</text>
+        <text x="${(bx1 + bx2) / 2}" y="${by1 + bhPx + 22}" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700" font-family="Inter">Bot: ${selBeam.bot.bars.text}  |  Stirrups: ${selBeam.stir.text}</text>
+        <text x="${bx1 + czPx / 2}" y="${by1 + bhPx + 42}" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-family="Inter">2h=${fmt(confZone, 2)}m</text>
+        <text x="${bx2 - czPx / 2}" y="${by1 + bhPx + 42}" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-family="Inter">2h=${fmt(confZone, 2)}m</text>
+        <line x1="${bx1}" y1="205" x2="${bx2}" y2="205" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="${(bx1 + bx2) / 2}" y="222" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Inter">L = ${fmt(selBeam.L, 2)} m  (Mu⁻ = ${fmt(selBeam.muNeg, 1)} kN·m · Mu⁺ = ${fmt(selBeam.muPos, 1)} kN·m · Vu = ${fmt(selBeam.vu, 1)} kN)</text>
+      `;
+
+      // --- 2. COLUMN & FOOTING CROSS-SECTION SVG ---
+      $('dwgColTitle').textContent = `${selCol.id} + ${selFtg.id}`;
+      const lapCol = calcLapLengthMm(selCol.bars.dia);
+      $('svgColFtgDetail').innerHTML = `
+        <!-- Footing elevation -->
+        <rect x="65" y="140" width="240" height="58" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/>
+        <!-- Column starter -->
+        <rect x="162" y="34" width="46" height="106" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+        <!-- Dowels into footing -->
+        <path d="M 171 22 L 171 186 L 138 186" fill="none" stroke="#f87171" stroke-width="2.6"/>
+        <path d="M 199 22 L 199 186 L 232 186" fill="none" stroke="#f87171" stroke-width="2.6"/>
+        <!-- Bottom mesh -->
+        <line x1="75" y1="190" x2="295" y2="190" stroke="#38bdf8" stroke-width="3"/>
+        <text x="185" y="216" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="Inter">${fmt(selFtg.B, 1)}×${fmt(selFtg.L, 1)}×${fmt(selFtg.H, 2)}m · ${selFtg.rebarText}</text>
+        <text x="185" y="232" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter">Cover: ${state.ftgCover}cm · qa=${state.soilQa}kN/m²</text>
+        <!-- Cross-section of column on right -->
+        <text x="485" y="34" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Inter">Column Section: ${selCol.label}</text>
+        ${selCol.shape === 'circle'
+          ? `<circle cx="485" cy="112" r="56" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+             <circle cx="485" cy="112" r="44" fill="none" stroke="#fbbf24" stroke-width="2"/>
+             ${Array.from({ length: Math.min(selCol.bars.count, 10) }, (_, i) => {
+               const a = (i / Math.min(selCol.bars.count, 10)) * Math.PI * 2;
+               return `<circle cx="${485 + 42 * Math.cos(a)}" cy="${112 + 42 * Math.sin(a)}" r="4.5" fill="#f87171"/>`;
+             }).join('')}`
+          : `<rect x="430" y="56" width="110" height="110" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+             <rect x="442" y="68" width="86" height="86" fill="none" stroke="#fbbf24" stroke-width="2"/>
+             <circle cx="445" cy="71" r="4.8" fill="#f87171"/><circle cx="525" cy="71" r="4.8" fill="#f87171"/>
+             <circle cx="445" cy="151" r="4.8" fill="#f87171"/><circle cx="525" cy="151" r="4.8" fill="#f87171"/>
+             <circle cx="485" cy="71" r="4.5" fill="#f87171"/><circle cx="485" cy="151" r="4.5" fill="#f87171"/>`
+        }
+        <text x="485" y="196" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700" font-family="Inter">Main: ${selCol.bars.text}  |  Lap ld = ${lapCol}mm</text>
+        <text x="485" y="214" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="Inter">Ties: Φ8@150mm · Cover: 40mm</text>
+      `;
+
+      // --- 3. SCALED FOUNDATION LAYOUT PLAN ---
+      const W = 760, H = 400, pL = 65, pR = 65, pT = 36, pB = 45;
+      const sc = Math.min((W - pL - pR) / model.totalLx, (H - pT - pB) / model.totalLy);
+      const ox = pL + ((W - pL - pR) - model.totalLx * sc) / 2;
+      const oy = pT + ((H - pT - pB) - model.totalLy * sc) / 2;
+      const tx = x => ox + x * sc;
+      const ty = y => H - pB - ((H - pT - pB) - model.totalLy * sc) / 2 - y * sc;
+
+      let fOut = '';
+      for (let i = 0; i < model.nx; i++) fOut += `<line x1="${tx(model.xs[i])}" y1="${ty(0) + 12}" x2="${tx(model.xs[i])}" y2="${ty(model.totalLy) - 12}" stroke="#334155" stroke-dasharray="4,4"/>`;
+      for (let j = 0; j < model.ny; j++) fOut += `<line x1="${tx(0) - 12}" y1="${ty(model.ys[j])}" x2="${tx(model.totalLx) + 12}" y2="${ty(model.ys[j])}" stroke="#334155" stroke-dasharray="4,4"/>`;
+
+      for (const f of model.footings) {
+        const col = model.columns.find(c => c.id === f.colId);
+        if (!col) continue;
+        const rw = f.B * sc, rh = f.L * sc;
+        fOut += `<rect x="${tx(col.x) - rw / 2}" y="${ty(col.y) - rh / 2}" width="${rw}" height="${rh}" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.3"/>`;
+        fOut += `<rect x="${tx(col.x) - 4}" y="${ty(col.y) - 4}" width="8" height="8" fill="#38bdf8"/>`;
+        fOut += `<text x="${tx(col.x)}" y="${ty(col.y) + rh / 2 - 4}" text-anchor="middle" fill="#fde68a" font-size="8.5" font-family="Inter">${fmt(f.B, 1)}×${fmt(f.L, 1)}</text>`;
+      }
+      $('svgFtgPlan').innerHTML = fOut;
+
+      // --- 4. BAR BENDING / REINFORCEMENT SCHEDULE ---
+      const wtPerM = d => (d * d) / 162; // exact kg/m formula
+      const bbsRows = [];
+      for (const c of model.columns.filter(x => x.story === 0).slice(0, 12)) {
+        const ld = calcLapLengthMm(c.bars.dia);
+        const totalLenM = (c.h + ld / 1000) * c.bars.count;
+        const wtKg = totalLenM * wtPerM(c.bars.dia);
+        bbsRows.push(`<tr>
+          <td class="p-2 ltr font-bold text-white">${c.id}</td>
+          <td class="p-2 text-cyan-300">عمود</td>
+          <td class="p-2 ltr font-semibold text-amber-300">${c.bars.text}</td>
+          <td class="p-2 num">${ld}</td>
+          <td class="p-2 ltr text-slate-300">Φ8@150mm</td>
+          <td class="p-2 num font-bold text-emerald-300">${fmt(wtKg, 1)}</td>
+        </tr>`);
+      }
+      for (const b of model.beams.filter(x => x.story === 0).slice(0, 10)) {
+        const ld = calcLapLengthMm(b.top.bars.dia);
+        const wtTop = (b.L + 0.6) * b.top.bars.count * wtPerM(b.top.bars.dia);
+        const wtBot = (b.L + 0.6) * b.bot.bars.count * wtPerM(b.bot.bars.dia);
+        bbsRows.push(`<tr>
+          <td class="p-2 ltr font-bold text-white">${b.id}</td>
+          <td class="p-2 text-sky-300">جائز</td>
+          <td class="p-2 ltr font-semibold text-amber-300">${b.top.bars.text} / ${b.bot.bars.text}</td>
+          <td class="p-2 num">${ld}</td>
+          <td class="p-2 ltr text-slate-300">${b.stir.text}</td>
+          <td class="p-2 num font-bold text-emerald-300">${fmt(wtTop + wtBot, 1)}</td>
+        </tr>`);
+      }
+      $('bbsTableBody').innerHTML = bbsRows.join('');
+      $('lblLapInfo').textContent = `Code: ${getSpec().short} · Steel Weight = d²/162 kg/m`;
+
+      // --- 5. PRINTABLE ENGINEERING CALCULATION REPORT ---
+      $('calcReportBody').innerHTML = `
+        <div class="bg-slate-800/40 rounded-lg p-2.5 border border-slate-700/50 space-y-1">
+          <div class="font-bold text-slate-100">بيانات المشروع والمواد</div>
+          <div>الأبعاد الكلية: <span class="num">${fmt(model.totalLx, 1)} × ${fmt(model.totalLy, 1)} × ${fmt(model.totalH, 1)} m</span> (${state.stories} طوابق)</div>
+          <div>كود التصميم: <span class="ltr font-bold text-cyan-300">${getSpec().short} (${getSpec().comboText})</span></div>
+          <div>المواد: <span class="ltr">${getSpec().fcLabel}=${state.fc} MPa, fy=${state.fy} MPa, Ec=${fmt(model.Ec, 0)} MPa</span></div>
+        </div>
+        <div class="bg-slate-800/40 rounded-lg p-2.5 border border-slate-700/50 space-y-1">
+          <div class="font-bold text-slate-100">ملخص الأحمال والزلازل والكميات</div>
+          <div>قص القاعدة الزلزالي: <span class="num text-rose-300 font-bold">Vb = ${fmt(model.Vb, 0)} kN</span> (T=${fmt(model.T, 2)}s)</div>
+          <div>أقصى إزاحة نسبية: <span class="num font-bold">${fmt(model.maxDrift, 4)}</span> (Limit ≤ 0.020)</div>
+          <div>الكميات التقديرية: خرسانة <span class="num font-bold">${fmt(model.totalConcrete, 1)} m³</span> · حديد <span class="num font-bold">${fmt(model.estSteelKg / 1000, 2)} طن</span></div>
+        </div>
+      `;
+    }
+
+    function exportDXF() {
+      if (!model) return;
+      // Valid ASCII DXF (AutoCAD R2000 compatible: grids, footings, columns, beams, text)
+      const lines = ['0', 'SECTION', '2', 'ENTITIES'];
+      const addLine = (x1, y1, x2, y2, layer) => {
+        lines.push('0', 'LINE', '8', layer, '10', x1.toFixed(3), '20', y1.toFixed(3), '30', '0', '11', x2.toFixed(3), '21', y2.toFixed(3), '31', '0');
+      };
+      const addRect = (cx, cy, w, h, layer) => {
+        const hw = w / 2, hh = h / 2;
+        addLine(cx - hw, cy - hh, cx + hw, cy - hh, layer);
+        addLine(cx + hw, cy - hh, cx + hw, cy + hh, layer);
+        addLine(cx + hw, cy + hh, cx - hw, cy + hh, layer);
+        addLine(cx - hw, cy + hh, cx - hw, cy - hh, layer);
+      };
+      const addText = (x, y, txt, layer, h = 0.28) => {
+        lines.push('0', 'TEXT', '8', layer, '10', x.toFixed(3), '20', y.toFixed(3), '30', '0', '40', h.toFixed(2), '1', txt);
+      };
+
+      // Grid lines
+      model.xs.forEach((x, i) => {
+        addLine(x, -1.2, x, model.totalLy + 1.2, 'GRIDS');
+        addText(x - 0.15, model.totalLy + 1.5, model.xl[i], 'GRID_TEXT', 0.35);
+      });
+      model.ys.forEach((y, j) => {
+        addLine(-1.2, y, model.totalLx + 1.2, y, 'GRIDS');
+        addText(-1.8, y - 0.15, model.yl[j], 'GRID_TEXT', 0.35);
+      });
+
+      // Beams (Ground story plan)
+      model.beams.filter(b => b.story === 0).forEach(b => addLine(b.x1, b.y1, b.x2, b.y2, 'BEAMS'));
+
+      // Columns & Footings
+      model.footings.forEach(f => {
+        const c = model.columns.find(col => col.id === f.colId);
+        if (!c) return;
+        addRect(c.x, c.y, f.B, f.L, 'FOOTINGS');
+        addRect(c.x, c.y, (c.bCm / 100), (c.hCm / 100), 'COLUMNS');
+        addText(c.x + 0.25, c.y + 0.25, `${c.id} ${c.bars.text}`, 'LABELS', 0.20);
+        addText(c.x - f.B / 2 + 0.1, c.y - f.L / 2 + 0.1, `${f.B.toFixed(1)}x${f.L.toFixed(1)}`, 'LABELS', 0.18);
+      });
+
+      lines.push('0', 'ENDSEC', '0', 'EOF');
+      const blob = new Blob([lines.join('\n')], { type: 'application/dxf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `StructLab_${state.designCode}_Drawings.dxf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف المخططات التنفيذية بصيغة AutoCAD (.DXF)');
+    }
+
+    // =========================================================================
     // RIGHT INSPECTOR PANEL
     // =========================================================================
     function renderInspector() {
@@ -2468,12 +2878,13 @@
       else if (state.activeView === 'tables') renderTables();
       else if (state.activeView === 'charts') renderCharts();
       else if (state.activeView === 'advanced') renderAdvanced();
+      else if (state.activeView === 'drawings') renderDrawings();
     }
 
     function switchView(v) {
       state.activeView = v;
       document.querySelectorAll('.view-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === v));
-      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced'].forEach(id => {
+      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings'].forEach(id => {
         $(`view-${id}`).classList.toggle('hidden', id !== v);
       });
       $('selStoryPlan').classList.toggle('hidden', v !== 'plan');
@@ -2605,6 +3016,8 @@
       });
 
       $('btnExportCSV').addEventListener('click', exportCSV);
+      if ($('btnExportDXF')) $('btnExportDXF').addEventListener('click', exportDXF);
+      if ($('btnPrintReport')) $('btnPrintReport').addEventListener('click', () => window.print());
 
       $('btnToggleSidebar').addEventListener('click', () => {
         $('leftSidebar').classList.toggle('hidden');
@@ -2617,7 +3030,7 @@
       const manifest = {
         name: 'StructLab ETABS - التحليل الإنشائي',
         short_name: 'StructLab',
-        description: 'تطبيق التحليل الإنشائي وتصميم الإطارات الخرسانية ثلاثية الأبعاد وفق ACI 318',
+        description: 'تطبيق التحليل المصفوفي (DSM) والمخططات التنفيذية (DXF / PDF) وفق ACI 318',
         start_url: '.',
         display: 'standalone',
         orientation: 'any',
