@@ -96,7 +96,7 @@
     .badge-ng { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
     @media print {
       body { background: #ffffff !important; color: #0f172a !important; overflow: visible !important; height: auto !important; }
-      header, aside, #view-3d, #view-plan, #view-elev, #view-tables, #view-charts, #view-advanced, .no-print, #toast, #installModal { display: none !important; }
+      header, aside, #view-3d, #view-plan, #view-elev, #view-tables, #view-charts, #view-advanced, #view-projects, .no-print, #toast, #installModal { display: none !important; }
       #view-drawings { display: block !important; overflow: visible !important; background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
       #view-drawings .print-card { background: #ffffff !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; box-shadow: none !important; }
       #view-drawings .text-white, #view-drawings .text-slate-100, #view-drawings .text-slate-200, #view-drawings .text-slate-300 { color: #0f172a !important; }
@@ -323,6 +323,25 @@
               <div class="text-[10px] text-slate-500 text-center pb-1.5 ltr">Circular</div>
             </div>
           </div>
+          <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3 space-y-2">
+            <h3 class="text-xs font-bold text-cyan-300">نظام البلاطة وجدران القص (v4.0)</h3>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">نظام البلاطة (Slab System)</label>
+              <select id="selSlabSys" class="eng-input">
+                <option value="solid">مصمتة (Solid Slab)</option>
+                <option value="ribbed">هوردي / أعصاب (Ribbed Hollow Block)</option>
+                <option value="flat">مسطحة / لاكمرية (Flat Slab)</option>
+              </select>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer select-none pt-1">
+              <input id="chkShearWalls" type="checkbox" class="accent-rose-500 w-4 h-4 rounded" />
+              <span class="text-[11px] text-slate-200">تفعيل جدران القص الزلزالية (<span class="ltr">Shear Walls</span>)</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input id="chk3DFootings" type="checkbox" class="accent-amber-500 w-4 h-4 rounded" checked />
+              <span class="text-[11px] text-slate-200">إظهار القواعد في المجسم 3D</span>
+            </label>
+          </div>
           <button id="btnApplySec" class="w-full bg-slate-700 hover:bg-blue-600 text-white font-bold py-2 rounded-lg transition text-xs">
             تطبيق المقاطع والمواد
           </button>
@@ -487,6 +506,9 @@
           </button>
           <button class="view-tab px-3 py-2 text-xs font-bold text-emerald-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="drawings">
             <span>المخططات التنفيذية (CAD/PDF)</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-purple-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="projects">
+            <span>المشاريع والتسعير (BOQ)</span>
           </button>
         </div>
 
@@ -653,7 +675,7 @@
         <!-- Action Toolbar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
           <div>
-            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v3.0 (DSM Solver)</span></h2>
+            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v4.0 (DSM + BOQ)</span></h2>
             <p class="text-[11px] text-slate-400">مقاطع تفصيلية قياسية + جدول تفريد حديد + ملف <span class="ltr">AutoCAD DXF</span> + تقرير جاهز للطباعة/PDF</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -721,6 +743,56 @@
           <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
             <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v3.0 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
+        </div>
+      </div>
+
+      <!-- VIEW 8: PROJECT MANAGER (LOCALSTORAGE + JSON) & BOQ COST ESTIMATOR -->
+      <div id="view-projects" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- Project Manager -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 class="text-sm font-bold text-purple-300">مدير المشاريع (<span class="ltr">Saved Projects</span>)</h3>
+              <span class="text-[10px] text-slate-400">حفظ محلي على جهازك</span>
+            </div>
+            <div class="flex gap-2">
+              <input id="inpProjName" type="text" class="eng-input" placeholder="اسم المشروع (مثلاً: فيلا 3 طوابق)" />
+              <button id="btnSaveProject" class="bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">حفظ المشروع</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnExportJSON" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg">تصدير نسخة احتياطية (JSON)</button>
+              <label class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+                <span>استيراد مشروع (JSON)</span>
+                <input id="inpImportJSON" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+            <div id="savedProjectsList" class="space-y-2 max-h-60 overflow-y-auto pt-1"></div>
+          </div>
+
+          <!-- BOQ & Cost Estimator -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 class="text-sm font-bold text-emerald-300">حصر الكميات والتسعير التقديري (<span class="ltr">BOQ</span>)</h3>
+              <span class="text-[10px] text-slate-400">تحديث لحظي</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">سعر م³ الخرسانة</label>
+                <input id="inpPriceConc" type="number" min="1" step="5" class="eng-input text-center" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">سعر طن الحديد</label>
+                <input id="inpPriceSteel" type="number" min="1" step="10" class="eng-input text-center" />
+              </div>
+            </div>
+            <div id="boqTableWrap" class="text-xs space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Slab System & Combined Footings Summary -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2 text-xs">
+          <h3 class="text-sm font-bold text-cyan-300 border-b border-slate-800 pb-2">تقرير نظام البلاطة وتداخل القواعد (<span class="ltr">Slab Design &amp; Combined Footings</span>)</h3>
+          <div id="slabAndCombSummary" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] text-slate-300"></div>
         </div>
       </div>
 
@@ -837,6 +909,13 @@
       soilQa: 150,         // Allowable bearing capacity kN/m²
       ftgCover: 7.5,       // cm
       ftgMinH: 40,         // cm
+      // v4.0 Features: Slab System, Shear Walls, 3D Footings, BOQ Prices
+      slabSystem: 'solid', // 'solid' | 'ribbed' | 'flat'
+      enableShearWalls: false,
+      show3DFootings: true,
+      priceConcrete: 120,  // $/m³ (editable currency)
+      priceSteel: 950,     // $/ton
+      projectName: 'مشروع 3 طوابق (المرجعي)', 
       selectedElement: null, // {kind:'col'|'beam', id}
     };
 
@@ -1089,7 +1168,9 @@
 
       const sp = getSpec();
       const Ec = sp.modE(s.fc); // MPa
-      const slabSW = (s.slabH / 100) * s.gammaC; // kN/m²
+      // Slab self-weight adjusted for selected structural system
+      const slabSysFactor = s.slabSystem === 'ribbed' ? 0.78 : s.slabSystem === 'flat' ? 1.15 : 1.0;
+      const slabSW = (s.slabH / 100) * s.gammaC * slabSysFactor; // kN/m²
       const slabD = slabSW + s.dl;
       const slabL = s.ll;
       const slabU = sp.fD * slabD + sp.fL * slabL;
@@ -1546,7 +1627,9 @@
 
         // Story lateral stiffness sum(12EcI / h^3)
         const storyCols = columns.filter(c => c.story === k);
-        const sumK = storyCols.reduce((acc, c) => {
+        // Add shear wall lateral stiffness contribution if enabled (~4x column stiffness equivalent per wall)
+        const wallStiffBoost = s.enableShearWalls ? (12 * Ec * (0.70 * 0.25 * 1000 * Math.pow(3000, 3) / 12) / Math.pow(storyHeights[k] * 1000, 3)) * 2.0 : 0;
+        const sumK = wallStiffBoost + storyCols.reduce((acc, c) => {
           const I = c.shape === 'circle'
             ? (Math.PI * Math.pow(c.dCm * 10, 4) / 64)
             : (c.bCm * 10 * Math.pow(c.hCm * 10, 3) / 12);
@@ -1661,6 +1744,34 @@
         });
       }
 
+      // Detect overlapping footings -> flag as Combined Footings
+      let combinedPairs = 0;
+      for (const f of footings) f.isCombined = false;
+      for (let a = 0; a < footings.length; a++) {
+        const ca = columns.find(c => c.id === footings[a].colId);
+        if (!ca) continue;
+        for (let b = a + 1; b < footings.length; b++) {
+          const cb = columns.find(c => c.id === footings[b].colId);
+          if (!cb) continue;
+          const dist = Math.hypot(ca.x - cb.x, ca.y - cb.y);
+          const minDist = (footings[a].B + footings[b].B) / 2;
+          if (dist < minDist) {
+            footings[a].isCombined = true;
+            footings[b].isCombined = true;
+            combinedPairs++;
+          }
+        }
+      }
+      const concreteVolFootings = footings.reduce((acc, f) => acc + (f.B * f.L * f.H), 0);
+
+      // Slab design quick summary per system
+      const maxSpanL = Math.max(...sx, ...sy);
+      const slabSummary = s.slabSystem === 'ribbed'
+        ? { title: 'بلاطة هوردي بأعصاب (Ribbed Hollow Block)', hRec: `${Math.max(s.slabH, 25)} cm`, detail: `أعصاب 15×${Math.max(s.slabH, 25)}cm كل 55cm + بلاطة علوية 5cm · تسليح العصب: 2Φ12 سفلي / 2Φ10 علوي` }
+        : s.slabSystem === 'flat'
+          ? { title: 'بلاطة مسطحة لاكمرية (Flat Slab)', hRec: `${Math.max(s.slabH, Math.ceil(maxSpanL * 100 / 32))} cm`, detail: `تسليح شبكة علوية/سفلية Φ12@150mm + شريحة عمودية إضافية · يُفحص الثقب حول الأعمدة الداخلية` }
+          : { title: 'بلاطة مصمتة (Solid Two-Way Slab)', hRec: `${s.slabH} cm`, detail: `تسليح شبكة سفلية رئيسية Φ10@150mm باتجاهين + فولاذ سالب علوي عند الجوائز Φ10@150mm` };
+
       model = {
         xs, ys, sx, sy, nx, ny, xl, yl,
         totalLx, totalLy, totalH, elevations, storyHeights,
@@ -1669,7 +1780,7 @@
         Vb, T, Cs, VwTotal, maxDrift, maxFtgLabel, ftgNGCount,
         maxColDC, maxBeamDC,
         totalDead: cD, totalLive: cL, totalFactored: cF,
-        concreteVolSlabs, concreteVolBeams, concreteVolCols, totalConcrete, estSteelKg
+        concreteVolSlabs, concreteVolBeams, concreteVolCols, concreteVolFootings, totalConcrete: totalConcrete + concreteVolFootings, estSteelKg: estSteelKg + concreteVolFootings * 80, combinedPairs, slabSummary
       };
 
       // Default selected element if none
@@ -1880,6 +1991,33 @@
             structGroup.add(mesh);
           }
         }
+      }
+
+      // 3D Isolated Pad Footings under base columns
+      if (state.show3DFootings && model.footings) {
+        const ftgMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.72, roughness: 0.65 });
+        const combMat = new THREE.MeshStandardMaterial({ color: 0xef4444, transparent: true, opacity: 0.78, roughness: 0.65 });
+        for (const f of model.footings) {
+          const c = model.columns.find(col => col.id === f.colId);
+          if (!c) continue;
+          const geo = new THREE.BoxGeometry(f.B, f.H, f.L);
+          const m = new THREE.Mesh(geo, f.isCombined ? combMat : ftgMat);
+          m.position.set(ox + c.x, -f.H / 2, oz + c.y);
+          structGroup.add(m);
+        }
+      }
+
+      // 3D Shear Walls (when enabled — placed on opposite perimeter bays)
+      if (state.enableShearWalls) {
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, transparent: true, opacity: 0.68, roughness: 0.45 });
+        const wLen = Math.min(3.0, model.sx[0] * 0.9);
+        const wallGeoX = new THREE.BoxGeometry(wLen, model.totalH, 0.25);
+        const w1 = new THREE.Mesh(wallGeoX, wallMat);
+        w1.position.set(ox + model.sx[0] / 2, model.totalH / 2, oz + 0.12);
+        const w2 = new THREE.Mesh(wallGeoX, wallMat);
+        w2.position.set(ox + model.totalLx - model.sx[model.sx.length - 1] / 2, model.totalH / 2, oz + model.totalLy - 0.12);
+        structGroup.add(w1);
+        structGroup.add(w2);
       }
 
       // Slabs (translucent cyan)
@@ -2311,7 +2449,7 @@
       $('ftgTableBody').innerHTML = model.footings
         .slice().sort((a, b) => b.pU - a.pU)
         .map(f => `<tr>
-          <td class="p-2 font-bold text-white ltr">${f.id}</td>
+          <td class="p-2 font-bold text-white ltr">${f.id} ${f.isCombined ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-300">مشتركة</span>' : ''}</td>
           <td class="p-2 num text-slate-300">${fmt(f.pServ, 0)}</td>
           <td class="p-2 num text-cyan-300 font-semibold">${fmt(f.B, 1)} × ${fmt(f.L, 1)} × ${fmt(f.H, 2)}</td>
           <td class="p-2 num text-slate-300">${fmt(f.qu, 1)}</td>
@@ -2597,6 +2735,91 @@
     }
 
     // =========================================================================
+    // v4.0 PROJECT MANAGER (LOCALSTORAGE + JSON) & BOQ COST ESTIMATOR
+    // =========================================================================
+    const STORAGE_KEY = 'structlab_etabs_saved_projects_v4';
+    function getSavedProjects() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch { return []; }
+    }
+    function setSavedProjects(list) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+      catch {}
+    }
+
+    function renderProjectsAndBOQ() {
+      if (!model || state.activeView !== 'projects') return;
+      const concTotal = model.totalConcrete;
+      const steelTons = model.estSteelKg / 1000;
+      const costConc = concTotal * state.priceConcrete;
+      const costSteel = steelTons * state.priceSteel;
+      const costTotal = costConc + costSteel;
+
+      $('boqTableWrap').innerHTML = `
+        <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">خرسانة البلاطات + الجوائز + الأعمدة:</span><span class="num">${fmt(concTotal - model.concreteVolFootings, 1)} m³</span></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">خرسانة القواعد والأساسات:</span><span class="num text-amber-300">${fmt(model.concreteVolFootings, 1)} m³</span></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-300 font-bold">إجمالي تكلفة الخرسانة:</span><span class="num font-bold text-cyan-300">${fmt(costConc, 0)}</span></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-300 font-bold">إجمالي الحديد (${fmt(steelTons, 2)} طن):</span><span class="num font-bold text-amber-300">${fmt(costSteel, 0)}</span></div>
+        <div class="flex justify-between py-2 px-3 rounded-lg bg-emerald-950/50 border border-emerald-700/50 text-sm font-extrabold text-emerald-300">
+          <span>التكلفة الإجمالية التقديرية للهيكل:</span>
+          <span class="num">${fmt(costTotal, 0)}</span>
+        </div>
+      `;
+
+      $('slabAndCombSummary').innerHTML = `
+        <div class="bg-slate-800/40 rounded-lg p-2.5 border border-slate-700/50 space-y-1">
+          <div class="font-bold text-cyan-300">${model.slabSummary.title}</div>
+          <div>السماكة الموصى بها: <span class="num font-bold text-white">${model.slabSummary.hRec}</span></div>
+          <div class="text-slate-300">${model.slabSummary.detail}</div>
+        </div>
+        <div class="bg-slate-800/40 rounded-lg p-2.5 border border-slate-700/50 space-y-1">
+          <div class="font-bold text-amber-300">فحص تداخل القواعد وجدران القص</div>
+          <div>تداخل قواعد (تتحول لمشتركة): <span class="num font-bold ${model.combinedPairs ? 'text-red-400' : 'text-emerald-400'}">${model.combinedPairs} حالة</span></div>
+          <div>جدران القص الزلزالية: <span class="font-bold ${state.enableShearWalls ? 'text-emerald-400' : 'text-slate-400'}">${state.enableShearWalls ? 'مفعّلة (تقلل الإزاحة Drift)' : 'غير مفعّلة'}</span></div>
+        </div>
+      `;
+
+      const list = getSavedProjects();
+      const wrap = $('savedProjectsList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="text-center text-[11px] text-slate-500 py-4 border border-dashed border-slate-700 rounded-lg">لا توجد مشاريع محفوظة بعد — اكتب اسماً واضغط «حفظ المشروع».</div>`;
+      } else {
+        wrap.innerHTML = list.map((p, idx) => `
+          <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-700/60 rounded-lg px-3 py-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-100 truncate">${p.name}</div>
+              <div class="text-[10px] text-slate-400 ltr">${p.data.stories} Stories · ${p.data.designCode} · ${p.date}</div>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button class="bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-bold px-2.5 py-1 rounded" data-load-proj="${idx}">فتح</button>
+              <button class="bg-slate-700 hover:bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded" data-del-proj="${idx}">حذف</button>
+            </div>
+          </div>
+        `).join('');
+        wrap.querySelectorAll('[data-load-proj]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = getSavedProjects()[Number(btn.dataset.loadProj)];
+            if (!item) return;
+            state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), item.data);
+            syncInputsFromState();
+            analyzeModel();
+            renderAllViews();
+            showToast(`تم فتح المشروع: ${item.name}`);
+          });
+        });
+        wrap.querySelectorAll('[data-del-proj]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const arr = getSavedProjects();
+            arr.splice(Number(btn.dataset.delProj), 1);
+            setSavedProjects(arr);
+            renderProjectsAndBOQ();
+            showToast('تم حذف المشروع');
+          });
+        });
+      }
+    }
+
+    // =========================================================================
     // RIGHT INSPECTOR PANEL
     // =========================================================================
     function renderInspector() {
@@ -2732,6 +2955,12 @@
       if ($('inpR')) $('inpR').value = state.respFactorR;
       if ($('inpWind')) $('inpWind').value = state.windPressure;
       if ($('inpQa')) $('inpQa').value = state.soilQa;
+      if ($('selSlabSys')) $('selSlabSys').value = state.slabSystem;
+      if ($('chkShearWalls')) $('chkShearWalls').checked = state.enableShearWalls;
+      if ($('chk3DFootings')) $('chk3DFootings').checked = state.show3DFootings;
+      if ($('inpPriceConc')) $('inpPriceConc').value = state.priceConcrete;
+      if ($('inpPriceSteel')) $('inpPriceSteel').value = state.priceSteel;
+      if ($('inpProjName')) $('inpProjName').value = state.projectName;
       if ($('selCodeTop')) $('selCodeTop').value = state.designCode;
       if ($('selCodeSide')) $('selCodeSide').value = state.designCode;
       $('chkColorDC').checked = state.colorByDC;
@@ -2769,6 +2998,12 @@
       if ($('inpR')) state.respFactorR = Math.max(1.5, parseFloat($('inpR').value) || 5);
       if ($('inpWind')) state.windPressure = Math.max(0, parseFloat($('inpWind').value) || 0);
       if ($('inpQa')) state.soilQa = Math.max(40, parseFloat($('inpQa').value) || 150);
+      if ($('selSlabSys')) state.slabSystem = $('selSlabSys').value;
+      if ($('chkShearWalls')) state.enableShearWalls = $('chkShearWalls').checked;
+      if ($('chk3DFootings')) state.show3DFootings = $('chk3DFootings').checked;
+      if ($('inpPriceConc')) state.priceConcrete = Math.max(1, parseFloat($('inpPriceConc').value) || 120);
+      if ($('inpPriceSteel')) state.priceSteel = Math.max(1, parseFloat($('inpPriceSteel').value) || 950);
+      if ($('inpProjName')) state.projectName = $('inpProjName').value.trim() || state.projectName;
     }
 
     function updateKPIsAndSummaries() {
@@ -2879,12 +3114,13 @@
       else if (state.activeView === 'charts') renderCharts();
       else if (state.activeView === 'advanced') renderAdvanced();
       else if (state.activeView === 'drawings') renderDrawings();
+      else if (state.activeView === 'projects') renderProjectsAndBOQ();
     }
 
     function switchView(v) {
       state.activeView = v;
       document.querySelectorAll('.view-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === v));
-      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings'].forEach(id => {
+      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings', 'projects'].forEach(id => {
         $(`view-${id}`).classList.toggle('hidden', id !== v);
       });
       $('selStoryPlan').classList.toggle('hidden', v !== 'plan');
@@ -3018,6 +3254,43 @@
       $('btnExportCSV').addEventListener('click', exportCSV);
       if ($('btnExportDXF')) $('btnExportDXF').addEventListener('click', exportDXF);
       if ($('btnPrintReport')) $('btnPrintReport').addEventListener('click', () => window.print());
+      if ($('chkShearWalls')) $('chkShearWalls').addEventListener('change', () => runAll('تم تحديث جدران القص الزلزالية'));
+      if ($('chk3DFootings')) $('chk3DFootings').addEventListener('change', () => { state.show3DFootings = $('chk3DFootings').checked; render3D(); });
+      if ($('selSlabSys')) $('selSlabSys').addEventListener('change', () => runAll('تم تحديث نظام البلاطة'));
+      if ($('inpPriceConc')) $('inpPriceConc').addEventListener('input', () => { readInputsToState(); renderProjectsAndBOQ(); });
+      if ($('inpPriceSteel')) $('inpPriceSteel').addEventListener('input', () => { readInputsToState(); renderProjectsAndBOQ(); });
+      if ($('btnSaveProject')) $('btnSaveProject').addEventListener('click', () => {
+        readInputsToState();
+        const name = ($('inpProjName').value || state.projectName || 'مشروع بدون اسم').trim();
+        const list = getSavedProjects();
+        list.unshift({ name, date: new Date().toLocaleDateString('en-GB'), data: JSON.parse(JSON.stringify(state)) });
+        setSavedProjects(list.slice(0, 20));
+        renderProjectsAndBOQ();
+        showToast(`تم حفظ المشروع: ${name}`);
+      });
+      if ($('btnExportJSON')) $('btnExportJSON').addEventListener('click', () => {
+        readInputsToState();
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'StructLab_Project.json';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast('تم تصدير ملف المشروع (JSON)');
+      });
+      if ($('inpImportJSON')) $('inpImportJSON').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+            syncInputsFromState(); analyzeModel(); renderAllViews();
+            showToast('تم استيراد المشروع بنجاح');
+          } catch { showToast('ملف JSON غير صالح'); }
+        };
+        reader.readAsText(file);
+      });
 
       $('btnToggleSidebar').addEventListener('click', () => {
         $('leftSidebar').classList.toggle('hidden');
