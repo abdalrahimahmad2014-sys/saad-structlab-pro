@@ -387,6 +387,32 @@
             </div>
           </div>
 
+          <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3 space-y-2.5">
+            <h3 class="text-xs font-bold text-rose-300">أحمال الزلازل والرياح (Lateral Loads)</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">معامل الزلازل <span class="ltr">SDS</span></label>
+                <input id="inpSDS" type="number" min="0" max="1.2" step="0.05" class="eng-input text-center" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">معامل المطاوعة <span class="ltr">R</span></label>
+                <input id="inpR" type="number" min="2" max="8.5" step="0.5" class="eng-input text-center" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">ضغط الرياح (kN/m²)</label>
+                <input id="inpWind" type="number" min="0" max="4" step="0.1" class="eng-input text-center" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">قدرة التربة <span class="ltr">qa</span> (kN/m²)</label>
+                <input id="inpQa" type="number" min="50" max="600" step="10" class="eng-input text-center" />
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 bg-slate-900/70 rounded-md px-2 py-1.5 flex justify-between">
+              <span>قص القاعدة الزلزالي <span class="ltr">Vb</span></span>
+              <span id="lblBaseShear" class="text-rose-300 font-bold num">0 kN</span>
+            </div>
+          </div>
+
           <button id="btnApplyLoads" class="w-full bg-slate-700 hover:bg-blue-600 text-white font-bold py-2 rounded-lg transition text-xs">
             تحديث الأحمال وإعادة التحليل
           </button>
@@ -447,6 +473,9 @@
           </button>
           <button class="view-tab px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="charts">
             <span>الرسوم البيانية</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-amber-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="advanced">
+            <span>P-M والزلازل والأساسات</span>
           </button>
         </div>
 
@@ -538,6 +567,76 @@
           </div>
         </div>
       </div>
+      <!-- VIEW 6: ADVANCED (P-M INTERACTION, SEISMIC/WIND, DRIFT, FOOTINGS) -->
+      <div id="view-advanced" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
+        <!-- Top Advanced KPIs -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+            <div class="text-slate-400 text-[10px]">قص القاعدة الزلزالي (<span class="ltr">Vb</span>)</div>
+            <div id="advVb" class="text-base font-extrabold text-rose-400 num mt-0.5">0 kN</div>
+            <div id="advT" class="text-[10px] text-slate-500 ltr">T = 0.00 s · Cs = 0.000</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+            <div class="text-slate-400 text-[10px]">قص الرياح الكلي (<span class="ltr">Vw</span>)</div>
+            <div id="advVw" class="text-base font-extrabold text-sky-400 num mt-0.5">0 kN</div>
+            <div class="text-[10px] text-slate-500">على الواجهة الكبرى</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+            <div class="text-slate-400 text-[10px]">أقصى إزاحة نسبية (<span class="ltr">Drift</span>)</div>
+            <div id="advDrift" class="text-base font-extrabold text-emerald-400 num mt-0.5">0.000</div>
+            <div class="text-[10px] text-slate-500 ltr">Limit ≤ 0.020</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+            <div class="text-slate-400 text-[10px]">أكبر قاعدة منفصلة</div>
+            <div id="advMaxFtg" class="text-base font-extrabold text-amber-400 num mt-0.5">0 × 0 m</div>
+            <div id="advFtgCount" class="text-[10px] text-slate-500">ثقب / قص: آمن</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- P-M Interaction Diagram -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold text-slate-100">منحنى التفاعل للعمود (<span class="ltr">P-M Interaction</span>)</h3>
+              <span id="pmColTitle" class="text-[10px] font-bold text-amber-300 ltr bg-amber-500/15 px-2 py-0.5 rounded">C-B2-S1</span>
+            </div>
+            <div class="relative h-64"><canvas id="chartPM"></canvas></div>
+            <p class="text-[10px] text-slate-400 mt-1.5">النقطة الحمراء تمثل حالة التحميل القصوى <span class="ltr">(Mu, Pu)</span> شاملة العزم الناتج عن الزلازل/الرياح (Portal Frame). يجب أن تقع داخل المنحنى الأزرق.</p>
+          </div>
+
+          <!-- Lateral Story Forces & Drift -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+            <h3 class="text-xs font-bold text-slate-100 mb-2">توزيع القوى الجانبية للزلازل والرياح على الطوابق (<span class="ltr">kN</span>)</h3>
+            <div class="relative h-64"><canvas id="chartLateral"></canvas></div>
+            <p class="text-[10px] text-slate-400 mt-1.5">توزيع القوى المكافئة حسب ارتفاع الطابق وكتلته (<span class="ltr">Fx = Vb · wxhx / Σwihi</span>) ومقارنتها بقوة الرياح.</p>
+          </div>
+        </div>
+
+        <!-- Isolated Footings Table -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-slate-800/70 border-b border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold text-amber-300">تصميم الأساسات المنفصلة (<span class="ltr">Isolated Pad Footings — Punching &amp; Flexure</span>)</h3>
+            <span class="text-[10px] text-slate-300">قدرة تحمل التربة <span class="ltr" id="lblFtgQa">qa = 150 kN/m²</span></span>
+          </div>
+          <div class="overflow-x-auto max-h-72">
+            <table class="w-full text-right text-xs whitespace-nowrap">
+              <thead class="bg-slate-800/90 text-slate-300 sticky top-0">
+                <tr>
+                  <th class="p-2">القاعدة / العمود</th>
+                  <th class="p-2">P خدمة (kN)</th>
+                  <th class="p-2">الأبعاد B×L×H (m)</th>
+                  <th class="p-2">qu (kN/m²)</th>
+                  <th class="p-2">فحص الثقب (Punching)</th>
+                  <th class="p-2">التسليح السفلي</th>
+                  <th class="p-2">الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="ftgTableBody" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
     </main>
 
     <!-- RIGHT INSPECTOR PANEL -->
@@ -642,6 +741,15 @@
       activeElevDiag: 'bmd',
       activeTable: 'cols',
       tableSearch: '',
+      // Lateral Loads (Seismic & Wind)
+      seismicZone: 0.15,   // SDS or Ss factor (0.05..0.80)
+      respFactorR: 5.0,    // R factor (IMRF=5, SMRF=8, OMRF=3)
+      importanceI: 1.0,    // Ie
+      windPressure: 0.8,   // kN/m² design wind pressure on exposed face
+      // Soil & Foundations
+      soilQa: 150,         // Allowable bearing capacity kN/m²
+      ftgCover: 7.5,       // cm
+      ftgMinH: 40,         // cm
       selectedElement: null, // {kind:'col'|'beam', id}
     };
 
@@ -1202,11 +1310,162 @@
       const totalConcrete = concreteVolSlabs + concreteVolBeams + concreteVolCols;
       const estSteelKg = (concreteVolCols * 125) + (concreteVolBeams * 105) + (concreteVolSlabs * 85);
 
+      // -----------------------------------------------------------------
+      // ADVANCED ENGINEERING: SEISMIC, WIND, PORTAL FRAME, TORSION, FOOTINGS
+      // -----------------------------------------------------------------
+      // Fundamental period T = 0.0466 * H^0.9 (RC moment frame, ASCE 7)
+      const T = 0.0466 * Math.pow(totalH, 0.9);
+      const SDS = Math.max(0, s.seismicZone);
+      const R = Math.max(1.5, s.respFactorR);
+      const IeSeis = Math.max(1.0, s.importanceI);
+      const CsRaw = SDS / (R / IeSeis);
+      const CsMin = Math.max(0.044 * SDS * IeSeis, 0.01);
+      const Cs = SDS > 0 ? Math.max(CsMin, Math.min(CsRaw, SDS / Math.max(T * (R / IeSeis), 0.1))) : 0;
+      const Vb = Cs * cD; // Seismic base shear kN (based on effective dead weight)
+
+      // Vertical seismic distribution Fx = Vb * (wx * hx^k) / sum(wi * hi^k)
+      const expK = T <= 0.5 ? 1.0 : T >= 2.5 ? 2.0 : 1.0 + 0.5 * (T - 0.5);
+      const sumWH = storyStats.reduce((acc, st) => acc + st.dead * Math.pow(st.elev, expK), 0) || 1;
+      const exposedWidth = Math.max(totalLx, totalLy);
+      let VwTotal = 0;
+
+      // Story seismic & wind forces + drift estimate
+      let cumVs = 0, cumVw = 0, maxDrift = 0;
+      for (let k = s.stories - 1; k >= 0; k--) {
+        const st = storyStats[k];
+        st.fxSeismic = Vb * (st.dead * Math.pow(st.elev, expK)) / sumWH;
+        const tribH = (k === s.stories - 1 ? st.h / 2 : (st.h + storyStats[k + 1].h) / 2);
+        st.fxWind = s.windPressure * exposedWidth * tribH;
+        VwTotal += st.fxWind;
+        cumVs += st.fxSeismic;
+        cumVw += st.fxWind;
+        st.vxSeismic = cumVs;
+        st.vxWind = cumVw;
+        st.vxGov = Math.max(cumVs, cumVw);
+
+        // Story lateral stiffness sum(12EcI / h^3)
+        const storyCols = columns.filter(c => c.story === k);
+        const sumK = storyCols.reduce((acc, c) => {
+          const I = c.shape === 'circle'
+            ? (Math.PI * Math.pow(c.dCm * 10, 4) / 64)
+            : (c.bCm * 10 * Math.pow(c.hCm * 10, 3) / 12);
+          const IeCol = 0.70 * I; // ACI 318 §6.6.3.1.1 cracked col
+          return acc + (12 * Ec * IeCol) / Math.pow(c.h * 1000, 3); // N/mm
+        }, 0) || 1;
+        const elasticDriftMm = (st.vxGov * 1000) / sumK;
+        const inelasticDriftMm = elasticDriftMm * (R * 0.75); // Cd approximation
+        st.driftRatio = inelasticDriftMm / (st.h * 1000);
+        maxDrift = Math.max(maxDrift, st.driftRatio);
+      }
+
+      // Portal Frame Lateral Moments & P-M Check on Columns
+      for (const c of columns) {
+        const st = storyStats[c.story];
+        const nColsStory = nx * ny;
+        const isInt = c.kind === 'interior';
+        // Portal method: interior columns carry ~2x shear of exterior columns
+        const shearShare = st.vxGov * ((isInt ? 1.5 : 0.85) / Math.max(nColsStory, 1));
+        c.vLat = shearShare;
+        c.mLat = shearShare * (c.h / 2); // kN·m (inflection at mid-height)
+        // Minimum accidental eccentricity moment (ACI 318 / EC2: e_min = max(0.05h, 20mm))
+        const hColM = (c.shape === 'circle' ? c.dCm : c.hCm) / 100;
+        c.mMin = c.pU * Math.max(0.05 * hColM, 0.02);
+        c.mU = Math.max(c.mLat, c.mMin);
+
+        // Compute P-M Interaction Curve points (5 key points from compression to tension)
+        const hMm = (c.shape === 'circle' ? c.dCm : c.hCm) * 10;
+        const P0 = c.phiPnMax; // kN
+        const Pbal = 0.36 * P0;
+        const Mbal = (0.14 * s.fc * c.AgMm2 * hMm + 0.30 * c.bars.AsProv * s.fy * hMm * 0.42) / 1e6 * 0.70;
+        const M0 = Math.max(Mbal * 0.42, (0.85 * (c.bars.AsProv / 2) * s.fy * hMm * 0.78) / 1e6);
+        const Ptens = -(c.bars.AsProv * s.fy * 0.90) / 1000;
+        c.pmCurve = [
+          { x: 0, y: Math.round(P0) },
+          { x: Math.round(Mbal * 0.55), y: Math.round(P0 * 0.78) },
+          { x: Math.round(Mbal), y: Math.round(Pbal) },
+          { x: Math.round(M0), y: 0 },
+          { x: 0, y: Math.round(Ptens) }
+        ];
+        // Simple P-M envelope check
+        const mCapAtPu = c.pU >= Pbal
+          ? Mbal * Math.max(0.15, (P0 - c.pU) / Math.max(P0 - Pbal, 1))
+          : M0 + (Mbal - M0) * (c.pU / Math.max(Pbal, 1));
+        c.mCap = Math.max(mCapAtPu, 1);
+        c.pmOK = c.pU <= P0 && c.mU <= c.mCap * 1.05;
+      }
+
+      // Edge Beam Torsion Check (eccentric slab/wall loading)
+      const Acp = bwMm * hMm;
+      const pcp = 2 * (bwMm + hMm);
+      const TthKNm = 0.75 * 0.083 * Math.sqrt(s.fc) * (Acp * Acp / pcp) / 1e6;
+      for (const b of beams) {
+        b.tu = b.isExt ? b.wU * 0.06 * b.L : 0; // simplified compatibility torsion kN·m
+        b.tThreshold = TthKNm;
+        b.torsionReq = b.tu > TthKNm;
+      }
+
+      // Isolated Pad Footing Design for every base column (story === 0)
+      const qa = Math.max(40, s.soilQa);
+      const ftgCoverMm = s.ftgCover * 10;
+      const footings = [];
+      let maxFtgArea = 0, maxFtgLabel = '0 × 0 m', ftgNGCount = 0;
+
+      for (const c of columns.filter(col => col.story === 0)) {
+        const pServ = c.pD + c.pL; // kN service load
+        const aReq = (pServ * 1.08) / qa; // +8% footing self-weight allowance
+        const sideRaw = Math.sqrt(aReq);
+        const B = Math.max(1.2, Math.ceil(sideRaw * 10) / 10); // round up to 0.1m
+        const L = B;
+        const qu = c.pU / (B * L); // kN/m² net factored soil pressure
+
+        // Determine footing thickness H (mm) to pass punching shear
+        let H = Math.max(s.ftgMinH * 10, 400);
+        const cW = (c.shape === 'circle' ? c.dCm : c.bCm) * 10;
+        const cH = (c.shape === 'circle' ? c.dCm : c.hCm) * 10;
+        let punchOK = false, dFtg = H - ftgCoverMm - 14, vuPunch = 0, phiVcPunch = 1;
+
+        while (H <= 1400) {
+          dFtg = H - ftgCoverMm - 14;
+          const bo = 2 * ((cW + dFtg) + (cH + dFtg));
+          const aPunch = ((cW + dFtg) * (cH + dFtg)) / 1e6; // m²
+          vuPunch = Math.max(0, c.pU - qu * aPunch);
+          phiVcPunch = 0.75 * 0.33 * Math.sqrt(s.fc) * bo * dFtg / 1000;
+          if (vuPunch <= phiVcPunch) { punchOK = true; break; }
+          H += 50;
+        }
+        if (!punchOK) ftgNGCount++;
+
+        // Flexural steel per meter width (cantilever from column face)
+        const cant = Math.max(0.15, (B - cW / 1000) / 2);
+        const muFtg = qu * B * cant * cant / 2; // kN·m total on side B
+        const asReqFtg = Math.max(0.0018 * B * 1000 * H, (muFtg * 1e6) / (0.90 * s.fy * 0.90 * dFtg));
+        const barDia = asReqFtg / B > 1200 ? 16 : 14;
+        const aBar = Math.PI * barDia * barDia / 4;
+        const spacingMm = Math.max(100, Math.min(200, Math.floor((aBar * B * 1000 / asReqFtg) / 25) * 25));
+
+        if (B * L > maxFtgArea) {
+          maxFtgArea = B * L;
+          maxFtgLabel = `${fmt(B, 1)} × ${fmt(L, 1)} × ${fmt(H / 1000, 2)} m`;
+        }
+
+        footings.push({
+          id: `F-${c.id.replace('-S1', '')}`,
+          colId: c.id,
+          pServ, pU: c.pU,
+          B, L, H: H / 1000,
+          qu, vuPunch, phiVcPunch, punchOK,
+          punchRatio: vuPunch / Math.max(phiVcPunch, 1),
+          rebarText: `Φ${barDia}@${spacingMm}mm (B&L)`,
+          ok: punchOK
+        });
+      }
+
       model = {
         xs, ys, sx, sy, nx, ny, xl, yl,
         totalLx, totalLy, totalH, elevations, storyHeights,
         Ec, slabSW, slabD, slabL, slabU, beamSW,
-        columns, beams, storyStats,
+        columns, beams, storyStats, footings,
+        Vb, T, Cs, VwTotal, maxDrift, maxFtgLabel, ftgNGCount,
         maxColDC, maxBeamDC,
         totalDead: cD, totalLive: cL, totalFactored: cF,
         concreteVolSlabs, concreteVolBeams, concreteVolCols, totalConcrete, estSteelKg
@@ -1832,6 +2091,102 @@
     }
 
     // =========================================================================
+    // ADVANCED VIEW (P-M INTERACTION, SEISMIC/WIND, FOOTINGS)
+    // =========================================================================
+    function renderAdvanced() {
+      if (!model || state.activeView !== 'advanced') return;
+
+      $('advVb').textContent = `${fmt(model.Vb, 0)} kN`;
+      $('advT').textContent = `T = ${fmt(model.T, 2)} s · Cs = ${fmt(model.Cs, 3)}`;
+      $('advVw').textContent = `${fmt(model.VwTotal, 0)} kN`;
+      const dEl = $('advDrift');
+      dEl.textContent = fmt(model.maxDrift, 4);
+      dEl.className = `text-base font-extrabold num mt-0.5 ${model.maxDrift <= 0.02 ? 'text-emerald-400' : 'text-red-400'}`;
+      $('advMaxFtg').textContent = model.maxFtgLabel;
+      $('advFtgCount').textContent = model.ftgNGCount === 0 ? 'ثقب / قص: جميع القواعد آمنة' : `قواعد تحتاج مراجعة: ${model.ftgNGCount}`;
+      $('lblFtgQa').textContent = `qa = ${fmt(state.soilQa, 0)} kN/m²`;
+
+      // Footings table
+      $('ftgTableBody').innerHTML = model.footings
+        .slice().sort((a, b) => b.pU - a.pU)
+        .map(f => `<tr>
+          <td class="p-2 font-bold text-white ltr">${f.id}</td>
+          <td class="p-2 num text-slate-300">${fmt(f.pServ, 0)}</td>
+          <td class="p-2 num text-cyan-300 font-semibold">${fmt(f.B, 1)} × ${fmt(f.L, 1)} × ${fmt(f.H, 2)}</td>
+          <td class="p-2 num text-slate-300">${fmt(f.qu, 1)}</td>
+          <td class="p-2 num" style="color:${dcColor(f.punchRatio)}">${fmt(f.vuPunch, 0)} / ${fmt(f.phiVcPunch, 0)} kN (${fmt(f.punchRatio, 2)})</td>
+          <td class="p-2 ltr text-amber-300 font-semibold">${f.rebarText}</td>
+          <td class="p-2"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${f.ok ? 'badge-ok' : 'badge-ng'}">${f.ok ? 'آمن OK' : 'مراجعة NG'}</span></td>
+        </tr>`).join('');
+
+      // Charts
+      if (chartInstances.pm) chartInstances.pm.destroy();
+      if (chartInstances.lat) chartInstances.lat.destroy();
+
+      const selCol = (state.selectedElement?.kind === 'col' && model.columns.find(c => c.id === state.selectedElement.id))
+        || model.columns.find(c => c.story === 0 && c.kind === 'interior')
+        || model.columns[0];
+
+      $('pmColTitle').textContent = `${selCol.id} (${selCol.label})`;
+      const font = { family: 'Cairo, Inter, sans-serif' };
+      const gridColor = 'rgba(148,163,184,0.12)';
+      const tickColor = '#94a3b8';
+
+      chartInstances.pm = new Chart($('chartPM'), {
+        type: 'scatter',
+        data: {
+          datasets: [
+            {
+              label: `منحنى القدرة (${getSpec().short})`,
+              data: selCol.pmCurve,
+              showLine: true,
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56,189,248,0.12)',
+              fill: true,
+              tension: 0.28,
+              pointRadius: 3
+            },
+            {
+              label: `نقطة التحميل (${fmt(selCol.mU, 1)} kN·m, ${fmt(selCol.pU, 0)} kN)`,
+              data: [{ x: Number(selCol.mU.toFixed(1)), y: Math.round(selCol.pU) }],
+              backgroundColor: selCol.pmOK ? '#22c55e' : '#ef4444',
+              borderColor: '#ffffff',
+              borderWidth: 2,
+              pointRadius: 7
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1', font } } },
+          scales: {
+            x: { title: { display: true, text: 'العزم M (kN·m)', color: '#cbd5e1', font }, ticks: { color: tickColor }, grid: { color: gridColor } },
+            y: { title: { display: true, text: 'القوة المحورية P (kN)', color: '#cbd5e1', font }, ticks: { color: tickColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+
+      chartInstances.lat = new Chart($('chartLateral'), {
+        type: 'bar',
+        data: {
+          labels: model.storyStats.map(s => `S${s.story}`),
+          datasets: [
+            { label: 'قوة الزلازل Fx (kN)', data: model.storyStats.map(s => Number(s.fxSeismic.toFixed(1))), backgroundColor: '#f43f5e', borderRadius: 5 },
+            { label: 'قوة الرياح Fw (kN)', data: model.storyStats.map(s => Number(s.fxWind.toFixed(1))), backgroundColor: '#38bdf8', borderRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1', font } } },
+          scales: {
+            x: { ticks: { color: tickColor, font }, grid: { color: gridColor } },
+            y: { ticks: { color: tickColor, font }, grid: { color: gridColor } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
     // RIGHT INSPECTOR PANEL
     // =========================================================================
     function renderInspector() {
@@ -1884,6 +2239,7 @@
               <span class="ltr bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-md font-bold text-xs">${c.bars.text}</span>
             </div>
             <div class="text-[10px] text-slate-400 pt-1">نسبة التسليح <span class="ltr">ρ = ${fmt(c.rho * 100, 2)}%</span> · كانات <span class="ltr">Φ8@150mm</span></div>
+            <div class="flex justify-between pt-1 border-t border-slate-700/50"><span class="text-slate-400">عزم جانبي (P-M):</span><span class="num ${c.pmOK ? 'text-emerald-400' : 'text-red-400'} font-bold">${fmt(c.mU, 1)} kN·m (${c.pmOK ? 'OK' : 'NG'})</span></div>
           </div>
         `;
       } else {
@@ -1927,7 +2283,8 @@
             <div class="flex justify-between"><span class="text-slate-400">القص (<span class="ltr">V=${fmt(b.vu, 1)} / ${getSpec().capShearLbl}=${fmt(b.phiVc, 1)}</span>):</span><span class="ltr font-bold text-amber-300">${b.stir.text}</span></div>
             <div class="flex justify-between pt-1 border-t border-slate-700/50">
               <span class="text-slate-400">السهم (الترخيم):</span>
-              <span class="num ${b.deflMm > b.deflLim ? 'text-red-400 font-bold' : 'text-emerald-400'}">${fmt(b.deflMm, 1)} / ${fmt(b.deflLim, 1)} mm</span>
+              <span class="num ${b.deflMm > b.deflLim ? 'text-red-400 font-bold' : 'text-emerald-400'}">${fmt(b.deflMm, 1)} / ${fmt(b.deflLim, 1)} mm</span></div>
+            <div class="flex justify-between pt-1"><span class="text-slate-400">فحص الفتل (Torsion):</span><span class="num ${b.torsionReq ? 'text-amber-400 font-bold' : 'text-emerald-400'}">${fmt(b.tu, 1)} / ${fmt(b.tThreshold, 1)} kN·m</span>
             </div>
           </div>
         `;
@@ -1961,6 +2318,10 @@
       $('inpWallExt').value = state.wallExt;
       $('inpParapet').value = state.parapet;
       $('selCombo').value = state.combo;
+      if ($('inpSDS')) $('inpSDS').value = state.seismicZone;
+      if ($('inpR')) $('inpR').value = state.respFactorR;
+      if ($('inpWind')) $('inpWind').value = state.windPressure;
+      if ($('inpQa')) $('inpQa').value = state.soilQa;
       if ($('selCodeTop')) $('selCodeTop').value = state.designCode;
       if ($('selCodeSide')) $('selCodeSide').value = state.designCode;
       $('chkColorDC').checked = state.colorByDC;
@@ -1994,6 +2355,10 @@
       state.wallExt = Math.max(0, parseFloat($('inpWallExt').value) || 0);
       state.parapet = Math.max(0, parseFloat($('inpParapet').value) || 0);
       state.combo = $('selCombo').value;
+      if ($('inpSDS')) state.seismicZone = Math.max(0, parseFloat($('inpSDS').value) || 0);
+      if ($('inpR')) state.respFactorR = Math.max(1.5, parseFloat($('inpR').value) || 5);
+      if ($('inpWind')) state.windPressure = Math.max(0, parseFloat($('inpWind').value) || 0);
+      if ($('inpQa')) state.soilQa = Math.max(40, parseFloat($('inpQa').value) || 150);
     }
 
     function updateKPIsAndSummaries() {
@@ -2023,6 +2388,7 @@
       $('lblSlabSW').textContent = `${fmt(model.slabSW, 2)} kN/m²`;
       $('lblSlabD').textContent = `${fmt(model.slabD, 2)} kN/m²`;
       $('lblSlabU').textContent = `${fmt(model.slabU, 2)} kN/m²`;
+      if ($('lblBaseShear')) $('lblBaseShear').textContent = `${fmt(model.Vb, 0)} kN`;
 
       $('legColC').textContent = `C ${state.colCB}×${state.colCH}`;
       $('legColE').textContent = `C ${state.colEB}×${state.colEH}`;
@@ -2101,12 +2467,13 @@
       else if (state.activeView === 'elev') renderElevation();
       else if (state.activeView === 'tables') renderTables();
       else if (state.activeView === 'charts') renderCharts();
+      else if (state.activeView === 'advanced') renderAdvanced();
     }
 
     function switchView(v) {
       state.activeView = v;
       document.querySelectorAll('.view-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === v));
-      ['3d', 'plan', 'elev', 'tables', 'charts'].forEach(id => {
+      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced'].forEach(id => {
         $(`view-${id}`).classList.toggle('hidden', id !== v);
       });
       $('selStoryPlan').classList.toggle('hidden', v !== 'plan');
