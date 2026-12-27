@@ -225,10 +225,27 @@
                 <input id="inpHtyp" type="number" min="2.5" max="6" step="0.1" class="eng-input text-center" />
               </div>
             </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-1.5">
+                <label class="text-[10px] text-slate-400">منسوب القاعدة (Base):</label>
+                <input id="inpBaseElev" type="number" step="0.1" class="eng-input w-20 text-center py-1" value="0" />
+              </div>
+              <button id="btnOpenStoryModal" class="bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 text-[10px] font-bold px-2.5 py-1 rounded-md transition ltr">Edit Story Data...</button>
+            </div>
           </div>
 
           <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3 space-y-2.5">
-            <h3 class="text-xs font-bold text-blue-300">المسافات بين المحاور (Grid Spacing)</h3>
+            <h3 class="text-xs font-bold text-blue-300">عدد المحاور والمسافات (Grid Lines &amp; Spacing)</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">عدد المحاور X</label>
+                <input id="inpNX" type="number" min="2" max="10" step="1" class="eng-input text-center font-bold text-cyan-300" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">عدد المحاور Y</label>
+                <input id="inpNY" type="number" min="2" max="10" step="1" class="eng-input text-center font-bold text-cyan-300" />
+              </div>
+            </div>
             <div>
               <label class="block text-[10px] text-slate-400 mb-1">تباعدات المحاور في الاتجاه X (افصل بفاصلة <span class="ltr">,</span>)</label>
               <input id="inpGridX" type="text" class="eng-input ltr" placeholder="4.1, 5.2, 4.1" />
@@ -239,6 +256,7 @@
               <input id="inpGridY" type="text" class="eng-input ltr" placeholder="3.8, 4.9, 4.9, 3.8" />
               <div id="gridYPreview" class="text-[10px] text-slate-400 mt-1 ltr"></div>
             </div>
+            <button id="btnOpenGridModal" class="w-full bg-cyan-600/20 hover:bg-cyan-600 text-cyan-300 hover:text-white border border-cyan-500/40 text-[11px] font-bold py-1.5 rounded-lg transition ltr">Edit Grid Data... (Spacing / Ordinates)</button>
             <p class="text-[10px] text-slate-400 leading-relaxed">
               تُوزّع الأعمدة تلقائياً حسب المخطط المرجعي: زاوية (<span class="text-blue-400 font-bold ltr">C 30×30</span>)، طرفية (<span class="text-green-400 font-bold ltr">C 25×50</span>)، داخلية دائرية (<span class="text-red-400 font-bold ltr">Cc 40</span>).
             </p>
@@ -246,6 +264,9 @@
 
           <button id="btnApplyGeom" class="w-full bg-slate-700 hover:bg-blue-600 text-white font-bold py-2 rounded-lg transition text-xs">
             تحديث الشبكة وإعادة التحليل
+          </button>
+          <button id="btnPreset8x8" class="w-full bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold py-2 rounded-lg transition text-xs border border-emerald-500/40">
+            تحميل خرطة 8×8 م (دور واحد · مستطيل)
           </button>
         </div>
 
@@ -967,6 +988,91 @@
     </div>
   </div>
 
+  <!-- ETABS-STYLE GRID SYSTEM DATA MODAL -->
+  <div id="gridDataModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-4 shadow-2xl space-y-3 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2 shrink-0">
+        <div>
+          <h3 class="text-sm font-bold text-cyan-300 ltr">Grid System Data</h3>
+          <p class="text-[10px] text-slate-400">إدخال المحاور بطريقة ETABS — المسافات الجزئية أو التراكمية</p>
+        </div>
+        <button id="btnCloseGridModal" class="text-slate-400 hover:text-white px-2 py-1 rounded hover:bg-slate-800">✕</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-800 shrink-0">
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input type="radio" name="gridDispMode" value="spacing" checked class="accent-blue-500" />
+          <span class="ltr font-semibold">Display Grid Data as Spacing</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input type="radio" name="gridDispMode" value="ordinates" class="accent-blue-500" />
+          <span class="ltr font-semibold">Display Grid Data as Ordinates</span>
+        </label>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 overflow-y-auto flex-1 min-h-0">
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-blue-300 ltr">X Grid Data</span>
+            <div class="flex gap-1">
+              <button id="btnAddGridX" class="bg-emerald-700 hover:bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Add</button>
+              <button id="btnDelGridX" class="bg-rose-700 hover:bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Delete</button>
+            </div>
+          </div>
+          <table class="w-full text-center text-[11px] ltr">
+            <thead class="bg-slate-800 text-slate-300"><tr><th class="p-1.5">Grid ID</th><th class="p-1.5" id="thGridX">X Spacing (m)</th></tr></thead>
+            <tbody id="tbodyGridX" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-blue-300 ltr">Y Grid Data</span>
+            <div class="flex gap-1">
+              <button id="btnAddGridY" class="bg-emerald-700 hover:bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Add</button>
+              <button id="btnDelGridY" class="bg-rose-700 hover:bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Delete</button>
+            </div>
+          </div>
+          <table class="w-full text-center text-[11px] ltr">
+            <thead class="bg-slate-800 text-slate-300"><tr><th class="p-1.5">Grid ID</th><th class="p-1.5" id="thGridY">Y Spacing (m)</th></tr></thead>
+            <tbody id="tbodyGridY" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800 shrink-0">
+        <button id="btnApplyGridModal" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-2 rounded-lg">OK / تطبيق المحاور</button>
+        <button id="btnCancelGridModal" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-4 py-2 rounded-lg">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETABS-STYLE STORY DATA MODAL -->
+  <div id="storyDataModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-4 shadow-2xl space-y-3 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2 shrink-0">
+        <div>
+          <h3 class="text-sm font-bold text-blue-300 ltr">Story Data</h3>
+          <p class="text-[10px] text-slate-400">تعديل ارتفاعات الطوابق ومنسوب الأساسات (Base / القبو مثلاً -3.2)</p>
+        </div>
+        <button id="btnCloseStoryModal" class="text-slate-400 hover:text-white px-2 py-1 rounded hover:bg-slate-800">✕</button>
+      </div>
+      <div class="flex items-center gap-2 text-xs bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-800 shrink-0">
+        <label class="text-slate-300 font-semibold">منسوب الأساسات (<span class="ltr">Base Elevation m</span>):</label>
+        <input id="modalBaseElev" type="number" step="0.1" class="eng-input w-24 text-center" />
+        <span class="text-[10px] text-slate-400">(أدخل قيمة سالبة مثل <span class="ltr">-3.2</span> للقبو)</span>
+      </div>
+      <div class="overflow-y-auto flex-1 min-h-0 border border-slate-800 rounded-xl">
+        <table class="w-full text-center text-xs ltr">
+          <thead class="bg-slate-800 text-slate-300 sticky top-0">
+            <tr><th class="p-2">Story</th><th class="p-2">Height (m)</th><th class="p-2">Elevation (m)</th><th class="p-2">Master</th></tr>
+          </thead>
+          <tbody id="tbodyStoryData" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800 shrink-0">
+        <button id="btnApplyStoryModal" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-2 rounded-lg">OK / تطبيق الطوابق</button>
+        <button id="btnCancelStoryModal" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-4 py-2 rounded-lg">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
 
@@ -977,6 +1083,8 @@
     const DEFAULT_STATE = {
       stories: 3,
       h0: 4.0,          // Bottom story height (m)
+      baseElevation: 0.0, // Base / Basement elevation (m), e.g., -3.2 for basement
+      customStoryHeights: null, // Optional array of per-story heights (m) 
       hTyp: 3.6,        // Typical story height (m)
       spacingsX: [4.1, 5.2, 4.1],        // Total 13.4 m
       spacingsY: [3.8, 4.9, 4.9, 3.8],   // Total 17.4 m
@@ -1266,15 +1374,18 @@
       const totalLx = xs[xs.length - 1];
       const totalLy = ys[ys.length - 1];
 
-      // Story elevations
+      // Story elevations (supports negative Base elevation for basements!)
       const storyHeights = [];
-      const elevations = [0];
+      const baseZ = Number.isFinite(s.baseElevation) ? s.baseElevation : 0.0;
+      const elevations = [baseZ];
       for (let k = 0; k < s.stories; k++) {
-        const hk = k === 0 ? s.h0 : s.hTyp;
+        const hk = (s.customStoryHeights && s.customStoryHeights[k] > 0)
+          ? s.customStoryHeights[k]
+          : (k === 0 ? s.h0 : s.hTyp);
         storyHeights.push(hk);
         elevations.push(elevations[elevations.length - 1] + hk);
       }
-      const totalH = elevations[elevations.length - 1];
+      const totalH = elevations[elevations.length - 1] - baseZ;
 
       const sp = getSpec();
       const Ec = sp.modE(s.fc); // MPa
@@ -3285,7 +3396,10 @@
       $('inpStories').value = state.stories;
       $('inpH0').value = state.h0;
       $('inpHtyp').value = state.hTyp;
+      if ($('inpBaseElev')) $('inpBaseElev').value = state.baseElevation ?? 0;
       $('inpGridX').value = state.spacingsX.join(', ');
+      if ($('inpNX')) $('inpNX').value = state.spacingsX.length + 1;
+      if ($('inpNY')) $('inpNY').value = state.spacingsY.length + 1;
       $('inpGridY').value = state.spacingsY.join(', ');
       $('inpFc').value = state.fc;
       $('inpFy').value = state.fy;
@@ -3332,10 +3446,13 @@
       state.stories = Math.max(1, Math.min(12, parseInt($('inpStories').value) || 3));
       state.h0 = Math.max(2.2, parseFloat($('inpH0').value) || 4.0);
       state.hTyp = Math.max(2.2, parseFloat($('inpHtyp').value) || 3.6);
+      if ($('inpBaseElev')) state.baseElevation = parseFloat($('inpBaseElev').value) || 0;
       const px = $('inpGridX').value.split(/[,،\s]+/).map(Number).filter(n => Number.isFinite(n) && n > 1);
       const py = $('inpGridY').value.split(/[,،\s]+/).map(Number).filter(n => Number.isFinite(n) && n > 1);
       if (px.length >= 1) state.spacingsX = px.slice(0, 8);
       if (py.length >= 1) state.spacingsY = py.slice(0, 8);
+      if ($('inpNX')) $('inpNX').value = state.spacingsX.length + 1;
+      if ($('inpNY')) $('inpNY').value = state.spacingsY.length + 1;
 
       state.fc = Math.max(15, parseFloat($('inpFc').value) || 22);
       state.fy = Math.max(220, parseFloat($('inpFy').value) || 400);
@@ -3581,6 +3698,43 @@
         if (msg) showToast(msg);
       };
       $('btnRunAnalysis').addEventListener('click', () => runAll('تم تشغيل التحليل الإنشائي وتصميم ACI 318'));
+      const syncGridCount = (axis, newCount) => {
+        const n = Math.max(2, Math.min(10, parseInt(newCount) || 2));
+        const targetSpans = n - 1;
+        const arr = axis === 'X' ? [...state.spacingsX] : [...state.spacingsY];
+        const defVal = arr[arr.length - 1] || 4.0;
+        while (arr.length < targetSpans) arr.push(defVal);
+        if (arr.length > targetSpans) arr.length = targetSpans;
+        if (axis === 'X') { state.spacingsX = arr; $('inpGridX').value = arr.join(', '); }
+        else { state.spacingsY = arr; $('inpGridY').value = arr.join(', '); }
+        analyzeModel(); renderAllViews();
+      };
+      if ($('inpNX')) $('inpNX').addEventListener('change', e => syncGridCount('X', e.target.value));
+      if ($('inpNY')) $('inpNY').addEventListener('change', e => syncGridCount('Y', e.target.value));
+      if ($('btnPreset8x8')) $('btnPreset8x8').addEventListener('click', () => {
+        state.stories = 1;
+        state.h0 = 3.0;
+        state.hTyp = 3.0;
+        state.spacingsX = [4.0, 4.0];
+        state.spacingsY = [4.5, 3.5];
+        state.slabSystem = 'solid';
+        state.slabH = 12;
+        state.beamB = 25;
+        state.beamH = 40;
+        state.colCB = 25; state.colCH = 25;
+        state.colEB = 25; state.colEH = 40;
+        state.colIntShape = 'rect';
+        state.colIntB = 25; state.colIntH = 40;
+        state.colOverrides = {};
+        state.dl = 2.0; state.ll = 2.0;
+        state.wallInt = 6.0; state.wallExt = 8.0; state.parapet = 4.0;
+        state.activeStoryPlan = 0;
+        state.projectName = 'خرطة 8×8 م (مثال م. ياسر الليثي)';
+        syncInputsFromState();
+        analyzeModel();
+        switchView('plan');
+        showToast('تم تحميل خرطة 8×8 م بنجاح (3×3 محاور · أعمدة مستطيلة)');
+      });
       $('btnApplyGeom').addEventListener('click', () => runAll('تم تحديث الشبكة والطوابق'));
       $('btnApplySec').addEventListener('click', () => runAll('تم تحديث المقاطع وخصائص المواد'));
       $('btnApplyLoads').addEventListener('click', () => runAll('تم تحديث الأحمال وإعادة التصميم'));
@@ -3753,10 +3907,137 @@
       });
     }
 
+    // =========================================================================
+    // ETABS-STYLE GRID SYSTEM DATA & STORY DATA MODALS (v6.2)
+    // =========================================================================
+    let tmpGridX = [], tmpGridY = [], tmpMode = 'spacing';
+    let tmpStoryH = [], tmpBaseZ = 0;
+
+    function toOrdinates(spacings) {
+      const ord = [0];
+      for (const s of spacings) ord.push(Number((ord[ord.length - 1] + s).toFixed(3)));
+      return ord;
+    }
+    function renderGridModalTables() {
+      const isSp = tmpMode === 'spacing';
+      $('thGridX').textContent = isSp ? 'X Spacing (m)' : 'X Ordinate (m)';
+      $('thGridY').textContent = isSp ? 'Y Spacing (m)' : 'Y Ordinate (m)';
+      const valsX = isSp ? [...tmpGridX, 0] : toOrdinates(tmpGridX);
+      const valsY = isSp ? [...tmpGridY, 0] : toOrdinates(tmpGridY);
+      const xl = xLabels(valsX.length);
+      const yl = yLabels(valsY.length);
+
+      $('tbodyGridX').innerHTML = valsX.map((v, i) => `
+        <tr>
+          <td class="p-1.5 font-bold text-cyan-300">${xl[i]}</td>
+          <td class="p-1"><input type="number" step="0.1" data-gx="${i}" value="${v}" ${(isSp && i === valsX.length - 1) ? 'readonly class="eng-input text-center bg-slate-900/50 text-slate-500"' : 'class="eng-input text-center"'} /></td>
+        </tr>`).join('');
+      $('tbodyGridY').innerHTML = valsY.map((v, i) => `
+        <tr>
+          <td class="p-1.5 font-bold text-cyan-300">${yl[i]}</td>
+          <td class="p-1"><input type="number" step="0.1" data-gy="${i}" value="${v}" ${(isSp && i === valsY.length - 1) ? 'readonly class="eng-input text-center bg-slate-900/50 text-slate-500"' : 'class="eng-input text-center"'} /></td>
+        </tr>`).join('');
+
+      const readTableAxis = (selector, isX) => {
+        const inputs = [...document.querySelectorAll(selector)];
+        const nums = inputs.map(inp => parseFloat(inp.value) || 0);
+        if (isSp) {
+          const sp = nums.slice(0, -1).map(n => Math.max(0.5, n));
+          if (isX) tmpGridX = sp; else tmpGridY = sp;
+        } else {
+          const sp = [];
+          for (let i = 1; i < nums.length; i++) sp.push(Math.max(0.5, Number((nums[i] - nums[i - 1]).toFixed(3))));
+          if (isX) tmpGridX = sp; else tmpGridY = sp;
+        }
+      };
+      $('tbodyGridX').querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => readTableAxis('#tbodyGridX input', true)));
+      $('tbodyGridY').querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => readTableAxis('#tbodyGridY input', false)));
+    }
+
+    function renderStoryModalTable() {
+      const elevs = [tmpBaseZ];
+      for (let k = 0; k < tmpStoryH.length; k++) elevs.push(Number((elevs[elevs.length - 1] + tmpStoryH[k]).toFixed(3)));
+      const rows = [];
+      for (let k = tmpStoryH.length - 1; k >= 0; k--) {
+        const isTop = k === tmpStoryH.length - 1;
+        rows.push(`<tr>
+          <td class="p-1.5 font-bold text-white">Story${k + 1}</td>
+          <td class="p-1"><input type="number" step="0.1" min="2.0" max="10" data-sh="${k}" value="${tmpStoryH[k]}" class="eng-input w-20 mx-auto text-center" /></td>
+          <td class="p-1.5 num text-cyan-300 font-semibold">${fmt(elevs[k + 1], 2)}</td>
+          <td class="p-1.5 text-[10px] ${isTop ? 'text-emerald-400 font-bold' : 'text-slate-500'}">${isTop ? 'Yes' : 'No'}</td>
+        </tr>`);
+      }
+      rows.push(`<tr class="bg-slate-800/50">
+        <td class="p-1.5 font-bold text-amber-300">Base</td>
+        <td class="p-1.5 text-slate-500">—</td>
+        <td class="p-1.5 num text-amber-300 font-bold">${fmt(tmpBaseZ, 2)}</td>
+        <td class="p-1.5 text-[10px] text-slate-500">—</td>
+      </tr>`);
+      $('tbodyStoryData').innerHTML = rows.join('');
+      $('tbodyStoryData').querySelectorAll('[data-sh]').forEach(inp => {
+        inp.addEventListener('change', e => {
+          tmpStoryH[Number(e.target.dataset.sh)] = Math.max(2.0, parseFloat(e.target.value) || 3.6);
+          renderStoryModalTable();
+        });
+      });
+    }
+
+    function bindEtabsModals() {
+      const gModal = $('gridDataModal');
+      const openG = () => {
+        tmpGridX = [...state.spacingsX];
+        tmpGridY = [...state.spacingsY];
+        renderGridModalTables();
+        gModal.classList.remove('hidden'); gModal.classList.add('flex');
+      };
+      const closeG = () => { gModal.classList.add('hidden'); gModal.classList.remove('flex'); };
+      if ($('btnOpenGridModal')) $('btnOpenGridModal').addEventListener('click', openG);
+      $('btnCloseGridModal').addEventListener('click', closeG);
+      $('btnCancelGridModal').addEventListener('click', closeG);
+      document.querySelectorAll('input[name="gridDispMode"]').forEach(r => r.addEventListener('change', e => { tmpMode = e.target.value; renderGridModalTables(); }));
+      $('btnAddGridX').addEventListener('click', () => { if (tmpGridX.length < 9) { tmpGridX.push(tmpGridX[tmpGridX.length - 1] || 4.0); renderGridModalTables(); } });
+      $('btnDelGridX').addEventListener('click', () => { if (tmpGridX.length > 1) { tmpGridX.pop(); renderGridModalTables(); } });
+      $('btnAddGridY').addEventListener('click', () => { if (tmpGridY.length < 9) { tmpGridY.push(tmpGridY[tmpGridY.length - 1] || 4.0); renderGridModalTables(); } });
+      $('btnDelGridY').addEventListener('click', () => { if (tmpGridY.length > 1) { tmpGridY.pop(); renderGridModalTables(); } });
+      $('btnApplyGridModal').addEventListener('click', () => {
+        state.spacingsX = [...tmpGridX];
+        state.spacingsY = [...tmpGridY];
+        syncInputsFromState(); analyzeModel(); renderAllViews();
+        closeG();
+        showToast(`تم تحديث المحاور (${state.spacingsX.length + 1} × ${state.spacingsY.length + 1})`);
+      });
+
+      const sModal = $('storyDataModal');
+      const openS = () => {
+        tmpStoryH = Array.from({ length: state.stories }, (_, k) =>
+          (state.customStoryHeights && state.customStoryHeights[k]) ? state.customStoryHeights[k] : (k === 0 ? state.h0 : state.hTyp)
+        );
+        tmpBaseZ = state.baseElevation ?? 0;
+        $('modalBaseElev').value = tmpBaseZ;
+        renderStoryModalTable();
+        sModal.classList.remove('hidden'); sModal.classList.add('flex');
+      };
+      const closeS = () => { sModal.classList.add('hidden'); sModal.classList.remove('flex'); };
+      if ($('btnOpenStoryModal')) $('btnOpenStoryModal').addEventListener('click', openS);
+      $('btnCloseStoryModal').addEventListener('click', closeS);
+      $('btnCancelStoryModal').addEventListener('click', closeS);
+      $('modalBaseElev').addEventListener('input', e => { tmpBaseZ = parseFloat(e.target.value) || 0; renderStoryModalTable(); });
+      $('btnApplyStoryModal').addEventListener('click', () => {
+        state.baseElevation = tmpBaseZ;
+        state.customStoryHeights = [...tmpStoryH];
+        state.h0 = tmpStoryH[0];
+        if (tmpStoryH.length > 1) state.hTyp = tmpStoryH[tmpStoryH.length - 1];
+        syncInputsFromState(); analyzeModel(); renderAllViews();
+        closeS();
+        showToast(`تم تحديث الطوابق (منسوب القاعدة: ${fmt(state.baseElevation, 2)} m)`);
+      });
+    }
+
     // Boot
     window.addEventListener('DOMContentLoaded', () => {
       syncInputsFromState();
       bindEvents();
+      bindEtabsModals();
       setupPWA();
       analyzeModel();
       renderAllViews();
