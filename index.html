@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="StructLab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link id="pwaIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231d4ed8'/%3E%3Cpath d='M42 146h108M52 146V64l44-24 44 24v82M76 146v-28h40v28M76 86h12M104 86h12M76 104h12M104 104h12' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-  <link id="pwaManifest" rel="manifest" href="./manifest.json" />
+  <link id="pwaManifest" rel="manifest" href="" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -133,6 +133,12 @@
         تم التحليل والتصميم
       </span>
 
+      <button id="btnNewProjectTop" class="flex items-center gap-1 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shadow transition">
+        <span>+ مشروع جديد</span>
+      </button>
+      <button id="btnQuickSaveTop" class="flex items-center gap-1 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shadow transition" title="حفظ التقدم تلقائياً على جهازك">
+        <span>حفظ</span>
+      </button>
       <button id="btnRunAnalysis" class="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         <span>تشغيل التحليل</span>
@@ -267,6 +273,9 @@
           </button>
           <button id="btnPreset8x8" class="w-full bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold py-2 rounded-lg transition text-xs border border-emerald-500/40">
             تحميل خرطة 8×8 م (دور واحد · مستطيل)
+          </button>
+          <button id="btnPresetApp4" class="w-full bg-rose-700/80 hover:bg-rose-600 text-white font-bold py-2 rounded-lg transition text-xs border border-rose-500/40">
+            تحميل تطبيق 4: 5 طوابق + قبو + جدران قص (W25)
           </button>
         </div>
 
@@ -715,7 +724,7 @@
         <!-- Action Toolbar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
           <div>
-            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v6.0 (Pro Suite)</span></h2>
+            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v7.3 (Full Detailing 21)</span></h2>
             <p class="text-[11px] text-slate-400">مقاطع تفصيلية قياسية + جدول تفريد حديد + ملف <span class="ltr">AutoCAD DXF</span> + تقرير جاهز للطباعة/PDF</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -747,6 +756,73 @@
           </div>
         </div>
 
+        <!-- Professional Ribbed Hollow Block Slab & Shear Wall Detailing (v7.0) -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="print-card bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold text-slate-100">تفصيل مقطع البلاطة الهوردي (Ribbed Hollow Block Detail)</h3>
+              <span class="text-[10px] font-bold text-sky-300 ltr bg-sky-500/15 px-2 py-0.5 rounded">55×25×15 / 7cm</span>
+            </div>
+            <svg viewBox="0 0 600 185" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800">
+              <!-- Topping slab (7cm) -->
+              <rect x="40" y="34" width="520" height="28" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+              <!-- Left rib (15cm) -->
+              <rect x="40" y="62" width="56" height="72" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+              <!-- Center rib (15cm) -->
+              <rect x="272" y="62" width="56" height="72" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+              <!-- Right rib (15cm) -->
+              <rect x="504" y="62" width="56" height="72" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+              <!-- Hollow Blocks (40cm wide × 18cm high) -->
+              <rect x="98" y="64" width="172" height="70" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-dasharray="5,3"/>
+              <rect x="330" y="64" width="172" height="70" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-dasharray="5,3"/>
+              <text x="184" y="102" text-anchor="middle" fill="#fde68a" font-size="10.5" font-family="Inter">Hollow Block (Wb=15kg)</text>
+              <text x="416" y="102" text-anchor="middle" fill="#fde68a" font-size="10.5" font-family="Inter">Hollow Block (40cm)</text>
+              <!-- Topping mesh Φ8@200 -->
+              <line x1="48" y1="48" x2="552" y2="48" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8,4"/>
+              <!-- Rib main bars -->
+              <circle cx="56" cy="122" r="4" fill="#f87171"/><circle cx="80" cy="122" r="4" fill="#f87171"/>
+              <circle cx="288" cy="122" r="4" fill="#f87171"/><circle cx="312" cy="122" r="4" fill="#f87171"/>
+              <circle cx="520" cy="122" r="4" fill="#f87171"/><circle cx="544" cy="122" r="4" fill="#f87171"/>
+              <!-- Rib stirrups -->
+              <rect x="49" y="42" width="38" height="84" fill="none" stroke="#fbbf24" stroke-width="1.3"/>
+              <rect x="281" y="42" width="38" height="84" fill="none" stroke="#fbbf24" stroke-width="1.3"/>
+              <rect x="513" y="42" width="38" height="84" fill="none" stroke="#fbbf24" stroke-width="1.3"/>
+              <!-- Dimensions -->
+              <text x="300" y="22" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700" font-family="Inter">Center-to-Center Rib Spacing = 55 cm · Topping = 7 cm (Mesh Φ8@200mm)</text>
+              <text x="300" y="162" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-family="Inter">Total Depth = 25 cm · Rib Web = 15 cm · Main Bars: 2Φ14 Bot / 2Φ10 Top · Stirrups: Φ8@200mm</text>
+            </svg>
+          </div>
+
+          <div class="print-card bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold text-slate-100">تفصيل مقطع جدار القص مع المناطق الحدية (Shear Wall W25)</h3>
+              <span class="text-[10px] font-bold text-rose-300 ltr bg-rose-500/15 px-2 py-0.5 rounded">t = 25 cm · Boundary</span>
+            </div>
+            <svg viewBox="0 0 600 185" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800">
+              <!-- Shear Wall cross-section -->
+              <rect x="60" y="60" width="480" height="58" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+              <!-- Left Boundary Element -->
+              <rect x="60" y="60" width="84" height="58" fill="rgba(244,63,94,0.18)" stroke="#f43f5e" stroke-width="1.8"/>
+              <!-- Right Boundary Element -->
+              <rect x="456" y="60" width="84" height="58" fill="rgba(244,63,94,0.18)" stroke="#f43f5e" stroke-width="1.8"/>
+              <!-- Confining ties in boundary zones -->
+              <rect x="68" y="68" width="68" height="42" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
+              <rect x="464" y="68" width="68" height="42" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
+              <!-- Boundary vertical bars -->
+              <circle cx="74" cy="74" r="4" fill="#f87171"/><circle cx="102" cy="74" r="4" fill="#f87171"/><circle cx="130" cy="74" r="4" fill="#f87171"/>
+              <circle cx="74" cy="104" r="4" fill="#f87171"/><circle cx="102" cy="104" r="4" fill="#f87171"/><circle cx="130" cy="104" r="4" fill="#f87171"/>
+              <circle cx="470" cy="74" r="4" fill="#f87171"/><circle cx="498" cy="74" r="4" fill="#f87171"/><circle cx="526" cy="74" r="4" fill="#f87171"/>
+              <circle cx="470" cy="104" r="4" fill="#f87171"/><circle cx="498" cy="104" r="4" fill="#f87171"/><circle cx="526" cy="104" r="4" fill="#f87171"/>
+              <!-- Web horizontal & vertical bars (2 curtains) -->
+              <line x1="146" y1="73" x2="454" y2="73" stroke="#38bdf8" stroke-width="2"/>
+              <line x1="146" y1="105" x2="454" y2="105" stroke="#38bdf8" stroke-width="2"/>
+              <text x="300" y="34" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="700" font-family="Inter">Boundary Elements (Confined): 6Φ16 + Ties Φ8@100mm</text>
+              <text x="300" y="148" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-family="Inter">Web Wall (t = 25 cm): 2 Curtains · Vert Φ12@150mm · Horiz Φ10@150mm</text>
+              <text x="300" y="168" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter">Concrete Cover: 40 mm · Lap Splice ld = 45d (Staggered at mid-height)</text>
+            </svg>
+          </div>
+        </div>
+
         <!-- Scaled Foundation Layout Plan -->
         <div class="print-card bg-slate-900 border border-slate-800 rounded-xl p-3.5">
           <h3 class="text-xs font-bold text-slate-100 mb-2">مخطط المحاور والأساسات المنفصلة (Foundation Layout Plan)</h3>
@@ -773,6 +849,338 @@
               </thead>
               <tbody id="bbsTableBody" class="divide-y divide-slate-800"></tbody>
             </table>
+          </div>
+        </div>
+
+        <!-- COMPLETE STRUCTURAL DETAILING LIBRARY v7.3 (6 SLABS · 9 BEAMS · 6 FOUNDATIONS = 21 DETAILS) -->
+        <div class="print-card bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+            <div>
+              <h3 class="text-sm font-bold text-cyan-300">مكتبة التفاصيل الإنشائية الكاملة (<span class="ltr">6 Slabs · 9 Beams · 6 Foundations</span>)</h3>
+              <p class="text-[10.5px] text-slate-400">مقاطع تنفيذية قياسية كاملة (21 تفصيلة) وفق ACI 318 / BS 8110 / Eurocode 2 جاهزة للطباعة والمراجعة</p>
+            </div>
+            <div class="flex flex-wrap gap-1 no-print">
+              <button class="lib-tab bg-cyan-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-md" data-lib="slabs">البلاطات (6)</button>
+              <button class="lib-tab bg-slate-800 text-slate-300 text-[11px] font-bold px-2.5 py-1 rounded-md hover:bg-slate-700" data-lib="beams">الأبيام / الجوائز (9)</button>
+              <button class="lib-tab bg-slate-800 text-slate-300 text-[11px] font-bold px-2.5 py-1 rounded-md hover:bg-slate-700" data-lib="foundations">الأساسات (6)</button>
+              <button class="lib-tab bg-slate-800 text-emerald-300 text-[11px] font-bold px-2.5 py-1 rounded-md hover:bg-slate-700" data-lib="all">عرض الكل (21)</button>
+            </div>
+          </div>
+
+          <!-- SLABS (6) -->
+          <div id="lib-slabs" class="space-y-3">
+            <div class="text-[11px] font-bold text-sky-300 border-r-2 border-sky-400 pr-2">أولاً: جميع أنواع البلاطات (6 أنواع) — الغطاء القياسي 20mm · حديد الانكماش الأدنى 0.0018bh</div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-sky-300">1. بلاطة مصمتة باتجاه واحد (One-Way Solid)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="20" y="34" width="320" height="44" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="20" y="78" width="22" height="30" fill="#334155"/><rect x="318" y="78" width="22" height="30" fill="#334155"/>
+                  <line x1="26" y1="68" x2="334" y2="68" stroke="#38bdf8" stroke-width="2.6"/>
+                  <circle cx="90" cy="63" r="2.2" fill="#facc15"/><circle cx="150" cy="63" r="2.2" fill="#facc15"/><circle cx="210" cy="63" r="2.2" fill="#facc15"/><circle cx="270" cy="63" r="2.2" fill="#facc15"/>
+                  <line x1="26" y1="42" x2="112" y2="42" stroke="#f87171" stroke-width="2.4"/>
+                  <line x1="248" y1="42" x2="334" y2="42" stroke="#f87171" stroke-width="2.4"/>
+                  <text x="180" y="21" text-anchor="middle" fill="#fca5a5" font-size="9.5" font-family="Inter">Top Neg: 0.25L–0.30L (Φ10@150)</text>
+                  <text x="180" y="96" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-family="Inter">Bot Main (Short Dir) + Dist ≥ 20% (Yellow)</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">السماكة: بسيط <span class="ltr">L/20</span> · مستمر طرف <span class="ltr">L/24</span> · طرفين <span class="ltr">L/28</span>. أقصى تباعد <span class="ltr">min(3h, 450mm)</span>.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-sky-300">2. بلاطة مصمتة باتجاهين (Two-Way Solid)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="40" y="16" width="280" height="90" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <line x1="48" y1="61" x2="312" y2="61" stroke="#38bdf8" stroke-width="2"/>
+                  <line x1="180" y1="24" x2="180" y2="98" stroke="#38bdf8" stroke-width="2"/>
+                  <line x1="44" y1="40" x2="66" y2="20" stroke="#f87171" stroke-width="2.2"/>
+                  <line x1="44" y1="52" x2="80" y2="20" stroke="#f87171" stroke-width="2.2"/>
+                  <line x1="294" y1="20" x2="316" y2="40" stroke="#f87171" stroke-width="2.2"/>
+                  <line x1="280" y1="20" x2="316" y2="52" stroke="#f87171" stroke-width="2.2"/>
+                  <text x="180" y="119" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-family="Inter">X &amp; Y Main Steel + Corner Torsion Mesh (45°)</text>
+                  <text x="180" y="45" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="Inter">Top Neg Over Edge: 0.20Ln</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">السماكة: محيطي <span class="ltr">≈ P/180</span> (أو <span class="ltr">Lx/33–Lx/40</span>). يوضع حديد ركن مائل <span class="ltr">45°</span> بالزوايا الحرة لمقاومة الالتواء.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-amber-300">3. هوردي باتجاه واحد (One-Way Ribbed)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="20" y="24" width="320" height="18" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="65" y="42" width="28" height="44" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="166" y="42" width="28" height="44" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="267" y="42" width="28" height="44" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="93" y="42" width="73" height="44" fill="#334155" stroke="#64748b" stroke-dasharray="3,2"/>
+                  <rect x="194" y="42" width="73" height="44" fill="#334155" stroke="#64748b" stroke-dasharray="3,2"/>
+                  <line x1="26" y1="31" x2="334" y2="31" stroke="#34d399" stroke-width="1.8"/>
+                  <circle cx="73" cy="78" r="3" fill="#38bdf8"/><circle cx="85" cy="78" r="3" fill="#38bdf8"/>
+                  <circle cx="174" cy="78" r="3" fill="#38bdf8"/><circle cx="186" cy="78" r="3" fill="#38bdf8"/>
+                  <circle cx="275" cy="78" r="3" fill="#38bdf8"/><circle cx="287" cy="78" r="3" fill="#38bdf8"/>
+                  <text x="180" y="16" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="Inter">Topping 5–7cm · Mesh Φ6–Φ8@200mm</text>
+                  <text x="180" y="106" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-family="Inter">Rib 12–15cm · ≥2 Bot Bars · Cross Rib if L&gt;5m</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">السماكة <span class="ltr">L/16–L/21 (20–32cm)</span>. جسر قاطع (<span class="ltr">Cross Rib</span>) إذا زاد البحر عن <span class="ltr">5m</span>، وجزء مصمت بجوار الأبيام.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-amber-300">4. هوردي باتجاهين (Two-Way Waffle Slab)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="28" y="14" width="304" height="86" fill="#0f172a" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="28" y="14" width="60" height="32" fill="#334155"/><rect x="272" y="14" width="60" height="32" fill="#334155"/>
+                  <rect x="28" y="68" width="60" height="32" fill="#334155"/><rect x="272" y="68" width="60" height="32" fill="#334155"/>
+                  <rect x="100" y="22" width="44" height="24" fill="#1e293b" stroke="#64748b" stroke-dasharray="2,2"/>
+                  <rect x="158" y="22" width="44" height="24" fill="#1e293b" stroke="#64748b" stroke-dasharray="2,2"/>
+                  <rect x="216" y="22" width="44" height="24" fill="#1e293b" stroke="#64748b" stroke-dasharray="2,2"/>
+                  <rect x="100" y="56" width="44" height="24" fill="#1e293b" stroke="#64748b" stroke-dasharray="2,2"/>
+                  <rect x="158" y="56" width="44" height="24" fill="#1e293b" stroke="#64748b" stroke-dasharray="2,2"/>
+                  <rect x="216" y="56" width="44" height="24" fill="#1e293b" stroke="#64748b" stroke-dasharray="2,2"/>
+                  <line x1="28" y1="51" x2="332" y2="51" stroke="#38bdf8" stroke-width="1.6"/>
+                  <line x1="151" y1="14" x2="151" y2="100" stroke="#38bdf8" stroke-width="1.6"/>
+                  <line x1="209" y1="14" x2="209" y2="100" stroke="#38bdf8" stroke-width="1.6"/>
+                  <text x="180" y="116" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-family="Inter">Orthogonal Ribs + Solid Head at Columns</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">السماكة <span class="ltr">L/20–L/25 (30–40cm)</span>. يُترك جزء مصمت (<span class="ltr">Solid Head</span>) حول الأعمدة لمقاومة الاختراق.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-purple-300">5. بلاطة مسطحة (Flat Slab + Drop Panel)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="20" y="26" width="320" height="24" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="130" y="50" width="100" height="16" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="164" y="66" width="32" height="36" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+                  <line x1="90" y1="33" x2="270" y2="33" stroke="#f87171" stroke-width="2.6"/>
+                  <line x1="26" y1="44" x2="334" y2="44" stroke="#38bdf8" stroke-width="2.3"/>
+                  <line x1="145" y1="30" x2="145" y2="48" stroke="#facc15" stroke-width="1.6"/>
+                  <line x1="215" y1="30" x2="215" y2="48" stroke="#facc15" stroke-width="1.6"/>
+                  <text x="180" y="18" text-anchor="middle" fill="#fca5a5" font-size="9" font-family="Inter">Column Strip Top: 60–75% · Shear Studs</text>
+                  <text x="180" y="114" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-family="Inter">2 Bot Integrity Bars Continuous Thru Col</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">السمك <span class="ltr">Ln/30–Ln/36</span>. شريحة عمود (<span class="ltr">60–75%</span> سالب)، وحديد سلامة مستمر داخل العمود.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-rose-300">6. بلاطة كابولية (Cantilever Slab)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="20" y="34" width="180" height="36" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="200" y="34" width="130" height="32" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="190" y="70" width="24" height="38" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+                  <path d="M26 42 L322 42 L322 58 L206 58" fill="none" stroke="#f87171" stroke-width="2.6"/>
+                  <line x1="26" y1="62" x2="195" y2="62" stroke="#38bdf8" stroke-width="2"/>
+                  <text x="115" y="25" text-anchor="middle" fill="#fca5a5" font-size="9" font-family="Inter">Back Anchor ≥ 1.5 Lc</text>
+                  <text x="275" y="25" text-anchor="middle" fill="#fda4af" font-size="9" font-family="Inter">Lc (U-Hook Main Top)</text>
+                  <text x="180" y="116" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="Inter">h ≥ Lc/10 (min 12cm) · Check Support Torsion</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">الرئيسي علوي على شكل شوكة (<span class="ltr">U</span>) بامتداد خلفي <span class="ltr">≥ 1.5Lc</span> أو صمم الجسر على عزم لي.</div>
+              </div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 text-[10px] text-slate-300">
+              <strong class="text-cyan-300">تفاصيل الفتحات (Openings):</strong> الفتحات الصغيرة (<span class="ltr">&lt; 30cm</span>): إزاحة الأسياخ. الفتحات المتوسطة/الكبيرة: فواتير تسليح حول الأضلاع الأربعة (تعادل <span class="ltr">≥ 1/2</span> الحديد المقطوع بكل جانب) + <strong>أسياخ مائلة <span class="ltr">45°</span></strong> بطول <span class="ltr">40–60cm</span> بالأركان الأربعة.
+            </div>
+          </div>
+
+          <!-- BEAMS (9) -->
+          <div id="lib-beams" class="hidden space-y-3">
+            <div class="text-[11px] font-bold text-amber-300 border-r-2 border-amber-400 pr-2">ثانياً: جميع أنواع الأبيام / الجوائز (9 أنواع) — الغطاء القياسي 40mm داخلي / 50mm خارجي · خطاف الكانة الزلزالي 135°</div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-sky-300">1. بسيط الارتكاز (Simply Supported)</div>
+                <svg viewBox="0 0 360 120" class="w-full h-auto">
+                  <rect x="20" y="28" width="320" height="58" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="20" y="86" width="24" height="22" fill="#334155"/><rect x="316" y="86" width="24" height="22" fill="#334155"/>
+                  <line x1="28" y1="36" x2="332" y2="36" stroke="#f87171" stroke-width="2"/>
+                  <line x1="28" y1="78" x2="332" y2="78" stroke="#38bdf8" stroke-width="2.8"/>
+                  <g stroke="#34d399" stroke-width="1.4"><line x1="48" y1="32" x2="48" y2="82"/><line x1="58" y1="32" x2="58" y2="82"/><line x1="68" y1="32" x2="68" y2="82"/><line x1="78" y1="32" x2="78" y2="82"/><line x1="120" y1="32" x2="120" y2="82"/><line x1="160" y1="32" x2="160" y2="82"/><line x1="200" y1="32" x2="200" y2="82"/><line x1="240" y1="32" x2="240" y2="82"/><line x1="282" y1="32" x2="282" y2="82"/><line x1="292" y1="32" x2="292" y2="82"/><line x1="302" y1="32" x2="302" y2="82"/><line x1="312" y1="32" x2="312" y2="82"/></g>
+                  <text x="180" y="18" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="Inter">Confinement 2h (≤d/4, 8db, 150) · Mid ≤ d/2</text>
+                  <text x="180" y="102" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="Inter">≥ 1/3 Bot Continues into Support (≥150mm)</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">سفلي رئيسي مع تعليق علوي (<span class="ltr">2Φ10–2Φ12</span>) وتكثيف كانات لمسافة <span class="ltr">2h</span> من وجه كل ركيزة.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-amber-300">2. مستمر (Continuous Beam)</div>
+                <svg viewBox="0 0 360 120" class="w-full h-auto">
+                  <rect x="20" y="28" width="320" height="58" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="166" y="86" width="28" height="22" fill="#334155"/>
+                  <line x1="26" y1="36" x2="334" y2="36" stroke="#f87171" stroke-width="2"/>
+                  <line x1="100" y1="43" x2="260" y2="43" stroke="#ef4444" stroke-width="3"/>
+                  <line x1="26" y1="78" x2="334" y2="78" stroke="#38bdf8" stroke-width="2.8"/>
+                  <line x1="56" y1="71" x2="144" y2="71" stroke="#0ea5e9" stroke-width="2.4"/>
+                  <line x1="216" y1="71" x2="304" y2="71" stroke="#0ea5e9" stroke-width="2.4"/>
+                  <text x="180" y="18" text-anchor="middle" fill="#fca5a5" font-size="9" font-family="Inter">Extra Top: 0.30Ln Each Side · 1st Stirrup @50mm</text>
+                  <text x="180" y="114" text-anchor="middle" fill="#7dd3fc" font-size="8.8" font-family="Inter">Lap Top @ Mid-Span · Lap Bot @ Support/Quarter</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">الإضافي العلوي <span class="ltr">0.30Ln</span> (<span class="ltr">0.25Ln</span> للطرفية). وصلات العلوي بثلث البحر الأوسط، والسفلي بعيداً عن أقصى عزم.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-rose-300">3. كابولي (Cantilever Beam)</div>
+                <svg viewBox="0 0 360 120" class="w-full h-auto">
+                  <rect x="20" y="30" width="180" height="54" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="200" y="30" width="132" height="44" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="190" y="84" width="24" height="24" fill="#475569"/>
+                  <path d="M28 38 L322 38 L322 64" fill="none" stroke="#f87171" stroke-width="3"/>
+                  <line x1="28" y1="74" x2="322" y2="66" stroke="#38bdf8" stroke-width="2"/>
+                  <g stroke="#34d399" stroke-width="1.3"><line x1="214" y1="33" x2="214" y2="70"/><line x1="228" y1="33" x2="228" y2="70"/><line x1="242" y1="33" x2="242" y2="70"/><line x1="256" y1="33" x2="256" y2="70"/><line x1="270" y1="33" x2="270" y2="70"/><line x1="284" y1="33" x2="284" y2="70"/><line x1="298" y1="33" x2="298" y2="70"/><line x1="312" y1="33" x2="312" y2="70"/></g>
+                  <text x="115" y="20" text-anchor="middle" fill="#fca5a5" font-size="9" font-family="Inter">Back Anchor ≥ 1.5 Lc</text>
+                  <text x="275" y="20" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="Inter">Dense Stirrups @100–150</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">ممنوع عمل وصلة تراكب في الحديد العلوي عند وجه العمود؛ امتداد خلفي <span class="ltr">≥ 1.5Lc</span> مع عكفة <span class="ltr">90°</span> بالطرف الحر.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-purple-300">4. مخفي / عريض (Hidden / Wide Beam)</div>
+                <svg viewBox="0 0 360 120" class="w-full h-auto">
+                  <rect x="40" y="34" width="280" height="52" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="52" y="42" width="256" height="36" fill="none" stroke="#34d399" stroke-width="2" rx="3"/>
+                  <rect x="122" y="42" width="116" height="36" fill="none" stroke="#34d399" stroke-width="2" rx="3"/>
+                  <g fill="#f87171"><circle cx="62" cy="48" r="3.3"/><circle cx="132" cy="48" r="3.3"/><circle cx="180" cy="48" r="3.3"/><circle cx="228" cy="48" r="3.3"/><circle cx="298" cy="48" r="3.3"/></g>
+                  <g fill="#38bdf8"><circle cx="62" cy="72" r="3.8"/><circle cx="112" cy="72" r="3.8"/><circle cx="162" cy="72" r="3.8"/><circle cx="198" cy="72" r="3.8"/><circle cx="248" cy="72" r="3.8"/><circle cx="298" cy="72" r="3.8"/></g>
+                  <text x="180" y="22" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-family="Inter">Cross-Section: b=60–100cm × h=25–32cm</text>
+                  <text x="180" y="106" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="Inter">4 or 6-Leg Stirrups · Max Leg Spacing ≤300mm</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">خطر ترخيم مرتفع؛ يُفضل زيادة الحديد العلوي الضغطي (<span class="ltr">≥ 0.5As</span>) واستخدام كانات متعددة الأرجل.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-cyan-300">5. ساقط عميق (Drop Beam + Skin Bars)</div>
+                <svg viewBox="0 0 360 120" class="w-full h-auto">
+                  <rect x="70" y="16" width="220" height="18" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+                  <rect x="135" y="34" width="90" height="72" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="145" y="24" width="70" height="72" fill="none" stroke="#34d399" stroke-width="2" rx="3"/>
+                  <circle cx="152" cy="31" r="3" fill="#f87171"/><circle cx="208" cy="31" r="3" fill="#f87171"/>
+                  <circle cx="152" cy="89" r="3.6" fill="#38bdf8"/><circle cx="180" cy="89" r="3.6" fill="#38bdf8"/><circle cx="208" cy="89" r="3.6" fill="#38bdf8"/>
+                  <circle cx="149" cy="54" r="2.6" fill="#facc15"/><circle cx="211" cy="54" r="2.6" fill="#facc15"/>
+                  <circle cx="149" cy="70" r="2.6" fill="#facc15"/><circle cx="211" cy="70" r="2.6" fill="#facc15"/>
+                  <text x="180" y="117" text-anchor="middle" fill="#fde047" font-size="8.8" font-family="Inter">Skin Bars Required if h ≥ 750–900mm (≤300mm)</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">عرض <span class="ltr">20–30cm</span> وعمق <span class="ltr">L/10–L/16</span>. إضافة حديد انكماش جانبي (<span class="ltr">Skin Steel</span>) عند زيادة العمق عن <span class="ltr">75cm</span>.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-indigo-300">6. مقلوب (Inverted / Upstand Beam)</div>
+                <svg viewBox="0 0 360 120" class="w-full h-auto">
+                  <rect x="70" y="76" width="220" height="20" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+                  <rect x="135" y="20" width="90" height="56" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="145" y="28" width="70" height="60" fill="none" stroke="#34d399" stroke-width="2" rx="3"/>
+                  <circle cx="153" cy="35" r="3.4" fill="#f87171"/><circle cx="207" cy="35" r="3.4" fill="#f87171"/>
+                  <circle cx="153" cy="82" r="3.4" fill="#38bdf8"/><circle cx="207" cy="82" r="3.4" fill="#38bdf8"/>
+                  <line x1="90" y1="86" x2="270" y2="86" stroke="#7dd3fc" stroke-width="1.8" stroke-dasharray="4,2"/>
+                  <text x="180" y="13" text-anchor="middle" fill="#a5b4fc" font-size="9" font-family="Inter">Upstand Beam · Hanger Stirrups Full Depth</text>
+                  <text x="180" y="112" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="Inter">Slab Hung at Soffit — Pour Monolithic</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">جسم البيم أعلى البلاطة (للسطح/الدروة)؛ تمتد كانات التعليق المغلقة من قاع البلاطة لأعلى البيم.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-orange-300">7. معرض لعزم لي (Torsion Beam)</div>
+                <svg viewBox="0 0 360 120" class="w-full h-auto">
+                  <rect x="125" y="18" width="110" height="82" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="136" y="28" width="88" height="62" fill="none" stroke="#fb923c" stroke-width="2.4" rx="3"/>
+                  <path d="M136 36 L149 48" stroke="#fb923c" stroke-width="2.2"/>
+                  <path d="M144 28 L156 41" stroke="#fb923c" stroke-width="2.2"/>
+                  <g fill="#f87171"><circle cx="144" cy="36" r="3"/><circle cx="180" cy="36" r="3"/><circle cx="216" cy="36" r="3"/></g>
+                  <g fill="#facc15"><circle cx="144" cy="59" r="3"/><circle cx="216" cy="59" r="3"/></g>
+                  <g fill="#38bdf8"><circle cx="144" cy="82" r="3.4"/><circle cx="180" cy="82" r="3.4"/><circle cx="216" cy="82" r="3.4"/></g>
+                  <text x="180" y="114" text-anchor="middle" fill="#fdba74" font-size="9" font-family="Inter">Closed 135° Hooks + Perimeter Bars (≤300mm)</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">كانات مغلقة تماماً (يُمنع الـ <span class="ltr">U-Shape</span>) بخطافين <span class="ltr">135°</span> وتوزيع حديد طولي على الـ 4 جوانب بتباعد <span class="ltr">≤ min(ph/8, 300mm)</span>.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-teal-300">8. عميق (Deep Beam · L/h ≤ 4)</div>
+                <svg viewBox="0 0 360 120" class="w-full h-auto">
+                  <rect x="40" y="14" width="280" height="84" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <g stroke="#475569" stroke-width="1"><line x1="80" y1="18" x2="80" y2="94"/><line x1="130" y1="18" x2="130" y2="94"/><line x1="180" y1="18" x2="180" y2="94"/><line x1="230" y1="18" x2="230" y2="94"/><line x1="280" y1="18" x2="280" y2="94"/><line x1="44" y1="36" x2="316" y2="36"/><line x1="44" y1="58" x2="316" y2="58"/></g>
+                  <path d="M55 90 L180 22 L305 90" fill="none" stroke="#facc15" stroke-width="1.8" stroke-dasharray="5,3"/>
+                  <line x1="46" y1="88" x2="314" y2="88" stroke="#38bdf8" stroke-width="3.2"/>
+                  <line x1="46" y1="80" x2="314" y2="80" stroke="#38bdf8" stroke-width="2.4"/>
+                  <text x="180" y="114" text-anchor="middle" fill="#5eead4" font-size="9" font-family="Inter">Strut-and-Tie · Heavy Tie in Bottom h/3 + Mesh</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">تسليح الشد مركّز بالثلث السفلي ومثبّت بعكفة <span class="ltr">90°</span> داخل الركيزة + شبكة جانبية أفقية ورأسية <span class="ltr">≥ 0.0025</span>.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-red-300">9. شداد (Strap Beam)</div>
+                <svg viewBox="0 0 360 120" class="w-full h-auto">
+                  <rect x="28" y="64" width="54" height="34" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="260" y="64" width="72" height="34" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="64" y="34" width="218" height="30" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <path d="M40 90 L40 42 L292 42 L292 56" fill="none" stroke="#f87171" stroke-width="3.2"/>
+                  <line x1="68" y1="56" x2="278" y2="56" stroke="#38bdf8" stroke-width="2"/>
+                  <text x="174" y="25" text-anchor="middle" fill="#fca5a5" font-size="9" font-family="Inter">Heavy Top Tension Steel Anchored into Edge Col</text>
+                  <text x="174" y="112" text-anchor="middle" fill="#cbd5e1" font-size="8.8" font-family="Inter">Keep Void/Compressible Layer Under Strap</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">تسليح علوي كثيف لمقاومة العزم السالب مع عكفة <span class="ltr">Ld</span> بعمود الجار، ووضع طبقة فاصلة/فلين أسفله عن التربة.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FOUNDATIONS (6) -->
+          <div id="lib-foundations" class="hidden space-y-3">
+            <div class="text-[11px] font-bold text-emerald-300 border-r-2 border-emerald-400 pr-2">ثالثاً: جميع أنواع الأساسات (6 أنواع) — الغطاء الخرساني 75mm ضد التربة (50mm فوق فرشة نظافة PCC 10cm)</div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-emerald-300">1. قاعدة منفصلة (Isolated Pad Footing)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="65" y="64" width="230" height="36" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="160" y="18" width="40" height="46" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+                  <path d="M75 74 L75 91 L285 91 L285 74" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+                  <path d="M167 16 L167 86 L142 86" fill="none" stroke="#f87171" stroke-width="2.2"/>
+                  <path d="M193 16 L193 86 L218 86" fill="none" stroke="#f87171" stroke-width="2.2"/>
+                  <text x="180" y="114" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-family="Inter">Bot Mesh + L-Bends · Dowels ≥300mm Foot · Cover 75mm</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">أقل سمك <span class="ltr">300mm</span>. أشاير العمود برجل <span class="ltr">90° (≥30cm)</span> فوق الشبكة السفلية وامتداد <span class="ltr">Ld (40–50Φ)</span> للأعلى.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-amber-300">2. قاعدة مشتركة (Combined Footing)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="28" y="54" width="304" height="44" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="78" y="20" width="30" height="34" fill="#334155"/><rect x="252" y="20" width="30" height="34" fill="#334155"/>
+                  <line x1="38" y1="64" x2="322" y2="64" stroke="#f87171" stroke-width="2.6"/>
+                  <line x1="38" y1="88" x2="322" y2="88" stroke="#38bdf8" stroke-width="2.6"/>
+                  <text x="180" y="114" text-anchor="middle" fill="#fca5a5" font-size="9.2" font-family="Inter">Top Main (Neg Between Cols) + Bot Transverse Mesh</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">شبكتان (سفلية + علوية). يجب تطابق مركز ثقل القاعدة مع محصلة أحمال العمودين لتفادي الدوران.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-rose-300">3. قاعدة جار + شداد (Strap Footing)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="24" y="66" width="66" height="34" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="244" y="66" width="90" height="34" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="72" y="38" width="194" height="28" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+                  <rect x="24" y="22" width="26" height="44" fill="#475569"/>
+                  <rect x="276" y="22" width="26" height="44" fill="#475569"/>
+                  <path d="M32 88 L32 45 L296 45 L296 86" fill="none" stroke="#f87171" stroke-width="2.8"/>
+                  <line x1="32" y1="92" x2="82" y2="92" stroke="#38bdf8" stroke-width="2.2"/>
+                  <line x1="252" y1="92" x2="326" y2="92" stroke="#38bdf8" stroke-width="2.2"/>
+                  <text x="180" y="116" text-anchor="middle" fill="#fda4af" font-size="9" font-family="Inter">Edge Pad + Heavy Top Strap Beam · Pour Together</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">امتداد الحديد العلوي للشداد داخل عمود الجار بمسافة <span class="ltr">Ld</span> وعكفة <span class="ltr">90°</span> لأسفل، وصب القاعدتين والشداد معاً.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-cyan-300">4. أساس شريطي / جداري (Strip Footing)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="55" y="64" width="250" height="34" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="164" y="16" width="32" height="48" fill="#475569" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <path d="M65 74 L65 89 L295 89 L295 74" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+                  <g fill="#facc15"><circle cx="95" cy="83" r="2.6"/><circle cx="135" cy="83" r="2.6"/><circle cx="180" cy="83" r="2.6"/><circle cx="225" cy="83" r="2.6"/><circle cx="265" cy="83" r="2.6"/></g>
+                  <text x="180" y="114" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="Inter">Main Perp to Wall + Long Dist Bars (4–5Φ12)</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">تسليح رئيسي عمودي على اتجاه الجدار بالأسفل + توزيع طولي (<span class="ltr">≥ 0.0018Ag</span>) مع أشاير الجدار.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-purple-300">5. لبشة / حصيرة (Mat / Raft Foundation)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="20" y="38" width="320" height="58" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="64" y="16" width="26" height="22" fill="#334155"/><rect x="270" y="16" width="26" height="22" fill="#334155"/>
+                  <line x1="28" y1="48" x2="332" y2="48" stroke="#f87171" stroke-width="2.4"/>
+                  <line x1="120" y1="55" x2="240" y2="55" stroke="#ef4444" stroke-width="2.8"/>
+                  <line x1="28" y1="86" x2="332" y2="86" stroke="#38bdf8" stroke-width="2.4"/>
+                  <path d="M168 86 L168 48 L192 48 L192 86" fill="none" stroke="#facc15" stroke-width="1.8"/>
+                  <text x="180" y="114" text-anchor="middle" fill="#c4b5fd" font-size="9" font-family="Inter">Full Top/Bot Mats + Extra Strips + Steel Chairs</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">شبكتان كاملتان (<span class="ltr">Φ14–Φ20</span>) + إضافي سفلي تحت الأعمدة وعلوي بالوسط، وكراسي حديد (<span class="ltr">1/m²</span>) وعزل <span class="ltr">Waterstop</span>.</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-teal-300">6. هامة أوتاد (Pile Cap)</div>
+                <svg viewBox="0 0 360 124" class="w-full h-auto">
+                  <rect x="52" y="34" width="256" height="44" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+                  <rect x="160" y="14" width="40" height="20" fill="#334155"/>
+                  <rect x="78" y="66" width="38" height="38" fill="#475569" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <rect x="244" y="66" width="38" height="38" fill="#475569" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="62" y1="68" x2="298" y2="68" stroke="#38bdf8" stroke-width="3.2"/>
+                  <line x1="62" y1="42" x2="298" y2="42" stroke="#f87171" stroke-width="1.8"/>
+                  <text x="180" y="116" text-anchor="middle" fill="#5eead4" font-size="9" font-family="Inter">Bot Bands Over Piles · Pile Embedment 10–15cm</text>
+                </svg>
+                <div class="text-[10px] text-slate-400">حزم تسليح سفلية فوق مراكز الأوتاد مباشرة (<span class="ltr">Strut-and-Tie</span>) + تغريس رأس الوتد <span class="ltr">10–15cm</span> وإبراز تسليحه <span class="ltr">Ld</span>.</div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -918,6 +1326,25 @@
             </div>
             <svg id="svgWaterTank" viewBox="0 0 420 130" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800"></svg>
             <div id="waterTankResult" class="text-[11px] bg-slate-800/50 rounded-lg p-2.5 border border-slate-700/60 space-y-1"></div>
+          </div>
+        </div>
+
+        <!-- 6. CURVED BEAM & ARCH BALCONY DESIGNER (v7.1) -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-bold text-pink-300">6. مصمم الأقواس والجوائز المنحنية (<span class="ltr">Curved Beam &amp; Arch Balcony</span>)</h3>
+            <span class="text-[10px] text-slate-400">العزم + الفتل (Torsion) + التقطيع إلى 8 قطع</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            <div><label class="block text-[10px] text-slate-400 mb-1">نصف القطر R (m)</label><input id="cbR" type="number" step="0.1" value="2.5" class="eng-input text-center" /></div>
+            <div><label class="block text-[10px] text-slate-400 mb-1">زاوية القوس θ°</label><input id="cbAng" type="number" step="10" min="30" max="180" value="180" class="eng-input text-center" /></div>
+            <div><label class="block text-[10px] text-slate-400 mb-1">الحمل wu (kN/m)</label><input id="cbWu" type="number" step="1" value="24" class="eng-input text-center" /></div>
+            <div><label class="block text-[10px] text-slate-400 mb-1">العرض b (cm)</label><input id="cbB" type="number" step="5" value="25" class="eng-input text-center" /></div>
+            <div><label class="block text-[10px] text-slate-400 mb-1">العمق h (cm)</label><input id="cbH" type="number" step="5" value="50" class="eng-input text-center" /></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+            <svg id="svgCurvedBeam" viewBox="0 0 420 155" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800"></svg>
+            <div id="curvedBeamResult" class="text-[11px] bg-slate-800/50 rounded-lg p-3 border border-slate-700/60 space-y-1.5"></div>
           </div>
         </div>
       </div>
@@ -1069,6 +1496,56 @@
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-800 shrink-0">
         <button id="btnApplyStoryModal" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-2 rounded-lg">OK / تطبيق الطوابق</button>
         <button id="btnCancelStoryModal" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-4 py-2 rounded-lg">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW PROJECT MODAL (v7.0) -->
+  <div id="newProjectModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="text-sm font-bold text-purple-300">إنشاء مشروع إنشائي جديد</h3>
+        <button id="btnCloseNewProj" class="text-slate-400 hover:text-white px-2 py-1 rounded hover:bg-slate-800">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">اسم المشروع الجديد</label>
+          <input id="npName" type="text" class="eng-input" value="مشروعي الإنشائي الجديد" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">عدد الطوابق</label>
+            <input id="npStories" type="number" min="1" max="15" value="3" class="eng-input text-center" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">كود التصميم</label>
+            <select id="npCode" class="eng-input">
+              <option value="ACI">ACI 318-19 (أمريكي)</option>
+              <option value="BS">BS 8110-97 (بريطاني)</option>
+              <option value="EC2">Eurocode 2 (أوروبي)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">عدد محاور X</label>
+            <input id="npNX" type="number" min="2" max="10" value="4" class="eng-input text-center" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">عدد محاور Y</label>
+            <input id="npNY" type="number" min="2" max="10" value="4" class="eng-input text-center" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">نظام البلاطة</label>
+          <select id="npSlab" class="eng-input">
+            <option value="solid">مصمتة (Solid Slab)</option>
+            <option value="ribbed">هوردي / أعصاب (Ribbed Hollow Block)</option>
+            <option value="flat">مسطحة / لاكمرية (Flat Slab)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button id="btnCreateNewProj" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 rounded-xl text-xs transition">إنشاء وحفظ المشروع</button>
+          <button id="btnCancelNewProj" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2.5 rounded-xl text-xs">إلغاء</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2028,6 +2505,8 @@
       };
 
       // Default selected element if none
+      // Auto-save active workspace to localStorage so user NEVER loses progress!
+      try { localStorage.setItem('structlab_active_workspace_v7', JSON.stringify(state)); } catch {}
       if (!state.selectedElement) {
         const midCol = columns.find(c => c.story === 0 && c.kind === 'interior') || columns[0];
         if (midCol) state.selectedElement = { kind: 'col', id: midCol.id };
@@ -3216,6 +3695,58 @@
         <text x="210" y="72" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="700" font-family="Inter">H=${fmt(wtH, 1)}m · p=${fmt(pWater, 1)} kN/m²</text>
         <text x="210" y="127" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter">Wall t=${wtT}cm · Both Faces: Φ${dWtBar}@${sWt}mm</text>
       `;
+
+      // 6. Curved Beam & Arch Balcony Designer (v7.1)
+      const cbR = Math.max(0.8, parseFloat($('cbR')?.value) || 2.5);
+      const cbDeg = Math.max(30, Math.min(180, parseFloat($('cbAng')?.value) || 180));
+      const cbWu = Math.max(1, parseFloat($('cbWu')?.value) || 24);
+      const cbB = Math.max(15, parseFloat($('cbB')?.value) || 25); // cm
+      const cbH = Math.max(25, parseFloat($('cbH')?.value) || 50); // cm
+      const cbRad = cbDeg * Math.PI / 180;
+      const half = cbRad / 2;
+      const arcLen = cbR * cbRad;
+      const chordLen = 2 * cbR * Math.sin(half);
+      const bulgeF = cbR * (1 - Math.cos(half));
+      const muCurved = Math.max(cbWu * cbR * cbR * Math.abs(1 - (2 * Math.sin(half)) / cbRad), cbWu * chordLen * chordLen / 12);
+      const tuCurved = Math.max(0.5, cbWu * cbR * cbR * Math.abs((Math.sin(half) - half * Math.cos(half)) / cbRad));
+      const dCb = cbH * 10 - 50;
+      const AsCb = Math.max(0.0033 * cbB * 10 * dCb, (muCurved * 1e6) / (0.90 * fy * 0.90 * dCb));
+      const barsCb = suggestBeamBars(AsCb);
+      const segs = 8;
+      const segLen = 2 * cbR * Math.sin(cbRad / (2 * segs));
+
+      if ($('curvedBeamResult')) {
+        $('curvedBeamResult').innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-400">طول القوس / الوتر / البروز:</span><span class="num text-white font-semibold">${fmt(arcLen, 2)} / ${fmt(chordLen, 2)} / ${fmt(bulgeF, 2)} m</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">عزم الانحناء الأقصى (<span class="ltr">Mu</span>):</span><span class="num text-sky-300 font-bold">${fmt(muCurved, 1)} kN·m</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">عزم الفتل (<span class="ltr">Torsion Tu</span>):</span><span class="num text-rose-300 font-bold">${fmt(tuCurved, 1)} kN·m</span></div>
+          <div class="flex justify-between"><span class="text-slate-300 font-bold">التسليح الرئيسي / كانات مغلقة:</span><span class="ltr text-amber-300 font-bold">${barsCb.text} · Φ10@125mm</span></div>
+          <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-700/50">لرسم القوس في ETABS (تقطيع 8 قطع): طول كل قطعة مستقيمة = <span class="num text-emerald-300 font-bold">${fmt(segLen, 2)} m</span></div>
+        `;
+      }
+
+      if ($('svgCurvedBeam')) {
+        const cx = 210, cy = 122, radPx = 88;
+        const aStart = -Math.PI / 2 - half;
+        const aEnd = -Math.PI / 2 + half;
+        const x1 = cx + radPx * Math.cos(aStart), y1 = cy + radPx * Math.sin(aStart);
+        const x2 = cx + radPx * Math.cos(aEnd), y2 = cy + radPx * Math.sin(aEnd);
+        const segPts = Array.from({ length: segs + 1 }, (_, i) => {
+          const a = aStart + (i / segs) * cbRad;
+          return `${(cx + radPx * Math.cos(a)).toFixed(1)},${(cy + radPx * Math.sin(a)).toFixed(1)}`;
+        }).join(' ');
+        $('svgCurvedBeam').innerHTML = `
+          <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${radPx} ${radPx} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="rgba(236,72,153,0.16)" stroke="#f472b6" stroke-width="6"/>
+          <polyline points="${segPts}" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5" fill="#fbbf24"/>
+          <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5" fill="#fbbf24"/>
+          <circle cx="${cx}" cy="${cy}" r="3" fill="#cbd5e1"/>
+          <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - radPx}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="${cx + 8}" y="${cy - radPx / 2}" fill="#e2e8f0" font-size="10.5" font-family="Inter">R = ${fmt(cbR, 1)}m</text>
+          <text x="${cx}" y="146" text-anchor="middle" fill="#f9a8d4" font-size="10" font-family="Inter">θ = ${cbDeg}° · Chord = ${fmt(chordLen, 2)}m · 8 Segments</text>
+        `;
+      }
     }
 
     function exportFullBOQ() {
@@ -3711,6 +4242,83 @@
       };
       if ($('inpNX')) $('inpNX').addEventListener('change', e => syncGridCount('X', e.target.value));
       if ($('inpNY')) $('inpNY').addEventListener('change', e => syncGridCount('Y', e.target.value));
+      // Quick Save button in top bar
+      if ($('btnQuickSaveTop')) $('btnQuickSaveTop').addEventListener('click', () => {
+        readInputsToState();
+        const name = state.projectName || 'مشروع StructLab';
+        const list = getSavedProjects();
+        const existingIdx = list.findIndex(p => p.name === name);
+        const rec = { name, date: new Date().toLocaleDateString('en-GB'), data: JSON.parse(JSON.stringify(state)) };
+        if (existingIdx >= 0) list[existingIdx] = rec; else list.unshift(rec);
+        setSavedProjects(list.slice(0, 25));
+        try { localStorage.setItem('structlab_active_workspace_v7', JSON.stringify(state)); } catch {}
+        showToast(`تم حفظ المشروع والتقدم بنجاح: ${name}`);
+      });
+
+      // New Project Modal
+      const npModal = $('newProjectModal');
+      const openNP = () => { npModal.classList.remove('hidden'); npModal.classList.add('flex'); };
+      const closeNP = () => { npModal.classList.add('hidden'); npModal.classList.remove('flex'); };
+      if ($('btnNewProjectTop')) $('btnNewProjectTop').addEventListener('click', openNP);
+      if ($('btnCloseNewProj')) $('btnCloseNewProj').addEventListener('click', closeNP);
+      if ($('btnCancelNewProj')) $('btnCancelNewProj').addEventListener('click', closeNP);
+      if ($('btnCreateNewProj')) $('btnCreateNewProj').addEventListener('click', () => {
+        const nxNew = Math.max(2, Math.min(10, parseInt($('npNX').value) || 4));
+        const nyNew = Math.max(2, Math.min(10, parseInt($('npNY').value) || 4));
+        const name = ($('npName').value || 'مشروع جديد').trim();
+        state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), {
+          projectName: name,
+          stories: Math.max(1, Math.min(15, parseInt($('npStories').value) || 3)),
+          designCode: $('npCode').value || 'ACI',
+          spacingsX: Array(nxNew - 1).fill(4.0),
+          spacingsY: Array(nyNew - 1).fill(4.0),
+          slabSystem: $('npSlab').value || 'solid',
+          colIntShape: 'rect',
+          baseElevation: 0,
+          customStoryHeights: null,
+          colOverrides: {},
+        });
+        syncInputsFromState(); analyzeModel(); renderAllViews();
+        const list = getSavedProjects();
+        list.unshift({ name, date: new Date().toLocaleDateString('en-GB'), data: JSON.parse(JSON.stringify(state)) });
+        setSavedProjects(list.slice(0, 25));
+        closeNP();
+        showToast(`تم إنشاء وحفظ المشروع: ${name}`);
+      });
+
+      // Application 4 Preset: 5 Stories + Basement + Shear Walls W25 (from user's ETABS image)
+      if ($('btnPresetApp4')) $('btnPresetApp4').addEventListener('click', () => {
+        state.projectName = 'تطبيق 4: 5 طوابق + قبو + جدران قص (W25)';
+        state.designCode = 'ACI';
+        state.stories = 7; // Basement + 5 typical + stair penthouse
+        state.baseElevation = -3.0;
+        state.h0 = 3.0;
+        state.hTyp = 3.3;
+        state.customStoryHeights = [3.0, 3.3, 3.3, 3.3, 3.3, 3.3, 2.4];
+        state.spacingsX = [4.0, 5.5, 3.0, 5.5, 4.0]; // 6 grid lines = 22.0m
+        state.spacingsY = [5.0, 5.0, 5.0, 4.0];      // 5 grid lines = 19.0m
+        state.slabSystem = 'ribbed';
+        state.slabH = 25;
+        state.beamB = 30; state.beamH = 60;
+        state.colCB = 30; state.colCH = 30;
+        state.colEB = 30; state.colEH = 50;
+        state.colIntShape = 'rect';
+        state.colIntB = 40; state.colIntH = 40;
+        state.colOverrides = {};
+        state.fc = 25; state.fy = 400; state.fyt = 280;
+        state.dl = 2.0; state.ll = 2.0;
+        state.wallInt = 12.0; state.wallExt = 12.0; state.parapet = 4.0;
+        state.seismicZone = 0.625; // Ca=Cv=0.25 -> SDS≈2.5*Ca
+        state.respFactorR = 5.5;
+        state.enableShearWalls = true;
+        state.show3DFootings = true;
+        state.activeStoryPlan = 1;
+        syncInputsFromState();
+        analyzeModel();
+        switchView('3d');
+        setCameraPreset('iso');
+        showToast('تم تحميل تطبيق 4 (5 طوابق + قبو -3.0م + جدران قص W25)');
+      });
       if ($('btnPreset8x8')) $('btnPreset8x8').addEventListener('click', () => {
         state.stories = 1;
         state.h0 = 3.0;
@@ -3802,10 +4410,23 @@
         $('btnInstallApp').querySelector('span').textContent = isEn ? 'Install' : 'تثبيت';
         showToast(isEn ? 'Switched interface direction to English (LTR)' : 'تم التبديل إلى العربية (RTL)');
       });
-      ['stL', 'stH', 'stWaist', 'stRiser', 'stTread', 'stLL', 'rwH', 'rwB', 'rwPhi', 'rwGamma', 'rwT', 'rwMu', 'matProj', 'matH', 'pcLoad', 'pcCap', 'pcDia', 'wtH', 'wtL', 'wtT'].forEach(id => {
+      ['stL', 'stH', 'stWaist', 'stRiser', 'stTread', 'stLL', 'rwH', 'rwB', 'rwPhi', 'rwGamma', 'rwT', 'rwMu', 'matProj', 'matH', 'pcLoad', 'pcCap', 'pcDia', 'wtH', 'wtL', 'wtT', 'cbR', 'cbAng', 'cbWu', 'cbB', 'cbH'].forEach(id => {
         if ($(id)) $(id).addEventListener('input', () => renderSpecialElements());
       });
       if ($('btnExportFullBOQ')) $('btnExportFullBOQ').addEventListener('click', exportFullBOQ);
+      document.querySelectorAll('.lib-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.lib;
+          document.querySelectorAll('.lib-tab').forEach(b => {
+            const act = b.dataset.lib === target;
+            b.className = act ? 'lib-tab bg-cyan-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-md' : 'lib-tab bg-slate-800 text-slate-300 text-[11px] font-bold px-2.5 py-1 rounded-md hover:bg-slate-700';
+          });
+          ['slabs', 'beams', 'foundations'].forEach(k => {
+            const el = $(`lib-${k}`);
+            if (el) el.classList.toggle('hidden', target !== 'all' && k !== target);
+          });
+        });
+      });
       if ($('btnExportJSON')) $('btnExportJSON').addEventListener('click', () => {
         readInputsToState();
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -3859,12 +4480,9 @@
       try {
         const encoded = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
         const link = $('pwaManifest');
-        if (link && !location.protocol.startsWith('http')) link.setAttribute('href', encoded);
+        if (link) link.setAttribute('href', encoded);
       } catch (err) {}
 
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
       window.addEventListener('beforeinstallprompt', e => {
         e.preventDefault();
         deferredInstallPrompt = e;
@@ -4035,6 +4653,12 @@
 
     // Boot
     window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('structlab_active_workspace_v7') || 'null');
+        if (saved && saved.spacingsX && saved.spacingsY) {
+          state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+        }
+      } catch {}
       syncInputsFromState();
       bindEvents();
       bindEtabsModals();
@@ -4043,5 +4667,13 @@
       renderAllViews();
     });
   </script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
 </body>
 </html>
