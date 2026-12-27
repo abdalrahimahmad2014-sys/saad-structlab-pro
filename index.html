@@ -772,7 +772,7 @@
         <!-- Action Toolbar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
           <div>
-            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v8.2 (Backup · Blueprint · Settlement)</span></h2>
+            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v8.3 (Wall Bearing Fixed)</span></h2>
             <p class="text-[11px] text-slate-400">مقاطع تفصيلية قياسية + جدول تفريد حديد + ملف <span class="ltr">AutoCAD DXF</span> + تقرير جاهز للطباعة/PDF</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -1561,6 +1561,8 @@
           </div>
         </div>
       
+      </div> <!-- end view-special -->
+
       <!-- VIEW 10: WALL BEARING MASONRY DESIGN (BS 5628 · TMS 402/ACI 530 · EUROCODE 6) -->
       <div id="view-wallbearing" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-orange-500/35 rounded-xl p-3">
@@ -1624,7 +1626,7 @@
         </div>
       </div>
 
-    </div> <!-- end view-special -->
+
 
   <!-- MOBILE INSTALL MODAL -->
   <div id="installModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
@@ -4582,6 +4584,7 @@
       });
       $('selStoryPlan').classList.toggle('hidden', v !== 'plan');
       $('selElevAxis').classList.toggle('hidden', v !== 'elev');
+      if (v === 'wallbearing' && typeof window.__renderWallBearing === 'function') window.__renderWallBearing();
       $('selElevDiagram').classList.toggle('hidden', v !== 'elev');
       renderAllViews();
     }
@@ -5478,6 +5481,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return { code, factorText, sr, okSR, beta, N_ser, N_ed, cap, dc, ok, B_pcc, B_rc, MuLintel, barsLintel };
   }
 
+  window.__renderWallBearing = renderWallBearing;
   function renderWallBearing() {
     const tEl = document.getElementById('wbT');
     if (!tEl) return;
