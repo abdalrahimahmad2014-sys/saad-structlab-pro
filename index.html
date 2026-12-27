@@ -623,6 +623,15 @@
       <!-- VIEW 2: 2D PLAN VIEW -->
       <div id="view-plan" class="flex-1 hidden relative overflow-auto p-3 flex items-center justify-center bg-[#0c1220]">
         <div class="w-full max-w-4xl">
+          <div class="mb-2 flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[10.5px]">
+            <label class="cursor-pointer bg-cyan-700/80 hover:bg-cyan-600 text-white font-bold px-2 py-1 rounded flex items-center gap-1">
+              <span>رفع صورة خريطة (Blueprint)</span>
+              <input id="inpBlueprintFile" type="file" accept="image/*" class="hidden">
+            </label>
+            <label class="flex items-center gap-1 text-slate-300">شفافية <input id="inpBlueprintOpacity" type="range" min="0.1" max="0.9" step="0.05" value="0.35" class="w-20 accent-cyan-400"></label>
+            <label class="flex items-center gap-1 text-slate-300">تكبير <input id="inpBlueprintScale" type="range" min="0.5" max="2.0" step="0.05" value="1.0" class="w-20 accent-amber-400"></label>
+            <button id="btnClearBlueprint" type="button" class="text-rose-300 hover:text-rose-200 underline mr-auto">مسح الخلفية</button>
+          </div>
           <svg id="svgPlan" viewBox="0 0 820 680" class="w-full h-auto bg-slate-950 rounded-xl border border-slate-800 shadow-xl"></svg>
           <p class="text-[11px] text-slate-400 text-center mt-2">اضغط على أي عمود أو جائز لعرض حساباته التفصيلية وتصميمه وفق كود ACI 318 في لوحة الخصائص</p>
         </div>
@@ -763,7 +772,7 @@
         <!-- Action Toolbar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
           <div>
-            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v8.1 (Wall Bearing + 3 Codes)</span></h2>
+            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v8.2 (Backup · Blueprint · Settlement)</span></h2>
             <p class="text-[11px] text-slate-400">مقاطع تفصيلية قياسية + جدول تفريد حديد + ملف <span class="ltr">AutoCAD DXF</span> + تقرير جاهز للطباعة/PDF</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -1282,6 +1291,40 @@
           <div id="slabAndCombSummary" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] text-slate-300"></div>
         </div>
       
+        <!-- v8.2 FULL BACKUP/RESTORE ALL PROJECTS + SOIL SETTLEMENT CHECK -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-slate-900 border border-cyan-500/35 rounded-xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-cyan-300 border-b border-slate-800 pb-2">نسخ احتياطي واستعادة شاملة لجميع المشاريع (<span class="ltr">Backup JSON</span>)</h3>
+            <p class="text-[11px] text-slate-400">يحفظ جميع المشاريع المحفوظة في ملف <span class="ltr">.json</span> واحد لحمايتها عند مسح ذاكرة المتصفح أو نقلها لهاتف/كمبيوتر آخر.</p>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnExportAllProj" type="button" class="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold py-2 px-3 rounded-lg">تصدير كل المشاريع (Backup)</button>
+              <label class="flex-1 cursor-pointer bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 text-xs font-bold py-2 px-3 rounded-lg text-center">
+                <span>استعادة نسخة (Restore)</span>
+                <input id="inpImportAllProj" type="file" accept=".json,application/json" class="hidden">
+              </label>
+            </div>
+            <div id="lblBackupCount" class="text-[10.5px] text-slate-400 text-center">—</div>
+          </div>
+
+          <div class="bg-slate-900 border border-rose-500/35 rounded-xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-rose-300 border-b border-slate-800 pb-2">فحص هبوط الأساسات والتربة (<span class="ltr">Settlement Check · Ks / Es</span>)</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[10px]">
+              <label class="col-span-2 sm:col-span-1">النوع
+                <select id="selSetType" class="w-full bg-slate-950 border border-slate-700 rounded px-1 py-1">
+                  <option value="pad">منفصلة</option>
+                  <option value="mat">لبشة/حصيرة</option>
+                </select>
+              </label>
+              <label>Ks (kN/m³)<input id="inpSetKs" type="number" value="15000" step="1000" class="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+              <label>q (kN/m²)<input id="inpSetQ" type="number" value="120" step="5" class="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+              <label>العرض B (m)<input id="inpSetB" type="number" value="1.8" step="0.2" class="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+              <label>Es (MPa)<input id="inpSetEs" type="number" value="25" step="5" class="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+            </div>
+            <button id="btnCalcSettlement" type="button" class="w-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold py-1.5 rounded">حساب وفحص الهبوط</button>
+            <div id="outSettlement" class="text-[11px] bg-slate-950 border border-slate-800 rounded p-2 text-slate-300">—</div>
+          </div>
+        </div>
+
         <!-- v8.0 SITE & OFFICE SUITE: CONCRETE MIX, SITE CHECKLIST, DEFLECTION/CRACK, BIAXIAL & CODE COMPARE -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <!-- Concrete Mix Calculator -->
@@ -3062,6 +3105,14 @@
           <path d="M 0 12 L 12 0" stroke="#1e293b" stroke-width="0.7" />
         </pattern>
       </defs>`;
+      // v8.2 Blueprint Underlay Image (behind grids/columns/slabs for tracing!)
+      if (window.__blueprintDataUrl) {
+        const bpOp = window.__blueprintOpacity ?? 0.35;
+        const bpSc = window.__blueprintScale ?? 1.0;
+        const bw = W * bpSc, bh = H * bpSc;
+        const bx = (W - bw) / 2, by = (H - bh) / 2;
+        out += `<image href="${window.__blueprintDataUrl}" x="${bx}" y="${by}" width="${bw}" height="${bh}" opacity="${bpOp}" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`;
+      }
 
       // Per-bay Slab & Void/Cutout overlays (clickable to toggle void!)
       const voidSetPlan = new Set(state.voidBays || []);
@@ -5545,6 +5596,138 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeof showToast === 'function') showToast('تم تحميل مثال الحوائط الحاملة (t=25cm · H=3.45m · S12)');
     });
     renderWallBearing();
+  });
+})();
+</script>
+
+<script>
+(function() {
+  const PROJ_STORE_KEY = 'structlab_multi_projects_v8';
+  function getMap() { try { return JSON.parse(localStorage.getItem(PROJ_STORE_KEY) || '{}'); } catch { return {}; } }
+  function setMap(m) { try { localStorage.setItem(PROJ_STORE_KEY, JSON.stringify(m)); } catch {} }
+  function updCount() {
+    const el = document.getElementById('lblBackupCount');
+    if (el) el.textContent = `عدد المشاريع المحفوظة حالياً على هذا الجهاز: ${Object.keys(getMap()).length}`;
+  }
+
+  function calcSettlement() {
+    const type = document.getElementById('selSetType')?.value || 'pad';
+    const Ks = Math.max(1000, parseFloat(document.getElementById('inpSetKs')?.value) || 15000);
+    const q = Math.max(10, parseFloat(document.getElementById('inpSetQ')?.value) || 120);
+    const B = Math.max(0.5, parseFloat(document.getElementById('inpSetB')?.value) || 1.8);
+    const Es = Math.max(2, parseFloat(document.getElementById('inpSetEs')?.value) || 25) * 1000; // kN/m²
+    const sWinklerMm = (q / Ks) * 1000;
+    const nu = 0.30, Ip = type === 'mat' ? 1.12 : 0.88;
+    const sElasticMm = (q * B * (1 - nu * nu) * Ip / Es) * 1000;
+    const limitMm = type === 'mat' ? 50 : 25;
+    const sMax = Math.max(sWinklerMm, sElasticMm);
+    const ok = sMax <= limitMm;
+    const out = document.getElementById('outSettlement');
+    if (out) {
+      out.innerHTML = `Winkler (q/Ks): <strong>${sWinklerMm.toFixed(1)} mm</strong> · Elastic (Es): <strong>${sElasticMm.toFixed(1)} mm</strong><br>الحد المسموح (${type==='mat'?'لبشة':'منفصلة'}): <strong>${limitMm} mm</strong> — <span class="${ok?'text-emerald-300':'text-rose-300'} font-bold">${ok?'PASS هبوط آمن':'CHECK هبوط مرتفع (كبّر الأساس أو ادرس لبشة/أوتاد)'}</span>`;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(updCount, 400);
+    calcSettlement();
+
+    // Backup All Projects
+    const expBtn = document.getElementById('btnExportAllProj');
+    if (expBtn) expBtn.addEventListener('click', () => {
+      const map = getMap();
+      if (typeof state !== 'undefined' && state.projectName) {
+        map[state.projectName] = { savedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) };
+        setMap(map);
+      }
+      const payload = { app: 'StructLab ETABS', version: 'v8.2', exportedAt: new Date().toISOString(), projects: map };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `StructLab_All_Projects_${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      updCount();
+      if (typeof showToast === 'function') showToast(`تم تصدير ${Object.keys(map).length} مشروع في ملف Backup JSON`);
+    });
+
+    // Restore All Projects
+    const impInp = document.getElementById('inpImportAllProj');
+    if (impInp) impInp.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          const incoming = data.projects || data;
+          if (!incoming || typeof incoming !== 'object') throw new Error('bad');
+          const cur = getMap();
+          let count = 0;
+          Object.entries(incoming).forEach(([k, v]) => {
+            if (v && (v.state || v.spacingsX)) {
+              cur[k] = v.state ? v : { savedAt: new Date().toISOString(), state: v };
+              count++;
+            }
+          });
+          setMap(cur);
+          updCount();
+          const selP = document.getElementById('selSwitchProject');
+          if (selP) {
+            const names = Object.keys(cur);
+            selP.innerHTML = names.map(n => `<option value="${n.replace(/"/g,'&quot;')}">${n}</option>`).join('');
+          }
+          if (typeof showToast === 'function') showToast(`تمت استعادة ${count} مشروع بنجاح!`);
+        } catch {
+          if (typeof showToast === 'function') showToast('ملف النسخة الاحتياطية غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Settlement calculator
+    const sBtn = document.getElementById('btnCalcSettlement');
+    if (sBtn) sBtn.addEventListener('click', calcSettlement);
+    ['selSetType','inpSetKs','inpSetQ','inpSetB','inpSetEs'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener('input', calcSettlement); el.addEventListener('change', calcSettlement); }
+    });
+
+    // Blueprint Underlay handlers
+    window.__blueprintOpacity = 0.35;
+    window.__blueprintScale = 1.0;
+    const bpFile = document.getElementById('inpBlueprintFile');
+    if (bpFile) bpFile.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        window.__blueprintDataUrl = r.result;
+        if (typeof renderPlan === 'function') renderPlan();
+        if (typeof showToast === 'function') showToast('تم تحميل صورة الخريطة كخلفية شفافة في 2D Plan');
+      };
+      r.readAsDataURL(f);
+    });
+    const bpOp = document.getElementById('inpBlueprintOpacity');
+    if (bpOp) bpOp.addEventListener('input', () => {
+      window.__blueprintOpacity = parseFloat(bpOp.value) || 0.35;
+      if (typeof renderPlan === 'function') renderPlan();
+    });
+    const bpSc = document.getElementById('inpBlueprintScale');
+    if (bpSc) bpSc.addEventListener('input', () => {
+      window.__blueprintScale = parseFloat(bpSc.value) || 1.0;
+      if (typeof renderPlan === 'function') renderPlan();
+    });
+    const bpClr = document.getElementById('btnClearBlueprint');
+    if (bpClr) bpClr.addEventListener('click', () => {
+      window.__blueprintDataUrl = null;
+      if (bpFile) bpFile.value = '';
+      if (typeof renderPlan === 'function') renderPlan();
+      if (typeof showToast === 'function') showToast('تم مسح خلفية الخريطة');
+    });
   });
 })();
 </script>
