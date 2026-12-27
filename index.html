@@ -138,6 +138,7 @@
         <span>تشغيل التحليل</span>
       </button>
 
+      <button id="btnToggleLang" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition ltr" title="Switch Language / تغيير اللغة">EN / عربي</button>
       <button id="btnResetPreset" class="flex items-center gap-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition" title="إعادة تحميل مثال الإطار الفراغي المكون من 3 طوابق">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         <span class="hidden md:inline">مثال 3 طوابق</span>
@@ -315,12 +316,27 @@
               </div>
               <div class="text-[10px] text-slate-500 text-center pb-1.5 ltr">Rect</div>
 
-              <div class="col-span-3 text-[10px] text-red-400 font-semibold pt-1">العمود الداخلي الدائري (<span class="ltr">Cc</span>)</div>
-              <div class="col-span-2">
+              <div class="col-span-3 text-[10px] text-red-400 font-semibold pt-1 flex items-center justify-between">
+                <span>الأعمدة الداخلية (<span class="ltr">Interior</span>)</span>
+                <select id="selColIntShape" class="bg-slate-900 border border-slate-600 text-slate-200 rounded px-1.5 py-0.5 text-[10px]">
+                  <option value="rect">مستطيل (Rect)</option>
+                  <option value="circle">دائري (Circle)</option>
+                </select>
+              </div>
+              <div id="wrapColIntRect" class="col-span-3 grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">عرض داخلي (cm)</label>
+                  <input id="inpColIntB" type="number" min="20" max="120" step="5" class="eng-input text-center" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">عمق داخلي (cm)</label>
+                  <input id="inpColIntH" type="number" min="20" max="120" step="5" class="eng-input text-center" />
+                </div>
+              </div>
+              <div id="wrapColIntCirc" class="col-span-3 hidden">
                 <label class="block text-[10px] text-slate-400 mb-1">القطر D (cm)</label>
                 <input id="inpColIntD" type="number" min="25" max="120" step="5" class="eng-input text-center" />
               </div>
-              <div class="text-[10px] text-slate-500 text-center pb-1.5 ltr">Circular</div>
             </div>
           </div>
           <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3 space-y-2">
@@ -678,7 +694,7 @@
         <!-- Action Toolbar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
           <div>
-            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v5.0 (Full Suite)</span></h2>
+            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v6.0 (Pro Suite)</span></h2>
             <p class="text-[11px] text-slate-400">مقاطع تفصيلية قياسية + جدول تفريد حديد + ملف <span class="ltr">AutoCAD DXF</span> + تقرير جاهز للطباعة/PDF</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -857,6 +873,32 @@
           </div>
           <div id="matResult" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px] bg-slate-800/40 rounded-lg p-3 border border-slate-700/60"></div>
         </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- 4. PILE CAP DESIGNER (v6.0) -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-orange-300 border-b border-slate-800 pb-2">4. مصمم قبعة الخوازيق (<span class="ltr">Pile Cap Designer</span>)</h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div><label class="block text-[10px] text-slate-400 mb-1">حمل العمود P (kN)</label><input id="pcLoad" type="number" step="50" value="1800" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">قدرة الخازوق (kN)</label><input id="pcCap" type="number" step="25" value="500" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">قطر الخازوق (cm)</label><input id="pcDia" type="number" step="5" value="50" class="eng-input text-center" /></div>
+            </div>
+            <svg id="svgPileCap" viewBox="0 0 420 130" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800"></svg>
+            <div id="pileCapResult" class="text-[11px] bg-slate-800/50 rounded-lg p-2.5 border border-slate-700/60 space-y-1"></div>
+          </div>
+
+          <!-- 5. WATER TANK DESIGNER (v6.0) -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-cyan-300 border-b border-slate-800 pb-2">5. مصمم الخزان المائي الخرساني (<span class="ltr">Water Tank</span>)</h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div><label class="block text-[10px] text-slate-400 mb-1">ارتفاع الماء H (m)</label><input id="wtH" type="number" step="0.2" value="3.0" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">طول الجدار L (m)</label><input id="wtL" type="number" step="0.2" value="4.0" class="eng-input text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 mb-1">سماكة الجدار (cm)</label><input id="wtT" type="number" step="5" value="25" class="eng-input text-center" /></div>
+            </div>
+            <svg id="svgWaterTank" viewBox="0 0 420 130" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800"></svg>
+            <div id="waterTankResult" class="text-[11px] bg-slate-800/50 rounded-lg p-2.5 border border-slate-700/60 space-y-1"></div>
+          </div>
+        </div>
       </div>
 
     </main>
@@ -947,7 +989,12 @@
       beamH: 60,        // cm
       colCB: 30, colCH: 30, // Corner column C 30x30 (cm)
       colEB: 25, colEH: 50, // Edge column C 25x50 (cm)
-      colIntD: 40,          // Interior circular column Cc 40 (cm)
+      colIntShape: 'rect',  // 'rect' | 'circle' (user can switch freely!)
+      colIntD: 40,          // Interior circular column diameter (cm)
+      colIntB: 35,          // Interior rectangular column width (cm)
+      colIntH: 45,          // Interior rectangular column depth (cm)
+      colOverrides: {},     // Per-element overrides: { [colId]: { shape, bCm, hCm, dCm } }
+      lang: 'ar',           // 'ar' | 'en' 
       dl: 2.0,          // Superimposed DL kN/m²
       ll: 2.0,          // LL kN/m²
       wallInt: 12.0,    // kN/m
@@ -1461,9 +1508,32 @@
               else { bCm = s.colEB; hCm = s.colEH; }
               dCm = 0; AgMm2 = bCm * hCm * 100; color = '#10b981';
             } else {
-              kind = 'interior'; label = `Cc ${s.colIntD}`; shape = 'circle';
-              bCm = s.colIntD; hCm = s.colIntD; dCm = s.colIntD;
-              AgMm2 = Math.PI * Math.pow(dCm * 10, 2) / 4; color = '#ef4444';
+              kind = 'interior';
+              if (s.colIntShape === 'circle') {
+                label = `Cc ${s.colIntD}`; shape = 'circle';
+                bCm = s.colIntD; hCm = s.colIntD; dCm = s.colIntD;
+                AgMm2 = Math.PI * Math.pow(dCm * 10, 2) / 4; color = '#ef4444';
+              } else {
+                label = `C ${s.colIntB}×${s.colIntH}`; shape = 'rect';
+                bCm = s.colIntB; hCm = s.colIntH; dCm = 0;
+                AgMm2 = bCm * hCm * 100; color = '#ef4444';
+              }
+            }
+
+            // Per-element custom section override (v6.0)
+            const colIdTmp = `C-${xl[i]}${yl[j]}-S${k + 1}`;
+            const ov = s.colOverrides && s.colOverrides[colIdTmp];
+            if (ov) {
+              shape = ov.shape;
+              if (shape === 'circle') {
+                dCm = ov.dCm; bCm = dCm; hCm = dCm;
+                label = `Cc ${dCm}*`;
+                AgMm2 = Math.PI * Math.pow(dCm * 10, 2) / 4;
+              } else {
+                bCm = ov.bCm; hCm = ov.hCm; dCm = 0;
+                label = `C ${bCm}×${hCm}*`;
+                AgMm2 = bCm * hCm * 100;
+              }
             }
 
             const selfWt = (AgMm2 / 1e6) * hk * s.gammaC;
@@ -2217,7 +2287,7 @@
       out += `<g transform="translate(24, ${H - 18})">
         <rect x="0" y="-9" width="12" height="12" fill="#3b82f6" rx="2"/><text x="18" y="1" fill="#cbd5e1" font-size="11" font-family="Inter">C ${state.colCB}×${state.colCH}</text>
         <rect x="95" y="-9" width="12" height="12" fill="#10b981" rx="2"/><text x="113" y="1" fill="#cbd5e1" font-size="11" font-family="Inter">C ${state.colEB}×${state.colEH}</text>
-        <circle cx="195" cy="-3" r="6" fill="#ef4444"/><text x="207" y="1" fill="#cbd5e1" font-size="11" font-family="Inter">Cc ${state.colIntD}</text>
+        <rect x="189" y="-9" width="12" height="12" rx="${state.colIntShape === 'circle' ? 6 : 2}" fill="#ef4444"/><text x="207" y="1" fill="#cbd5e1" font-size="11" font-family="Inter">${state.colIntShape === 'circle' ? 'Cc ' + state.colIntD : 'C ' + state.colIntB + '×' + state.colIntH}</text>
         <text x="310" y="1" fill="#94a3b8" font-size="11">القيم الظاهرة فوق الأعمدة تمثل الحمل المصعد <tspan font-family="Inter">Pu (kN)</tspan></text>
       </g>`;
 
@@ -2988,6 +3058,53 @@
         <div><div class="text-slate-400">إجهاد التربة الفعلي / المصعد</div><div class="num font-bold text-xs ${matOK ? 'text-emerald-400' : 'text-red-400'}">qs = ${fmt(qServ, 1)} · qu = ${fmt(qUlt, 1)} kN/m²</div></div>
         <div><div class="text-slate-400">شبكة التسليح المقترحة</div><div class="ltr text-amber-300 font-bold text-xs">Φ${diaMat}@${sMat}mm (علوي + سفلي بالاتجاهين)</div></div>
       `;
+
+      // 4. Pile Cap Designer
+      const pcLoad = Math.max(100, parseFloat($('pcLoad')?.value) || 1800);
+      const pcCap = Math.max(100, parseFloat($('pcCap')?.value) || 500);
+      const pcDia = Math.max(30, parseFloat($('pcDia')?.value) || 50); // cm
+      const nRaw = Math.ceil((pcLoad * 1.1) / pcCap);
+      const nPiles = nRaw <= 2 ? 2 : nRaw <= 3 ? 3 : nRaw <= 4 ? 4 : nRaw <= 6 ? 6 : 9;
+      const spacingM = (3 * pcDia) / 100;
+      const edgeM = (1.5 * pcDia) / 100;
+      const capB = (nPiles === 2 ? spacingM : (nPiles <= 4 ? spacingM : spacingM * 2)) + 2 * edgeM;
+      const capL = (nPiles === 2 ? 0 : spacingM) + 2 * edgeM;
+      const capH = Math.max(0.7, (pcDia / 100) + 0.35);
+      $('pileCapResult').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-400">عدد الخوازيق المطلوب:</span><span class="num font-bold text-orange-300">${nPiles} خوازيق (Ø${pcDia}cm)</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">أبعاد القبعة B×L×H:</span><span class="num text-white font-semibold">${fmt(capB, 2)} × ${fmt(capL, 2)} × ${fmt(capH, 2)} m</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">التباعد / التسليح السفلي:</span><span class="ltr text-amber-300 font-bold">s=${fmt(spacingM, 2)}m · Φ16@150mm</span></div>
+      `;
+      const pPts = nPiles === 2 ? [[150,65],[270,65]] : nPiles === 3 ? [[160,88],[260,88],[210,40]] : nPiles === 4 ? [[165,42],[255,42],[165,88],[255,88]] : nPiles === 6 ? [[145,42],[210,42],[275,42],[145,88],[210,88],[275,88]] : [[145,34],[210,34],[275,34],[145,65],[210,65],[275,65],[145,96],[210,96],[275,96]];
+      $('svgPileCap').innerHTML = `
+        <rect x="115" y="16" width="190" height="98" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/>
+        ${pPts.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="12" fill="rgba(249,115,22,0.28)" stroke="#fb923c" stroke-width="1.5"/>`).join('')}
+        <rect x="196" y="51" width="28" height="28" fill="#3b82f6" stroke="#fff" stroke-width="1"/>
+        <text x="210" y="126" text-anchor="middle" fill="#fdba74" font-size="9.5" font-family="Inter">${nPiles} Piles · Cap ${fmt(capB, 1)}×${fmt(capL, 1)}m</text>
+      `;
+
+      // 5. Water Tank Designer (Hydrostatic + Crack Control)
+      const wtH = Math.max(1.0, parseFloat($('wtH')?.value) || 3.0);
+      const wtL = Math.max(1.5, parseFloat($('wtL')?.value) || 4.0);
+      const wtT = Math.max(20, parseFloat($('wtT')?.value) || 25); // cm
+      const pWater = 9.81 * wtH; // kN/m² at base
+      const mTank = 1.4 * pWater * wtH * wtH / 12; // kN·m/m fixed base approx
+      const dWt = wtT * 10 - 50;
+      const AsWt = Math.max(0.0025 * 1000 * wtT * 10, (mTank * 1e6) / (0.85 * Math.min(fy, 320) * 0.90 * dWt)); // reduced stress for crack width control
+      const dWtBar = AsWt > 1200 ? 14 : 12;
+      const sWt = Math.max(100, Math.min(175, Math.floor(((Math.PI * dWtBar * dWtBar / 4) * 1000 / AsWt) / 25) * 25));
+      $('waterTankResult').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-400">ضغط الماء عند القاع:</span><span class="num text-cyan-300 font-bold">${fmt(pWater, 1)} kN/m²</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">عزم التصميم (مع ضبط الشقوق):</span><span class="num text-white font-semibold">${fmt(mTank, 1)} kN·m/m</span></div>
+        <div class="flex justify-between"><span class="text-slate-300 font-bold">تسليح الجدار المائي (وجهين):</span><span class="ltr text-amber-300 font-bold">Φ${dWtBar}@${sWt}mm</span></div>
+      `;
+      $('svgWaterTank').innerHTML = `
+        <rect x="90" y="25" width="240" height="84" fill="rgba(56,189,248,0.22)" stroke="none"/>
+        <path d="M 80 18 L 80 112 L 340 112 L 340 18" fill="none" stroke="#94a3b8" stroke-width="10"/>
+        <line x1="90" y1="25" x2="330" y2="25" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="210" y="72" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="700" font-family="Inter">H=${fmt(wtH, 1)}m · p=${fmt(pWater, 1)} kN/m²</text>
+        <text x="210" y="127" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter">Wall t=${wtT}cm · Both Faces: Φ${dWtBar}@${sWt}mm</text>
+      `;
     }
 
     function exportFullBOQ() {
@@ -3079,7 +3196,39 @@
             <div class="text-[10px] text-slate-400 pt-1">نسبة التسليح <span class="ltr">ρ = ${fmt(c.rho * 100, 2)}%</span> · كانات <span class="ltr">Φ8@150mm</span></div>
             <div class="flex justify-between pt-1 border-t border-slate-700/50"><span class="text-slate-400">عزم جانبي (P-M):</span><span class="num ${c.pmOK ? 'text-emerald-400' : 'text-red-400'} font-bold">${fmt(c.mU, 1)} kN·m (${c.pmOK ? 'OK' : 'NG'})</span></div>
           </div>
+
+          <div class="bg-slate-800/70 rounded-xl p-3 border border-blue-500/35 space-y-2 text-[11px]">
+            <h4 class="font-bold text-cyan-300">تخصيص مقطع هذا العمود فقط (v6.0)</h4>
+            <select id="ovColShape" class="eng-input text-[11px] py-1">
+              <option value="rect" ${c.shape === 'rect' ? 'selected' : ''}>مستطيل (Rectangular)</option>
+              <option value="circle" ${c.shape === 'circle' ? 'selected' : ''}>دائري (Circular)</option>
+            </select>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div><label class="text-[9px] text-slate-400">عرض / قطر (cm)</label><input id="ovColB" type="number" min="20" max="150" step="5" value="${c.shape === 'circle' ? c.dCm : c.bCm}" class="eng-input text-center py-1" /></div>
+              <div><label class="text-[9px] text-slate-400">عمق (cm)</label><input id="ovColH" type="number" min="20" max="150" step="5" value="${c.shape === 'circle' ? c.dCm : c.hCm}" class="eng-input text-center py-1" /></div>
+            </div>
+            <div class="flex gap-1.5">
+              <button id="btnApplyColOv" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-1.5 rounded-lg text-[10px]">تطبيق</button>
+              <button id="btnClearColOv" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold px-2.5 py-1.5 rounded-lg text-[10px]">إلغاء</button>
+            </div>
+          </div>
         `;
+        const btnApOv = $('btnApplyColOv');
+        if (btnApOv) btnApOv.addEventListener('click', () => {
+          const sh = $('ovColShape').value;
+          const bVal = Math.max(20, parseFloat($('ovColB').value) || 35);
+          const hVal = Math.max(20, parseFloat($('ovColH').value) || 45);
+          state.colOverrides = state.colOverrides || {};
+          state.colOverrides[c.id] = sh === 'circle' ? { shape: 'circle', dCm: bVal } : { shape: 'rect', bCm: bVal, hCm: hVal };
+          analyzeModel(); renderAllViews();
+          showToast(`تم تخصيص مقطع العمود ${c.id}`);
+        });
+        const btnClOv = $('btnClearColOv');
+        if (btnClOv) btnClOv.addEventListener('click', () => {
+          if (state.colOverrides && state.colOverrides[c.id]) delete state.colOverrides[c.id];
+          analyzeModel(); renderAllViews();
+          showToast(`تمت استعادة المقطع الافتراضي للعمود ${c.id}`);
+        });
       } else {
         const b = model.beams.find(x => x.id === state.selectedElement.id);
         if (!b) return;
@@ -3150,6 +3299,13 @@
       $('inpColEB').value = state.colEB;
       $('inpColEH').value = state.colEH;
       $('inpColIntD').value = state.colIntD;
+      if ($('inpColIntB')) $('inpColIntB').value = state.colIntB;
+      if ($('inpColIntH')) $('inpColIntH').value = state.colIntH;
+      if ($('selColIntShape')) {
+        $('selColIntShape').value = state.colIntShape;
+        $('wrapColIntRect').classList.toggle('hidden', state.colIntShape === 'circle');
+        $('wrapColIntCirc').classList.toggle('hidden', state.colIntShape !== 'circle');
+      }
       $('inpDL').value = state.dl;
       $('inpLL').value = state.ll;
       $('inpWallInt').value = state.wallInt;
@@ -3193,6 +3349,9 @@
       state.colEB = Math.max(20, parseFloat($('inpColEB').value) || 25);
       state.colEH = Math.max(20, parseFloat($('inpColEH').value) || 50);
       state.colIntD = Math.max(25, parseFloat($('inpColIntD').value) || 40);
+      if ($('inpColIntB')) state.colIntB = Math.max(20, parseFloat($('inpColIntB').value) || 35);
+      if ($('inpColIntH')) state.colIntH = Math.max(20, parseFloat($('inpColIntH').value) || 45);
+      if ($('selColIntShape')) state.colIntShape = $('selColIntShape').value;
       state.dl = Math.max(0, parseFloat($('inpDL').value) || 0);
       state.ll = Math.max(0, parseFloat($('inpLL').value) || 0);
       state.wallInt = Math.max(0, parseFloat($('inpWallInt').value) || 0);
@@ -3242,7 +3401,7 @@
 
       $('legColC').textContent = `C ${state.colCB}×${state.colCH}`;
       $('legColE').textContent = `C ${state.colEB}×${state.colEH}`;
-      $('legColI').textContent = `Cc ${state.colIntD}`;
+      $('legColI').textContent = state.colIntShape === 'circle' ? `Cc ${state.colIntD}` : `C ${state.colIntB}×${state.colIntH}`;
       $('legBeam').textContent = `B ${state.beamB}×${state.beamH}`;
       $('legSlab').textContent = `S ${state.slabH}`;
 
@@ -3474,7 +3633,22 @@
         renderProjectsAndBOQ();
         showToast(`تم حفظ المشروع: ${name}`);
       });
-      ['stL', 'stH', 'stWaist', 'stRiser', 'stTread', 'stLL', 'rwH', 'rwB', 'rwPhi', 'rwGamma', 'rwT', 'rwMu', 'matProj', 'matH'].forEach(id => {
+      if ($('selColIntShape')) $('selColIntShape').addEventListener('change', e => {
+        state.colIntShape = e.target.value;
+        $('wrapColIntRect').classList.toggle('hidden', state.colIntShape === 'circle');
+        $('wrapColIntCirc').classList.toggle('hidden', state.colIntShape !== 'circle');
+        runAll(state.colIntShape === 'circle' ? 'تم تحويل الأعمدة الداخلية إلى دائرية' : 'تم تحويل الأعمدة الداخلية إلى مستطيلة');
+      });
+      if ($('btnToggleLang')) $('btnToggleLang').addEventListener('click', () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        const isEn = state.lang === 'en';
+        document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+        document.documentElement.lang = isEn ? 'en' : 'ar';
+        $('btnRunAnalysis').querySelector('span').textContent = isEn ? 'Run Analysis' : 'تشغيل التحليل';
+        $('btnInstallApp').querySelector('span').textContent = isEn ? 'Install' : 'تثبيت';
+        showToast(isEn ? 'Switched interface direction to English (LTR)' : 'تم التبديل إلى العربية (RTL)');
+      });
+      ['stL', 'stH', 'stWaist', 'stRiser', 'stTread', 'stLL', 'rwH', 'rwB', 'rwPhi', 'rwGamma', 'rwT', 'rwMu', 'matProj', 'matH', 'pcLoad', 'pcCap', 'pcDia', 'wtH', 'wtL', 'wtT'].forEach(id => {
         if ($(id)) $(id).addEventListener('input', () => renderSpecialElements());
       });
       if ($('btnExportFullBOQ')) $('btnExportFullBOQ').addEventListener('click', exportFullBOQ);
