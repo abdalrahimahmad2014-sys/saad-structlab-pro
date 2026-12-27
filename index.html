@@ -271,6 +271,24 @@
           <button id="btnApplyGeom" class="w-full bg-slate-700 hover:bg-blue-600 text-white font-bold py-2 rounded-lg transition text-xs">
             تحديث الشبكة وإعادة التحليل
           </button>
+          <!-- v7.4 Irregular Plans (Void Bays & Cantilevers) -->
+          <div class="bg-slate-800/60 border border-amber-500/30 rounded-lg p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="text-[11px] font-bold text-amber-300">الأجزاء غير المنتظمة (فراغات وكوابيل)</div>
+              <button id="btnClearVoids" type="button" class="text-[10px] text-rose-300 hover:text-rose-200 underline">مسح الفراغات</button>
+            </div>
+            <div class="text-[10px] text-slate-400">انقر على أي بلاطة داخل <strong class="text-sky-300">2D Plan</strong> لتحويلها إلى فراغ/منور (<span class="ltr">L-Shape / Void</span>).</div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+              <label class="space-y-0.5"><span class="text-slate-400">كابولي يمين (m)</span><input id="inpCantRight" type="number" step="0.1" min="0" max="4" value="0" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-slate-100 ltr"></label>
+              <label class="space-y-0.5"><span class="text-slate-400">كابولي يسار (m)</span><input id="inpCantLeft" type="number" step="0.1" min="0" max="4" value="0" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-slate-100 ltr"></label>
+              <label class="space-y-0.5"><span class="text-slate-400">كابولي أعلى (m)</span><input id="inpCantTop" type="number" step="0.1" min="0" max="4" value="0" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-slate-100 ltr"></label>
+              <label class="space-y-0.5"><span class="text-slate-400">كابولي أسفل (m)</span><input id="inpCantBottom" type="number" step="0.1" min="0" max="4" value="0" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-slate-100 ltr"></label>
+            </div>
+            <div id="lblNetAreaInfo" class="text-[10px] text-emerald-300 bg-slate-950/60 border border-slate-800 rounded px-2 py-1 text-center ltr">—</div>
+          </div>
+          <button id="btnPresetL10x7" class="w-full bg-amber-700/80 hover:bg-amber-600 text-white font-bold py-2 rounded-lg transition text-xs border border-amber-500/40">
+            تحميل مبنى 10×7 م (حرف L + كابولي 1.5م)
+          </button>
           <button id="btnPreset8x8" class="w-full bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold py-2 rounded-lg transition text-xs border border-emerald-500/40">
             تحميل خرطة 8×8 م (دور واحد · مستطيل)
           </button>
@@ -724,7 +742,7 @@
         <!-- Action Toolbar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
           <div>
-            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v7.3 (Full Detailing 21)</span></h2>
+            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v7.4 (Irregular Plans)</span></h2>
             <p class="text-[11px] text-slate-400">مقاطع تفصيلية قياسية + جدول تفريد حديد + ملف <span class="ltr">AutoCAD DXF</span> + تقرير جاهز للطباعة/PDF</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -1610,6 +1628,9 @@
       show3DFootings: true,
       priceConcrete: 120,  // $/m³ (editable currency)
       priceSteel: 950,     // $/ton
+      // v7.4 Irregular Plans: Void/Cutout Bays & Cantilevers
+      voidBays: [], // array of "ix,iy" strings
+      cantilevers: { right: 0, left: 0, top: 0, bottom: 0 },
       projectName: 'مشروع 3 طوابق (المرجعي)', 
       selectedElement: null, // {kind:'col'|'beam', id}
     };
@@ -2752,11 +2773,53 @@
         roughness: 0.3,
         side: THREE.DoubleSide
       });
-      const slabGeo = new THREE.BoxGeometry(model.totalLx, sH, model.totalLy);
+      const voidSet3D = new Set(state.voidBays || []);
+      const cants3D = state.cantilevers || { right: 0, left: 0, top: 0, bottom: 0 };
+      const cantMat = new THREE.MeshStandardMaterial({
+        color: 0xfb923c,
+        transparent: true,
+        opacity: state.showDeformed ? 0.25 : 0.42,
+        roughness: 0.35,
+        side: THREE.DoubleSide
+      });
+      const cx0 = model.totalLx / 2, cy0 = model.totalLy / 2;
       for (let k = 0; k < state.stories; k++) {
-        const slab = new THREE.Mesh(slabGeo, slabMat);
-        slab.position.set(0, model.elevations[k + 1] - sH / 2, 0);
-        structGroup.add(slab);
+        const yPos = model.elevations[k + 1] - sH / 2;
+        for (let ix = 0; ix < model.sx.length; ix++) {
+          for (let iy = 0; iy < model.sy.length; iy++) {
+            if (voidSet3D.has(`${ix},${iy}`)) continue;
+            const bw = model.sx[ix], bh = model.sy[iy];
+            const bGeo = new THREE.BoxGeometry(bw, sH, bh);
+            const bMesh = new THREE.Mesh(bGeo, slabMat);
+            bMesh.position.set(model.xs[ix] + bw / 2 - cx0, yPos, -(model.ys[iy] + bh / 2 - cy0));
+            structGroup.add(bMesh);
+          }
+        }
+        // Cantilever overhangs
+        if (cants3D.right > 0) {
+          const g = new THREE.BoxGeometry(cants3D.right, sH, model.totalLy);
+          const m = new THREE.Mesh(g, cantMat);
+          m.position.set(cx0 + cants3D.right / 2, yPos, 0);
+          structGroup.add(m);
+        }
+        if (cants3D.left > 0) {
+          const g = new THREE.BoxGeometry(cants3D.left, sH, model.totalLy);
+          const m = new THREE.Mesh(g, cantMat);
+          m.position.set(-cx0 - cants3D.left / 2, yPos, 0);
+          structGroup.add(m);
+        }
+        if (cants3D.top > 0) {
+          const g = new THREE.BoxGeometry(model.totalLx, sH, cants3D.top);
+          const m = new THREE.Mesh(g, cantMat);
+          m.position.set(0, yPos, -cy0 - cants3D.top / 2);
+          structGroup.add(m);
+        }
+        if (cants3D.bottom > 0) {
+          const g = new THREE.BoxGeometry(model.totalLx, sH, cants3D.bottom);
+          const m = new THREE.Mesh(g, cantMat);
+          m.position.set(0, yPos, cy0 + cants3D.bottom / 2);
+          structGroup.add(m);
+        }
       }
 
       // Subtle axis line labels via grid border
@@ -2799,9 +2862,35 @@
         </pattern>
       </defs>`;
 
-      // Background Slab rectangle
-      out += `<rect x="${tx(0)}" y="${ty(model.totalLy)}" width="${model.totalLx * scale}" height="${model.totalLy * scale}" fill="#0f172a" stroke="#334155" stroke-width="1"/>`;
-      out += `<rect x="${tx(0)}" y="${ty(model.totalLy)}" width="${model.totalLx * scale}" height="${model.totalLy * scale}" fill="url(#slabHatch)" opacity="0.7"/>`;
+      // Per-bay Slab & Void/Cutout overlays (clickable to toggle void!)
+      const voidSetPlan = new Set(state.voidBays || []);
+      const cantsPlan = state.cantilevers || { right: 0, left: 0, top: 0, bottom: 0 };
+      for (let ix = 0; ix < model.sx.length; ix++) {
+        for (let iy = 0; iy < model.sy.length; iy++) {
+          const bx = model.xs[ix], by = model.ys[iy];
+          const bw = model.sx[ix], bh = model.sy[iy];
+          const isVoid = voidSetPlan.has(`${ix},${iy}`);
+          const rx = tx(bx), ry = ty(by + bh), rw = bw * scale, rh = bh * scale;
+          if (isVoid) {
+            out += `<rect data-void-bay="${ix},${iy}" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#450a0a" fill-opacity="0.45" stroke="#f87171" stroke-width="1.6" stroke-dasharray="6,4" style="cursor:pointer"/>`;
+            out += `<line x1="${rx}" y1="${ry}" x2="${rx + rw}" y2="${ry + rh}" stroke="#f87171" stroke-width="1.1" opacity="0.55" pointer-events="none"/>`;
+            out += `<line x1="${rx + rw}" y1="${ry}" x2="${rx}" y2="${ry + rh}" stroke="#f87171" stroke-width="1.1" opacity="0.55" pointer-events="none"/>`;
+            out += `<text x="${rx + rw / 2}" y="${ry + rh / 2 + 4}" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700" font-family="Inter" pointer-events="none">VOID / فراغ</text>`;
+          } else {
+            out += `<rect data-void-bay="${ix},${iy}" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#0f172a" stroke="#1e293b" stroke-width="0.9" style="cursor:pointer"/>`;
+            out += `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="url(#slabHatch)" opacity="0.65" pointer-events="none"/>`;
+          }
+        }
+      }
+      // Cantilever overhangs on 2D Plan
+      const drawCant = (rx, ry, rw, rh, label) => {
+        out += `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#431407" fill-opacity="0.55" stroke="#fb923c" stroke-width="1.8" stroke-dasharray="6,3"/>`;
+        out += `<text x="${rx + rw / 2}" y="${ry + rh / 2 + 3}" text-anchor="middle" fill="#fdba74" font-size="9.5" font-weight="700" font-family="Inter">${label}</text>`;
+      };
+      if (cantsPlan.right > 0) drawCant(tx(model.totalLx), ty(model.totalLy), cantsPlan.right * scale, model.totalLy * scale, `Cant ${cantsPlan.right}m`);
+      if (cantsPlan.left > 0) drawCant(tx(-cantsPlan.left), ty(model.totalLy), cantsPlan.left * scale, model.totalLy * scale, `Cant ${cantsPlan.left}m`);
+      if (cantsPlan.top > 0) drawCant(tx(0), ty(model.totalLy + cantsPlan.top), model.totalLx * scale, cantsPlan.top * scale, `Cantilever ${cantsPlan.top}m (U-Hook)`);
+      if (cantsPlan.bottom > 0) drawCant(tx(0), ty(0), model.totalLx * scale, cantsPlan.bottom * scale, `Cantilever ${cantsPlan.bottom}m (U-Hook)`);
 
       // Slab label in center panel
       const midX = model.xs[Math.floor(model.nx / 2) - 1] + model.sx[Math.floor(model.nx / 2) - 1] / 2;
@@ -2882,6 +2971,19 @@
       </g>`;
 
       svg.innerHTML = out;
+      svg.querySelectorAll('[data-void-bay]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          const key = el.getAttribute('data-void-bay');
+          if (!Array.isArray(state.voidBays)) state.voidBays = [];
+          const idx = state.voidBays.indexOf(key);
+          if (idx === -1) state.voidBays.push(key);
+          else state.voidBays.splice(idx, 1);
+          updateIrregularReadout();
+          renderAllViews();
+          if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+          showToast(idx === -1 ? `تم تحويل البلاطة (${key}) إلى فراغ (Void)` : `تمت استعادة البلاطة (${key})`);
+        });
+      });
       svg.querySelectorAll('[data-pick]').forEach(el => {
         el.addEventListener('click', () => {
           state.selectedElement = { kind: el.dataset.pick, id: el.dataset.id };
@@ -4116,8 +4218,31 @@
       `;
     }
 
+
+    function updateIrregularReadout() {
+      const el = $('lblNetAreaInfo');
+      if (!el || !model) return;
+      const gross = model.totalLx * model.totalLy;
+      const vs = new Set(state.voidBays || []);
+      let voidArea = 0;
+      for (let ix = 0; ix < model.sx.length; ix++) {
+        for (let iy = 0; iy < model.sy.length; iy++) {
+          if (vs.has(`${ix},${iy}`)) voidArea += model.sx[ix] * model.sy[iy];
+        }
+      }
+      const c = state.cantilevers || { right: 0, left: 0, top: 0, bottom: 0 };
+      const cantArea = (c.right + c.left) * model.totalLy + (c.top + c.bottom) * model.totalLx;
+      const net = Math.max(0, gross - voidArea + cantArea);
+      el.textContent = `Gross: ${gross.toFixed(1)} | Void: -${voidArea.toFixed(1)} | Cant: +${cantArea.toFixed(1)} | Net: ${net.toFixed(1)} m²`;
+      if ($('inpCantRight')) $('inpCantRight').value = c.right || 0;
+      if ($('inpCantLeft')) $('inpCantLeft').value = c.left || 0;
+      if ($('inpCantTop')) $('inpCantTop').value = c.top || 0;
+      if ($('inpCantBottom')) $('inpCantBottom').value = c.bottom || 0;
+    }
+
     function renderAllViews() {
       updateKPIsAndSummaries();
+      updateIrregularReadout();
       renderInspector();
       if (state.activeView === '3d') render3D();
       else if (state.activeView === 'plan') renderPlan();
@@ -4319,7 +4444,51 @@
         setCameraPreset('iso');
         showToast('تم تحميل تطبيق 4 (5 طوابق + قبو -3.0م + جدران قص W25)');
       });
+      ['Right', 'Left', 'Top', 'Bottom'].forEach(side => {
+        const id = 'inpCant' + side;
+        if ($(id)) $(id).addEventListener('input', () => {
+          if (!state.cantilevers) state.cantilevers = { right: 0, left: 0, top: 0, bottom: 0 };
+          state.cantilevers[side.toLowerCase()] = Math.max(0, parseFloat($(id).value) || 0);
+          updateIrregularReadout();
+          renderAllViews();
+        });
+      });
+      if ($('btnClearVoids')) $('btnClearVoids').addEventListener('click', () => {
+        state.voidBays = [];
+        updateIrregularReadout();
+        renderAllViews();
+        showToast('تم مسح جميع الفراغات واستعادة الشبكة الكاملة');
+      });
+      if ($('btnPresetL10x7')) $('btnPresetL10x7').addEventListener('click', () => {
+        state.stories = 1;
+        state.h0 = 3.0;
+        state.hTyp = 3.0;
+        state.baseElevation = -1.5;
+        state.spacingsX = [4.0, 2.0, 4.0];
+        state.spacingsY = [2.0, 2.0, 3.0];
+        state.voidBays = ['0,0'];
+        state.cantilevers = { right: 1.5, left: 0, top: 0, bottom: 0 };
+        state.slabSystem = 'solid';
+        state.slabH = 12;
+        state.beamB = 25;
+        state.beamH = 50;
+        state.colCB = 25; state.colCH = 25;
+        state.colEB = 25; state.colEH = 40;
+        state.colIntShape = 'rect';
+        state.colIntB = 25; state.colIntH = 40;
+        state.colOverrides = {};
+        state.dl = 2.0; state.ll = 2.0;
+        state.activeStoryPlan = 0;
+        state.projectName = 'مبنى 10×7 م (حرف L + كابولي 1.5م)';
+        syncInputsFromState();
+        analyzeModel();
+        updateIrregularReadout();
+        switchView('plan');
+        showToast('تم تحميل مبنى حرف L مع فراغ 4×2 م وكابولي 1.5 م يمين');
+      });
       if ($('btnPreset8x8')) $('btnPreset8x8').addEventListener('click', () => {
+        state.voidBays = [];
+        state.cantilevers = { right: 0, left: 0, top: 0, bottom: 0 };
         state.stories = 1;
         state.h0 = 3.0;
         state.hTyp = 3.0;
