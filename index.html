@@ -742,7 +742,7 @@
         <!-- Action Toolbar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-3">
           <div>
-            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v7.4 (Irregular Plans)</span></h2>
+            <h2 class="text-sm font-bold text-emerald-300">حزمة المخططات التنفيذية والمذكرة الحسابية — <span class="ltr">v7.5 (Pro Upgrade)</span></h2>
             <p class="text-[11px] text-slate-400">مقاطع تفصيلية قياسية + جدول تفريد حديد + ملف <span class="ltr">AutoCAD DXF</span> + تقرير جاهز للطباعة/PDF</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -1382,7 +1382,50 @@
       </div>
     </aside>
 
-  </div>
+  
+        <!-- v7.5 PRO TOOLS: TRANSFER BEAM, EXPANSION JOINT & FREE LINE LOAD -->
+        <div class="bg-slate-900 border border-emerald-500/30 rounded-xl p-4 space-y-3">
+          <div class="border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-bold text-emerald-300">7. أدوات متقدمة: كمرة تحويلية · فواصل التمدد · أحمال خطية حرة (<span class="ltr">v7.5 Pro</span>)</h3>
+            <p class="text-[10.5px] text-slate-400">تصميم مبدئي سريع للأعمدة المزروعة، فحص فواصل التمدد الحرارية/الزلزالية، وتحويل أحمال القواطع الحرة لحمل مكافئ على البلاطة</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-[11px]">
+            <!-- Transfer Beam -->
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 space-y-2">
+              <div class="font-bold text-amber-300">أ. كمرة تحويلية لعمود مزروع (Transfer Beam)</div>
+              <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                <label>حمل العمود Pu (kN)<input id="inpTrP" type="number" value="650" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+                <label>البحر L (m)<input id="inpTrL" type="number" step="0.2" value="5.5" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+                <label>العرض b (cm)<input id="inpTrB" type="number" value="40" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+                <label>العمق h (cm)<input id="inpTrH" type="number" value="90" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+              </div>
+              <button id="btnCalcTransfer" type="button" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-1.5 rounded text-[10px]">حساب الكمرة التحويلية</button>
+              <div id="outTransfer" class="text-[10px] text-slate-300 bg-slate-900/80 border border-slate-800 rounded p-2 ltr">—</div>
+            </div>
+            <!-- Expansion & Settlement Joint -->
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 space-y-2">
+              <div class="font-bold text-sky-300">ب. فحص فواصل التمدد والهبوط (Joints)</div>
+              <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                <label>أكبر طول للمبنى (m)<input id="inpJtL" type="number" value="28" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+                <label>فرق الحرارة ΔT (°C)<input id="inpJtDT" type="number" value="35" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 ltr"></label>
+              </div>
+              <button id="btnCalcJoint" type="button" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-1.5 rounded text-[10px]">فحص الحاجة للفاصل</button>
+              <div id="outJoint" class="text-[10px] text-slate-300 bg-slate-900/80 border border-slate-800 rounded p-2">—</div>
+            </div>
+            <!-- Free Partition Line Load -->
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 space-y-2">
+              <div class="font-bold text-emerald-300">ج. حمل قاطع حر فوق بلاطة (Line Load)</div>
+              <div class="grid grid-cols-3 gap-1 text-[10px]">
+                <label>w (kN/m)<input id="inpLLW" type="number" step="0.5" value="8" class="w-full bg-slate-900 border border-slate-700 rounded px-1 py-1 ltr"></label>
+                <label>الطول (m)<input id="inpLLL" type="number" step="0.2" value="4.0" class="w-full bg-slate-900 border border-slate-700 rounded px-1 py-1 ltr"></label>
+                <label>مساحة (m²)<input id="inpLLA" type="number" step="0.5" value="20" class="w-full bg-slate-900 border border-slate-700 rounded px-1 py-1 ltr"></label>
+              </div>
+              <button id="btnCalcLineLoad" type="button" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 rounded text-[10px]">تحويل وإضافة إلى DL</button>
+              <div id="outLineLoad" class="text-[10px] text-slate-300 bg-slate-900/80 border border-slate-800 rounded p-2 ltr">—</div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- end view-special -->
 
   <!-- MOBILE INSTALL MODAL -->
   <div id="installModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
@@ -1631,6 +1674,8 @@
       // v7.4 Irregular Plans: Void/Cutout Bays & Cantilevers
       voidBays: [], // array of "ix,iy" strings
       cantilevers: { right: 0, left: 0, top: 0, bottom: 0 },
+      beamOverrides: {},    // v7.5 Per-beam overrides: { [beamId]: { bCm, hCm } }
+      steelWastagePct: 7,   // v7.5 Wastage % for BBS / BOQ
       projectName: 'مشروع 3 طوابق (المرجعي)', 
       selectedElement: null, // {kind:'col'|'beam', id}
     };
@@ -3546,6 +3591,29 @@
         addText(c.x - f.B / 2 + 0.1, c.y - f.L / 2 + 0.1, `${f.B.toFixed(1)}x${f.L.toFixed(1)}`, 'LABELS', 0.18);
       });
 
+      // v7.5 Irregular Layers: VOIDS & CANTILEVERS
+      const vsD = new Set(state.voidBays || []);
+      for (let ix = 0; ix < model.sx.length; ix++) {
+        for (let iy = 0; iy < model.sy.length; iy++) {
+          if (!vsD.has(`${ix},${iy}`)) continue;
+          const x0 = model.xs[ix], y0 = model.ys[iy], x1 = x0 + model.sx[ix], y1 = y0 + model.sy[iy];
+          addLine(x0, y0, x1, y0, 'VOIDS'); addLine(x1, y0, x1, y1, 'VOIDS');
+          addLine(x1, y1, x0, y1, 'VOIDS'); addLine(x0, y1, x0, y0, 'VOIDS');
+          addLine(x0, y0, x1, y1, 'VOIDS'); addLine(x1, y0, x0, y1, 'VOIDS');
+          addText((x0 + x1) / 2 - 0.3, (y0 + y1) / 2, 'VOID', 'VOIDS', 0.28);
+        }
+      }
+      const cD = state.cantilevers || { right: 0, left: 0, top: 0, bottom: 0 };
+      const addRectDxf = (x0, y0, x1, y1, lyr, lbl) => {
+        addLine(x0, y0, x1, y0, lyr); addLine(x1, y0, x1, y1, lyr);
+        addLine(x1, y1, x0, y1, lyr); addLine(x0, y1, x0, y0, lyr);
+        addText((x0 + x1) / 2 - 0.4, (y0 + y1) / 2, lbl, lyr, 0.22);
+      };
+      if (cD.right > 0) addRectDxf(model.totalLx, 0, model.totalLx + cD.right, model.totalLy, 'CANTILEVERS', `CANT ${cD.right}m`);
+      if (cD.left > 0) addRectDxf(-cD.left, 0, 0, model.totalLy, 'CANTILEVERS', `CANT ${cD.left}m`);
+      if (cD.top > 0) addRectDxf(0, model.totalLy, model.totalLx, model.totalLy + cD.top, 'CANTILEVERS', `CANT ${cD.top}m`);
+      if (cD.bottom > 0) addRectDxf(0, -cD.bottom, model.totalLx, 0, 'CANTILEVERS', `CANT ${cD.bottom}m`);
+
       lines.push('0', 'ENDSEC', '0', 'EOF');
       const blob = new Blob([lines.join('\n')], { type: 'application/dxf' });
       const url = URL.createObjectURL(blob);
@@ -3575,13 +3643,29 @@
     function renderProjectsAndBOQ() {
       if (!model || state.activeView !== 'projects') return;
       const concTotal = model.totalConcrete;
-      const steelTons = model.estSteelKg / 1000;
-      const costConc = concTotal * state.priceConcrete;
+      // v7.5 Coupling: adjust superstructure concrete & steel by Net Irregular Area + Wastage %
+      const grossAreaB = model.totalLx * model.totalLy || 1;
+      const vsB = new Set(state.voidBays || []);
+      let voidAreaB = 0;
+      for (let ix = 0; ix < model.sx.length; ix++) {
+        for (let iy = 0; iy < model.sy.length; iy++) {
+          if (vsB.has(`${ix},${iy}`)) voidAreaB += model.sx[ix] * model.sy[iy];
+        }
+      }
+      const cB = state.cantilevers || { right: 0, left: 0, top: 0, bottom: 0 };
+      const cantAreaB = (cB.right + cB.left) * model.totalLy + (cB.top + cB.bottom) * model.totalLx;
+      const areaFactor = Math.max(0.25, (grossAreaB - voidAreaB + cantAreaB) / grossAreaB);
+      const wastagePct = Number(state.steelWastagePct ?? 7);
+      const concSuperAdj = (concTotal - model.concreteVolFootings) * areaFactor;
+      const concAdjTotal = concSuperAdj + model.concreteVolFootings;
+      const steelTons = (model.estSteelKg * areaFactor * (1 + wastagePct / 100)) / 1000;
+      const costConc = concAdjTotal * state.priceConcrete;
       const costSteel = steelTons * state.priceSteel;
       const costTotal = costConc + costSteel;
 
       $('boqTableWrap').innerHTML = `
-        <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">خرسانة البلاطات + الجوائز + الأعمدة:</span><span class="num">${fmt(concTotal - model.concreteVolFootings, 1)} m³</span></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">خرسانة الهيكل (صافية بعد الفراغات/الكوابيل):</span><span class="num">${fmt(concSuperAdj, 1)} m³</span></div>
+        <div class="flex justify-between py-1 border-b border-slate-800/60 text-[10px]"><span class="text-amber-300">معامل المساحة الصافية / هالك الحديد:</span><span class="num text-amber-200">×${areaFactor.toFixed(2)} · +${wastagePct}% Wastage</span></div>
         <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">خرسانة القواعد والأساسات:</span><span class="num text-amber-300">${fmt(model.concreteVolFootings, 1)} m³</span></div>
         <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-300 font-bold">إجمالي تكلفة الخرسانة:</span><span class="num font-bold text-cyan-300">${fmt(costConc, 0)}</span></div>
         <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-300 font-bold">إجمالي الحديد (${fmt(steelTons, 2)} طن):</span><span class="num font-bold text-amber-300">${fmt(costSteel, 0)}</span></div>
@@ -4018,8 +4102,36 @@
             <div class="flex justify-between pt-1"><span class="text-slate-400">فحص الفتل (Torsion):</span><span class="num ${b.torsionReq ? 'text-amber-400 font-bold' : 'text-emerald-400'}">${fmt(b.tu, 1)} / ${fmt(b.tThreshold, 1)} kN·m</span>
             </div>
           </div>
+        
+          <div class="bg-slate-800/70 rounded-xl p-3 border border-amber-500/30 space-y-2 mt-2">
+            <div class="text-[11px] font-bold text-amber-300">تعديل مقطع هذا الجائز / البيم (Override)</div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+              <label class="space-y-0.5"><span class="text-slate-400">العرض b (cm)</span><input id="inpBeamOvrB" type="number" min="15" max="120" value="${(state.beamOverrides && state.beamOverrides[b.id]) ? state.beamOverrides[b.id].bCm : state.beamB}" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-slate-100 ltr"></label>
+              <label class="space-y-0.5"><span class="text-slate-400">العمق h (cm)</span><input id="inpBeamOvrH" type="number" min="20" max="180" value="${(state.beamOverrides && state.beamOverrides[b.id]) ? state.beamOverrides[b.id].hCm : state.beamH}" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-slate-100 ltr"></label>
+            </div>
+            <div class="flex gap-1.5">
+              <button id="btnApplyBeamOvr" type="button" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold py-1.5 rounded">تطبيق المقطع</button>
+              <button id="btnResetBeamOvr" type="button" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] px-2 py-1.5 rounded">افتراضي</button>
+            </div>
+          </div>
         `;
       }
+      if ($('btnApplyBeamOvr')) $('btnApplyBeamOvr').addEventListener('click', () => {
+        if (!state.beamOverrides) state.beamOverrides = {};
+        const bid = state.selectedElement.id;
+        state.beamOverrides[bid] = {
+          bCm: Math.max(15, parseInt($('inpBeamOvrB').value, 10) || state.beamB),
+          hCm: Math.max(20, parseInt($('inpBeamOvrH').value, 10) || state.beamH)
+        };
+        if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+        renderAllViews();
+        showToast(`تم تخصيص مقطع الجائز ${bid}: ${state.beamOverrides[bid].bCm}×${state.beamOverrides[bid].hCm} cm`);
+      });
+      if ($('btnResetBeamOvr')) $('btnResetBeamOvr').addEventListener('click', () => {
+        if (state.beamOverrides && state.selectedElement) delete state.beamOverrides[state.selectedElement.id];
+        renderAllViews();
+        showToast('تمت إعادة الجائز للمقطع الافتراضي');
+      });
     }
 
     // =========================================================================
@@ -4836,6 +4948,48 @@
       renderAllViews();
     });
   </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const trBtn = document.getElementById('btnCalcTransfer');
+  if (trBtn) trBtn.addEventListener('click', () => {
+    const P = parseFloat(document.getElementById('inpTrP').value) || 650;
+    const L = parseFloat(document.getElementById('inpTrL').value) || 5.5;
+    const b = (parseFloat(document.getElementById('inpTrB').value) || 40) * 10;
+    const h = (parseFloat(document.getElementById('inpTrH').value) || 90) * 10;
+    const d = h - 70;
+    const Mu = (P * L) / 4; // Point load at midspan (approx)
+    const Vu = P / 2;
+    const As = (Mu * 1e6) / (0.9 * 400 * 0.85 * d);
+    const bars = Math.max(4, Math.ceil(As / 314));
+    document.getElementById('outTransfer').innerHTML = `Mu≈${Mu.toFixed(0)} kN·m · Vu≈${Vu.toFixed(0)} kN<br>As≈${As.toFixed(0)} mm² → ${bars}Φ20 Bot + 4Φ16 Top<br>Stirrups: 4-Leg Φ10@100mm (Full Span)`;
+  });
+  const jtBtn = document.getElementById('btnCalcJoint');
+  if (jtBtn) jtBtn.addEventListener('click', () => {
+    const L = parseFloat(document.getElementById('inpJtL').value) || 28;
+    const dT = parseFloat(document.getElementById('inpJtDT').value) || 35;
+    const dL = L * 1000 * 1.1e-5 * dT;
+    const need = L > 35;
+    document.getElementById('outJoint').innerHTML = need
+      ? `<span class="text-rose-300 font-bold">يلزم فاصل تمدد!</span> (الطول ${L}m > 35m). حركة حرارية ≈ ${dL.toFixed(1)}mm → عرض مقترح <strong>${Math.max(25, Math.ceil(dL * 2.5))}mm</strong>.`
+      : `<span class="text-emerald-300 font-bold">لا يلزم فاصل حراري</span> (${L}m ≤ 35m). تمدد متوقع ≈ ${dL.toFixed(1)}mm فقط.`;
+  });
+  const llBtn = document.getElementById('btnCalcLineLoad');
+  if (llBtn) llBtn.addEventListener('click', () => {
+    const w = parseFloat(document.getElementById('inpLLW').value) || 8;
+    const l = parseFloat(document.getElementById('inpLLL').value) || 4;
+    const A = Math.max(1, parseFloat(document.getElementById('inpLLA').value) || 20);
+    const eq = (w * l) / A;
+    document.getElementById('outLineLoad').innerHTML = `w_eq = (${w}×${l})/${A} = <strong>${eq.toFixed(2)} kN/m²</strong>`;
+    if (typeof state !== 'undefined') {
+      state.dl = +(state.dl + eq).toFixed(2);
+      if (typeof syncInputsFromState === 'function') syncInputsFromState();
+      if (typeof analyzeModel === 'function') analyzeModel();
+      if (typeof showToast === 'function') showToast(`تمت إضافة ${eq.toFixed(2)} kN/m² إلى الحمل الميت DL`);
+    }
+  });
+});
+</script>
 
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
