@@ -1,4 +1,4 @@
-const CACHE_NAME = 'structlab-etabs-v7-5';
+const CACHE_NAME = 'structlab-etabs-v8-0';
 const ASSETS = [
   './',
   './index.html',
