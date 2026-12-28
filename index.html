@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v9.1 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v9.2 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -501,7 +501,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.1 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.2 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -984,6 +984,8 @@
             <button type="button" class="draw-tool-btn" data-drawmode="void" title="Quick Draw Floor / Void — انقر داخل الباكية">▤ بلاطة/فراغ</button>
             <button type="button" class="draw-tool-btn text-rose-300" data-drawmode="erase" title="حذف عنصر من الشبكة">✕ مسح</button>
             <button id="btnToggleLoadDist" type="button" class="draw-tool-btn text-pink-300" title="إظهار/إخفاء خطوط توزيع الأحمال 45°">◬ توزيع</button>
+            <button id="btnOpenFrameLoad" type="button" class="draw-tool-btn text-orange-300" title="إسناد حمل مخصص أو مركّز لجائز (ETABS Assign Load)">↓ حمل جائز</button>
+            <button id="btnOpenRcDetail" type="button" class="draw-tool-btn text-emerald-300" title="حاسبة طول التماسك والتشريك ld / Lap Splice">ld تشريك</button>
             <button id="btnToggleBpRow" type="button" class="mr-auto shrink-0">خريطة/DXF</button>
             <button id="btnDrawUndo" type="button" class="draw-tool-btn" title="تراجع (Ctrl+Z)" disabled style="opacity:0.45">↩</button>
             <button id="btnDrawRedo" type="button" class="draw-tool-btn" title="إعادة (Ctrl+Y)" disabled style="opacity:0.45">↪</button>
@@ -2374,6 +2376,7 @@
     if (!Array.isArray(state.disabledCols)) state.disabledCols = [];
     if (!Array.isArray(state.disabledBeams)) state.disabledBeams = [];
     if (!state.customColType) state.customColType = {};
+    if (!state.beamCustomLoads) state.beamCustomLoads = {};
     if (typeof state.elevFill === 'undefined') state.elevFill = true;
     if (typeof state.elevVals === 'undefined') state.elevVals = true;
     if (typeof state.elevLight === 'undefined') state.elevLight = false;
@@ -2984,13 +2987,27 @@
               const mR = Math.max(0, Math.abs(r.mRight));
               const vL = (b.wU * b.L / 2) + (mL - mR) / b.L;
               const vR = vL - b.wU * b.L;
-              b.mLeft = mL; b.mRight = mR;
-              b.vLeft = vL; b.vRight = vR;
-              b.muNegDSM = r.mNegEnd;
-              b.muPosDSM = r.mPos;
-              b.vuDSM = Math.max(Math.abs(vL), Math.abs(vR), r.vMax);
-              b.muNeg = r.mNegEnd;
-              b.muPos = r.mPos;
+              const cLoadKey = `${b.dir},${b.i1},${b.j1}`;
+              const cL = (s.beamCustomLoads && s.beamCustomLoads[cLoadKey]) || null;
+              const wEx = cL ? (Number(cL.wExtra) || 0) : 0;
+              const pPt = cL ? (Number(cL.pLoad) || 0) : 0;
+              const pRat = cL ? Math.min(0.9, Math.max(0.1, Number(cL.pPos) || 0.5)) : 0.5;
+              const aPt = pRat * b.L;
+              const mPtAdd = pPt * aPt * (b.L - aPt) / b.L;
+              const vLPt = pPt * (b.L - aPt) / b.L;
+              const vRPt = -pPt * aPt / b.L;
+              const wExU = wEx * sp.fD;
+              const mExAdd = wExU * b.L * b.L / 10;
+              b.wExtra = wEx; b.pPoint = pPt; b.pRatio = pRat;
+              b.wU = b.wU + wExU;
+              b.mLeft = mL + mExAdd * 0.6; b.mRight = mR + mExAdd * 0.6;
+              b.vLeft = vL + wExU * b.L / 2 + vLPt;
+              b.vRight = vR - wExU * b.L / 2 + vRPt;
+              b.muNegDSM = r.mNegEnd + mExAdd * 0.6;
+              b.muPosDSM = r.mPos + mExAdd * 0.8 + mPtAdd;
+              b.vuDSM = Math.max(Math.abs(b.vLeft), Math.abs(b.vRight), r.vMax + wExU * b.L / 2 + Math.max(vLPt, Math.abs(vRPt)));
+              b.muNeg = b.muNegDSM;
+              b.muPos = b.muPosDSM;
               b.vu = b.vuDSM;
               b.top = designBeamFlex(b.muNeg);
               b.bot = designBeamFlex(b.muPos);
@@ -3013,13 +3030,27 @@
               const mR = Math.max(0, Math.abs(r.mRight));
               const vL = (b.wU * b.L / 2) + (mL - mR) / b.L;
               const vR = vL - b.wU * b.L;
-              b.mLeft = mL; b.mRight = mR;
-              b.vLeft = vL; b.vRight = vR;
-              b.muNegDSM = r.mNegEnd;
-              b.muPosDSM = r.mPos;
-              b.vuDSM = Math.max(Math.abs(vL), Math.abs(vR), r.vMax);
-              b.muNeg = r.mNegEnd;
-              b.muPos = r.mPos;
+              const cLoadKey = `${b.dir},${b.i1},${b.j1}`;
+              const cL = (s.beamCustomLoads && s.beamCustomLoads[cLoadKey]) || null;
+              const wEx = cL ? (Number(cL.wExtra) || 0) : 0;
+              const pPt = cL ? (Number(cL.pLoad) || 0) : 0;
+              const pRat = cL ? Math.min(0.9, Math.max(0.1, Number(cL.pPos) || 0.5)) : 0.5;
+              const aPt = pRat * b.L;
+              const mPtAdd = pPt * aPt * (b.L - aPt) / b.L;
+              const vLPt = pPt * (b.L - aPt) / b.L;
+              const vRPt = -pPt * aPt / b.L;
+              const wExU = wEx * sp.fD;
+              const mExAdd = wExU * b.L * b.L / 10;
+              b.wExtra = wEx; b.pPoint = pPt; b.pRatio = pRat;
+              b.wU = b.wU + wExU;
+              b.mLeft = mL + mExAdd * 0.6; b.mRight = mR + mExAdd * 0.6;
+              b.vLeft = vL + wExU * b.L / 2 + vLPt;
+              b.vRight = vR - wExU * b.L / 2 + vRPt;
+              b.muNegDSM = r.mNegEnd + mExAdd * 0.6;
+              b.muPosDSM = r.mPos + mExAdd * 0.8 + mPtAdd;
+              b.vuDSM = Math.max(Math.abs(b.vLeft), Math.abs(b.vRight), r.vMax + wExU * b.L / 2 + Math.max(vLPt, Math.abs(vRPt)));
+              b.muNeg = b.muNegDSM;
+              b.muPos = b.muPosDSM;
               b.vu = b.vuDSM;
               b.top = designBeamFlex(b.muNeg);
               b.bot = designBeamFlex(b.muPos);
@@ -4285,6 +4316,13 @@
 
         // Beam baseline (clickable + hoverable for live M/V readout)
         out += `<line class="cursor-pointer" data-pick="beam" data-id="${b.id}" data-x1="${x1.toFixed(1)}" data-x2="${x2.toFixed(1)}" data-yb="${yB.toFixed(1)}" data-L="${L}" data-w="${w}" data-ml="${mL}" data-mr="${mR}" data-vl="${vL}" x1="${x1}" y1="${yB}" x2="${x2}" y2="${yB}" stroke="${isSel ? '#f59e0b' : frameCol}" stroke-width="${isSel ? 6 : 3.5}"/>`;
+        // Custom Point Load arrow indicator (v9.2 Assign Frame Loads)
+        if (b.pPoint && b.pPoint > 0) {
+          const pxPt = x1 + (x2 - x1) * (b.pRatio || 0.5);
+          out += `<line x1="${pxPt.toFixed(1)}" y1="${(yB - 28).toFixed(1)}" x2="${pxPt.toFixed(1)}" y2="${(yB - 3).toFixed(1)}" stroke="#f97316" stroke-width="2.2"/>`;
+          out += `<polygon points="${pxPt.toFixed(1)},${(yB - 2).toFixed(1)} ${(pxPt - 4).toFixed(1)},${(yB - 10).toFixed(1)} ${(pxPt + 4).toFixed(1)},${(yB - 10).toFixed(1)}" fill="#f97316"/>`;
+          out += `<text x="${pxPt.toFixed(1)}" y="${(yB - 31).toFixed(1)}" text-anchor="middle" fill="#fdba74" font-size="8.5" font-weight="700" font-family="Inter">${fmt(b.pPoint,0)}kN</text>`;
+        }
         // Invisible thick hover hit target
         out += `<line class="cursor-crosshair" data-hover-beam="1" data-bid="${b.id}" data-x1="${x1.toFixed(1)}" data-x2="${x2.toFixed(1)}" data-L="${L}" data-w="${w}" data-ml="${mL}" data-vl="${vL}" x1="${x1}" y1="${yB}" x2="${x2}" y2="${yB}" stroke="transparent" stroke-width="18"/>`;
       }
@@ -6903,7 +6941,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.1</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.2</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -7432,6 +7470,208 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           checkSanityWarnings();
         };
       }
+    })();
+  </script>
+
+  <!-- MODAL: ASSIGN CUSTOM FRAME LOADS (ETABS-STYLE v9.2) -->
+  <div id="frameLoadModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 z-50 no-print">
+    <div class="bg-[#111b2c] border border-slate-600 rounded-xl w-full max-w-md p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <h3 class="text-sm font-extrabold text-orange-300">إسناد أحمال مخصصة على جائز (<span class="ltr">Assign Frame Loads</span>)</h3>
+        <button type="button" id="btnCloseFLM" class="text-slate-400 hover:text-white px-2">✕</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <label class="block"><span class="text-slate-300 font-semibold">اختر الجائز (<span class="ltr">Beam Span</span>):</span>
+          <select id="selFLBeam" class="eng-input mt-1 ltr text-xs"></select>
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block"><span class="text-slate-300">حمل موزع إضافي (<span class="ltr">kN/m</span>)</span>
+            <input id="inpFLw" type="number" step="0.5" min="0" value="0" class="eng-input mt-1 ltr" placeholder="مثال: جدار 13.5">
+          </label>
+          <label class="block"><span class="text-slate-300">حمل مركّز (<span class="ltr">Point P kN</span>)</span>
+            <input id="inpFLp" type="number" step="1" min="0" value="0" class="eng-input mt-1 ltr" placeholder="مثال: رد فعل R_B1">
+          </label>
+        </div>
+        <label class="block"><span class="text-slate-300">موقع الحمل المركّز نسبة لطول المجاز (<span class="ltr">a/L = 0.1–0.9</span>)</span>
+          <input id="inpFLpos" type="number" step="0.05" min="0.1" max="0.9" value="0.5" class="eng-input mt-1 ltr">
+        </label>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-700">
+        <button type="button" id="btnClearFLM" class="text-xs text-rose-300 hover:text-rose-200 underline">حذف أحمال هذا الجائز</button>
+        <div class="flex gap-2">
+          <button type="button" id="btnCancelFLM" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg">إلغاء</button>
+          <button type="button" id="btnApplyFLM" class="bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold px-4 py-1.5 rounded-lg">تطبيق وحساب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RC DEVELOPMENT LENGTH, LAP SPLICE & STIRRUP DETAILING (v9.2) -->
+  <div id="rcDetailModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 z-50 no-print">
+    <div class="bg-[#111b2c] border border-slate-600 rounded-xl w-full max-w-lg p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <h3 class="text-sm font-extrabold text-emerald-300">حاسبة طول التماسك والتشريك (<span class="ltr">ld · Lap Splice · Cover</span>)</h3>
+        <button type="button" id="btnCloseRCM" class="text-slate-400 hover:text-white px-2">✕</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <label><span class="text-slate-400 text-[10.5px]">قطر السيخ (mm)</span>
+          <select id="rcDia" class="eng-input mt-1 ltr">
+            <option value="10">Ø10</option><option value="12">Ø12</option><option value="14">Ø14</option>
+            <option value="16" selected>Ø16</option><option value="18">Ø18</option><option value="20">Ø20</option>
+            <option value="22">Ø22</option><option value="25">Ø25</option>
+          </select>
+        </label>
+        <label><span class="text-slate-400 text-[10.5px]">موضع السيخ</span>
+          <select id="rcPos" class="eng-input mt-1">
+            <option value="bot">سفلي (Bottom)</option>
+            <option value="top">علوي (Top ×1.3)</option>
+          </select>
+        </label>
+        <label><span class="text-slate-400 text-[10.5px]">نوع العنصر</span>
+          <select id="rcElem" class="eng-input mt-1">
+            <option value="beam">جائز (Beam)</option>
+            <option value="col">عمود (Column)</option>
+            <option value="slab">بلاطة (Slab)</option>
+            <option value="ftg">أساس (Footing)</option>
+          </select>
+        </label>
+      </div>
+      <div id="rcDetailResults" class="text-xs"></div>
+    </div>
+  </div>
+
+  <script>
+    (function initV92() {
+      // ===== 1) Assign Frame Loads Modal =====
+      const flm = document.getElementById('frameLoadModal');
+      const selB = document.getElementById('selFLBeam');
+      const inpW = document.getElementById('inpFLw');
+      const inpP = document.getElementById('inpFLp');
+      const inpPos = document.getElementById('inpFLpos');
+
+      function populateFLBeams() {
+        if (!selB || !model) return;
+        const unique = new Map();
+        for (const b of model.beams) {
+          const k = `${b.dir},${b.i1},${b.j1}`;
+          if (!unique.has(k)) unique.set(k, `${b.dir}-${b.axisName} (${b.id.split('-')[1] || k}) · L=${b.L.toFixed(1)}m`);
+        }
+        selB.innerHTML = Array.from(unique.entries()).map(([k, lbl]) => `<option value="${k}">${lbl}</option>`).join('');
+        // Pre-select currently selected beam if any
+        if (state.selectedElement?.kind === 'beam') {
+          const sb = model.beams.find(x => x.id === state.selectedElement.id);
+          if (sb) selB.value = `${sb.dir},${sb.i1},${sb.j1}`;
+        }
+        loadFLFields();
+      }
+      function loadFLFields() {
+        if (!selB) return;
+        const c = (state.beamCustomLoads && state.beamCustomLoads[selB.value]) || {};
+        inpW.value = c.wExtra || 0;
+        inpP.value = c.pLoad || 0;
+        inpPos.value = c.pPos || 0.5;
+      }
+      if (selB) selB.addEventListener('change', loadFLFields);
+
+      const openFL = document.getElementById('btnOpenFrameLoad');
+      if (openFL && flm) openFL.addEventListener('click', () => { populateFLBeams(); flm.classList.remove('hidden'); flm.classList.add('flex'); });
+      ['btnCloseFLM', 'btnCancelFLM'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && flm) el.addEventListener('click', () => { flm.classList.add('hidden'); flm.classList.remove('flex'); });
+      });
+      const applyFL = document.getElementById('btnApplyFLM');
+      if (applyFL && flm) applyFL.addEventListener('click', () => {
+        const k = selB.value;
+        if (!state.beamCustomLoads) state.beamCustomLoads = {};
+        const wv = Math.max(0, Number(inpW.value) || 0);
+        const pv = Math.max(0, Number(inpP.value) || 0);
+        const pos = Math.min(0.9, Math.max(0.1, Number(inpPos.value) || 0.5));
+        if (wv === 0 && pv === 0) delete state.beamCustomLoads[k];
+        else state.beamCustomLoads[k] = { wExtra: wv, pLoad: pv, pPos: pos };
+        analyzeModel();
+        if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+        flm.classList.add('hidden'); flm.classList.remove('flex');
+        showToast(`تم إسناد الحمل على الجائز (${k}): w=${wv} kN/m · P=${pv} kN`);
+      });
+      const clrFL = document.getElementById('btnClearFLM');
+      if (clrFL && flm) clrFL.addEventListener('click', () => {
+        if (state.beamCustomLoads) delete state.beamCustomLoads[selB.value];
+        analyzeModel();
+        if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+        flm.classList.add('hidden'); flm.classList.remove('flex');
+        showToast('تم مسح الأحمال المخصصة لهذا الجائز');
+      });
+
+      // ===== 2) RC Development Length, Lap Splice & Stirrup Detailing Calculator =====
+      const rcm = document.getElementById('rcDetailModal');
+      function renderRcDetail() {
+        const db = Number((document.getElementById('rcDia') || {}).value || 16);
+        const isTop = ((document.getElementById('rcPos') || {}).value === 'top');
+        const elem = (document.getElementById('rcElem') || {}).value || 'beam';
+        const fc = Number(state.fc || 25);
+        const fy = Number(state.fy || 420);
+        const code = state.designCode || 'ACI';
+
+        const psiT = isTop ? 1.3 : 1.0;
+        let ld = 0, lap = 0, hook = 0, cover = 40, codeName = 'ACI 318-19';
+        if (code === 'ACI') {
+          codeName = 'ACI 318-19 §25.4';
+          // Simplified ACI 318-19 Table 25.4.2.3 (cb/db ~ 2.0)
+          ld = Math.max(300, (fy * psiT / (1.1 * Math.sqrt(fc))) * (db <= 19 ? db / 2.1 : db / 1.7) * 0.55);
+          ld = Math.round(Math.max(300, (db <= 19 ? (fy * psiT / (2.1 * Math.sqrt(fc))) : (fy * psiT / (1.7 * Math.sqrt(fc)))) * db));
+          lap = Math.round(1.3 * ld);
+          hook = Math.round(Math.max(150, 8 * db, (fy / (5.4 * Math.sqrt(fc))) * db));
+          cover = elem === 'ftg' ? 75 : elem === 'slab' ? 20 : 40;
+        } else if (code === 'ECP') {
+          codeName = 'ECP 203-2020 §4-2-5';
+          const fbu = 0.3 * Math.sqrt(fc / 1.5);
+          ld = Math.round(Math.max(40 * db, (fy / 1.15) * db * psiT / (4 * fbu)));
+          lap = Math.round(1.3 * ld);
+          hook = Math.round(12 * db);
+          cover = elem === 'ftg' ? 70 : elem === 'slab' ? 20 : 30;
+        } else if (code === 'BS') {
+          codeName = 'BS 8110-97 §3.12.8';
+          const fbu = 0.5 * Math.sqrt(fc);
+          ld = Math.round(Math.max(40 * db, 0.95 * fy * db * psiT / (4 * fbu)));
+          lap = Math.round(1.4 * ld);
+          hook = Math.round(12 * db);
+          cover = elem === 'ftg' ? 50 : elem === 'slab' ? 25 : 35;
+        } else {
+          codeName = 'Eurocode 2 §8.4';
+          const fctd = 0.21 * Math.pow(fc, 2/3) / 1.5;
+          const fbd = 2.25 * (isTop ? 0.7 : 1.0) * fctd;
+          ld = Math.round(Math.max(30 * db, ((fy / 1.15) / (4 * fbd)) * db));
+          lap = Math.round(1.5 * ld);
+          hook = Math.round(10 * db);
+          cover = elem === 'ftg' ? 50 : elem === 'slab' ? 25 : 35;
+        }
+        const stirZone = elem === 'beam' ? `2h ≈ ${2 * state.beamH} cm من وجه العمود` : (elem === 'col' ? `lo ≈ max(h, H/6, 45 cm)` : '—');
+        const stirSpc = elem === 'beam' ? `100 mm (تكثيف) / 200 mm (منتصف)` : (elem === 'col' ? `100–150 mm (تكثيف) / 200 mm` : '—');
+
+        const box = document.getElementById('rcDetailResults');
+        if (box) {
+          box.innerHTML = `
+            <div class="text-[11px] text-sky-300 mb-2 ltr text-center">${codeName} · f'c/fcu = ${fc} MPa · fy = ${fy} MPa · Ø${db} mm</div>
+            <table class="eng-table">
+              <thead><tr><th>البند الهندسي</th><th>القيمة (mm)</th><th>نسبة إلى القطر</th></tr></thead>
+              <tbody>
+                <tr><td>طول التماسك (<span class="ltr">ld</span>)</td><td class="num font-bold text-emerald-300">${ld} mm</td><td class="num">${(ld/db).toFixed(0)} Ø</td></tr>
+                <tr><td>طول التشريك / التراكب (<span class="ltr">Lap Splice</span>)</td><td class="num font-bold text-amber-300">${lap} mm</td><td class="num">${(lap/db).toFixed(0)} Ø</td></tr>
+                <tr><td>خطاف نهاية السيخ 90° (<span class="ltr">ldh</span>)</td><td class="num">${hook} mm</td><td class="num">${(hook/db).toFixed(0)} Ø</td></tr>
+                <tr><td>الغطاء الخرساني المقترح (<span class="ltr">Cover</span>)</td><td class="num">${cover} mm</td><td class="ltr">${elem}</td></tr>
+                <tr><td>منطقة تكثيف الكانات</td><td colspan="2" class="text-slate-200">${stirZone} · ${stirSpc}</td></tr>
+              </tbody>
+            </table>`;
+        }
+      }
+      const openRC = document.getElementById('btnOpenRcDetail');
+      if (openRC && rcm) openRC.addEventListener('click', () => { renderRcDetail(); rcm.classList.remove('hidden'); rcm.classList.add('flex'); });
+      const closeRC = document.getElementById('btnCloseRCM');
+      if (closeRC && rcm) closeRC.addEventListener('click', () => { rcm.classList.add('hidden'); rcm.classList.remove('flex'); });
+      ['rcDia', 'rcPos', 'rcElem'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', renderRcDetail);
+      });
     })();
   </script>
 </body>
