@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v9.5 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v9.6 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -501,7 +501,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.5 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.6 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -989,6 +989,7 @@
             <button id="btnOpenStairsSuite" type="button" class="draw-tool-btn text-sky-300" title="تحليل وتصميم جميع أنواع السلالم الخرسانية">🪜 السلالم</button>
             <button id="btnOpenRcAdvSuite" type="button" class="draw-tool-btn text-violet-300" title="حقيبة الخرسانة المتقدمة v9.4 (Flat Slab / شداد / التواء / P-M / BBS)">◆ خرسانة v9.4</button>
             <button id="btnOpenV95Suite" type="button" class="draw-tool-btn text-cyan-300" title="الأنظمة الخاصة والجانبية v9.5 (هولو بلوك / زلازل / جدار قص / خزان / DXF)">◈ أنظمة v9.5</button>
+            <button id="btnOpenWBFULL" type="button" class="draw-tool-btn text-orange-300" title="تحليل وتصميم مبنى كامل بنظام الحوائط الحاملة v9.6">🧱 مبنى حوائط</button>
             <button id="btnToggleBpRow" type="button" class="mr-auto shrink-0">خريطة/DXF</button>
             <button id="btnDrawUndo" type="button" class="draw-tool-btn" title="تراجع (Ctrl+Z)" disabled style="opacity:0.45">↩</button>
             <button id="btnDrawRedo" type="button" class="draw-tool-btn" title="إعادة (Ctrl+Y)" disabled style="opacity:0.45">↪</button>
@@ -1688,7 +1689,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v9.5 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v9.6 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -2522,7 +2523,88 @@
           <h3 class="text-sm font-bold text-orange-300 border-b border-slate-800 pb-2">مقارنة تصميم الجدار الحامل بين الأكواد الثلاثة (<span class="ltr">BS 5628 vs TMS 402 vs Eurocode 6</span>)</h3>
           <div id="wbCompareTable" class="text-[11px]"></div>
         </div>
-      </div>
+      
+        <!-- =============================================================== -->
+        <!-- v9.6 WHOLE-BUILDING LOAD-BEARING WALL ANALYSIS & DESIGN SUITE   -->
+        <!-- =============================================================== -->
+        <div id="wbFullBuildingCard" class="bg-slate-900 border border-orange-500/45 rounded-xl p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-orange-300">تحليل وتصميم مبنى كامل بنظام الحوائط الحاملة (<span class="ltr">Whole-Building Masonry Suite v9.6</span>)</h3>
+              <p class="text-[11px] text-slate-400">توزيع الأحمال على جميع جدران المبنى (<span class="ltr">X &amp; Y</span>)، فحص النحافة والإجهاد، الأساس الشريطي المسلح المستمر، الميدات وكمرات الربط (<span class="ltr">Ring Beams</span>)، فحص القص الجانبي، وحصر الكميات</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              <button type="button" id="btnWBFImportProj" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">↙ استيراد أبعاد المشروع</button>
+              <button type="button" id="btnWBFExportCSV" class="bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">⬇ تصدير جدول الحوائط CSV</button>
+              <button type="button" id="btnWBFPrint" class="bg-orange-600 hover:bg-orange-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">🖨️ طباعة تقرير المبنى</button>
+            </div>
+          </div>
+
+          <!-- Inputs Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 text-[11px]">
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">طول المبنى Lx (m)</span><input id="wbfLx" type="number" step="0.5" min="4" value="12" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">عرض المبنى Ly (m)</span><input id="wbfLy" type="number" step="0.5" min="4" value="10" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">عدد الطوابق N</span><input id="wbfN" type="number" step="1" min="1" max="5" value="2" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">ارتفاع الدور Hs (m)</span><input id="wbfHs" type="number" step="0.1" min="2.6" value="3.2" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">سماكة الجدار tw (cm)</span><input id="wbfTw" type="number" step="5" min="15" value="25" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">نسبة الفتحات (%)</span><input id="wbfOpen" type="number" step="5" min="0" max="45" value="20" class="eng-input text-center ltr"></label>
+
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">جدران داخلية موازية لـ X</span><input id="wbfIntX" type="number" step="1" min="0" max="6" value="2" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">جدران داخلية موازية لـ Y</span><input id="wbfIntY" type="number" step="1" min="0" max="6" value="2" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">مقاومة الطوب fk (MPa)</span><input id="wbfFk" type="number" step="0.5" min="2" value="6.0" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">إجهاد التربة qa (kN/m²)</span><input id="wbfQa" type="number" step="10" min="50" value="150" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">سماكة السقف ts (cm)</span><input id="wbfTs" type="number" step="1" min="10" value="14" class="eng-input text-center ltr"></label>
+            <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">الحمل الحي LL (kN/m²)</span><input id="wbfLL" type="number" step="0.5" min="1" value="2.5" class="eng-input text-center ltr"></label>
+          </div>
+
+          <!-- KPI Strip -->
+          <div id="wbfKpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]"></div>
+
+          <!-- Two Dynamic Engineering SVGs: 2D Building Plan & Multi-Story Wall Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            <div class="lg:col-span-7 bg-[#08111e] border border-slate-800 rounded-lg p-2">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 px-1">
+                <span class="font-bold text-orange-300">المسقط الإنشائي الكامل للجدران الحاملة والأساس الشريطي</span>
+                <span class="ltr text-slate-500">Load-Bearing Wall Plan</span>
+              </div>
+              <svg id="svgWBFPlan" viewBox="0 0 600 260" class="w-full h-[245px] rounded bg-[#060d18]"></svg>
+            </div>
+            <div class="lg:col-span-5 bg-[#08111e] border border-slate-800 rounded-lg p-2">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 px-1">
+                <span class="font-bold text-sky-300">المقطع الرأسي (طوابق + كمرات الربط + أساس شريطي)</span>
+                <span class="ltr text-slate-500">Section Elevation</span>
+              </div>
+              <svg id="svgWBFSection" viewBox="0 0 420 260" class="w-full h-[245px] rounded bg-[#060d18]"></svg>
+            </div>
+          </div>
+
+          <!-- Wall-by-Wall Full Design Schedule Table -->
+          <div class="overflow-x-auto rounded-lg border border-slate-800">
+            <table class="eng-table w-full text-[11px]">
+              <thead>
+                <tr>
+                  <th>نوع الجدار / المحور</th>
+                  <th>العدد</th>
+                  <th>الطول الصافي (m)</th>
+                  <th>الحمل التراكمي (kN/m)</th>
+                  <th>الإجهاد الفعلي / المسموح (MPa)</th>
+                  <th>D/C</th>
+                  <th>عرض الأساس الشريطي (m)</th>
+                  <th>التسليح المقترح للأساس</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="wbfTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Tie Beams & Lateral Check + Full Building BOQ -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[11px]">
+            <div id="wbfBeamsBox" class="bg-slate-950/75 border border-slate-800 rounded-lg p-3 space-y-1.5"></div>
+            <div id="wbfBoqBox" class="bg-slate-950/75 border border-slate-800 rounded-lg p-3 space-y-1.5"></div>
+          </div>
+        </div>
+</div>
 
 
 
@@ -7365,7 +7447,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.5</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.6</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -9439,6 +9521,257 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       });
 
       setTimeout(() => { renderHB(); renderSeismic(); renderSW(); renderTank(); updateDXFStats(); }, 450);
+    })();
+  </script>
+
+
+  <script>
+    (function initV96WholeBuildingWallBearing() {
+      const $w = (id) => document.getElementById(id);
+      const val = (id, d) => { const el = $w(id); const v = el ? parseFloat(el.value) : NaN; return Number.isFinite(v) ? v : d; };
+      let lastRows = [];
+
+      function computeWBF() {
+        const Lx = Math.max(4, val('wbfLx', 12));
+        const Ly = Math.max(4, val('wbfLy', 10));
+        const N = Math.max(1, Math.min(5, Math.round(val('wbfN', 2))));
+        const Hs = Math.max(2.6, val('wbfHs', 3.2));
+        const twCm = Math.max(15, val('wbfTw', 25));
+        const tw = twCm / 100; // m
+        const openPct = Math.max(0, Math.min(45, val('wbfOpen', 20))) / 100;
+        const nIntX = Math.max(0, Math.min(6, Math.round(val('wbfIntX', 2))));
+        const nIntY = Math.max(0, Math.min(6, Math.round(val('wbfIntY', 2))));
+        const fk = Math.max(2, val('wbfFk', 6.0)); // MPa characteristic masonry compressive strength
+        const qa = Math.max(50, val('wbfQa', 150)); // kN/m2 soil bearing
+        const tsCm = Math.max(10, val('wbfTs', 14));
+        const LL = Math.max(1, val('wbfLL', 2.5));
+
+        const gammaC = 25, gammaWall = 18.0, FC = 1.5;
+        const wSlabService = (tsCm / 100) * gammaC + FC + LL; // kN/m2
+        const wSlabUlt = 1.4 * ((tsCm / 100) * gammaC + FC) + 1.6 * LL; // kN/m2
+
+        // Effective tributary widths for X & Y walls (simplified two-way load distribution)
+        const bayY = Ly / (nIntX + 1);
+        const bayX = Lx / (nIntY + 1);
+        const tribExtX = Math.min(bayY * 0.5, bayX * 0.5) * 0.9;
+        const tribIntX = Math.min(bayY, bayX) * 0.85;
+        const tribExtY = Math.min(bayX * 0.5, bayY * 0.5) * 0.9;
+        const tribIntY = Math.min(bayX, bayY) * 0.85;
+
+        // Masonry slenderness & design strength (BS 5628 / EC6 conservative approach)
+        const hEff = 0.75 * Hs; // restrained top & bottom by RC slab/ring beam
+        const lambda = hEff / tw;
+        const beta = Math.max(0.45, Math.min(0.95, 1.0 - 0.015 * Math.max(0, lambda - 6) - 0.0005 * lambda * lambda));
+        const gammaM = 2.7; // EC6/BS conservative factor
+        const fdMPa = (beta * fk) / gammaM; // design compressive strength (MPa)
+
+        const wWallLinePerFloor = tw * Hs * gammaWall * (1 - openPct * 0.6); // kN/m per floor
+
+        const makeWallRow = (name, count, grossLen, tribW, isExt) => {
+          if (count <= 0) return null;
+          const loadServFloor = wSlabService * tribW + wWallLinePerFloor;
+          const loadUltFloor = wSlabUlt * tribW + 1.4 * wWallLinePerFloor;
+          const totalServ = loadServFloor * N + (isExt ? 3.5 : 0); // parapet
+          const totalUlt = loadUltFloor * N + (isExt ? 5.0 : 0);
+          // Stress on net masonry cross section (deducting opening concentration factor)
+          const netFactor = 1 / Math.max(0.65, 1 - openPct * 0.5);
+          const sigmaActMPa = ((totalUlt * netFactor) / (1.0 * tw)) / 1000;
+          const dc = sigmaActMPa / Math.max(0.1, fdMPa);
+          const stripB = Math.max(0.6, Math.ceil(((totalServ * 1.12) / qa) * 20) / 20);
+          const cantM = Math.max(0.15, (stripB - tw) / 2);
+          const muFtg = (totalUlt / stripB) * cantM * cantM / 2;
+          const rebar = muFtg <= 18 ? 'Ø12@150 mm' : muFtg <= 30 ? 'Ø14@150 mm' : 'Ø16@150 mm';
+          return {
+            name, count, netLen: +(grossLen * (1 - openPct)).toFixed(1), grossLen,
+            tribW, totalServ, totalUlt, sigmaActMPa, fdMPa, dc, stripB, rebar, ok: dc <= 1.0
+          };
+        };
+
+        const rows = [
+          makeWallRow('جدران خارجية — اتجاه X (Ext-X)', 2, Lx, tribExtX, true),
+          makeWallRow('جدران خارجية — اتجاه Y (Ext-Y)', 2, Ly, tribExtY, true),
+          makeWallRow('جدران داخلية — اتجاه X (Int-X)', nIntX, Lx, tribIntX, false),
+          makeWallRow('جدران داخلية — اتجاه Y (Int-Y)', nIntY, Ly, tribIntY, false)
+        ].filter(Boolean);
+        lastRows = rows;
+
+        // Lateral wall-area stability check (net solid area / floor area)
+        const floorArea = Lx * Ly;
+        const netWallAreaX = ((2 + nIntX) * Lx * (1 - openPct)) * tw;
+        const netWallAreaY = ((2 + nIntY) * Ly * (1 - openPct)) * tw;
+        const ratioX = (netWallAreaX / floorArea) * 100;
+        const ratioY = (netWallAreaY / floorArea) * 100;
+        const latOk = ratioX >= 3.0 && ratioY >= 3.0;
+
+        // Total building BOQ
+        const totalWallLenGross = (2 + nIntX) * Lx + (2 + nIntY) * Ly;
+        const wallVolM3 = totalWallLenGross * (1 - openPct) * tw * Hs * N;
+        const bricksCount = Math.ceil(wallVolM3 * 460); // standard solid brick approx 460 / m3 incl mortar
+        const avgStripB = rows.reduce((a, r) => a + r.stripB * r.count * r.grossLen, 0) / Math.max(1, totalWallLenGross);
+        const ftgVolM3 = totalWallLenGross * avgStripB * 0.35; // 35 cm RC strip
+        const pccVolM3 = totalWallLenGross * (avgStripB + 0.2) * 0.15; // 15 cm plain concrete blinding
+        const tieBeamsVolM3 = totalWallLenGross * tw * 0.25 * (N + 1); // plinth + ring beams
+        const slabVolM3 = floorArea * (tsCm / 100) * N;
+        const totalSteelKg = (ftgVolM3 * 85) + (tieBeamsVolM3 * 105) + (slabVolM3 * 90);
+
+        const maxDC = rows.reduce((m, r) => Math.max(m, r.dc), 0);
+        const maxStripB = rows.reduce((m, r) => Math.max(m, r.stripB), 0);
+
+        // KPIs
+        const kpi = $w('wbfKpis');
+        if (kpi) kpi.innerHTML = `
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">النحافة λ = hef/tw</div><div class="font-bold text-sky-300 ltr">${lambda.toFixed(1)} (β=${beta.toFixed(2)})</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">المقاومة التصميمية fd</div><div class="font-bold text-amber-300 ltr">${fdMPa.toFixed(2)} MPa</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">أقصى نسبة إجهاد D/C</div><div class="font-bold ltr ${maxDC<=1?'text-emerald-300':'text-rose-300'}">${maxDC.toFixed(2)} ${maxDC<=1?'✓':'⚠'}</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">أكبر عرض أساس شريطي</div><div class="font-bold text-orange-300 ltr">${maxStripB.toFixed(2)} m</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">كثافة الجدران X / Y</div><div class="font-bold ltr ${latOk?'text-emerald-300':'text-amber-300'}">${ratioX.toFixed(1)}% / ${ratioY.toFixed(1)}%</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">كمية الطوب التقديرية</div><div class="font-bold text-violet-300 ltr">${bricksCount.toLocaleString()}</div></div>
+        `;
+
+        // Table
+        const tb = $w('wbfTableBody');
+        if (tb) tb.innerHTML = rows.map(r => `
+          <tr>
+            <td class="font-bold">${r.name}</td>
+            <td class="ltr">${r.count}</td>
+            <td class="ltr">${r.netLen} m</td>
+            <td class="ltr font-bold text-amber-300">${r.totalServ.toFixed(1)} kN/m</td>
+            <td class="ltr">${r.sigmaActMPa.toFixed(2)} / ${r.fdMPa.toFixed(2)}</td>
+            <td class="ltr font-bold ${r.ok?'text-emerald-300':'text-rose-300'}">${r.dc.toFixed(2)}</td>
+            <td class="ltr font-bold text-orange-300">${r.stripB.toFixed(2)} m</td>
+            <td class="ltr text-sky-300">${r.rebar} + طولي 4Ø12</td>
+            <td><span class="px-1.5 py-0.5 rounded font-bold ${r.ok?'bg-emerald-950/60 text-emerald-300 border border-emerald-500/40':'bg-rose-950/60 text-rose-300 border border-rose-500/40'}">${r.ok?'آمن ✓':'زِد tw أو fk ⚠'}</span></td>
+          </tr>
+        `).join('');
+
+        // Tie Beams & Lateral check box
+        const bb = $w('wbfBeamsBox');
+        if (bb) bb.innerHTML = `
+          <div class="font-bold text-sky-300 border-b border-slate-800 pb-1">الميدات وكمرات الربط وفحص التوازن الجانبي (<span class="ltr">Tie &amp; Ring Beams</span>)</div>
+          <div class="flex justify-between"><span class="text-slate-400">الميدة الأرضية (Plinth / Ground Beam):</span><span class="ltr text-slate-100 font-bold">${twCm}×40 cm · 4Ø14 + Ø8@150</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">العتب المستمر (Lintel Band):</span><span class="ltr text-slate-100 font-bold">${twCm}×20 cm · 4Ø12 + Ø8@200</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">كمرة الربط العلوية (Ring Beam):</span><span class="ltr text-slate-100 font-bold">${twCm}×25 cm · 4Ø12 + Ø8@200</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">فحص كفاءة القص الجانبي (الحد الأدنى 3%):</span><span class="font-bold ${latOk?'text-emerald-300':'text-amber-300'}">${latOk ? 'مستوفٍ بالاتجاهين ✓' : 'أضف جداراً داخلياً أو قلل الفتحات ⚠'}</span></div>
+        `;
+
+        // BOQ box
+        const boq = $w('wbfBoqBox');
+        if (boq) boq.innerHTML = `
+          <div class="font-bold text-emerald-300 border-b border-slate-800 pb-1">حصر كميات مبنى الحوائط الحاملة الكامل (<span class="ltr">BOQ Summary</span>)</div>
+          <div class="flex justify-between"><span class="text-slate-400">مباني الطوب الصافي (${N} طابق):</span><span class="ltr text-violet-300 font-bold">${wallVolM3.toFixed(1)} m³ (~${bricksCount.toLocaleString()} طوبة)</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">خرسانة الأساس الشريطي المسلح / العادية:</span><span class="ltr text-orange-300 font-bold">${ftgVolM3.toFixed(1)} m³ / PCC ${pccVolM3.toFixed(1)} m³</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">كمرات الربط والميدات + البلاطات:</span><span class="ltr text-sky-300 font-bold">${tieBeamsVolM3.toFixed(1)} + ${slabVolM3.toFixed(1)} m³</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">إجمالي حديد التسليح التقديري:</span><span class="ltr text-amber-300 font-bold">${(totalSteelKg/1000).toFixed(2)} ton (${totalSteelKg.toFixed(0)} kg)</span></div>
+        `;
+
+        // Render Plan SVG
+        const pSvg = $w('svgWBFPlan');
+        if (pSvg) {
+          const pad = 42, W = 600, H = 260;
+          const sc = Math.min((W - 2*pad) / Lx, (H - 2*pad) / Ly);
+          const ox = (W - Lx * sc) / 2, oy = (H - Ly * sc) / 2;
+          const extXRow = rows.find(r => r.name.includes('Ext-X'));
+          const intXRow = rows.find(r => r.name.includes('Int-X'));
+          const extYRow = rows.find(r => r.name.includes('Ext-Y'));
+          const intYRow = rows.find(r => r.name.includes('Int-Y'));
+          const col = (r) => !r ? '#64748b' : (r.dc <= 0.85 ? '#10b981' : (r.dc <= 1.0 ? '#f59e0b' : '#f43f5e'));
+
+          let g = `<rect x="${ox-6}" y="${oy-6}" width="${Lx*sc+12}" height="${Ly*sc+12}" fill="rgba(249,115,22,0.06)" stroke="#fb923c" stroke-width="1" stroke-dasharray="5,3"/>`;
+          // Horizontal X walls
+          for (let i = 0; i <= nIntX + 1; i++) {
+            const y = oy + (Ly * sc) * (i / (nIntX + 1));
+            const isExt = i === 0 || i === nIntX + 1;
+            const r = isExt ? extXRow : intXRow;
+            g += `<line x1="${ox}" y1="${y}" x2="${ox+Lx*sc}" y2="${y}" stroke="${col(r)}" stroke-width="${isExt?6:4.5}" stroke-linecap="square"/>`;
+            if (r) g += `<text x="${ox+Lx*sc/2}" y="${y-6}" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="Inter">${r.totalServ.toFixed(0)} kN/m (B=${r.stripB.toFixed(2)}m)</text>`;
+          }
+          // Vertical Y walls
+          for (let j = 0; j <= nIntY + 1; j++) {
+            const x = ox + (Lx * sc) * (j / (nIntY + 1));
+            const isExt = j === 0 || j === nIntY + 1;
+            const r = isExt ? extYRow : intYRow;
+            g += `<line x1="${x}" y1="${oy}" x2="${x}" y2="${oy+Ly*sc}" stroke="${col(r)}" stroke-width="${isExt?6:4.5}" stroke-linecap="square"/>`;
+          }
+          g += `<text x="${W/2}" y="20" text-anchor="middle" fill="#fdba74" font-size="10.5" font-weight="700" font-family="Inter">Lx = ${Lx.toFixed(1)} m × Ly = ${Ly.toFixed(1)} m | tw = ${twCm} cm | ${N} Stories</text>`;
+          g += `<text x="${W/2}" y="${H-10}" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Tajawal">أخضر: آمن · كهرماني: حرج · أحمر: غير آمن | الخط المتقطع: حدود الأساس الشريطي</text>`;
+          pSvg.innerHTML = g;
+        }
+
+        // Render Section Elevation SVG
+        const sSvg = $w('svgWBFSection');
+        if (sSvg) {
+          const baseY = 205, topY = 40;
+          const hStep = (baseY - topY) / N;
+          const wx1 = 155, wx2 = 180;
+          let g = `<rect x="85" y="${baseY+18}" width="170" height="14" fill="#475569" stroke="#94a3b8"/>`;
+          g += `<rect x="98" y="${baseY}" width="144" height="18" fill="rgba(249,115,22,0.35)" stroke="#fb923c" stroke-width="1.6"/>`;
+          g += `<rect x="${wx1-2}" y="${baseY-10}" width="${wx2-wx1+4}" height="10" fill="#38bdf8"/>`; // Plinth beam
+          for (let k = 0; k < N; k++) {
+            const yBot = baseY - k * hStep;
+            const yTop = yBot - hStep;
+            g += `<rect x="${wx1}" y="${yTop+8}" width="${wx2-wx1}" height="${hStep-8}" fill="rgba(234,88,12,0.22)" stroke="#fb923c" stroke-width="1.2"/>`;
+            g += `<rect x="115" y="${yTop}" width="190" height="8" fill="#38bdf8" stroke="#7dd3fc" stroke-width="1"/>`;
+            g += `<text x="315" y="${yTop + hStep/2}" fill="#cbd5e1" font-size="9.5" font-family="Tajawal">دور ${k+1} (${Hs}m)</text>`;
+          }
+          g += `<text x="170" y="${baseY+46}" text-anchor="middle" fill="#fdba74" font-size="9.5" font-weight="700" font-family="Inter">Strip B ≈ ${maxStripB.toFixed(2)} m + PCC 15cm</text>`;
+          g += `<text x="20" y="24" fill="#7dd3fc" font-size="9.5" font-family="Tajawal">الأزرق: بلاطات وكمرات الربط</text>`;
+          sSvg.innerHTML = g;
+        }
+      }
+
+      // Bindings
+      ['wbfLx','wbfLy','wbfN','wbfHs','wbfTw','wbfOpen','wbfIntX','wbfIntY','wbfFk','wbfQa','wbfTs','wbfLL'].forEach(id => {
+        const el = $w(id);
+        if (el) { el.addEventListener('input', computeWBF); el.addEventListener('change', computeWBF); }
+      });
+
+      const bImp = $w('btnWBFImportProj');
+      if (bImp) bImp.addEventListener('click', () => {
+        if (typeof state !== 'undefined' && state) {
+          const sx = (state.spacingsX || [4]).reduce((a, b) => a + b, 0);
+          const sy = (state.spacingsY || [4]).reduce((a, b) => a + b, 0);
+          if ($w('wbfLx')) $w('wbfLx').value = sx.toFixed(1);
+          if ($w('wbfLy')) $w('wbfLy').value = sy.toFixed(1);
+          if ($w('wbfN')) $w('wbfN').value = state.nStories || 2;
+          if ($w('wbfHs')) $w('wbfHs').value = state.storyH || 3.2;
+          if ($w('wbfTs')) $w('wbfTs').value = state.slabH || 14;
+          if ($w('wbfLL')) $w('wbfLL').value = state.liveLoad || 2.5;
+          if ($w('wbfQa')) $w('wbfQa').value = state.qa || 150;
+          computeWBF();
+          if (typeof showToast === 'function') showToast('تم استيراد أبعاد وبيانات المشروع النشط لمبنى الحوائط الحاملة ✓');
+        }
+      });
+
+      const bCsv = $w('btnWBFExportCSV');
+      if (bCsv) bCsv.addEventListener('click', () => {
+        if (!lastRows.length) computeWBF();
+        const header = 'Wall_Group,Count,Net_Length_m,Load_kN_per_m,Stress_MPa,Allowable_MPa,DC,Strip_Width_m,Rebar,Status\n';
+        const body = lastRows.map(r => `"${r.name}",${r.count},${r.netLen},${r.totalServ.toFixed(1)},${r.sigmaActMPa.toFixed(2)},${r.fdMPa.toFixed(2)},${r.dc.toFixed(2)},${r.stripB.toFixed(2)},"${r.rebar}","${r.ok?'OK':'NG'}"`).join('\n');
+        const blob = new Blob(['\uFEFF' + header + body], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'StructLab_WallBearing_Building.csv';
+        a.click();
+      });
+
+      const bPrt = $w('btnWBFPrint');
+      if (bPrt) bPrt.addEventListener('click', () => { computeWBF(); window.print(); });
+
+      const bOpen = $w('btnOpenWBFULL');
+      if (bOpen) bOpen.addEventListener('click', () => {
+        if (typeof switchView === 'function') switchView('wallbearing');
+        setTimeout(() => {
+          const c = $w('wbFullBuildingCard');
+          if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          computeWBF();
+        }, 80);
+      });
+
+      document.querySelectorAll('[data-view="wallbearing"]').forEach(el => {
+        el.addEventListener('click', () => setTimeout(computeWBF, 100));
+      });
+
+      setTimeout(computeWBF, 500);
     })();
   </script>
 
