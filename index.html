@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v8.5 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v9.1 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -220,7 +220,7 @@
       header, aside, nav, footer,
       #etabsMenuBar, #etabsWorkflowBar, #etabsStatusBar, #viewContextCtrl,
       #view-3d, #view-plan, #view-elev, #view-tables, #view-charts,
-      #view-advanced, #view-projects, #view-special, #view-wallbearing,
+      #view-advanced, #view-projects, #view-special, #view-wallbearing, #view-steel,
       #toast, #installModal, #gridDataModal, #storyDataModal, #newProjectModal,
       .no-print, button {
         display: none !important;
@@ -274,6 +274,153 @@
       #view-drawings .text-slate-400, #view-drawings .text-slate-500 { color: #334155 !important; }
       #view-drawings svg { max-width: 100% !important; height: auto !important; }
     }
+
+    /* ===== ETABS v8.6 Compact Mobile-First Viewport Polish ===== */
+    #etabsCompactDrawer {
+      position: fixed; top: 48px; left: 8px; right: 8px; z-index: 60;
+      background: #111b2b; border: 1px solid #334155; border-radius: 10px;
+      padding: 10px; box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+    }
+    @media (min-width: 1024px) {
+      #etabsCompactDrawer { left: 16px; right: auto; width: 320px; }
+    }
+    #etabsStatusBar {
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      white-space: nowrap !important;
+      padding: 3px 10px !important;
+      font-size: 10px !important;
+      min-height: 24px !important;
+      scrollbar-width: none;
+    }
+    #etabsStatusBar::-webkit-scrollbar { display: none; }
+    #etabsWorkflowBar {
+      padding: 3px 8px !important;
+      gap: 4px !important;
+      scrollbar-width: none;
+    }
+    #etabsWorkflowBar::-webkit-scrollbar { display: none; }
+    #etabsWorkflowBar .wf-step { padding: 3px 7px !important; font-size: 10.5px !important; gap: 4px !important; }
+    #etabsMenuBar {
+      padding: 2px 6px !important;
+      gap: 2px !important;
+      scrollbar-width: none;
+    }
+    #etabsMenuBar::-webkit-scrollbar { display: none; }
+    @media (max-width: 767px) {
+      header {
+        padding: 5px 8px !important;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+      }
+      header p, header #statusBadge, header #selSwitchProject,
+      header #btnNewProjectTop, header #btnQuickSaveTop,
+      header #btnToggleLang, header #btnResetPreset,
+      header #btnExportCSV, header #btnInstallTop, header #btnOpenSettings,
+      header #btnToggleSidebarMobile, header #btnToggleProps {
+        display: none !important;
+      }
+      #etabsMenuBar { display: none !important; }
+      #btnMobileEtabsMenu { display: inline-flex !important; }
+      #btnRunAnalysis span { display: inline !important; }
+      #btnRunAnalysis { padding: 5px 9px !important; font-size: 11px !important; white-space: nowrap; }
+      #selCodeTop { font-size: 10px !important; padding: 2px 5px !important; max-width: 110px; }
+      #view-plan { padding: 6px !important; align-items: flex-start !important; }
+      #view-elev { padding: 6px !important; align-items: flex-start !important; }
+      #view-tables { padding: 6px !important; }
+      .view-tab { padding: 7px 10px !important; font-size: 11px !important; }
+      #drawToolsRow { gap: 4px !important; padding: 5px 6px !important; }
+      .draw-tool-btn { padding: 3px 7px !important; font-size: 10.5px !important; }
+      #etabsStatusBar #sbProject { display: none !important; }
+      #etabsStatusBar .sb-sep-proj { display: none !important; }
+      #view-plan .max-w-4xl, #view-elev .max-w-5xl { max-width: 100% !important; }
+      #bpControlsRow { display: none; }
+      #bpControlsRow.open { display: flex !important; }
+      aside { max-height: 55vh; }
+    }
+    @media (min-width: 768px) {
+      #btnMobileEtabsMenu { display: none !important; }
+    }
+    /* Keep drawing tools compact on all screens */
+    #btnToggleBpRow {
+      padding: 3px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 700;
+      border: 1px solid #0e7490; background: rgba(14,116,144,0.22); color: #67e8f9;
+      cursor: pointer; white-space: nowrap;
+    }
+
+    /* ===== ETABS v8.8 Ultra-Clean Single-Line Header & Canvas-First Mobile Layout ===== */
+    @media (max-width: 767px) {
+      header {
+        padding: 4px 8px !important;
+        min-height: 42px !important;
+        max-height: 46px !important;
+        flex-wrap: nowrap !important;
+        overflow: hidden !important;
+        gap: 6px !important;
+      }
+      header > div {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 5px !important;
+      }
+      header .w-9.h-9 { width: 28px !important; height: 28px !important; }
+      header h1 { font-size: 13px !important; white-space: nowrap !important; }
+      header #selCodeTop { font-size: 9.5px !important; padding: 2px 4px !important; max-width: 96px !important; }
+      header #btnInstallApp,
+      header #btnToggleSidebar,
+      header #btnToggleLang,
+      header #btnResetPreset,
+      header #btnExportCSV,
+      header #btnNewProjectTop,
+      header #btnQuickSaveTop,
+      header #selSwitchProject,
+      header #statusBadge,
+      header p {
+        display: none !important;
+      }
+      header #btnRunAnalysis {
+        padding: 4px 8px !important;
+        font-size: 10.5px !important;
+        white-space: nowrap !important;
+      }
+      header #btnMobileEtabsMenu {
+        display: inline-flex !important;
+        padding: 4px 8px !important;
+        font-size: 10.5px !important;
+        white-space: nowrap !important;
+      }
+      /* Hide redundant KPI summary strip on phone so the drawing canvas dominates the screen */
+      #kpiElements, #kpiTotalD { }
+      div:has(> #kpiElements), section:has(#kpiTotalD), div.flex.items-center.gap-2.overflow-x-auto:has(#kpiTotalD) {
+        display: none !important;
+      }
+      #etabsWorkflowBar {
+        padding: 2px 6px !important;
+        min-height: 30px !important;
+      }
+      #etabsWorkflowBar .wf-step { padding: 2px 6px !important; font-size: 10px !important; }
+      main > div:first-child { min-height: 32px !important; }
+      .view-tab { padding: 6px 9px !important; font-size: 10.5px !important; }
+      #drawToolsRow { padding: 3px 6px !important; margin-bottom: 3px !important; }
+      #etabsPropStrip { padding: 2px 6px !important; margin-bottom: 4px !important; font-size: 10px !important; }
+      #etabsPropStrip select { padding: 1px 4px !important; font-size: 10px !important; height: 24px !important; }
+      #view-plan { padding: 4px !important; }
+      #view-elev { padding: 4px !important; }
+      #svgPlan { border-radius: 8px !important; }
+      #etabsStatusBar {
+        min-height: 22px !important;
+        padding: 2px 8px !important;
+        font-size: 9.5px !important;
+      }
+    }
+
+    /* ===== ETABS v9.1 LTR/RTL Polish & Structural Warning Pill ===== */
+    html[dir="ltr"] #view-steel h2, html[dir="ltr"] .card h2 { border-right: none; border-left: 4px solid #3b82f6; padding-right: 0; padding-left: 8px; }
+    html[dir="ltr"] #btnDrawUndo, html[dir="ltr"] #btnDrawRedo { transform: scaleX(1); }
+    html[dir="rtl"] #btnDrawUndo { }
+    @media (max-width: 767px) {
+      #svgElev text { font-size: 9.5px; }
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen lg:h-screen lg:overflow-hidden">
@@ -293,6 +440,7 @@
             <option value="ACI" class="bg-slate-900 text-white">ACI 318-19 (أمريكي)</option>
             <option value="BS" class="bg-slate-900 text-white">BS 8110-97 (بريطاني)</option>
             <option value="EC2" class="bg-slate-900 text-white">Eurocode 2 (أوروبي)</option>
+            <option value="ECP" class="bg-slate-900 text-white">ECP 203-2020 (مصري)</option>
           </select>
         </div>
         <p class="text-[11px] text-slate-400 leading-tight hidden sm:block">تطبيق التحليل المصفوفي (DSM) والمخططات التنفيذية (DXF / PDF)</p>
@@ -314,6 +462,7 @@
       <button id="btnQuickSaveTop" class="flex items-center gap-1 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shadow transition" title="حفظ التقدم تلقائياً على جهازك">
         <span>حفظ</span>
       </button>
+      <button type="button" id="btnMobileEtabsMenu" class="hidden items-center gap-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[11px] font-bold px-2.5 py-1.5 rounded-lg shrink-0" title="القائمة السريعة">☰ القائمة</button>
       <button id="btnRunAnalysis" class="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         <span>تشغيل التحليل</span>
@@ -352,19 +501,19 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v8.5 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.1 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
-  <div id="etabsWorkflowBar" class="bg-[#0d1522] border-b border-slate-800 px-3 py-1.5 flex items-center gap-2 overflow-x-auto shrink-0 no-print">
-    <span class="text-[10.5px] font-bold text-slate-400 whitespace-nowrap">مراحل المشروع:</span>
-    <button type="button" class="wf-step active" data-wf="1"><span class="wf-num">1</span> توليد الشبكة والطوابق</button>
-    <span class="text-slate-600 text-xs">←</span>
-    <button type="button" class="wf-step" data-wf="2"><span class="wf-num">2</span> تعريف العناصر والمقاطع</button>
-    <span class="text-slate-600 text-xs">←</span>
-    <button type="button" class="wf-step" data-wf="3"><span class="wf-num">3</span> رسم العناصر على الشبكة</button>
-    <span class="text-slate-600 text-xs">←</span>
-    <button type="button" class="wf-step" data-wf="4"><span class="wf-num">4</span> التحليل ومخططات القوى</button>
+  <div id="etabsWorkflowBar" class="bg-[#0d1522] border-b border-slate-800 px-2 py-1 flex items-center gap-1.5 overflow-x-auto shrink-0 no-print">
+    <button type="button" class="wf-step active" data-wf="1"><span class="wf-num">1</span> الشبكة</button>
+    <span class="text-slate-600 text-[10px]">←</span>
+    <button type="button" class="wf-step" data-wf="2"><span class="wf-num">2</span> المقاطع</button>
+    <span class="text-slate-600 text-[10px]">←</span>
+    <button type="button" class="wf-step" data-wf="3"><span class="wf-num">3</span> الرسم</button>
+    <span class="text-slate-600 text-[10px]">←</span>
+    <button type="button" class="wf-step" data-wf="4"><span class="wf-num">4</span> التحليل والمخططات</button>
+    <button type="button" id="btnWfYasserQuick" class="wf-step mr-auto border-amber-500/50 bg-amber-600/20 text-amber-200 hover:bg-amber-600 hover:text-white">مثال 3+4</button>
   </div>
 
   <!-- KPI SUMMARY STRIP -->
@@ -781,6 +930,9 @@
           <button class="view-tab px-3 py-2 text-xs font-bold text-orange-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="wallbearing">
             <span>حوائط حاملة (Wall Bearing)</span>
           </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-sky-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="steel">
+            <span>هياكل معدنية (Steel)</span>
+          </button>
         </div>
 
         <!-- Contextual Selector (Story for Plan / Grid for Elevation) -->
@@ -822,30 +974,52 @@
       <!-- VIEW 2: 2D PLAN VIEW -->
       <div id="view-plan" class="flex-1 hidden relative overflow-auto p-3 flex items-center justify-center bg-[#0c1220]">
         <div class="w-full max-w-4xl">
-          <!-- ETABS-Style Draw Elements Toolbar -->
-          <div class="mb-2 flex flex-wrap items-center gap-1.5 bg-[#121d2e] border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px]">
-            <span class="text-sky-300 font-bold ml-1">أدوات الرسم:</span>
-            <button type="button" class="draw-tool-btn active" data-drawmode="select">تحديد</button>
-            <button type="button" class="draw-tool-btn" data-drawmode="col">رسم عمود</button>
-            <button type="button" class="draw-tool-btn" data-drawmode="beam">رسم جائز</button>
-            <button type="button" class="draw-tool-btn" data-drawmode="void">بلاطة / فراغ</button>
-            <button type="button" class="draw-tool-btn text-rose-300" data-drawmode="erase">مسح عنصر</button>
-            <select id="selDrawColSec" class="eng-input py-0.5 text-[10.5px] w-32 mr-1" title="مقطع العمود النشط عند الرسم">
-              <option value="corner">عمود ركني (C1)</option>
-              <option value="edge">عمود طرفي (C2)</option>
-              <option value="int">عمود داخلي (C3)</option>
+          <!-- ETABS-Style Draw Elements Toolbar + Properties of Object -->
+          <div id="drawToolsRow" class="mb-1 flex items-center gap-1 overflow-x-auto bg-[#121d2e] border border-slate-700 rounded-lg px-2 py-1 text-[10.5px]">
+            <span class="text-sky-300 font-bold shrink-0">Draw:</span>
+            <button type="button" class="draw-tool-btn active" data-drawmode="select" title="تحديد العنصر (Esc)">↖ تحديد</button>
+            <button type="button" class="draw-tool-btn" data-drawmode="qbeam" title="Quick Draw Beam — انقر مباشرةً على خط الشبكة">⚡ جائز سريع</button>
+            <button type="button" class="draw-tool-btn" data-drawmode="beam" title="Draw Beam — من تقاطع إلى تقاطع">╱ جائز نقطتين</button>
+            <button type="button" class="draw-tool-btn" data-drawmode="col" title="Quick Draw Column — انقر على تقاطع المحاور">■ عمود</button>
+            <button type="button" class="draw-tool-btn" data-drawmode="void" title="Quick Draw Floor / Void — انقر داخل الباكية">▤ بلاطة/فراغ</button>
+            <button type="button" class="draw-tool-btn text-rose-300" data-drawmode="erase" title="حذف عنصر من الشبكة">✕ مسح</button>
+            <button id="btnToggleLoadDist" type="button" class="draw-tool-btn text-pink-300" title="إظهار/إخفاء خطوط توزيع الأحمال 45°">◬ توزيع</button>
+            <button id="btnToggleBpRow" type="button" class="mr-auto shrink-0">خريطة/DXF</button>
+            <button id="btnDrawUndo" type="button" class="draw-tool-btn" title="تراجع (Ctrl+Z)" disabled style="opacity:0.45">↩</button>
+            <button id="btnDrawRedo" type="button" class="draw-tool-btn" title="إعادة (Ctrl+Y)" disabled style="opacity:0.45">↪</button>
+            <button id="btnResetCustomDraw" type="button" class="text-[10.5px] text-amber-300 hover:text-amber-200 underline whitespace-nowrap shrink-0">استعادة</button>
+          </div>
+          <!-- ETABS Floating Properties of Object Strip -->
+          <div id="etabsPropStrip" class="mb-1.5 flex items-center gap-2 overflow-x-auto bg-[#0f172a] border border-slate-800 rounded px-2 py-1 text-[10.5px]">
+            <span class="text-slate-400 shrink-0 ltr font-semibold">Property:</span>
+            <select id="selDrawColSec" class="eng-input py-0.5 text-[10.5px] w-32 shrink-0" title="مقطع العمود النشط عند الرسم">
+              <option value="corner">C1 (ركني)</option>
+              <option value="edge">C2 (طرفي)</option>
+              <option value="int">C3 (داخلي)</option>
             </select>
-            <button id="btnResetCustomDraw" type="button" class="text-[10.5px] text-amber-300 hover:text-amber-200 underline mr-auto">استعادة الشبكة الكاملة</button>
+            <span class="text-slate-600">|</span>
+            <span class="text-slate-400 shrink-0 ltr font-semibold">Story:</span>
+            <select id="selDrawStoryScope" class="eng-input py-0.5 text-[10.5px] w-28 shrink-0" title="نطاق التطبيق مثل ETABS">
+              <option value="all">All Stories</option>
+              <option value="one">One Story</option>
+            </select>
+            <span class="text-slate-500 text-[10px] mr-auto whitespace-nowrap hidden sm:inline">Esc = تحديد · Snap: Grid Intersections</span>
           </div>
           <div id="drawHintBar" class="mb-1.5 text-[10.5px] text-cyan-300 bg-slate-900/70 border border-slate-800 rounded px-2.5 py-1 hidden"></div>
-          <div class="mb-2 flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[10.5px]">
+          <div id="bpControlsRow" class="mb-1.5 flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[10.5px]">
             <label class="cursor-pointer bg-cyan-700/80 hover:bg-cyan-600 text-white font-bold px-2 py-1 rounded flex items-center gap-1">
               <span>رفع صورة خريطة (Blueprint)</span>
               <input id="inpBlueprintFile" type="file" accept="image/*" class="hidden">
             </label>
             <label class="flex items-center gap-1 text-slate-300">شفافية <input id="inpBlueprintOpacity" type="range" min="0.1" max="0.9" step="0.05" value="0.35" class="w-20 accent-cyan-400"></label>
             <label class="flex items-center gap-1 text-slate-300">تكبير <input id="inpBlueprintScale" type="range" min="0.5" max="2.0" step="0.05" value="1.0" class="w-20 accent-amber-400"></label>
-            <button id="btnClearBlueprint" type="button" class="text-rose-300 hover:text-rose-200 underline mr-auto">مسح الخلفية</button>
+            <label class="flex items-center gap-1 text-slate-300 ltr">PanX <input id="inpBpPanX" type="range" min="-300" max="300" step="5" value="0" class="w-16 accent-sky-400"></label>
+            <label class="flex items-center gap-1 text-slate-300 ltr">PanY <input id="inpBpPanY" type="range" min="-300" max="300" step="5" value="0" class="w-16 accent-sky-400"></label>
+            <label class="cursor-pointer bg-indigo-700/80 hover:bg-indigo-600 text-white font-bold px-2 py-1 rounded flex items-center gap-1">
+              <span>استيراد DXF</span>
+              <input id="inpDxfFile" type="file" accept=".dxf" class="hidden">
+            </label>
+            <button id="btnClearBlueprint" type="button" class="text-rose-300 hover:text-rose-200 underline mr-auto">مسح الكل</button>
           </div>
           <svg id="svgPlan" viewBox="0 0 820 680" class="w-full h-auto bg-slate-950 rounded-xl border border-slate-800 shadow-xl"></svg>
           <p class="text-[11px] text-slate-400 text-center mt-2">استخدم أدوات الرسم بالأعلى لوضع أو مسح الأعمدة والجوائز والفراغات مباشرةً على الشبكة كما في برنامج ETABS</p>
@@ -1010,6 +1184,10 @@
             <button id="btnExportDXF" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow transition flex items-center gap-1.5">
               <span>تصدير AutoCAD (.DXF)</span>
             </button>
+            <select id="selPrintOrient" class="eng-input py-1 text-[11px] w-28 no-print" title="اتجاه صفحة الطباعة">
+              <option value="portrait">A4 عمودي</option>
+              <option value="landscape">A4 أفقي</option>
+            </select>
             <button id="btnPrintReport" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow transition flex items-center gap-1.5">
               <span>طباعة المذكرة الحسابية (PDF)</span>
             </button>
@@ -1733,6 +1911,69 @@
         </div>
       </div>
 
+      <!-- VIEW 11: STEEL DESIGN (AISC 360 / Eurocode 3) v9.0 -->
+      <div id="view-steel" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-3">
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-extrabold text-sky-300">تصميم الهياكل المعدنية (Steel Design — AISC / EC3)</h2>
+              <p class="text-[11px] text-slate-400">فحص الانحناء، القص، الانبعاج/الانضغاط، الترخيم ونسبة الإجهاد (<span class="ltr">D/C</span>) مع وزن الطن</p>
+            </div>
+            <select id="stCode" class="eng-input w-40 text-xs">
+              <option value="EC3">Eurocode 3 (EN 1993)</option>
+              <option value="AISC">AISC 360-16 (LRFD)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
+            <label class="space-y-1"><span class="text-slate-400 text-[10.5px]">المقطع (Section)</span>
+              <select id="stSec" class="eng-input text-xs ltr">
+                <option value="IPE200">IPE 200</option>
+                <option value="IPE240" selected>IPE 240</option>
+                <option value="IPE300">IPE 300</option>
+                <option value="IPE360">IPE 360</option>
+                <option value="HEB200">HEB 200</option>
+                <option value="HEB240">HEB 240</option>
+                <option value="HEB300">HEB 300</option>
+                <option value="SHS150x8">SHS 150×8</option>
+                <option value="SHS200x10">SHS 200×10</option>
+              </select>
+            </label>
+            <label class="space-y-1"><span class="text-slate-400 text-[10.5px]">رتبة الحديد</span>
+              <select id="stGrade" class="eng-input text-xs ltr">
+                <option value="275" selected>S275 (275 MPa)</option>
+                <option value="355">S355 (355 MPa)</option>
+                <option value="250">A36 (250 MPa)</option>
+                <option value="345">A572 Gr50 (345)</option>
+              </select>
+            </label>
+            <label class="space-y-1"><span class="text-slate-400 text-[10.5px]">الطول / المجاز L (m)</span>
+              <input id="stLen" type="number" step="0.5" min="1" value="6.0" class="eng-input text-xs ltr">
+            </label>
+            <label class="space-y-1"><span class="text-slate-400 text-[10.5px]">الحمل الموزع wu (kN/m)</span>
+              <input id="stWu" type="number" step="1" min="0" value="18" class="eng-input text-xs ltr">
+            </label>
+            <label class="space-y-1"><span class="text-slate-400 text-[10.5px]">الحمل المحوري Pu (kN)</span>
+              <input id="stPu" type="number" step="10" min="0" value="0" class="eng-input text-xs ltr">
+            </label>
+            <label class="space-y-1"><span class="text-slate-400 text-[10.5px]">الترخيم المسموح</span>
+              <select id="stDefLim" class="eng-input text-xs ltr">
+                <option value="240">L / 240</option>
+                <option value="300" selected>L / 300</option>
+                <option value="360">L / 360</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 flex flex-col items-center justify-center">
+            <svg id="svgSteelSec" viewBox="0 0 240 200" class="w-full max-w-[240px] h-auto"></svg>
+            <div id="stSecMeta" class="text-[11px] text-slate-300 mt-2 ltr text-center"></div>
+          </div>
+          <div class="lg:col-span-2 bg-slate-900 border border-slate-700 rounded-xl p-3">
+            <div id="stResults" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
     </main>
 
     <!-- RIGHT INSPECTOR PANEL -->
@@ -2045,18 +2286,18 @@
 
   <!-- TOAST -->
   <!-- ETABS-STYLE BOTTOM STATUS BAR -->
-  <footer id="etabsStatusBar" class="bg-[#111927] border-t border-slate-700/80 px-3 py-1 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-slate-300 shrink-0 no-print">
-    <div class="flex items-center gap-3">
+  <footer id="etabsStatusBar" class="bg-[#111927] border-t border-slate-700/80 px-2.5 py-1 flex items-center justify-between gap-3 text-[10px] text-slate-300 shrink-0 no-print">
+    <div class="flex items-center gap-2 shrink-0">
       <span id="sbProject" class="font-bold text-emerald-300">المشروع: الحالي</span>
-      <span class="text-slate-600">|</span>
+      <span class="text-slate-600 sb-sep-proj">|</span>
       <span id="sbCode" class="ltr text-blue-300 font-semibold">ACI 318-19</span>
       <span class="text-slate-600">|</span>
-      <span id="sbCounts" class="ltr text-slate-300">Cols: 0 · Beams: 0 · Stories: 0</span>
+      <span id="sbCounts" class="ltr text-slate-300">C:0 · B:0 · S:0</span>
     </div>
-    <div class="flex items-center gap-3 ltr">
-      <span id="sbCursor" class="text-cyan-300 font-mono">X: — , Y: —</span>
-      <span class="text-slate-600">|</span>
-      <span class="text-slate-400">Units: kN, m, mm, MPa</span>
+    <div class="flex items-center gap-2 ltr shrink-0">
+      <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
+      <span class="text-slate-600 hidden sm:inline">|</span>
+      <span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -2284,6 +2525,25 @@
           const vRd = Math.max(vMin, 0.12 * k * Math.pow(100 * 0.005 * fck, 1/3));
           return vRd * bw * d / 1000;
         },
+      },
+      ECP: {
+        short: 'ECP 203-2020',
+        ar: 'الكود المصري',
+        fD: 1.4, fL: 1.6,
+        comboShort: '1.4D+1.6L',
+        comboText: 'U = 1.4D + 1.6L (أو 1.5(D+L) عند L≤0.75D)',
+        fcLabel: 'fcu (MPa) مكعب',
+        fyLabel: 'fy (MPa) رئيسي',
+        ecFormula: 'Ec = 4400√fcu',
+        colRef: 'ECP 203-2020 Eq. 4-14',
+        beamRef: 'ECP 203-2020 §4-2 / §4-3',
+        capColLbl: 'Pu,cap',
+        capShearLbl: 'qcu·b·d',
+        rhoMinCol: 0.008,
+        rhoMaxCol: 0.04,
+        phiV: 1.0,
+        modE: fcu => 4400 * Math.sqrt(fcu),
+        phiVcKN: (fcu, bw, d) => 0.16 * Math.sqrt(fcu / 1.5) * bw * d / 1000,
       }
     };
 
@@ -2812,6 +3072,16 @@
               AsReq = Math.max(AsMin, AsReq);
               bars = suggestColumnBars(Math.min(AsReq, AsMax * 1.5), c.shape === 'circle');
               phiPn = (0.40 * s.fc * (c.AgMm2 - bars.AsProv) + 0.75 * s.fy * bars.AsProv) / 1000;
+            } else if (state.designCode === 'ECP') {
+              // ECP 203-2020 Eq. 4-14 (Short tied column: Pu = 0.35*fcu*Ac + 0.67*fy*Asc)
+              const capConcOnly = 0.35 * s.fc * c.AgMm2;
+              const denom = 0.67 * s.fy - 0.35 * s.fc;
+              AsReq = PuN > capConcOnly ? (PuN - capConcOnly) / denom : 0;
+              AsMin = 0.008 * c.AgMm2;
+              AsMax = 0.04 * c.AgMm2;
+              AsReq = Math.max(AsMin, AsReq);
+              bars = suggestColumnBars(Math.min(AsReq, AsMax * 1.5), c.shape === 'circle');
+              phiPn = (0.35 * s.fc * (c.AgMm2 - bars.AsProv) + 0.67 * s.fy * bars.AsProv) / 1000;
             } else {
               // Eurocode 2 EN 1992-1-1 §6.1 (with 0.80 nominal eccentricity factor)
               const fcd = 0.85 * s.fc / 1.5;
@@ -3371,7 +3641,7 @@
       const svg = $('svgPlan');
       const k = Math.min(state.activeStoryPlan, state.stories - 1);
       const W = 820, H = 680;
-      const padL = 88, padR = 90, padT = 65, padB = 90;
+      const padL = 78, padR = 110, padT = 92, padB = 78;
       const scale = Math.min((W - padL - padR) / model.totalLx, (H - padT - padB) / model.totalLy);
       const offX = padL + ((W - padL - padR) - model.totalLx * scale) / 2;
       const offY = padT + ((H - padT - padB) - model.totalLy * scale) / 2;
@@ -3382,12 +3652,13 @@
       const hintBar = $('drawHintBar');
       if (hintBar) {
         const hints = {
-          col: 'وضع رسم العمود: اضغط على أي تقاطع شبكة لإضافة عمود بالمقطع المحدد أو استبداله.',
+          qbeam: 'Quick Draw Beam (مثل ETABS): اضغط مباشرةً على أي جزء من خط الشبكة لإضافة الجائز فوراً بنقرة واحدة.',
+          col: 'Quick Draw Column: مرّر المؤشر على أي تقاطع شبكة لظهور المعاينة ثم انقر لوضع العمود بالمقطع المختار.',
           beam: window.__beamStartNode
-            ? `تم تحديد نقطة البداية (${model.xl[window.__beamStartNode.i]}-${model.yl[window.__beamStartNode.j]}) — اضغط على تقاطع مجاور على نفس المحور لرسم/استعادة الجائز.`
-            : 'وضع رسم الجائز: اضغط على تقاطع شبكة أول ثم تقاطع مجاور على نفس المحور (X أو Y) كما في ETABS.',
-          void: 'وضع البلاطة/الفراغ: اضغط على أي باكية لتحويلها إلى فراغ (Void) أو استعادة البلاطة.',
-          erase: 'وضع المسح: اضغط على أي عمود أو جائز لحذفه من الشبكة.'
+            ? `نقطة البداية (${model.xl[window.__beamStartNode.i]}-${model.yl[window.__beamStartNode.j]}) — انقر التقاطع التالي على نفس المحور (Esc للإلغاء).`
+            : 'Draw Beam (نقطة لنقطة): انقر التقاطع الأول ثم الثاني على نفس المحور X أو Y مع معاينة الطول.',
+          void: 'Quick Draw Floor / Void: انقر داخل أي باكية لتحويلها إلى فراغ (Void) أو استعادة البلاطة.',
+          erase: 'Delete: انقر مباشرةً على أي عمود أو جائز لحذفه من الشبكة.'
         };
         if (hints[mode]) { hintBar.textContent = hints[mode]; hintBar.classList.remove('hidden'); }
         else hintBar.classList.add('hidden');
@@ -3401,8 +3672,20 @@
       if (window.__blueprintDataUrl) {
         const bpOp = window.__blueprintOpacity ?? 0.35;
         const bpSc = window.__blueprintScale ?? 1.0;
+        const bpPx = Number(window.__blueprintPanX || 0);
+        const bpPy = Number(window.__blueprintPanY || 0);
         const bw = W * bpSc, bh = H * bpSc;
-        out += `<image href="${window.__blueprintDataUrl}" x="${(W - bw) / 2}" y="${(H - bh) / 2}" width="${bw}" height="${bh}" opacity="${bpOp}" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`;
+        out += `<image href="${window.__blueprintDataUrl}" x="${(W - bw) / 2 + bpPx}" y="${(H - bh) / 2 + bpPy}" width="${bw}" height="${bh}" opacity="${bpOp}" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`;
+      }
+      // Imported DXF vector underlay (v9.0)
+      if (Array.isArray(window.__dxfLines) && window.__dxfLines.length) {
+        const b = window.__dxfBounds;
+        const dScale = Math.min((W - padL - padR) / Math.max(1e-3, b.maxX - b.minX), (H - padT - padB) / Math.max(1e-3, b.maxY - b.minY));
+        const dx = v => padL + (v - b.minX) * dScale;
+        const dy = v => H - padB - (v - b.minY) * dScale;
+        for (const seg of window.__dxfLines.slice(0, 600)) {
+          out += `<line x1="${dx(seg.x1).toFixed(1)}" y1="${dy(seg.y1).toFixed(1)}" x2="${dx(seg.x2).toFixed(1)}" y2="${dy(seg.y2).toFixed(1)}" stroke="#818cf8" stroke-width="0.9" opacity="0.65" pointer-events="none"/>`;
+        }
       }
 
       // Per-bay Slab & Void overlays
@@ -3422,6 +3705,45 @@
           } else {
             out += `<rect data-void-bay="${ix},${iy}" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#0f172a" stroke="#1e293b" stroke-width="0.9" style="cursor:${mode==='void'?'pointer':'default'}"/>`;
             out += `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="url(#slabHatch)" opacity="0.65" pointer-events="none"/>`;
+          }
+        }
+      }
+
+      // Load Distribution 45° Lines (v9.0) — Triangles, Trapezoids, One-Way & Cantilever Arrows
+      if (state.showLoadDist) {
+        for (let ix = 0; ix < model.sx.length; ix++) {
+          for (let iy = 0; iy < model.sy.length; iy++) {
+            if (voidSetPlan.has(`${ix},${iy}`)) continue;
+            const bx = model.xs[ix], by = model.ys[iy];
+            const bw = model.sx[ix], bh = model.sy[iy];
+            const ls = Math.min(bw, bh), ll = Math.max(bw, bh), ratio = ll / ls;
+            const lLine = (x1, y1, x2, y2, c='#ec4899') => `<line x1="${tx(x1).toFixed(1)}" y1="${ty(y1).toFixed(1)}" x2="${tx(x2).toFixed(1)}" y2="${ty(y2).toFixed(1)}" stroke="${c}" stroke-width="1.2" stroke-dasharray="5,3" pointer-events="none"/>`;
+            if (ratio > 2.0) {
+              // One-way slab arrows across short direction
+              if (bw < bh) {
+                for (let f of [0.25, 0.5, 0.75]) {
+                  const yy = by + bh * f;
+                  out += `<line x1="${tx(bx+0.15*bw)}" y1="${ty(yy)}" x2="${tx(bx+0.85*bw)}" y2="${ty(yy)}" stroke="#22d3ee" stroke-width="1.3" pointer-events="none"/>`;
+                }
+              } else {
+                for (let f of [0.25, 0.5, 0.75]) {
+                  const xx = bx + bw * f;
+                  out += `<line x1="${tx(xx)}" y1="${ty(by+0.15*bh)}" x2="${tx(xx)}" y2="${ty(by+0.85*bh)}" stroke="#22d3ee" stroke-width="1.3" pointer-events="none"/>`;
+                }
+              }
+            } else {
+              // Two-way 45° yield/load distribution lines
+              const h = ls / 2;
+              if (bw >= bh) {
+                out += lLine(bx, by, bx + h, by + h) + lLine(bx, by + bh, bx + h, by + h);
+                out += lLine(bx + bw, by, bx + bw - h, by + h) + lLine(bx + bw, by + bh, bx + bw - h, by + h);
+                if (bw > bh + 0.05) out += lLine(bx + h, by + h, bx + bw - h, by + h, '#f43f5e');
+              } else {
+                out += lLine(bx, by, bx + h, by + h) + lLine(bx + bw, by, bx + h, by + h);
+                out += lLine(bx, by + bh, bx + h, by + bh - h) + lLine(bx + bw, by + bh, bx + h, by + bh - h);
+                if (bh > bw + 0.05) out += lLine(bx + h, by + h, bx + h, by + bh - h, '#f43f5e');
+              }
+            }
           }
         }
       }
@@ -3474,6 +3796,23 @@
 
       out += `<text x="${W / 2}" y="22" text-anchor="middle" fill="#cbd5e1" font-size="13.5" font-weight="700">المسقط الأفقي — الطابق ${k + 1} (منسوب ${fmt(model.elevations[k + 1], 1)} m) | B ${state.beamB}×${state.beamH} · S ${state.slabH}</text>`;
 
+      // ETABS Quick Draw Beam: show every grid segment as a clickable target
+      if (mode === 'qbeam') {
+        for (let j = 0; j < model.ny; j++) {
+          for (let i = 0; i < model.nx - 1; i++) {
+            const bk = `X,${i},${j}`;
+            const isDis = Array.isArray(state.disabledBeams) && state.disabledBeams.includes(bk);
+            out += `<line class="cursor-pointer" data-qbeam="${bk}" x1="${tx(model.xs[i])}" y1="${ty(model.ys[j])}" x2="${tx(model.xs[i+1])}" y2="${ty(model.ys[j])}" stroke="${isDis ? '#38bdf8' : 'transparent'}" stroke-width="${isDis ? 3.5 : 16}" stroke-dasharray="${isDis ? '6,4' : ''}" opacity="${isDis ? 0.75 : 1}"/>`;
+          }
+        }
+        for (let i = 0; i < model.nx; i++) {
+          for (let j = 0; j < model.ny - 1; j++) {
+            const bk = `Y,${i},${j}`;
+            const isDis = Array.isArray(state.disabledBeams) && state.disabledBeams.includes(bk);
+            out += `<line class="cursor-pointer" data-qbeam="${bk}" x1="${tx(model.xs[i])}" y1="${ty(model.ys[j])}" x2="${tx(model.xs[i])}" y2="${ty(model.ys[j+1])}" stroke="${isDis ? '#38bdf8' : 'transparent'}" stroke-width="${isDis ? 3.5 : 16}" stroke-dasharray="${isDis ? '6,4' : ''}" opacity="${isDis ? 0.75 : 1}"/>`;
+          }
+        }
+      }
       // Disabled beams shown as dashed snap guides in beam draw mode
       if (mode === 'beam' && Array.isArray(state.disabledBeams)) {
         for (const key of state.disabledBeams) {
@@ -3494,6 +3833,10 @@
         const strokeCol = isSel ? '#fbbf24' : (mode === 'erase' ? '#f87171' : (state.colorByDC ? dcColor(b.dc) : '#64748b'));
         const sw = Math.max(5, (state.beamB / 100) * scale * 0.9);
         out += `<line class="cursor-pointer hover:opacity-80" data-pick="beam" data-id="${b.id}" data-bkey="${b.dir},${b.i1},${b.j1}" x1="${tx(b.x1)}" y1="${ty(b.y1)}" x2="${tx(b.x2)}" y2="${ty(b.y2)}" stroke="${strokeCol}" stroke-width="${isSel ? sw + 3 : sw}" stroke-linecap="butt"/>`;
+        if (state.showLoadDist) {
+          const mx = (tx(b.x1) + tx(b.x2)) / 2, my = (ty(b.y1) + ty(b.y2)) / 2;
+          out += `<text x="${mx.toFixed(1)}" y="${(my - 4).toFixed(1)}" text-anchor="middle" fill="#fde047" font-size="8.5" font-weight="700" font-family="Inter" paint-order="stroke" stroke="#090f1d" stroke-width="2.5" pointer-events="none">${fmt(b.wU,1)} kN/m</text>`;
+        }
       }
 
       // Columns
@@ -3524,6 +3867,10 @@
             out += `<circle class="cursor-pointer" data-snap-node="${i},${j}" cx="${nxP}" cy="${nyP}" r="${isStart ? 10 : 7}" fill="${isStart ? '#facc15' : (isDis ? 'rgba(56,189,248,0.22)' : 'rgba(56,189,248,0.38)')}" stroke="${isStart ? '#ffffff' : '#38bdf8'}" stroke-width="1.8"/>`;
           }
         }
+        out += `<rect id="etabsSnapBox" x="0" y="0" width="12" height="12" fill="none" stroke="#facc15" stroke-width="2" visibility="hidden" pointer-events="none"/>`;
+        if (mode === 'col') {
+          out += `<rect id="etabsGhostCol" x="0" y="0" width="18" height="18" fill="rgba(250,204,21,0.35)" stroke="#facc15" stroke-width="1.8" stroke-dasharray="3,2" visibility="hidden" pointer-events="none"/>`;
+        }
         if (mode === 'beam') {
           out += `<line id="planRubberLine" x1="0" y1="0" x2="0" y2="0" stroke="#facc15" stroke-width="3" stroke-dasharray="6,4" visibility="hidden" pointer-events="none"/>`;
           out += `<text id="planRubberLbl" x="0" y="0" fill="#fde047" font-size="11" font-weight="700" font-family="Inter" visibility="hidden" pointer-events="none"></text>`;
@@ -3551,18 +3898,73 @@
         const ym = ((H - padB - ((H - padT - padB) - model.totalLy * scale) / 2) - loc.y) / scale;
         const sbCur = $('sbCursor');
         if (sbCur) sbCur.textContent = `X: ${xm.toFixed(2)} m , Y: ${ym.toFixed(2)} m`;
+        // Magnetic snap to nearest grid intersection (like ETABS Grid Point Snap)
+        let bestI = 0, bestJ = 0, bestDist = 1e9;
+        for (let ii = 0; ii < model.nx; ii++) {
+          for (let jj = 0; jj < model.ny; jj++) {
+            const d = Math.hypot(xm - model.xs[ii], ym - model.ys[jj]);
+            if (d < bestDist) { bestDist = d; bestI = ii; bestJ = jj; }
+          }
+        }
+        const snapBox = $('etabsSnapBox');
+        const ghostCol = $('etabsGhostCol');
+        const snapped = bestDist < 1.1;
+        if (snapBox) {
+          if (snapped) {
+            snapBox.setAttribute('x', tx(model.xs[bestI]) - 6);
+            snapBox.setAttribute('y', ty(model.ys[bestJ]) - 6);
+            snapBox.setAttribute('visibility', 'visible');
+            if (sbCur) sbCur.textContent = `Grid ${model.xl[bestI]}-${model.yl[bestJ]} (${model.xs[bestI].toFixed(1)}, ${model.ys[bestJ].toFixed(1)} m)`;
+          } else {
+            snapBox.setAttribute('visibility', 'hidden');
+          }
+        }
+        if (ghostCol) {
+          if (snapped) {
+            ghostCol.setAttribute('x', tx(model.xs[bestI]) - 9);
+            ghostCol.setAttribute('y', ty(model.ys[bestJ]) - 9);
+            ghostCol.setAttribute('visibility', 'visible');
+          } else {
+            ghostCol.setAttribute('visibility', 'hidden');
+          }
+        }
         const rl = $('planRubberLine'), rlbl = $('planRubberLbl');
         if (mode === 'beam' && window.__beamStartNode && rl && rlbl) {
           const sx1 = tx(model.xs[window.__beamStartNode.i]), sy1 = ty(model.ys[window.__beamStartNode.j]);
+          const ex = snapped ? tx(model.xs[bestI]) : loc.x;
+          const ey = snapped ? ty(model.ys[bestJ]) : loc.y;
+          const exm = snapped ? model.xs[bestI] : xm;
+          const eym = snapped ? model.ys[bestJ] : ym;
           rl.setAttribute('x1', sx1); rl.setAttribute('y1', sy1);
-          rl.setAttribute('x2', loc.x); rl.setAttribute('y2', loc.y);
+          rl.setAttribute('x2', ex); rl.setAttribute('y2', ey);
           rl.setAttribute('visibility', 'visible');
-          const dLen = Math.hypot(xm - model.xs[window.__beamStartNode.i], ym - model.ys[window.__beamStartNode.j]);
-          rlbl.setAttribute('x', (sx1 + loc.x) / 2); rlbl.setAttribute('y', (sy1 + loc.y) / 2 - 6);
+          const dLen = Math.hypot(exm - model.xs[window.__beamStartNode.i], eym - model.ys[window.__beamStartNode.j]);
+          rlbl.setAttribute('x', (sx1 + ex) / 2); rlbl.setAttribute('y', (sy1 + ey) / 2 - 6);
           rlbl.textContent = `L = ${dLen.toFixed(2)} m`;
           rlbl.setAttribute('visibility', 'visible');
         }
       };
+
+      // ETABS Quick Draw Beam handler (1 click on any grid line segment!)
+      svg.querySelectorAll('[data-qbeam]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const bk = el.getAttribute('data-qbeam');
+          if (!Array.isArray(state.disabledBeams)) state.disabledBeams = [];
+          const idx = state.disabledBeams.indexOf(bk);
+          if (idx !== -1) {
+            state.disabledBeams.splice(idx, 1);
+            analyzeModel();
+            if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+            showToast(`تم رسم الجائز على خط الشبكة (${bk})`);
+          } else {
+            state.disabledBeams.push(bk);
+            analyzeModel();
+            if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+            showToast(`تم إزالة الجائز من خط الشبكة (${bk})`);
+          }
+        });
+      });
 
       // Snap-node handlers (ETABS Draw Column / Beam)
       svg.querySelectorAll('[data-snap-node]').forEach(el => {
@@ -5158,7 +5560,7 @@
     function switchView(v) {
       state.activeView = v;
       document.querySelectorAll('.view-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === v));
-      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings', 'projects', 'special', 'wallbearing'].forEach(id => {
+      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings', 'projects', 'special', 'wallbearing', 'steel'].forEach(id => {
         $(`view-${id}`).classList.toggle('hidden', id !== v);
       });
       $('selStoryPlan').classList.toggle('hidden', v !== 'plan');
@@ -6356,7 +6758,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         if (typeof model === 'undefined' || !model) return;
         const p = $('sbProject'), c = $('sbCode'), n = $('sbCounts');
         if (p) p.textContent = 'المشروع: ' + (state.projectName || 'الحالي');
-        if (c) c.textContent = state.designCode === 'BS' ? 'BS 8110-97' : (state.designCode === 'EC2' ? 'Eurocode 2' : 'ACI 318-19');
+        if (c) c.textContent = state.designCode === 'BS' ? 'BS 8110-97' : (state.designCode === 'EC2' ? 'Eurocode 2' : (state.designCode === 'ECP' ? 'ECP 203-2020' : 'ACI 318-19'));
         if (n) n.textContent = `Cols: ${model.columns.length} · Beams: ${model.beams.length} · Stories: ${state.stories}`;
       }
       function setWfActive(step) {
@@ -6495,6 +6897,541 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const btn = document.getElementById('btnLoadYasserEx');
       if (btn) btn.addEventListener('click', loadYasserExample);
       window.loadYasserExample = loadYasserExample;
+    })();
+  </script>
+
+  <!-- MOBILE COMPACT ETABS DRAWER -->
+  <div id="etabsCompactDrawer" class="hidden no-print">
+    <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.1</span>
+      <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
+    </div>
+    <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+      <button type="button" data-drw="newproj" class="bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 px-2 rounded-md">+ مشروع جديد</button>
+      <button type="button" data-drw="save" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-2 px-2 rounded-md">حفظ المشروع</button>
+      <button type="button" data-drw="grid" class="bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold py-2 px-2 rounded-md border border-slate-700">تعديل الشبكة</button>
+      <button type="button" data-drw="story" class="bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold py-2 px-2 rounded-md border border-slate-700">تعديل الطوابق</button>
+      <button type="button" data-drw="yasser" class="bg-amber-600/25 hover:bg-amber-600 text-amber-200 hover:text-white font-bold py-2 px-2 rounded-md border border-amber-500/40 col-span-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
+      <button type="button" data-drw="print" class="bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold py-2 px-2 rounded-md">طباعة التقرير</button>
+      <button type="button" data-drw="csv" class="bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold py-2 px-2 rounded-md border border-slate-700">تصدير CSV</button>
+      <button type="button" data-drw="projects" class="bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold py-2 px-2 rounded-md border border-slate-700">المشاريع والكميات</button>
+      <button type="button" data-drw="inputs" class="bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold py-2 px-2 rounded-md border border-slate-700">الإعدادات والمدخلات</button>
+      <button type="button" data-drw="install" class="bg-emerald-600/25 hover:bg-emerald-600 text-emerald-200 hover:text-white font-bold py-2 px-2 rounded-md border border-emerald-500/40">تثبيت التطبيق</button>
+      <button type="button" data-drw="lang" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold py-2 px-2 rounded-md border border-slate-700 ltr col-span-2">EN / عربي</button>
+    </div>
+  </div>
+  <script>
+    (function initMobilePolish() {
+      const drw = document.getElementById('etabsCompactDrawer');
+      const openBtn = document.getElementById('btnMobileEtabsMenu');
+      const closeBtn = document.getElementById('btnCloseCompactDrawer');
+      if (openBtn && drw) openBtn.addEventListener('click', () => drw.classList.toggle('hidden'));
+      if (closeBtn && drw) closeBtn.addEventListener('click', () => drw.classList.add('hidden'));
+
+      document.querySelectorAll('#etabsCompactDrawer [data-drw]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const a = btn.dataset.drw;
+          drw.classList.add('hidden');
+          if (a === 'newproj' && $('btnNewProjectTop')) $('btnNewProjectTop').click();
+          else if (a === 'save' && $('btnQuickSaveTop')) $('btnQuickSaveTop').click();
+          else if (a === 'grid' && $('btnOpenGridModal')) $('btnOpenGridModal').click();
+          else if (a === 'story' && $('btnOpenStoryModal')) $('btnOpenStoryModal').click();
+          else if (a === 'yasser' && window.loadYasserExample) window.loadYasserExample();
+          else if (a === 'print') { if (typeof printActiveProjectOnly === 'function') printActiveProjectOnly(); else { switchView('drawings'); setTimeout(()=>window.print(),120); } }
+          else if (a === 'csv' && $('btnExportCSV')) $('btnExportCSV').click();
+          else if (a === 'projects') switchView('projects');
+          else if (a === 'inputs' && $('btnToggleSidebar')) $('btnToggleSidebar').click();
+          else if (a === 'install' && $('btnInstallApp')) $('btnInstallApp').click();
+          else if (a === 'lang' && $('btnToggleLang')) $('btnToggleLang').click();
+        });
+      });
+
+      const wfY = document.getElementById('btnWfYasserQuick');
+      if (wfY) wfY.addEventListener('click', () => { if (window.loadYasserExample) window.loadYasserExample(); });
+
+      const bpToggle = document.getElementById('btnToggleBpRow');
+      const bpRow = document.getElementById('bpControlsRow');
+      if (bpToggle && bpRow) bpToggle.addEventListener('click', () => bpRow.classList.toggle('open'));
+
+      // Short compact counts in status bar
+      const origSB = window.renderAllViews;
+      if (typeof origSB === 'function') {
+        window.renderAllViews = function() {
+          origSB.apply(this, arguments);
+          const n = document.getElementById('sbCounts');
+          if (n && typeof model !== 'undefined' && model) {
+            n.textContent = `C:${model.columns.length} · B:${model.beams.length} · S:${state.stories}`;
+          }
+        };
+      }
+    })();
+  </script>
+
+  <script>
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && typeof state !== 'undefined' && state.activeView === 'plan') {
+        window.__beamStartNode = null;
+        state.drawMode = 'select';
+        document.querySelectorAll('.draw-tool-btn').forEach(b => b.classList.toggle('active', b.dataset.drawmode === 'select'));
+        if (typeof renderPlan === 'function') renderPlan();
+      }
+    });
+  </script>
+
+  <script>
+    (function initV90() {
+      // 1) Load Distribution toggle
+      const btnLD = document.getElementById('btnToggleLoadDist');
+      if (btnLD) {
+        btnLD.addEventListener('click', () => {
+          state.showLoadDist = !state.showLoadDist;
+          btnLD.classList.toggle('active', !!state.showLoadDist);
+          renderPlan();
+          showToast(state.showLoadDist ? 'تم إظهار خطوط توزيع الأحمال (45°) وقيم w' : 'تم إخفاء خطوط توزيع الأحمال');
+        });
+      }
+
+      // 2) Blueprint Pan X / Y sliders
+      const px = document.getElementById('inpBpPanX');
+      const py = document.getElementById('inpBpPanY');
+      if (px) px.addEventListener('input', () => { window.__blueprintPanX = Number(px.value); renderPlan(); });
+      if (py) py.addEventListener('input', () => { window.__blueprintPanY = Number(py.value); renderPlan(); });
+
+      // Clear DXF too when clearing blueprint
+      const clr = document.getElementById('btnClearBlueprint');
+      if (clr) clr.addEventListener('click', () => {
+        window.__dxfLines = null; window.__blueprintPanX = 0; window.__blueprintPanY = 0;
+        if (px) px.value = 0; if (py) py.value = 0;
+        renderPlan();
+      });
+
+      // 3) ASCII .DXF Importer (extracts LINE entities & auto-detects orthogonal grid!)
+      const dxfInp = document.getElementById('inpDxfFile');
+      if (dxfInp) dxfInp.addEventListener('change', (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const lines = String(r.result || '').split(/\r?\n/);
+          const segs = [];
+          let inLine = false, cur = {};
+          for (let i = 0; i < lines.length - 1; i++) {
+            const code = lines[i].trim(), val = lines[i + 1].trim();
+            if (code === '0') {
+              if (inLine && isFinite(cur.x1) && isFinite(cur.y1) && isFinite(cur.x2) && isFinite(cur.y2)) segs.push(cur);
+              inLine = (val === 'LINE'); cur = {}; i++;
+            } else if (inLine) {
+              if (code === '10') { cur.x1 = parseFloat(val); i++; }
+              else if (code === '20') { cur.y1 = parseFloat(val); i++; }
+              else if (code === '11') { cur.x2 = parseFloat(val); i++; }
+              else if (code === '21') { cur.y2 = parseFloat(val); i++; }
+            }
+          }
+          if (inLine && isFinite(cur.x1) && isFinite(cur.x2)) segs.push(cur);
+          if (!segs.length) { showToast('لم يُعثر على خطوط LINE داخل ملف DXF', 'warn'); return; }
+          let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+          segs.forEach(s => { minX = Math.min(minX, s.x1, s.x2); maxX = Math.max(maxX, s.x1, s.x2); minY = Math.min(minY, s.y1, s.y2); maxY = Math.max(maxY, s.y1, s.y2); });
+          window.__dxfLines = segs;
+          window.__dxfBounds = { minX, maxX, minY, maxY };
+          renderPlan();
+          showToast(`تم استيراد ${segs.length} خط من ملف DXF وعرضها كخلفية على المسقط الأفقي`);
+        };
+        r.readAsText(file);
+      });
+
+      // 4) Steel Design Engine (AISC 360-16 LRFD & Eurocode 3 EN 1993-1-1)
+      const STEEL_SECS = {
+        IPE200: { type:'I', h:200, b:100, tw:5.6, tf:8.5, A:2850, Ix:19.43e6, Wpl:220.6e3, ry:22.4, wt:22.4 },
+        IPE240: { type:'I', h:240, b:120, tw:6.2, tf:9.8, A:3910, Ix:38.92e6, Wpl:366.6e3, ry:26.9, wt:30.7 },
+        IPE300: { type:'I', h:300, b:150, tw:7.1, tf:10.7, A:5380, Ix:83.56e6, Wpl:628.4e3, ry:33.5, wt:42.2 },
+        IPE360: { type:'I', h:360, b:170, tw:8.0, tf:12.7, A:7270, Ix:162.7e6, Wpl:1019e3, ry:37.9, wt:57.1 },
+        HEB200: { type:'I', h:200, b:200, tw:9.0, tf:15.0, A:7810, Ix:56.96e6, Wpl:642.5e3, ry:50.7, wt:61.3 },
+        HEB240: { type:'I', h:240, b:240, tw:10.0, tf:17.0, A:10600, Ix:112.6e6, Wpl:1053e3, ry:60.8, wt:83.2 },
+        HEB300: { type:'I', h:300, b:300, tw:11.0, tf:19.0, A:14910, Ix:251.7e6, Wpl:1869e3, ry:75.8, wt:117.0 },
+        SHS150x8: { type:'SHS', h:150, b:150, t:8, A:4490, Ix:14.9e6, Wpl:235e3, ry:57.6, wt:35.2 },
+        SHS200x10: { type:'SHS', h:200, b:200, t:10, A:7490, Ix:44.7e6, Wpl:525e3, ry:77.2, wt:58.8 }
+      };
+
+      function renderSteel() {
+        const key = (document.getElementById('stSec') || {}).value || 'IPE240';
+        const sec = STEEL_SECS[key]; if (!sec) return;
+        const code = (document.getElementById('stCode') || {}).value || 'EC3';
+        const fy = Number((document.getElementById('stGrade') || {}).value || 275);
+        const L = Math.max(0.5, Number((document.getElementById('stLen') || {}).value || 6));
+        const wu = Math.max(0, Number((document.getElementById('stWu') || {}).value || 18));
+        const Pu = Math.max(0, Number((document.getElementById('stPu') || {}).value || 0));
+        const dLimDen = Number((document.getElementById('stDefLim') || {}).value || 300);
+        const E = 200000;
+
+        const Mu = wu * L * L / 8; // kN.m
+        const Vu = wu * L / 2;     // kN
+        const gammaM0 = (code === 'EC3') ? 1.0 : (1 / 0.90);
+        const phiB = (code === 'AISC') ? 0.90 : 1.0;
+        const Mc = (phiB * sec.Wpl * fy) / 1e6; // kN.m
+        const Av = sec.type === 'I' ? (sec.h - 2 * sec.tf) * sec.tw : (sec.A * 0.5);
+        const Vc = (code === 'EC3') ? (Av * (fy / Math.sqrt(3)) / 1000) : (0.90 * 0.60 * fy * Av / 1000);
+        const KL = L * 1000;
+        const lambda = KL / sec.ry;
+        const Fe = (Math.PI * Math.PI * E) / Math.max(1, lambda * lambda);
+        const Fcr = (lambda <= 4.71 * Math.sqrt(E / fy)) ? Math.pow(0.658, fy / Fe) * fy : 0.877 * Fe;
+        const phiC = (code === 'AISC') ? 0.90 : 1.0;
+        const Nc = (phiC * Fcr * sec.A) / 1000; // kN
+
+        const wServ = wu / 1.4;
+        const defl = (5 * wServ * Math.pow(L * 1000, 4)) / (384 * E * sec.Ix);
+        const deflLim = (L * 1000) / dLimDen;
+
+        const dcM = Mu / Math.max(1, Mc);
+        const dcV = Vu / Math.max(1, Vc);
+        const dcP = Pu / Math.max(1, Nc);
+        const dcTot = Math.max(dcV, dcM + dcP);
+        const ok = dcTot <= 1.0 && defl <= deflLim;
+        const totalKg = sec.wt * L;
+
+        // Draw crisp SVG Steel Cross-Section
+        const svg = document.getElementById('svgSteelSec');
+        if (svg) {
+          const sc = 135 / Math.max(sec.h, sec.b);
+          const cx = 120, cy = 100;
+          const Wp = sec.b * sc, Hp = sec.h * sc;
+          let g = `<rect width="240" height="200" fill="#090f1d" rx="8"/>`;
+          if (sec.type === 'I') {
+            const tfp = Math.max(6, sec.tf * sc), twp = Math.max(4, sec.tw * sc);
+            g += `<rect x="${cx-Wp/2}" y="${cy-Hp/2}" width="${Wp}" height="${tfp}" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>`;
+            g += `<rect x="${cx-Wp/2}" y="${cy+Hp/2-tfp}" width="${Wp}" height="${tfp}" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>`;
+            g += `<rect x="${cx-twp/2}" y="${cy-Hp/2+tfp}" width="${twp}" height="${Hp-2*tfp}" fill="#0284c7" stroke="#e0f2fe" stroke-width="1"/>`;
+          } else {
+            const tp = Math.max(5, sec.t * sc);
+            g += `<rect x="${cx-Wp/2}" y="${cy-Hp/2}" width="${Wp}" height="${Hp}" fill="none" stroke="#38bdf8" stroke-width="${tp}"/>`;
+          }
+          g += `<text x="120" y="18" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700" font-family="Inter">${key}</text>`;
+          g += `<text x="120" y="190" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-family="Inter">h=${sec.h}mm · b=${sec.b}mm · ${sec.wt} kg/m</text>`;
+          svg.innerHTML = g;
+        }
+        const meta = document.getElementById('stSecMeta');
+        if (meta) meta.textContent = `A = ${(sec.A/100).toFixed(1)} cm² · Ix = ${(sec.Ix/1e4).toFixed(0)} cm⁴ · Wpl = ${(sec.Wpl/1e3).toFixed(0)} cm³ · الوزن الكلي = ${totalKg.toFixed(0)} kg`;
+
+        const res = document.getElementById('stResults');
+        if (res) {
+          res.innerHTML = `
+            <div class="flex items-center justify-between p-2 rounded-lg border ${ok ? 'bg-emerald-900/25 border-emerald-500/40 text-emerald-300' : 'bg-rose-900/25 border-rose-500/40 text-rose-300'}">
+              <span class="font-bold">${ok ? '✓ المقطع المعدني آمن إنشائياً' : '✗ المقطع غير آمن — اختر مقطعاً أكبر'}</span>
+              <span class="ltr font-extrabold">D/C = ${dcTot.toFixed(2)}</span>
+            </div>
+            <table class="eng-table">
+              <thead><tr><th>الفحص</th><th>المطلوب (Demand)</th><th>المقاومة (Capacity)</th><th>النسبة / الحالة</th></tr></thead>
+              <tbody>
+                <tr><td>الانحناء (M)</td><td class="num">${Mu.toFixed(1)} kN·m</td><td class="num">${Mc.toFixed(1)} kN·m</td><td class="num font-bold ${dcM<=1?'text-emerald-400':'text-rose-400'}">${dcM.toFixed(2)}</td></tr>
+                <tr><td>القص (V)</td><td class="num">${Vu.toFixed(1)} kN</td><td class="num">${Vc.toFixed(1)} kN</td><td class="num font-bold ${dcV<=1?'text-emerald-400':'text-rose-400'}">${dcV.toFixed(2)}</td></tr>
+                <tr><td>الانبعاج/المحوري (P)</td><td class="num">${Pu.toFixed(1)} kN</td><td class="num">${Nc.toFixed(1)} kN</td><td class="num font-bold ${dcP<=1?'text-emerald-400':'text-rose-400'}">${dcP.toFixed(2)}</td></tr>
+                <tr><td>الترخيم (δ)</td><td class="num">${defl.toFixed(1)} mm</td><td class="num">${deflLim.toFixed(1)} mm</td><td class="num font-bold ${defl<=deflLim?'text-emerald-400':'text-rose-400'}">${defl<=deflLim?'OK':'NG'}</td></tr>
+              </tbody>
+            </table>`;
+        }
+      }
+
+      ['stSec','stCode','stGrade','stLen','stWu','stPu','stDefLim'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', renderSteel);
+      });
+      renderSteel();
+      window.renderSteel = renderSteel;
+    })();
+  </script>
+
+  <script>
+    (function initV91() {
+      // ================================================================
+      // 1) COMPREHENSIVE BILINGUAL i18n ENGINE (AR ⇄ EN) + PERSISTENCE
+      // ================================================================
+      const I18N = {
+        viewTabs: {
+          '3d': ['مجسم ثلاثي الأبعاد (3D)', '3D View'],
+          'plan': ['المسقط الأفقي (Plan)', '2D Plan'],
+          'elev': ['الواجهة والمخططات (Elevation)', 'Elevation & Diagrams'],
+          'tables': ['جداول التحليل والتصميم', 'Analysis Tables'],
+          'charts': ['الرسوم البيانية', 'Charts'],
+          'advanced': ['P-M والزلازل والأساسات', 'P-M · Seismic · Footings'],
+          'drawings': ['المخططات التنفيذية (CAD/PDF)', 'Drawings (CAD/PDF)'],
+          'projects': ['المشاريع والتسعير (BOQ)', 'Projects & BOQ'],
+          'special': ['سلم · لبشة · استنادي', 'Stair · Mat · Retaining'],
+          'wallbearing': ['حوائط حاملة (Wall Bearing)', 'Wall Bearing'],
+          'steel': ['هياكل معدنية (Steel)', 'Steel Design']
+        },
+        drawModes: {
+          'select': ['↖ تحديد', '↖ Select'],
+          'qbeam': ['⚡ جائز سريع', '⚡ Quick Beam'],
+          'beam': ['╱ جائز نقطتين', '╱ 2-Pt Beam'],
+          'col': ['■ عمود', '■ Column'],
+          'void': ['▤ بلاطة/فراغ', '▤ Slab/Void'],
+          'erase': ['✕ مسح', '✕ Delete']
+        },
+        elevModes: {
+          'bmd': ['العزم M3 (BMD)', 'M3 Moment (BMD)'],
+          'sfd': ['القص V2 (SFD)', 'V2 Shear (SFD)'],
+          'axial': ['المحوري P (Axial)', 'P Axial Force'],
+          'none': ['الهيكل فقط', 'Frame Only']
+        },
+        wf: {
+          '1': ['1', ' الشبكة', ' Grid'],
+          '2': ['2', ' المقاطع', ' Sections'],
+          '3': ['3', ' الرسم', ' Draw'],
+          '4': ['4', ' التحليل والمخططات', ' Analysis']
+        },
+        menus: {
+          'file': ['ملف File', 'File'],
+          'grid': ['الشبكة والطوابق Grid', 'Grid & Story'],
+          'define': ['تعريف Define', 'Define'],
+          'draw': ['رسم Draw', 'Draw'],
+          'analyze': ['تحليل Analyze', 'Analyze'],
+          'display': ['المخططات Display', 'Display'],
+          'design': ['الجداول والتصميم Design', 'Design'],
+          'print': ['طباعة التقرير Print', 'Print']
+        },
+        tblTabs: {
+          'cols': ['الأعمدة (Columns)', 'Columns'],
+          'beams': ['الجوائز (Beams)', 'Beams'],
+          'stories': ['ملخص الطوابق', 'Stories']
+        },
+        drawer: {
+          'newproj': ['+ مشروع جديد', '+ New Project'],
+          'save': ['حفظ المشروع', 'Save Project'],
+          'grid': ['تعديل الشبكة', 'Edit Grid'],
+          'story': ['تعديل الطوابق', 'Edit Stories'],
+          'yasser': ['مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)', 'Load Dist. Example (3+4 | 3+3 + Cant 1.5m)'],
+          'print': ['طباعة التقرير', 'Print Report'],
+          'csv': ['تصدير CSV', 'Export CSV'],
+          'projects': ['المشاريع والكميات', 'Projects & BOQ'],
+          'inputs': ['الإعدادات والمدخلات', 'Inputs & Settings'],
+          'install': ['تثبيت التطبيق', 'Install App']
+        }
+      };
+
+      function applyLanguage(lang) {
+        const isEn = (lang === 'en');
+        state.lang = isEn ? 'en' : 'ar';
+        try { localStorage.setItem('structlab_lang', state.lang); } catch (e) {}
+        document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+        document.documentElement.lang = isEn ? 'en' : 'ar';
+
+        const setText = (el, ar, en) => { if (el) el.textContent = isEn ? en : ar; };
+
+        // Header buttons
+        const runSp = document.querySelector('#btnRunAnalysis span');
+        setText(runSp, 'تشغيل التحليل', 'Run Analysis');
+        const mobBtn = document.getElementById('btnMobileEtabsMenu');
+        setText(mobBtn, '☰ القائمة', '☰ Menu');
+        const instSp = document.querySelector('#btnInstallApp span');
+        setText(instSp, 'تثبيت', 'Install');
+
+        // View tabs
+        document.querySelectorAll('.view-tab[data-view]').forEach(btn => {
+          const pair = I18N.viewTabs[btn.dataset.view];
+          const sp = btn.querySelector('span') || btn;
+          if (pair) sp.textContent = isEn ? pair[1] : pair[0];
+        });
+
+        // Draw modes
+        document.querySelectorAll('.draw-tool-btn[data-drawmode]').forEach(btn => {
+          const pair = I18N.drawModes[btn.dataset.drawmode];
+          if (pair) btn.textContent = isEn ? pair[1] : pair[0];
+        });
+        setText(document.getElementById('btnToggleLoadDist'), '◬ توزيع', '◬ Load Dist');
+        setText(document.getElementById('btnToggleBpRow'), 'خريطة/DXF', 'Map/DXF');
+        setText(document.getElementById('btnResetCustomDraw'), 'استعادة', 'Reset');
+
+        // Elevation modes
+        document.querySelectorAll('.elev-mode-btn[data-elevdiag]').forEach(btn => {
+          const pair = I18N.elevModes[btn.dataset.elevdiag];
+          if (pair) btn.textContent = isEn ? pair[1] : pair[0];
+        });
+
+        // Workflow bar
+        document.querySelectorAll('.wf-step[data-wf]').forEach(btn => {
+          const row = I18N.wf[btn.dataset.wf];
+          if (row) btn.innerHTML = `<span class="wf-num">${row[0]}</span>${isEn ? row[2] : row[1]}`;
+        });
+        setText(document.getElementById('btnWfYasserQuick'), 'مثال 3+4', 'Ex 3+4');
+
+        // ETABS menu bar
+        document.querySelectorAll('.etabs-menu-btn[data-etabs-act]').forEach(btn => {
+          const pair = I18N.menus[btn.dataset.etabsAct];
+          if (pair) btn.textContent = isEn ? pair[1] : pair[0];
+        });
+        setText(document.getElementById('btnLoadYasserEx'), 'مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)', 'Load Dist. Example (3+4 | 3+3 + Cant 1.5m)');
+
+        // Table sub-tabs & search
+        document.querySelectorAll('.tbl-subtab[data-tbl]').forEach(btn => {
+          const pair = I18N.tblTabs[btn.dataset.tbl];
+          if (pair) btn.textContent = isEn ? pair[1] : pair[0];
+        });
+        const tblSearch = document.getElementById('inpTblSearch');
+        if (tblSearch) tblSearch.placeholder = isEn ? 'Search element or story...' : 'بحث برقم العنصر أو الطابق...';
+
+        // Mobile drawer
+        document.querySelectorAll('#etabsCompactDrawer [data-drw]').forEach(btn => {
+          const pair = I18N.drawer[btn.dataset.drw];
+          if (pair) btn.textContent = isEn ? pair[1] : pair[0];
+        });
+
+        // Status bar project label
+        const sbP = document.getElementById('sbProject');
+        if (sbP) sbP.textContent = (isEn ? 'Project: ' : 'المشروع: ') + (state.projectName || (isEn ? 'Current' : 'الحالي'));
+
+        // Print orientation dropdown
+        const selPO = document.getElementById('selPrintOrient');
+        if (selPO && selPO.options.length >= 2) {
+          selPO.options[0].text = isEn ? 'A4 Portrait' : 'A4 عمودي';
+          selPO.options[1].text = isEn ? 'A4 Landscape' : 'A4 أفقي';
+        }
+        const prBtn = document.getElementById('btnPrintReport');
+        if (prBtn) {
+          const sp = prBtn.querySelector('span');
+          if (sp) sp.textContent = isEn ? 'Print / PDF' : 'طباعة / PDF';
+        }
+
+        // Re-render live views in active language
+        if (typeof renderPlan === 'function') renderPlan();
+        if (typeof renderElevation === 'function') renderElevation();
+        if (typeof renderTables === 'function') renderTables();
+        if (typeof window.renderSteel === 'function') window.renderSteel();
+      }
+      window.applyLanguage = applyLanguage;
+
+      // Override the legacy minimal btnToggleLang click handler by cloning node to drop old listener
+      const oldLangBtn = document.getElementById('btnToggleLang');
+      if (oldLangBtn) {
+        const newLangBtn = oldLangBtn.cloneNode(true);
+        oldLangBtn.parentNode.replaceChild(newLangBtn, oldLangBtn);
+        newLangBtn.addEventListener('click', () => {
+          const next = (state.lang === 'en') ? 'ar' : 'en';
+          applyLanguage(next);
+          showToast(next === 'en' ? 'Interface switched to English (LTR)' : 'تم التبديل الكامل إلى العربية (RTL)');
+        });
+      }
+
+      // Restore saved language automatically on load
+      try {
+        const savedLang = localStorage.getItem('structlab_lang');
+        if (savedLang === 'en') setTimeout(() => applyLanguage('en'), 120);
+      } catch (e) {}
+
+      // ================================================================
+      // 2) UNDO / REDO HISTORY STACK FOR GRID DRAWING (Ctrl+Z / Ctrl+Y)
+      // ================================================================
+      const undoStack = [];
+      const redoStack = [];
+      const snapDrawState = () => JSON.stringify({
+        dc: state.disabledCols || [],
+        db: state.disabledBeams || [],
+        ct: state.customColType || {},
+        vb: state.voidBays || []
+      });
+      let lastSnap = snapDrawState();
+
+      function syncUndoBtns() {
+        const u = document.getElementById('btnDrawUndo');
+        const r = document.getElementById('btnDrawRedo');
+        if (u) { u.disabled = undoStack.length === 0; u.style.opacity = undoStack.length ? '1' : '0.45'; }
+        if (r) { r.disabled = redoStack.length === 0; r.style.opacity = redoStack.length ? '1' : '0.45'; }
+      }
+      function restoreDrawSnap(json) {
+        const s = JSON.parse(json);
+        state.disabledCols = s.dc;
+        state.disabledBeams = s.db;
+        state.customColType = s.ct;
+        state.voidBays = s.vb;
+        lastSnap = json;
+        analyzeModel();
+        if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+        syncUndoBtns();
+      }
+      function doUndo() {
+        if (!undoStack.length) return;
+        redoStack.push(snapDrawState());
+        restoreDrawSnap(undoStack.pop());
+        showToast(state.lang === 'en' ? 'Undo drawing action' : 'تم التراجع عن آخر تعديل رسم');
+      }
+      function doRedo() {
+        if (!redoStack.length) return;
+        undoStack.push(snapDrawState());
+        restoreDrawSnap(redoStack.pop());
+        showToast(state.lang === 'en' ? 'Redo drawing action' : 'تمت إعادة التعديل');
+      }
+      // Track changes automatically whenever renderPlan runs after a draw mutation
+      if (typeof window.renderPlan === 'function') {
+        const origRP = window.renderPlan;
+        window.renderPlan = function() {
+          const now = snapDrawState();
+          if (now !== lastSnap) {
+            undoStack.push(lastSnap);
+            if (undoStack.length > 30) undoStack.shift();
+            redoStack.length = 0;
+            lastSnap = now;
+            syncUndoBtns();
+          }
+          origRP.apply(this, arguments);
+        };
+      }
+      const uBtn = document.getElementById('btnDrawUndo');
+      const rBtn = document.getElementById('btnDrawRedo');
+      if (uBtn) uBtn.addEventListener('click', doUndo);
+      if (rBtn) rBtn.addEventListener('click', doRedo);
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+          if (state.activeView === 'plan') { e.preventDefault(); doUndo(); }
+        } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) {
+          if (state.activeView === 'plan') { e.preventDefault(); doRedo(); }
+        }
+      });
+
+      // ================================================================
+      // 3) PERFORMANCE: rAF-DEBOUNCED SLIDERS (Blueprint & Elevation)
+      // ================================================================
+      function rafBind(id, fn) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let rafId = null;
+        el.addEventListener('input', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(() => { fn(el); rafId = null; });
+        });
+      }
+      rafBind('inpBpPanX', el => { window.__blueprintPanX = Number(el.value); renderPlan(); });
+      rafBind('inpBpPanY', el => { window.__blueprintPanY = Number(el.value); renderPlan(); });
+      rafBind('rngElevScale', el => { state.elevScale = Number(el.value); renderElevation(); });
+
+      // ================================================================
+      // 4) PRINT ORIENTATION SWITCH (A4 Portrait / A4 Landscape)
+      // ================================================================
+      const selPO = document.getElementById('selPrintOrient');
+      if (selPO) {
+        const styleTag = document.createElement('style');
+        styleTag.id = 'dynamicPrintOrient';
+        document.head.appendChild(styleTag);
+        selPO.addEventListener('change', () => {
+          styleTag.textContent = `@media print { @page { size: A4 ${selPO.value}; margin: 10mm; } }`;
+          showToast(state.lang === 'en' ? `Print layout: A4 ${selPO.value}` : `اتجاه الطباعة: A4 ${selPO.value === 'landscape' ? 'أفقي' : 'عمودي'}`);
+        });
+      }
+
+      // ================================================================
+      // 5) STRUCTURAL SANITY CHECK WARNINGS
+      // ================================================================
+      function checkSanityWarnings() {
+        if (!model) return;
+        const warnings = [];
+        if (state.slabH < 10) warnings.push(state.lang === 'en' ? 'Slab thickness < 10 cm' : 'تحذير: سماكة البلاطة أقل من 10 سم');
+        if (model.columns.length < 4) warnings.push(state.lang === 'en' ? 'Very few columns (<4)!' : 'تحذير: عدد الأعمدة قليل جداً (< 4)');
+        if (warnings.length) showToast(warnings[0], 'warn');
+      }
+      const origAM = window.analyzeModel;
+      if (typeof origAM === 'function') {
+        window.analyzeModel = function() {
+          origAM.apply(this, arguments);
+          checkSanityWarnings();
+        };
+      }
     })();
   </script>
 </body>
