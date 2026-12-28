@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v9.3 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v9.4 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -501,7 +501,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.3 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.4 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -987,6 +987,7 @@
             <button id="btnOpenFrameLoad" type="button" class="draw-tool-btn text-orange-300" title="إسناد حمل مخصص أو مركّز لجائز (ETABS Assign Load)">↓ حمل جائز</button>
             <button id="btnOpenRcDetail" type="button" class="draw-tool-btn text-emerald-300" title="حاسبة طول التماسك والتشريك ld / Lap Splice">ld تشريك</button>
             <button id="btnOpenStairsSuite" type="button" class="draw-tool-btn text-sky-300" title="تحليل وتصميم جميع أنواع السلالم الخرسانية">🪜 السلالم</button>
+            <button id="btnOpenRcAdvSuite" type="button" class="draw-tool-btn text-violet-300" title="حقيبة الخرسانة المتقدمة v9.4 (Flat Slab / شداد / التواء / P-M / BBS)">◆ خرسانة v9.4</button>
             <button id="btnToggleBpRow" type="button" class="mr-auto shrink-0">خريطة/DXF</button>
             <button id="btnDrawUndo" type="button" class="draw-tool-btn" title="تراجع (Ctrl+Z)" disabled style="opacity:0.45">↩</button>
             <button id="btnDrawRedo" type="button" class="draw-tool-btn" title="إعادة (Ctrl+Y)" disabled style="opacity:0.45">↪</button>
@@ -1686,7 +1687,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v9.3 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v9.4 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -2138,6 +2139,177 @@
           </div>
         </div>
       
+
+        <!-- =============================================================== -->
+        <!-- RC ADVANCED SUITE v9.4 (FLAT SLAB, COMBINED/STRAP, TORSION, P-M, BBS) -->
+        <!-- =============================================================== -->
+        <div id="rcAdvSuiteCard" class="bg-slate-900 border border-violet-500/40 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-violet-300">حقيبة التصميم المتقدم للخرسانة المسلحة (<span class="ltr">RC Advanced Suite v9.4</span>)</h3>
+              <p class="text-[10.5px] text-slate-400">مربوطة بخصائص المشروع النشط (<span class="ltr" id="rcAdvCodeInfo">ACI 318-19</span>) — البلاطات اللاكمرية، القواعد المشتركة، الالتواء، منحنى <span class="ltr">P-M</span>، وتفريد الحديد <span class="ltr">BBS</span></p>
+            </div>
+          </div>
+
+          <!-- 5 Clean Sub-tabs -->
+          <div class="flex flex-wrap gap-1.5 text-[11px]" id="rcAdvTabs">
+            <button type="button" data-rctab="flat" class="rc-adv-tab bg-violet-600 text-white border border-violet-400 rounded-lg px-2.5 py-1.5 font-bold">◫ Flat Slab &amp; اختراق</button>
+            <button type="button" data-rctab="comb" class="rc-adv-tab bg-slate-800 text-slate-200 border border-slate-700 hover:border-violet-400 rounded-lg px-2.5 py-1.5 font-bold">⊓ قواعد مشتركة / شداد</button>
+            <button type="button" data-rctab="tors" class="rc-adv-tab bg-slate-800 text-slate-200 border border-slate-700 hover:border-violet-400 rounded-lg px-2.5 py-1.5 font-bold">↻ التواء الجوائز Tu</button>
+            <button type="button" data-rctab="pm" class="rc-adv-tab bg-slate-800 text-slate-200 border border-slate-700 hover:border-violet-400 rounded-lg px-2.5 py-1.5 font-bold">⟠ منحنى P-M ونحافة</button>
+            <button type="button" data-rctab="bbs" class="rc-adv-tab bg-slate-800 text-slate-200 border border-slate-700 hover:border-violet-400 rounded-lg px-2.5 py-1.5 font-bold">☰ تفريد الحديد BBS</button>
+          </div>
+
+          <!-- PANEL 1: FLAT SLAB & PUNCHING SHEAR -->
+          <div id="rcPanel-flat" class="rc-adv-panel grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
+            <div class="lg:col-span-5 space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">المجاز L1 (m)</label><input id="fsL1" type="number" step="0.2" value="6.0" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">المجاز L2 (m)</label><input id="fsL2" type="number" step="0.2" value="5.5" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">السماكة h (cm)</label><input id="fsH" type="number" step="1" value="22" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عرض العمود c1 (cm)</label><input id="fsC1" type="number" step="5" value="40" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عمق العمود c2 (cm)</label><input id="fsC2" type="number" step="5" value="40" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">موقع العمود</label>
+                  <select id="fsLoc" class="eng-input text-[10.5px]">
+                    <option value="int">داخلي (40)</option>
+                    <option value="edge">طرفي (30)</option>
+                    <option value="cor">ركني (20)</option>
+                  </select>
+                </div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">تشطيبات FC (kN/m²)</label><input id="fsFC" type="number" step="0.25" value="1.5" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">حمل حي LL (kN/m²)</label><input id="fsLL" type="number" step="0.5" value="3.0" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">Drop Panel (cm)</label><input id="fsDrop" type="number" step="2" value="0" class="eng-input text-center ltr" placeholder="0 = بدون"></div>
+              </div>
+              <div id="fsSummary" class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5 space-y-1 text-[11px]"></div>
+            </div>
+            <div class="lg:col-span-7 space-y-2">
+              <svg id="svgFlatSlab" viewBox="0 0 560 190" class="w-full h-[180px] rounded bg-[#060d18] border border-slate-800"></svg>
+              <div class="overflow-x-auto rounded-lg border border-slate-800">
+                <table class="eng-table w-full text-[11px]">
+                  <thead><tr><th>الشريحة / الفحص</th><th>العزم / الإجهاد</th><th>التسليح المقترح / الحالة</th></tr></thead>
+                  <tbody id="fsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: COMBINED FOOTING & STRAP BEAM -->
+          <div id="rcPanel-comb" class="rc-adv-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
+            <div class="lg:col-span-5 space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">حمل الجار P1 (kN)</label><input id="cfP1" type="number" step="10" value="650" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">حمل الداخلي P2 (kN)</label><input id="cfP2" type="number" step="10" value="950" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">المسافة S (m)</label><input id="cfS" type="number" step="0.2" value="4.2" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عمود الجار c1 (cm)</label><input id="cfC1" type="number" step="5" value="40" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">إجهاد التربة qa</label><input id="cfQa" type="number" step="10" value="150" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">النظام</label>
+                  <select id="cfMode" class="eng-input text-[10.5px]">
+                    <option value="combined">قاعدة مشتركة</option>
+                    <option value="strap">شداد Strap Beam</option>
+                  </select>
+                </div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">سماكة القاعدة D (cm)</label><input id="cfD" type="number" step="5" value="60" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عرض الشداد bs (cm)</label><input id="cfBs" type="number" step="5" value="40" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عمق الشداد hs (cm)</label><input id="cfHs" type="number" step="5" value="80" class="eng-input text-center ltr"></div>
+              </div>
+              <div id="cfSummary" class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5 space-y-1 text-[11px]"></div>
+            </div>
+            <div class="lg:col-span-7 space-y-2">
+              <svg id="svgCombFtg" viewBox="0 0 560 190" class="w-full h-[180px] rounded bg-[#060d18] border border-slate-800"></svg>
+              <div class="overflow-x-auto rounded-lg border border-slate-800">
+                <table class="eng-table w-full text-[11px]">
+                  <thead><tr><th>البند الإنشائي</th><th>القيمة المحسوبة</th><th>التحقق / التسليح</th></tr></thead>
+                  <tbody id="cfTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: BEAM TORSION DESIGN (Tu) -->
+          <div id="rcPanel-tors" class="rc-adv-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
+            <div class="lg:col-span-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] text-slate-300 font-semibold">مدخلات مقطع الجائز وعزم الالتواء</span>
+                <button type="button" id="btnPullStairMt" class="text-[10px] bg-sky-700/70 hover:bg-sky-600 text-white px-2 py-1 rounded">↙ جلب Mt من السلم</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عرض الجائز b (cm)</label><input id="trB" type="number" step="5" value="25" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عمق الجائز h (cm)</label><input id="trH" type="number" step="5" value="60" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">الغطاء c (mm)</label><input id="trCov" type="number" step="5" value="30" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">التواء Tu (kN·m)</label><input id="trTu" type="number" step="1" value="18" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">قص Vu (kN)</label><input id="trVu" type="number" step="5" value="110" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">قطر الكانة Ø</label>
+                  <select id="trDia" class="eng-input text-center ltr">
+                    <option value="8">Ø8</option>
+                    <option value="10" selected>Ø10</option>
+                    <option value="12">Ø12</option>
+                  </select>
+                </div>
+              </div>
+              <div id="trSummary" class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5 space-y-1 text-[11px]"></div>
+            </div>
+            <div class="lg:col-span-7 space-y-2">
+              <svg id="svgTorsion" viewBox="0 0 560 190" class="w-full h-[180px] rounded bg-[#060d18] border border-slate-800"></svg>
+              <div class="overflow-x-auto rounded-lg border border-slate-800">
+                <table class="eng-table w-full text-[11px]">
+                  <thead><tr><th>المعامل التصميمي</th><th>القيمة</th><th>المتطلب الهندسي</th></tr></thead>
+                  <tbody id="trTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: P-M INTERACTION DIAGRAM & SLENDERNESS -->
+          <div id="rcPanel-pm" class="rc-adv-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
+            <div class="lg:col-span-5 space-y-2">
+              <label class="block"><span class="text-[10px] text-slate-400">استيراد عمود من المشروع النشط:</span>
+                <select id="pmColSelect" class="eng-input mt-0.5 ltr text-[11px]"></select>
+              </label>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عرض b (cm)</label><input id="pmB" type="number" step="5" value="30" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عمق h (cm)</label><input id="pmH" type="number" step="5" value="50" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">طول Lu (m)</label><input id="pmL" type="number" step="0.2" value="3.2" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">نسبة تسليح ρ%</label><input id="pmRho" type="number" step="0.2" min="0.8" max="4" value="1.5" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">حمل Pu (kN)</label><input id="pmPu" type="number" step="20" value="950" class="eng-input text-center ltr"></div>
+                <div><label class="block text-[10px] text-slate-400 mb-0.5">عزم Mu (kN·m)</label><input id="pmMu" type="number" step="5" value="85" class="eng-input text-center ltr"></div>
+              </div>
+              <div id="pmSummary" class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5 space-y-1 text-[11px]"></div>
+            </div>
+            <div class="lg:col-span-7 space-y-2">
+              <svg id="svgPMChart" viewBox="0 0 560 230" class="w-full h-[225px] rounded bg-[#060d18] border border-slate-800"></svg>
+            </div>
+          </div>
+
+          <!-- PANEL 5: BAR BENDING SCHEDULE (BBS) -->
+          <div id="rcPanel-bbs" class="rc-adv-panel hidden space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[11px] text-slate-300">جدول تفريد الحديد الآلي للمشروع النشط (شامل أطوال التماسك <code class="text-emerald-300">ld</code>، الكانات، وأوزان الهدر التقديرية 5%)</div>
+              <div class="flex items-center gap-1.5 no-print">
+                <button type="button" id="btnRefreshBBS" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">↻ تحديث التفريد</button>
+                <button type="button" id="btnExportBBS" class="bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">⬇ تصدير BBS CSV</button>
+                <button type="button" id="btnPrintBBS" class="bg-violet-700 hover:bg-violet-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">🖨️ طباعة BBS</button>
+              </div>
+            </div>
+            <div id="bbsKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]"></div>
+            <div class="overflow-x-auto rounded-lg border border-slate-800 max-h-[340px]">
+              <table class="eng-table w-full text-[11px]" id="bbsTable">
+                <thead>
+                  <tr>
+                    <th>الرمز (Mark)</th>
+                    <th>العنصر / الوصف</th>
+                    <th>الشكل الهندسي</th>
+                    <th>القطر (Ø)</th>
+                    <th>العدد</th>
+                    <th>طول القطع (m)</th>
+                    <th>إجمالي الطول (m)</th>
+                    <th>الوزن (kg)</th>
+                  </tr>
+                </thead>
+                <tbody id="bbsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div> <!-- end view-special -->
 
       <!-- VIEW 10: WALL BEARING MASONRY DESIGN (BS 5628 · TMS 402/ACI 530 · EUROCODE 6) -->
@@ -7044,7 +7216,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.3</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.4</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -8265,6 +8437,490 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
       window.computeAndRenderStairPro = computeAndRenderStairPro;
       window.renderEngOutputSheet = renderEngOutputSheet;
+    })();
+  </script>
+
+
+  <script>
+    (function initV94RcAdvancedSuite() {
+      const $id = (id) => document.getElementById(id);
+      const nVal = (id, d) => { const el = $id(id); const v = el ? parseFloat(el.value) : NaN; return Number.isFinite(v) ? v : d; };
+      const getS = () => (typeof state !== 'undefined' && state) ? state : { fc: 28, fy: 420, gammaC: 25, designCode: 'ACI 318-19', beamB: 25, beamH: 60 };
+      const getSp = () => (typeof getSpec === 'function') ? getSpec() : { fD: 1.2, fL: 1.6, phiF: 0.9, phiV: 0.75 };
+
+      function calcBarLabel(asReq, minDia = 10) {
+        const dias = minDia >= 12 ? [12, 14, 16, 18, 20] : [10, 12, 14, 16];
+        for (const d of dias) {
+          const area = Math.PI * d * d / 4;
+          const spc = Math.floor((area * 1000 / Math.max(asReq, 1)) / 25) * 25;
+          if (spc >= 100 && spc <= 200) return `Ø${d}@${spc} mm`;
+        }
+        return asReq < 250 ? 'Ø10@200 mm' : 'Ø16@100 mm';
+      }
+
+      // 1. FLAT SLAB & PUNCHING SHEAR
+      function renderFlatSlab() {
+        const s = getS(), sp = getSp();
+        const L1 = Math.max(3, nVal('fsL1', 6.0));
+        const L2 = Math.max(3, nVal('fsL2', 5.5));
+        const hCm = Math.max(15, nVal('fsH', 22));
+        const c1 = Math.max(20, nVal('fsC1', 40)) / 100;
+        const c2 = Math.max(20, nVal('fsC2', 40)) / 100;
+        const dropCm = Math.max(0, nVal('fsDrop', 0));
+        const loc = ($id('fsLoc') && $id('fsLoc').value) || 'int';
+        const fcFin = nVal('fsFC', 1.5), ll = nVal('fsLL', 3.0);
+
+        const hEffCm = hCm + dropCm;
+        const dMm = (hEffCm * 10) - 25 - 6;
+        const dM = dMm / 1000;
+        const wD = (hCm / 100) * (s.gammaC || 25) + fcFin;
+        const wU = sp.fD * wD + sp.fL * ll;
+
+        // Direct Design Method total static moment M0
+        const Ln = Math.max(2, L1 - c1);
+        const M0 = (wU * L2 * Ln * Ln) / 8; // kN.m
+        const mNeg = 0.65 * M0;
+        const mPos = 0.35 * M0;
+        const mColNeg = 0.75 * mNeg, mMidNeg = 0.25 * mNeg;
+        const mColPos = 0.60 * mPos, mMidPos = 0.40 * mPos;
+        const stripW = Math.min(L1, L2) / 2;
+
+        const asFromM = (M, wM) => Math.max((M * 1e6) / ((sp.phiF || 0.9) * (s.fy || 420) * 0.88 * Math.max(100, hCm * 10 - 31) * wM), 0.0018 * 1000 * hCm * 10);
+        const barColNeg = calcBarLabel(asFromM(mColNeg, stripW), 12);
+        const barMidNeg = calcBarLabel(asFromM(mMidNeg, Math.max(1, L2 - stripW)), 10);
+        const barColPos = calcBarLabel(asFromM(mColPos, stripW), 12);
+        const barMidPos = calcBarLabel(asFromM(mMidPos, Math.max(1, L2 - stripW)), 10);
+
+        // Punching shear critical perimeter b0
+        let b0 = 0, tribFactor = 1.0, alphaS = 40;
+        if (loc === 'int') { b0 = 2 * (c1 + dM) + 2 * (c2 + dM); tribFactor = 1.0; alphaS = 40; }
+        else if (loc === 'edge') { b0 = (c1 + dM) + 2 * (c2 + dM / 2); tribFactor = 0.6; alphaS = 30; }
+        else { b0 = (c1 + dM / 2) + (c2 + dM / 2); tribFactor = 0.35; alphaS = 20; }
+
+        const areaTrib = Math.max(0.5, L1 * L2 * tribFactor - (c1 + dM) * (c2 + dM));
+        const VuPunch = wU * areaTrib; // kN
+        const vuMPa = (VuPunch * 1000) / (b0 * 1000 * dMm);
+        const beta = Math.max(c1, c2) / Math.max(0.1, Math.min(c1, c2));
+        const vc1 = 0.33 * Math.sqrt(s.fc || 28);
+        const vc2 = 0.17 * (1 + 2 / beta) * Math.sqrt(s.fc || 28);
+        const vc3 = 0.083 * (2 + (alphaS * dM) / b0) * Math.sqrt(s.fc || 28);
+        const phiVcMPa = (sp.phiV || 0.75) * Math.min(vc1, vc2, vc3);
+        const punchRatio = vuMPa / Math.max(0.05, phiVcMPa);
+        const punchOk = punchRatio <= 1.0;
+        const hMinDef = (Math.max(L1, L2) * 100) / (dropCm > 0 ? 33 : 30);
+
+        const sum = $id('fsSummary');
+        if (sum) sum.innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-400">الحمل المصعّد (wu) / M0:</span><span class="text-amber-300 font-bold ltr">${wU.toFixed(2)} kN/m² · ${M0.toFixed(1)} kN·m</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">محيط الاختراق الحرج (b0):</span><span class="text-sky-300 font-bold ltr">${b0.toFixed(2)} m (d=${(dM*100).toFixed(1)} cm)</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">فحص القص الثاقب (vu / φvc):</span><span class="font-bold ltr ${punchOk ? 'text-emerald-300' : 'text-rose-300'}">${vuMPa.toFixed(2)} / ${phiVcMPa.toFixed(2)} MPa (${punchRatio.toFixed(2)}) ${punchOk ? '✓' : '⚠'}</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">أقل سماكة للترخيم (L/30–33):</span><span class="font-bold ltr ${hCm >= hMinDef ? 'text-emerald-300' : 'text-amber-300'}">${hMinDef.toFixed(1)} cm ${hCm >= hMinDef ? '✓' : '⚠'}</span></div>
+        `;
+
+        const tb = $id('fsTableBody');
+        if (tb) tb.innerHTML = `
+          <tr><td>شريحة العمود — سالب (Column Top)</td><td class="ltr">${mColNeg.toFixed(1)} kN·m</td><td class="ltr text-amber-300 font-bold">${barColNeg}</td></tr>
+          <tr><td>شريحة العمود — موجب (Column Bot)</td><td class="ltr">${mColPos.toFixed(1)} kN·m</td><td class="ltr text-sky-300 font-bold">${barColPos}</td></tr>
+          <tr><td>شريحة الوسط — سالب (Middle Top)</td><td class="ltr">${mMidNeg.toFixed(1)} kN·m</td><td class="ltr text-slate-200">${barMidNeg}</td></tr>
+          <tr><td>شريحة الوسط — موجب (Middle Bot)</td><td class="ltr">${mMidPos.toFixed(1)} kN·m</td><td class="ltr text-slate-200">${barMidPos}</td></tr>
+          <tr><td>القص الثاقب (Punching Shear)</td><td class="ltr">Vu = ${VuPunch.toFixed(0)} kN</td><td class="${punchOk ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold'}">${punchOk ? 'آمن ✓' : 'أضف Drop Panel أو زِد السماكة h ⚠'}</td></tr>
+        `;
+
+        const svg = $id('svgFlatSlab');
+        if (svg) {
+          const cx = 190, cy = 95, cw = 48, ch = 48;
+          const dw = cw + 46, dh = ch + 46;
+          svg.innerHTML = `
+            <rect x="60" y="18" width="260" height="154" rx="4" fill="rgba(56,189,248,0.08)" stroke="#334155" stroke-width="1.5"/>
+            <rect x="${cx-dw/2}" y="${cy-dh/2}" width="${dw}" height="${dh}" fill="${punchOk ? 'rgba(16,185,129,0.12)' : 'rgba(244,63,94,0.16)'}" stroke="${punchOk ? '#10b981' : '#f43f5e'}" stroke-width="2" stroke-dasharray="6,3"/>
+            <rect x="${cx-cw/2}" y="${cy-ch/2}" width="${cw}" height="${ch}" fill="#334155" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700" font-family="Inter">${(c1*100).toFixed(0)}×${(c2*100).toFixed(0)}</text>
+            <text x="${cx}" y="${cy-dh/2-6}" text-anchor="middle" fill="${punchOk ? '#6ee7b7' : '#fda4af'}" font-size="10" font-weight="700" font-family="Inter">Critical Perimeter b0 = ${b0.toFixed(2)} m (d/2)</text>
+            <rect x="345" y="28" width="195" height="134" rx="8" fill="#0f172a" stroke="#334155"/>
+            <text x="528" y="54" text-anchor="end" fill="#c4b5fd" font-size="11" font-weight="700" font-family="Tajawal">ملخص البلاطة اللاكمرية</text>
+            <text x="528" y="78" text-anchor="end" fill="#e2e8f0" font-size="10" font-family="Inter">h = ${hCm} cm ${dropCm>0 ? `+ Drop ${dropCm} cm` : ''}</text>
+            <text x="528" y="100" text-anchor="end" fill="${punchOk ? '#6ee7b7' : '#fda4af'}" font-size="10.5" font-weight="700" font-family="Inter">D/C Punch = ${punchRatio.toFixed(2)} ${punchOk ? 'OK' : 'NG'}</text>
+            <text x="528" y="122" text-anchor="end" fill="#fde047" font-size="10" font-family="Inter">Col Top: ${barColNeg}</text>
+            <text x="528" y="144" text-anchor="end" fill="#7dd3fc" font-size="10" font-family="Inter">Mid Bot: ${barMidPos}</text>
+          `;
+        }
+      }
+
+      // 2. COMBINED FOOTING & STRAP BEAM
+      function renderCombinedFtg() {
+        const s = getS(), sp = getSp();
+        const P1 = Math.max(50, nVal('cfP1', 650));
+        const P2 = Math.max(50, nVal('cfP2', 950));
+        const S = Math.max(2, nVal('cfS', 4.2));
+        const c1 = Math.max(25, nVal('cfC1', 40)) / 100;
+        const qa = Math.max(50, nVal('cfQa', 150));
+        const mode = ($id('cfMode') && $id('cfMode').value) || 'combined';
+        const Dcm = Math.max(35, nVal('cfD', 60));
+        const bsCm = Math.max(25, nVal('cfBs', 40));
+        const hsCm = Math.max(40, nVal('cfHs', 80));
+
+        const Pt = P1 + P2;
+        const xBar = (P2 * S) / Pt; // from col 1 center
+        const Lreq = mode === 'combined' ? Math.max(S + c1 + 1.0, 2 * (xBar + c1 / 2)) : (S + 1.5);
+        const Areq = (Pt * 1.1) / qa; // incl. 10% self-weight
+        const Breq = mode === 'combined' ? Math.max(1.2, Areq / Lreq) : Math.max(1.2, Math.sqrt(Areq * 0.45));
+        const qAct = (Pt * 1.1) / (Lreq * Breq);
+        const qOk = qAct <= qa * 1.02;
+
+        // Factored longitudinal moment
+        const wNetU = (Pt * 1.35) / Lreq; // kN/m factored approx
+        const MnegU = mode === 'combined'
+          ? (wNetU * S * S) / 9.5
+          : (P1 * 1.35 * 0.9); // strap beam negative moment from eccentricity
+        const MposU = (wNetU * 0.55 * 0.55) / 2;
+        const dEff = mode === 'strap' ? (hsCm * 10 - 65) : (Dcm * 10 - 65);
+        const asTop = Math.max((MnegU * 1e6) / ((sp.phiF || 0.9) * (s.fy || 420) * 0.88 * Math.max(200, dEff)), 0.002 * (mode === 'strap' ? bsCm * 10 : Breq * 1000) * Math.max(300, dEff));
+        const topLabel = mode === 'strap'
+          ? `${Math.max(4, Math.ceil(asTop / 201))}Ø16 علوي في الشداد`
+          : calcBarLabel(asTop / Breq, 12);
+
+        const sum = $id('cfSummary');
+        if (sum) sum.innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-400">المحصلة الكلية / موقعها:</span><span class="text-sky-300 font-bold ltr">R = ${Pt} kN · x̄ = ${xBar.toFixed(2)} m</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">الأبعاد المقترحة (L × B × D):</span><span class="text-amber-300 font-bold ltr">${Lreq.toFixed(2)} × ${Breq.toFixed(2)} × ${(Dcm/100).toFixed(2)} m</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">إجهاد التربة الفعلي / المسموح:</span><span class="font-bold ltr ${qOk ? 'text-emerald-300' : 'text-rose-300'}">${qAct.toFixed(1)} / ${qa} kN/m² ${qOk ? '✓' : '⚠'}</span></div>
+        `;
+
+        const tb = $id('cfTableBody');
+        if (tb) tb.innerHTML = `
+          <tr><td>النظام المختار</td><td>${mode === 'strap' ? 'قاعدة جار + شداد (Strap Beam)' : 'قاعدة شريطية مشتركة (Combined)'}</td><td>${qOk ? 'متزن وآمن ✓' : 'زيادة العرض B مطلوبة ⚠'}</td></tr>
+          <tr><td>أقصى عزم سالب علوي (Mu-)</td><td class="ltr">${MnegU.toFixed(1)} kN·m</td><td class="ltr text-amber-300 font-bold">${topLabel}</td></tr>
+          <tr><td>أقصى عزم موجب سفلي (Mu+)</td><td class="ltr">${MposU.toFixed(1)} kN·m</td><td class="ltr text-sky-300">شبكة سفلية Ø14@150 mm</td></tr>
+          <tr><td>أبعاد كمرة الشداد (إن وجد)</td><td class="ltr">${bsCm} × ${hsCm} cm</td><td>كانات مغلقة Ø10@150 mm</td></tr>
+        `;
+
+        const svg = $id('svgCombFtg');
+        if (svg) {
+          const xL = 70, xR = 490, yF = 115, hF = 34;
+          const x1 = xL + 16, x2 = xL + (xR - xL) * Math.min(0.82, S / Lreq);
+          svg.innerHTML = `
+            <rect x="${xL-2}" y="20" width="4" height="150" fill="#f43f5e" stroke-dasharray="4,2"/>
+            <text x="${xL+4}" y="30" fill="#fda4af" font-size="9" font-family="Tajawal">حد الجار</text>
+            <rect x="${xL}" y="${yF}" width="${xR-xL}" height="${hF}" fill="rgba(51,65,85,0.9)" stroke="#38bdf8" stroke-width="1.6"/>
+            ${mode === 'strap' ? `<rect x="${x1}" y="${yF-28}" width="${x2-x1+14}" height="28" fill="rgba(139,92,246,0.35)" stroke="#a78bfa" stroke-width="1.6"/>` : ''}
+            <rect x="${x1-10}" y="52" width="20" height="${yF-52}" fill="#475569" stroke="#cbd5e1"/>
+            <rect x="${x2-10}" y="52" width="20" height="${yF-52}" fill="#475569" stroke="#cbd5e1"/>
+            <line x1="${x1}" y1="30" x2="${x1}" y2="50" stroke="#f59e0b" stroke-width="2.2"/>
+            <text x="${x1}" y="26" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-weight="700" font-family="Inter">P1=${P1}kN</text>
+            <line x1="${x2}" y1="30" x2="${x2}" y2="50" stroke="#f59e0b" stroke-width="2.2"/>
+            <text x="${x2}" y="26" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-weight="700" font-family="Inter">P2=${P2}kN</text>
+            <line x1="${xL+8}" y1="${yF+8}" x2="${xR-8}" y2="${yF+8}" stroke="#ef4444" stroke-width="2.2"/>
+            <line x1="${xL+8}" y1="${yF+hF-7}" x2="${xR-8}" y2="${yF+hF-7}" stroke="#22c55e" stroke-width="2"/>
+            <text x="${(xL+xR)/2}" y="172" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="700" font-family="Inter">L = ${Lreq.toFixed(2)} m × B = ${Breq.toFixed(2)} m | q = ${qAct.toFixed(1)} kN/m²</text>
+          `;
+        }
+      }
+
+      // 3. BEAM TORSION DESIGN (Tu)
+      function renderTorsion() {
+        const s = getS(), sp = getSp();
+        const b = Math.max(150, nVal('trB', 25) * 10);
+        const h = Math.max(250, nVal('trH', 60) * 10);
+        const cov = Math.max(20, nVal('trCov', 30));
+        const Tu = Math.max(0, nVal('trTu', 18)); // kN.m
+        const Vu = Math.max(0, nVal('trVu', 110)); // kN
+        const dia = nVal('trDia', 10);
+
+        const Acp = b * h; // mm2
+        const pcp = 2 * (b + h); // mm
+        const fc = s.fc || 28, fy = s.fy || 420;
+        const phi = sp.phiV || 0.75;
+
+        // ACI 318 threshold torsion Tth
+        const Tth = phi * 0.083 * Math.sqrt(fc) * (Acp * Acp / pcp) / 1e6; // kN.m
+        const needTorsion = Tu > Tth;
+
+        const x0 = b - 2 * (cov + dia / 2);
+        const y0 = h - 2 * (cov + dia / 2);
+        const Aoh = Math.max(1000, x0 * y0);
+        const ph = 2 * (x0 + y0);
+        const A0 = 0.85 * Aoh;
+
+        // Transverse torsion stirrup At/s (one leg, mm2/mm)
+        const AtOverS = needTorsion ? (Tu * 1e6) / (phi * 2 * A0 * fy) : 0;
+        const AvOverS = Math.max(0, ((Vu * 1000) / phi - 0.17 * Math.sqrt(fc) * b * (h - cov - 15)) / (fy * (h - cov - 15)));
+        const totAreaS = AvOverS + 2 * AtOverS;
+        const twoLegArea = 2 * (Math.PI * dia * dia / 4);
+        const reqSpc = totAreaS > 0.01 ? Math.min(200, Math.floor((twoLegArea / totAreaS) / 10) * 10) : 200;
+        const finalSpc = Math.max(75, Math.min(reqSpc, Math.floor(ph / 8)));
+        const Al = needTorsion ? AtOverS * ph : 0;
+        const nAlBars = Math.max(4, Math.ceil(Al / 113)); // Ø12 bars
+
+        const sum = $id('trSummary');
+        if (sum) sum.innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-400">حد إهمال الالتواء (φTth):</span><span class="text-sky-300 font-bold ltr">${Tth.toFixed(2)} kN·m</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">الحالة التصميمية:</span><span class="font-bold ${needTorsion ? 'text-amber-300' : 'text-emerald-300'}">${needTorsion ? 'يلزم تسليح التواء مغلق ⚠' : 'الالتواء مُهمَل (أقل من الحد) ✓'}</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">الكانات المغلقة المطلوبة:</span><span class="text-rose-300 font-bold ltr">Ø${dia}@${finalSpc} mm (مغلقة)</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">حديد طولي إضافي للالتواء (Al):</span><span class="text-violet-300 font-bold ltr">${Al.toFixed(0)} mm² (${needTorsion ? nAlBars + 'Ø12 محيطية' : 'غير مطلوب'})</span></div>
+        `;
+
+        const tb = $id('trTableBody');
+        if (tb) tb.innerHTML = `
+          <tr><td>مساحة ومحيط الكانة (Aoh / ph)</td><td class="ltr">${(Aoh/1e4).toFixed(1)} cm² · ${ph.toFixed(0)} mm</td><td>غطاء صافي ${cov} mm</td></tr>
+          <tr><td>At/s للالتواء (رجل واحدة)</td><td class="ltr">${AtOverS.toFixed(3)} mm²/mm</td><td>${needTorsion ? 'كانة مغلقة بخطاف 135°' : 'ضمن الحد الأدنى'}</td></tr>
+          <tr><td>Av/s + 2At/s (قص + التواء)</td><td class="ltr">${totAreaS.toFixed(3)} mm²/mm</td><td class="ltr font-bold text-emerald-300">Ø${dia}@${finalSpc} mm</td></tr>
+        `;
+
+        const svg = $id('svgTorsion');
+        if (svg) {
+          const rw = 90, rh = 136, sx = 110, sy = 26;
+          svg.innerHTML = `
+            <rect x="${sx}" y="${sy}" width="${rw}" height="${rh}" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="${sx+12}" y="${sy+12}" width="${rw-24}" height="${rh-24}" fill="none" stroke="${needTorsion ? '#f97316' : '#22c55e'}" stroke-width="3" rx="4"/>
+            <circle cx="${sx+18}" cy="${sy+18}" r="4.5" fill="#ef4444"/><circle cx="${sx+rw-18}" cy="${sy+18}" r="4.5" fill="#ef4444"/>
+            <circle cx="${sx+18}" cy="${sy+rh-18}" r="4.5" fill="#ef4444"/><circle cx="${sx+rw-18}" cy="${sy+rh-18}" r="4.5" fill="#ef4444"/>
+            <circle cx="${sx+18}" cy="${sy+rh/2}" r="4" fill="#a855f7"/><circle cx="${sx+rw-18}" cy="${sy+rh/2}" r="4" fill="#a855f7"/>
+            <text x="${sx+rw/2}" y="${sy+rh+16}" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="Inter">${b/10}×${h/10} cm</text>
+            <rect x="255" y="28" width="275" height="134" rx="8" fill="#0f172a" stroke="#334155"/>
+            <text x="515" y="54" text-anchor="end" fill="#fdba74" font-size="11" font-weight="700" font-family="Tajawal">تفاصيل كانات الالتواء المغلقة</text>
+            <text x="515" y="80" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-family="Inter">Tu = ${Tu} kN·m | φTth = ${Tth.toFixed(2)} kN·m</text>
+            <text x="515" y="104" text-anchor="end" fill="#6ee7b7" font-size="10.5" font-weight="700" font-family="Inter">Closed Stirrups: Ø${dia}@${finalSpc} mm</text>
+            <text x="515" y="128" text-anchor="end" fill="#c4b5fd" font-size="10" font-family="Inter">Side/Long. Torsion Bars: ${needTorsion ? nAlBars + 'Ø12' : 'Min. 2Ø10'}</text>
+            <text x="515" y="148" text-anchor="end" fill="#94a3b8" font-size="9.5" font-family="Tajawal">يجب عمل قفل الكانة بزاوية 135°</text>
+          `;
+        }
+      }
+
+      // 4. P-M INTERACTION DIAGRAM & SLENDERNESS
+      function populatePMCols() {
+        const sel = $id('pmColSelect');
+        if (!sel || typeof model === 'undefined' || !model || !model.cols) return;
+        const cur = sel.value;
+        sel.innerHTML = `<option value="">-- إدخال يدوي حر --</option>` + model.cols.slice(0, 30).map((c, idx) =>
+          `<option value="${idx}">C${idx+1} (${c.b}×${c.h} cm | Pu=${(c.pu||0).toFixed(0)} kN)</option>`
+        ).join('');
+        if (cur) sel.value = cur;
+      }
+
+      function renderPM() {
+        const s = getS();
+        const b = Math.max(200, nVal('pmB', 30) * 10);
+        const h = Math.max(200, nVal('pmH', 50) * 10);
+        const Lu = Math.max(2.0, nVal('pmL', 3.2));
+        const rho = Math.max(0.8, Math.min(4.0, nVal('pmRho', 1.5))) / 100;
+        const Pu = Math.max(0, nVal('pmPu', 950));
+        const Mu = Math.max(0, nVal('pmMu', 85));
+
+        const fc = s.fc || 28, fy = s.fy || 420;
+        const Ag = b * h, Ast = rho * Ag;
+        const P0 = (0.85 * fc * (Ag - Ast) + fy * Ast) / 1000; // kN
+        const phiPnMax = 0.65 * 0.80 * P0;
+        const d = h - 45;
+        const MnBal = (0.85 * fc * b * (0.45 * d) * (h / 2 - 0.225 * d) + 0.5 * Ast * fy * (h - 90)) / 1e6;
+        const phiMnBal = 0.65 * MnBal;
+        const Pbal = 0.65 * (0.85 * fc * b * (0.45 * d)) / 1000;
+        const phiMn0 = 0.90 * (0.5 * Ast * fy * (h - 90)) / 1e6;
+
+        // Slenderness KL/r (braced k=0.85, r=0.3h)
+        const rGyr = 0.3 * (h / 1000);
+        const klr = (0.85 * Lu) / rGyr;
+        const isSlender = klr > 22;
+
+        // Build simple bilinear/smooth envelope check
+        const pts = [
+          { m: 0, p: phiPnMax },
+          { m: phiMnBal * 0.72, p: phiPnMax },
+          { m: phiMnBal, p: Pbal },
+          { m: phiMn0, p: 0 }
+        ];
+        let capM = phiMn0;
+        if (Pu > phiPnMax) capM = 0;
+        else if (Pu >= Pbal) capM = phiMnBal * (1 - (Pu - Pbal) / Math.max(1, phiPnMax - Pbal) * 0.35);
+        else capM = phiMn0 + (phiMnBal - phiMn0) * (Pu / Math.max(1, Pbal));
+        const isSafe = (Pu <= phiPnMax) && (Mu <= capM);
+
+        const sum = $id('pmSummary');
+        if (sum) sum.innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-400">سعة الضغط القصوى (φPn,max):</span><span class="text-sky-300 font-bold ltr">${phiPnMax.toFixed(0)} kN</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">عزم النقطة المتوازنة (φMn,b):</span><span class="text-amber-300 font-bold ltr">${phiMnBal.toFixed(1)} kN·m</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">فحص النحافة (kLu / r):</span><span class="font-bold ltr ${isSlender ? 'text-amber-300' : 'text-emerald-300'}">${klr.toFixed(1)} — ${isSlender ? 'عمود طويل/نحيف' : 'عمود قصير ✓'}</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">موقع النقطة (Mu, Pu):</span><span class="font-bold ${isSafe ? 'text-emerald-300' : 'text-rose-300'}">${isSafe ? 'داخل المنحنى (آمن) ✓' : 'خارج المنحنى (غير آمن) ⚠'}</span></div>
+        `;
+
+        const svg = $id('svgPMChart');
+        if (svg) {
+          const padL = 56, padB = 34, padT = 20, padR = 24, W = 560, H = 230;
+          const maxM = Math.max(phiMnBal * 1.25, Mu * 1.25, 50);
+          const maxP = Math.max(phiPnMax * 1.15, Pu * 1.15, 200);
+          const sx = (m) => padL + (m / maxM) * (W - padL - padR);
+          const sy = (p) => H - padB - (p / maxP) * (H - padT - padB);
+          const pathStr = pts.map((pt, i) => `${i===0?'M':'L'}${sx(pt.m).toFixed(1)},${sy(pt.p).toFixed(1)}`).join(' ') + ` L${sx(0).toFixed(1)},${sy(0).toFixed(1)} Z`;
+          svg.innerHTML = `
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#64748b" stroke-width="1.4"/>
+            <path d="${pathStr}" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.4"/>
+            <circle cx="${sx(Mu).toFixed(1)}" cy="${sy(Pu).toFixed(1)}" r="6" fill="${isSafe ? '#38bdf8' : '#f43f5e'}" stroke="#fff" stroke-width="1.6"/>
+            <text x="${(sx(Mu)+10).toFixed(1)}" y="${(sy(Pu)-6).toFixed(1)}" fill="${isSafe ? '#7dd3fc' : '#fda4af'}" font-size="10" font-weight="700" font-family="Inter">(${Mu.toFixed(0)}, ${Pu.toFixed(0)})</text>
+            <text x="${padL-6}" y="${padT+8}" text-anchor="end" fill="#94a3b8" font-size="9.5" font-family="Inter">φPn (kN)</text>
+            <text x="${W-padR}" y="${H-10}" text-anchor="end" fill="#94a3b8" font-size="9.5" font-family="Inter">φMn (kN·m)</text>
+            <text x="${padL-6}" y="${sy(phiPnMax)+4}" text-anchor="end" fill="#6ee7b7" font-size="9" font-family="Inter">${phiPnMax.toFixed(0)}</text>
+            <text x="${sx(phiMnBal)}" y="${H-padB+14}" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="Inter">${phiMnBal.toFixed(0)}</text>
+          `;
+        }
+      }
+
+      // 5. BAR BENDING SCHEDULE (BBS)
+      let lastBBSRows = [];
+      function generateBBS() {
+        const s = getS();
+        const m = (typeof model !== 'undefined' && model) ? model : { beams: [], cols: [], ftgs: [] };
+        const rows = [];
+        const unitWt = (d) => (d * d) / 162; // kg/m
+        let markIdx = 1;
+
+        const addRow = (desc, shape, dia, count, cutLen) => {
+          const totLen = count * cutLen;
+          const wt = totLen * unitWt(dia);
+          rows.push({ mark: `M${String(markIdx++).padStart(2,'0')}`, desc, shape, dia, count, cutLen, totLen, wt });
+        };
+
+        // Beams
+        const beams = m.beams || [];
+        if (beams.length) {
+          const avgL = beams.reduce((a, b) => a + (b.L || 4), 0) / beams.length;
+          const ldM = 0.045 * 14; // ~45Ø approx in m
+          addRow(`حديد سفلي للجوائز (${beams.length} مجاز)`, 'مستقيم بخطافين 90°', 14, beams.length * 3, +(avgL + 0.5).toFixed(2));
+          addRow(`حديد علوي سالب للجوائز`, 'علوي + طول تماسك ld', 14, beams.length * 2, +(avgL * 0.55 + ldM).toFixed(2));
+          const perim = 2 * (((s.beamB || 25) - 5) + ((s.beamH || 60) - 5)) / 100 + 0.16;
+          addRow(`كانات الجوائز المغلقة`, 'مستطيل بقفل 135°', 8, Math.round(beams.length * avgL / 0.15), +perim.toFixed(2));
+        }
+        // Columns
+        const cols = m.cols || [];
+        if (cols.length) {
+          const hSt = (s.storyH || 3.2);
+          const nSt = (s.nStories || 1);
+          addRow(`أشاير وتسليح الأعمدة (${cols.length} عمود)`, 'رأسي + تشريك 45Ø', 16, cols.length * 6, +(hSt * nSt + 0.72).toFixed(2));
+          addRow(`كانات الأعمدة`, 'مستطيل بقفل 135°', 8, Math.round(cols.length * nSt * (hSt / 0.15)), 1.56);
+        }
+        // Slabs
+        const totX = (s.spacingsX || [4]).reduce((a, b) => a + b, 0);
+        const totY = (s.spacingsY || [4]).reduce((a, b) => a + b, 0);
+        const nStS = (s.nStories || 1);
+        addRow(`شبكة البلاطات — اتجاه X (${nStS} طابق)`, 'مستقيم', 10, Math.round((totY / 0.15) * nStS), +(totX + 0.3).toFixed(2));
+        addRow(`شبكة البلاطات — اتجاه Y (${nStS} طابق)`, 'مستقيم', 10, Math.round((totX / 0.15) * nStS), +(totY + 0.3).toFixed(2));
+
+        // Staircase if computed
+        if (window.lastStairDesign) {
+          const st = window.lastStairDesign;
+          addRow(`تسليح رئيسي للسلم (${st.name})`, 'مكسّح بمقص Scissor', st.mainBar.dia || 12, Math.max(8, Math.round((st.B / (st.mainBar.spc/1000)) * 2)), +(st.L + 1.1).toFixed(2));
+        }
+
+        lastBBSRows = rows;
+        const totWt = rows.reduce((a, r) => a + r.wt, 0);
+        const totWtWaste = totWt * 1.05;
+        const totLenAll = rows.reduce((a, r) => a + r.totLen, 0);
+
+        const kp = $id('bbsKpis');
+        if (kp) kp.innerHTML = `
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 flex justify-between"><span class="text-slate-400">عدد البنود:</span><span class="font-bold text-white">${rows.length}</span></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 flex justify-between"><span class="text-slate-400">إجمالي الأطوال:</span><span class="font-bold text-sky-300 ltr">${totLenAll.toFixed(0)} m</span></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 flex justify-between"><span class="text-slate-400">الوزن الصافي:</span><span class="font-bold text-emerald-300 ltr">${totWt.toFixed(0)} kg</span></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 flex justify-between"><span class="text-slate-400">شامل الهدر (5%):</span><span class="font-bold text-amber-300 ltr">${(totWtWaste/1000).toFixed(2)} ton</span></div>
+        `;
+
+        const tb = $id('bbsTableBody');
+        if (tb) tb.innerHTML = rows.map(r => `
+          <tr>
+            <td class="ltr font-bold text-violet-300">${r.mark}</td>
+            <td>${r.desc}</td>
+            <td class="text-slate-300">${r.shape}</td>
+            <td class="ltr font-bold">Ø${r.dia}</td>
+            <td class="ltr">${r.count}</td>
+            <td class="ltr">${r.cutLen.toFixed(2)}</td>
+            <td class="ltr">${r.totLen.toFixed(1)}</td>
+            <td class="ltr font-bold text-amber-300">${r.wt.toFixed(1)}</td>
+          </tr>
+        `).join('');
+      }
+
+      // CSV Export for BBS
+      function exportBBSCSV() {
+        if (!lastBBSRows.length) generateBBS();
+        const header = 'Mark,Description,Shape,Dia_mm,Count,CutLength_m,TotalLength_m,Weight_kg\n';
+        const body = lastBBSRows.map(r => `"${r.mark}","${r.desc}","${r.shape}",${r.dia},${r.count},${r.cutLen},${r.totLen.toFixed(1)},${r.wt.toFixed(1)}`).join('\n');
+        const blob = new Blob(['﻿' + header + body], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'StructLab_BBS_Schedule.csv';
+        a.click();
+      }
+
+      // Tabs switching
+      document.querySelectorAll('.rc-adv-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.rctab;
+          document.querySelectorAll('.rc-adv-tab').forEach(b => {
+            b.classList.remove('bg-violet-600', 'text-white', 'border-violet-400');
+            b.classList.add('bg-slate-800', 'text-slate-200', 'border-slate-700');
+          });
+          btn.classList.add('bg-violet-600', 'text-white', 'border-violet-400');
+          btn.classList.remove('bg-slate-800', 'text-slate-200', 'border-slate-700');
+          document.querySelectorAll('.rc-adv-panel').forEach(p => p.classList.add('hidden'));
+          const active = $id('rcPanel-' + target);
+          if (active) active.classList.remove('hidden');
+          if (target === 'flat') renderFlatSlab();
+          if (target === 'comb') renderCombinedFtg();
+          if (target === 'tors') renderTorsion();
+          if (target === 'pm') { populatePMCols(); renderPM(); }
+          if (target === 'bbs') generateBBS();
+        });
+      });
+
+      // Bind inputs
+      ['fsL1','fsL2','fsH','fsC1','fsC2','fsLoc','fsFC','fsLL','fsDrop'].forEach(id => { const el=$id(id); if(el){ el.addEventListener('input', renderFlatSlab); el.addEventListener('change', renderFlatSlab); }});
+      ['cfP1','cfP2','cfS','cfC1','cfQa','cfMode','cfD','cfBs','cfHs'].forEach(id => { const el=$id(id); if(el){ el.addEventListener('input', renderCombinedFtg); el.addEventListener('change', renderCombinedFtg); }});
+      ['trB','trH','trCov','trTu','trVu','trDia'].forEach(id => { const el=$id(id); if(el){ el.addEventListener('input', renderTorsion); el.addEventListener('change', renderTorsion); }});
+      ['pmB','pmH','pmL','pmRho','pmPu','pmMu'].forEach(id => { const el=$id(id); if(el){ el.addEventListener('input', renderPM); el.addEventListener('change', renderPM); }});
+
+      const pmSel = $id('pmColSelect');
+      if (pmSel) pmSel.addEventListener('change', () => {
+        if (pmSel.value !== '' && typeof model !== 'undefined' && model && model.cols) {
+          const c = model.cols[parseInt(pmSel.value, 10)];
+          if (c) {
+            if ($id('pmB')) $id('pmB').value = c.b || 30;
+            if ($id('pmH')) $id('pmH').value = c.h || 50;
+            if ($id('pmPu')) $id('pmPu').value = Math.round(c.pu || 900);
+            if ($id('pmMu')) $id('pmMu').value = Math.round(c.mu || 60);
+            renderPM();
+          }
+        }
+      });
+
+      const btnPullMt = $id('btnPullStairMt');
+      if (btnPullMt) btnPullMt.addEventListener('click', () => {
+        if (window.lastStairDesign && window.lastStairDesign.mt > 0) {
+          if ($id('trTu')) $id('trTu').value = window.lastStairDesign.mt.toFixed(1);
+          renderTorsion();
+          if (typeof showToast === 'function') showToast(`تم جلب عزم الالتواء Mt = ${window.lastStairDesign.mt.toFixed(1)} kN·m من السلم ✓`);
+        } else if (typeof showToast === 'function') {
+          showToast('اختر سلم كابولي أو حلزوني أولاً لحساب عزم الالتواء Mt');
+        }
+      });
+
+      const btnRefBBS = $id('btnRefreshBBS'); if (btnRefBBS) btnRefBBS.addEventListener('click', generateBBS);
+      const btnExpBBS = $id('btnExportBBS'); if (btnExpBBS) btnExpBBS.addEventListener('click', exportBBSCSV);
+      const btnPrtBBS = $id('btnPrintBBS'); if (btnPrtBBS) btnPrtBBS.addEventListener('click', () => { generateBBS(); window.print(); });
+
+      const btnOpen = $id('btnOpenRcAdvSuite');
+      if (btnOpen) btnOpen.addEventListener('click', () => {
+        if (typeof switchView === 'function') switchView('special');
+        setTimeout(() => {
+          const c = $id('rcAdvSuiteCard');
+          if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const bi = $id('rcAdvCodeInfo'); if (bi) bi.textContent = getS().designCode;
+          renderFlatSlab(); populatePMCols(); generateBBS();
+        }, 80);
+      });
+
+      setTimeout(() => {
+        const bi = $id('rcAdvCodeInfo'); if (bi) bi.textContent = getS().designCode;
+        renderFlatSlab(); renderCombinedFtg(); renderTorsion(); populatePMCols(); renderPM(); generateBBS();
+      }, 400);
     })();
   </script>
 
