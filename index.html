@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v8.4 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v8.5 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -351,7 +351,8 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="display">المخططات <span class="ltr text-[10px] text-slate-400">Display</span></button>
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v8.4 · Units: kN, m, mm, MPa</div>
+    <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v8.5 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -6446,6 +6447,54 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       if (chkL) chkL.addEventListener('change', () => { state.elevLight = chkL.checked; renderElevation(); });
       const rngS = $('rngElevScale');
       if (rngS) rngS.addEventListener('input', () => { state.elevScale = Number(rngS.value); renderElevation(); });
+    })();
+  </script>
+
+  <script>
+    (function initYasserPreset() {
+      function loadYasserExample() {
+        state.projectName = 'مثال توزيع الأحمال (B1–B6 + كابولي 1.50m)';
+        state.spacingsX = [3.0, 4.0];
+        state.spacingsY = [3.0, 3.0];
+        state.stories = 1;
+        state.storyHeights = [3.2];
+        state.hTyp = 3.2;
+        state.slabH = 12;
+        state.fc = 25;
+        state.fy = 360;
+        state.beamB = 25;
+        state.beamH = 50;
+        state.colCB = 30; state.colCH = 30;
+        state.colEB = 30; state.colEH = 30;
+        state.colIntB = 30; state.colIntH = 30; state.colIntShape = 'rect';
+        state.deadExtra = 1.50;
+        state.liveLoad = 2.00;
+        state.wallExt = 0;
+        state.wallInt = 0;
+        state.parapet = 0;
+        state.cantilevers = { right: 1.5, left: 0, top: 0, bottom: 0 };
+        state.voidBays = [];
+        // Exactly 6 columns at corners & top/bottom middle (no middle-row columns)
+        state.disabledCols = ['0,1', '1,1', '2,1'];
+        // Delete horizontal beam inside the 4x6 right slab so only B1 (left 3m) remains!
+        state.disabledBeams = ['X,1,1'];
+        state.customColType = {};
+        state.drawMode = 'select';
+        state.activeStoryPlan = 0;
+        state.activeElevAxis = 'Y-3';
+        state.activeElevDiag = 'bmd';
+        state.elevFill = true;
+        state.elevVals = true;
+        if (typeof syncInputsFromState === 'function') syncInputsFromState();
+        if (typeof updateIrregularReadout === 'function') updateIrregularReadout();
+        analyzeModel();
+        switchView('plan');
+        if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+        showToast('تم رسم مثال توزيع الأحمال (6 أعمدة · كمرة محمولة B1 · كابولي 1.50m) — افتح Elevation لمشاهدة BMD/SFD');
+      }
+      const btn = document.getElementById('btnLoadYasserEx');
+      if (btn) btn.addEventListener('click', loadYasserExample);
+      window.loadYasserExample = loadYasserExample;
     })();
   </script>
 </body>
