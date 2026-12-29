@@ -1,9 +1,12 @@
-const CACHE_NAME = 'structlab-etabs-v11-1';
+const CACHE_NAME = 'structlab-pro-v11-2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg',
+  './privacy.html',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
   'https://cdn.tailwindcss.com/3.4.17',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'

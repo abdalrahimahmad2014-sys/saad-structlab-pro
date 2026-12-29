@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v11.1 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab Pro — التحليل الإنشائي وتصميم الخرسانة المسلحة</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="StructLab" />
+  <meta name="apple-mobile-web-app-title" content="StructLab Pro" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link id="pwaIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231d4ed8'/%3E%3Cpath d='M42 146h108M52 146V64l44-24 44 24v82M76 146v-28h40v28M76 86h12M104 86h12M76 104h12M104 104h12' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-  <link id="pwaManifest" rel="manifest" href="" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link id="pwaIcon" rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link id="pwaManifest" rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -577,7 +579,7 @@
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">StructLab <span class="text-blue-400 ltr">ETABS</span></h1>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">StructLab <span class="text-blue-400 ltr">Pro</span></h1>
           <select id="selCodeTop" class="bg-blue-500/15 hover:bg-blue-500/25 text-blue-200 border border-blue-500/40 rounded-full text-[10px] sm:text-[11px] font-bold px-2 py-0.5 ltr cursor-pointer focus:outline-none">
             <option value="ACI" class="bg-slate-900 text-white">ACI 318-19 (أمريكي)</option>
             <option value="BS" class="bg-slate-900 text-white">BS 8110-97 (بريطاني)</option>
@@ -661,7 +663,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v11.0 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab Pro v11.2 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -2966,7 +2968,7 @@
             <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 21V7l8-4 8 4v14M8 21v-4h8v4"/></svg>
           </div>
           <div>
-            <h3 class="text-sm font-bold text-white">تثبيت StructLab ETABS على هاتفك</h3>
+            <h3 class="text-sm font-bold text-white">تثبيت StructLab Pro على هاتفك</h3>
             <p class="text-[11px] text-slate-400">تطبيق ويب تقدمي (PWA) يعمل بملء الشاشة</p>
           </div>
         </div>
@@ -3154,7 +3156,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span>
+      <span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -6879,9 +6881,9 @@
         ]
       };
       try {
-        const encoded = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        // Keep static ./manifest.json for PWABuilder & Google Play TWA compatibility
         const link = $('pwaManifest');
-        if (link) link.setAttribute('href', encoded);
+        if (link && !link.getAttribute('href')) link.setAttribute('href', './manifest.json');
       } catch (err) {}
 
       window.addEventListener('beforeinstallprompt', e => {

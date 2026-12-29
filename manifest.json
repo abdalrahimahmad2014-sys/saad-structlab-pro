@@ -1,21 +1,39 @@
 {
-  "name": "StructLab ETABS - التحليل الإنشائي",
-  "short_name": "StructLab",
-  "description": "تطبيق التحليل الإنشائي وتصميم الإطارات الخرسانية ثلاثية الأبعاد (ACI 318 / BS 8110 / Eurocode 2)",
+  "id": "./index.html",
+  "name": "StructLab Pro — الخرسانة المسلحة",
+  "short_name": "StructLab Pro",
+  "description": "تطبيق هندسي ثنائي اللغة (AR/EN) للتحليل الإنشائي وتصميم الخرسانة المسلحة والمباني الحاملة للحوائط والمخططات التنفيذية (DXF / PDF) وفق كود ACI 318.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f172a",
+  "background_color": "#0b1220",
   "theme_color": "#0f172a",
-  "dir": "rtl",
   "lang": "ar",
+  "dir": "rtl",
+  "categories": [
+    "productivity",
+    "education",
+    "utilities"
+  ],
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
