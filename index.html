@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v10.0 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v10.1 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -501,7 +501,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v10.0 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v10.1 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -1695,7 +1695,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v10.0 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v10.1 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -7595,7 +7595,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v10.0</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v10.1</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -10025,12 +10025,39 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         `;
       }
 
-      // 3. READY BUILDING TEMPLATES
+      // 3. READY BUILDING TEMPLATES (v10.1 Full-Fidelity w/ Secondary Beams + Special Slabs + 3D)
       const TEMPLATES = {
-        villa: { name: 'فيلا دورين + ملحق', spacingsX: [4.0, 4.0, 3.0], spacingsY: [4.0, 4.0], nStories: 3, storyH: 3.2, slabH: 14, liveLoad: 2.5 },
-        apt4:  { name: 'عمارة سكنية 4 طوابق', spacingsX: [4.0, 4.5, 4.0], spacingsY: [4.0, 4.0, 4.0], nStories: 4, storyH: 3.1, slabH: 15, liveLoad: 3.0 },
-        hall:  { name: 'مسجد صغير / قاعة', spacingsX: [5.0, 5.0], spacingsY: [5.0, 5.0], nStories: 1, storyH: 4.2, slabH: 16, liveLoad: 4.0 },
-        shops: { name: 'دكاكين تجارية (طابقين)', spacingsX: [4.0, 4.0, 4.0], spacingsY: [5.0], nStories: 2, storyH: 3.8, slabH: 16, liveLoad: 5.0 }
+        villa: {
+          name: 'فيلا دورين + ملحق (كابولي + كمرة محمولة)',
+          spacingsX: [4.0, 4.0, 3.0], spacingsY: [4.0, 4.0],
+          nStories: 3, storyH: 3.2, slabH: 14, liveLoad: 2.5,
+          secondaryBeams: [{ bayI: 1, bayJ: 0, dir: 'X', ratio: 0.5, x1: 4.0, y1: 2.0, x2: 8.0, y2: 2.0, L: 4.0, bCm: 25, hCm: 45, wU: 16.0, reaction: 32.0 }],
+          specialSlabs: [{ type: 'cant', edge: 'right', p1: 1.5, base: 8.0, ts: 14, area: 12.0, wU: 9.8, wEq: 14.7 }]
+        },
+        apt4: {
+          name: 'عمارة سكنية 4 طوابق (بلكونات كابولي)',
+          spacingsX: [4.0, 4.5, 4.0], spacingsY: [4.0, 4.0, 4.0],
+          nStories: 4, storyH: 3.1, slabH: 15, liveLoad: 3.0,
+          secondaryBeams: [{ bayI: 1, bayJ: 1, dir: 'Y', ratio: 0.5, x1: 6.25, y1: 4.0, x2: 6.25, y2: 8.0, L: 4.0, bCm: 25, hCm: 50, wU: 18.5, reaction: 37.0 }],
+          specialSlabs: [
+            { type: 'cant', edge: 'top', p1: 1.4, base: 12.5, ts: 15, area: 17.5, wU: 10.6, wEq: 14.8 },
+            { type: 'cant', edge: 'bottom', p1: 1.2, base: 8.5, ts: 15, area: 10.2, wU: 10.6, wEq: 12.7 }
+          ]
+        },
+        hall: {
+          name: 'مسجد صغير / قاعة (محراب قوسي)',
+          spacingsX: [5.0, 5.0], spacingsY: [5.0, 5.0],
+          nStories: 1, storyH: 4.2, slabH: 16, liveLoad: 4.0,
+          secondaryBeams: [],
+          specialSlabs: [{ type: 'arch', edge: 'top', p1: 2.2, base: 4.4, ts: 16, area: 7.6, wU: 12.5, wEq: 21.6 }]
+        },
+        shops: {
+          name: 'دكاكين تجارية طابقين (مظلة كابولي)',
+          spacingsX: [4.0, 4.0, 4.0], spacingsY: [5.0],
+          nStories: 2, storyH: 3.8, slabH: 16, liveLoad: 5.0,
+          secondaryBeams: [],
+          specialSlabs: [{ type: 'cant', edge: 'bottom', p1: 1.8, base: 12.0, ts: 16, area: 21.6, wU: 14.1, wEq: 25.4 }]
+        }
       };
       document.querySelectorAll('.v97-tpl-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -10045,10 +10072,15 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           state.liveLoad = t.liveLoad;
           state.disabledCols = [];
           state.disabledBeams = [];
+          state.beamCustomLoads = {};
+          state.secondaryBeams = (t.secondaryBeams || []).map(x => Object.assign({}, x));
+          state.specialSlabs = (t.specialSlabs || []).map(x => Object.assign({}, x));
           if (typeof syncInputsFromState === 'function') syncInputsFromState();
           if (typeof analyzeModel === 'function') analyzeModel();
           if (typeof switchView === 'function') switchView('plan');
-          if (typeof showToast === 'function') showToast(`تم تحميل وتحليل نموذج: ${t.name} ✓`);
+          if (typeof renderPlan === 'function') renderPlan();
+          if (typeof window.sync3DExtras === 'function') setTimeout(window.sync3DExtras, 180);
+          if (typeof showToast === 'function') showToast(`تم تحميل نموذج v10.1: ${t.name} ✓`);
         });
       });
 
