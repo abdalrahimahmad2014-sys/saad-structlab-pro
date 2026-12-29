@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab Pro — التحليل الإنشائي وتصميم الخرسانة المسلحة</title>
+  <title>SAAD structLab pro — التحليل الإنشائي وتصميم الخرسانة المسلحة</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="StructLab Pro" />
+  <meta name="apple-mobile-web-app-title" content="SAAD structLab pro" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
@@ -568,7 +568,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === StructLab Pro v11.4 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.0 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -783,7 +783,7 @@
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">StructLab <span class="text-blue-400 ltr">Pro</span></h1>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight ltr"><span class="text-amber-400">SAAD</span> structLab <span class="text-sky-400">pro</span></h1>
           <select id="selCodeTop" class="bg-blue-500/15 hover:bg-blue-500/25 text-blue-200 border border-blue-500/40 rounded-full text-[10px] sm:text-[11px] font-bold px-2 py-0.5 ltr cursor-pointer focus:outline-none">
             <option value="ACI" class="bg-slate-900 text-white">ACI 318-19 (أمريكي)</option>
             <option value="BS" class="bg-slate-900 text-white">BS 8110-97 (بريطاني)</option>
@@ -867,7 +867,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab Pro v11.2 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.0 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -919,7 +919,7 @@
       <div id="etabsModelTree" class="no-print">
         <div class="me-head">
           <span>🗂 Model Explorer</span>
-          <span class="text-[9.5px] text-slate-400 ltr">ETABS v11.0</span>
+          <span class="text-[9.5px] text-amber-400/90 ltr">v12.0</span>
         </div>
         <div>
           <button type="button" class="me-branch-btn" data-me="bModel">▾ 📁 Model</button>
@@ -1584,7 +1584,7 @@
       <!-- VIEW 7: SHOP DRAWINGS (SVG + DXF EXPORT), BBS & PRINTABLE CALC REPORT -->
       <div id="view-drawings" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
         <div id="printProjectHeader"></div>
-        
+
         <!-- v8.0 PRINTABLE ENGINEERING OFFICE TITLE BLOCK -->
         <div class="print-card bg-slate-900 border border-cyan-500/35 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
@@ -2070,7 +2070,7 @@
         <div class="print-card bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2 text-xs leading-relaxed">
           <h3 class="text-sm font-bold text-blue-300 border-b border-slate-700 pb-2">المذكرة الحسابية التنفيذية — ملخص التحليل المصفوفي (<span class="ltr">DSM</span>)</h3>
           <div id="calcReportBody" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] text-slate-300"></div>
-          
+
         <!-- v9.3 ENGINEER'S FORMAL STRUCTURAL CALCULATION & OUTPUT SHEET -->
         <div class="print-card bg-slate-900 border border-emerald-500/40 rounded-xl p-4 space-y-3" id="engOutputSheetCard">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
@@ -2108,7 +2108,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v11.0 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.0 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -2161,7 +2161,7 @@
           <h3 class="text-sm font-bold text-cyan-300 border-b border-slate-800 pb-2">تقرير نظام البلاطة وتداخل القواعد (<span class="ltr">Slab Design &amp; Combined Footings</span>)</h3>
           <div id="slabAndCombSummary" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] text-slate-300"></div>
         </div>
-      
+
         <!-- v8.2 FULL BACKUP/RESTORE ALL PROJECTS + SOIL SETTLEMENT CHECK -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-slate-900 border border-cyan-500/35 rounded-xl p-4 space-y-2.5">
@@ -2436,7 +2436,7 @@
             <div id="curvedBeamResult" class="text-[11px] bg-slate-800/50 rounded-lg p-3 border border-slate-700/60 space-y-1.5"></div>
           </div>
         </div>
-      
+
 <!-- =============================================================== -->
         <!-- RC ADVANCED SUITE v9.4 (FLAT SLAB, COMBINED/STRAP, TORSION, P-M, BBS) -->
         <!-- =============================================================== -->
@@ -2755,8 +2755,8 @@
             </div>
           </div>
         </div>
-      
-      
+
+
 
         <!-- =============================================================== -->
         <!-- SITE EXECUTION, COST, MIX DESIGN, TEMPLATES & QA/QC SUITE v9.7  -->
@@ -2940,7 +2940,7 @@
           </div>
         </div>
       </div>
-    
+
       <!-- VIEW 10: WALL BEARING MASONRY DESIGN (BS 5628 · TMS 402/ACI 530 · EUROCODE 6) -->
       <div id="view-wallbearing" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-orange-500/35 rounded-xl p-3">
@@ -3002,7 +3002,7 @@
           <h3 class="text-sm font-bold text-orange-300 border-b border-slate-800 pb-2">مقارنة تصميم الجدار الحامل بين الأكواد الثلاثة (<span class="ltr">BS 5628 vs TMS 402 vs Eurocode 6</span>)</h3>
           <div id="wbCompareTable" class="text-[11px]"></div>
         </div>
-      
+
         <!-- =============================================================== -->
         <!-- v9.6 WHOLE-BUILDING LOAD-BEARING WALL ANALYSIS & DESIGN SUITE   -->
         <!-- =============================================================== -->
@@ -3108,7 +3108,7 @@
         </div>
       </div>
 
-  
+
         <!-- v7.5 PRO TOOLS: TRANSFER BEAM, EXPANSION JOINT & FREE LINE LOAD -->
         <div class="bg-slate-900 border border-emerald-500/30 rounded-xl p-4 space-y-3">
           <div class="border-b border-slate-800 pb-2">
@@ -3151,14 +3151,12 @@
             </div>
           </div>
         </div>
-      
 
-        
+
+
     </aside>
 
 
-
-      
 
 
 
@@ -3171,7 +3169,7 @@
             <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 21V7l8-4 8 4v14M8 21v-4h8v4"/></svg>
           </div>
           <div>
-            <h3 class="text-sm font-bold text-white">تثبيت StructLab Pro على هاتفك</h3>
+            <h3 class="text-sm font-bold text-white">تثبيت SAAD structLab pro على هاتفك</h3>
             <p class="text-[11px] text-slate-400">تطبيق ويب تقدمي (PWA) يعمل بملء الشاشة</p>
           </div>
         </div>
@@ -3200,7 +3198,7 @@
         </div>
 
         <div class="bg-blue-950/40 border border-blue-800/50 rounded-xl p-3 text-[11px] text-blue-200">
-          يمكنك أيضاً حفظ ملف <span class="ltr font-semibold">etabs_studio.html</span> على هاتفك وفتحه مباشرة، أو رفعه مجاناً على استضافة مثل GitHub Pages / Netlify ليظهر كأيقونة تطبيق مستقلة.
+          يمكنك أيضاً حفظ ملف <span class="ltr font-semibold">index.html</span> على هاتفك وفتحه مباشرة، أو رفعه مجاناً على استضافة مثل GitHub Pages / Netlify ليظهر كأيقونة تطبيق مستقلة.
         </div>
       </div>
 
@@ -3359,7 +3357,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">CAD Studio v11.4</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.0</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -3372,7 +3370,7 @@
       stories: 3,
       h0: 4.0,          // Bottom story height (m)
       baseElevation: 0.0, // Base / Basement elevation (m), e.g., -3.2 for basement
-      customStoryHeights: null, // Optional array of per-story heights (m) 
+      customStoryHeights: null, // Optional array of per-story heights (m)
       hTyp: 3.6,        // Typical story height (m)
       spacingsX: [4.1, 5.2, 4.1],        // Total 13.4 m
       spacingsY: [3.8, 4.9, 4.9, 3.8],   // Total 17.4 m
@@ -3390,7 +3388,7 @@
       colIntB: 35,          // Interior rectangular column width (cm)
       colIntH: 45,          // Interior rectangular column depth (cm)
       colOverrides: {},     // Per-element overrides: { [colId]: { shape, bCm, hCm, dCm } }
-      lang: 'ar',           // 'ar' | 'en' 
+      lang: 'ar',           // 'ar' | 'en'
       dl: 2.0,          // Superimposed DL kN/m²
       ll: 2.0,          // LL kN/m²
       wallInt: 12.0,    // kN/m
@@ -3426,7 +3424,7 @@
       cantilevers: { right: 0, left: 0, top: 0, bottom: 0 },
       beamOverrides: {},    // v7.5 Per-beam overrides: { [beamId]: { bCm, hCm } }
       steelWastagePct: 7,   // v7.5 Wastage % for BBS / BOQ
-      projectName: 'مشروع 3 طوابق (المرجعي)', 
+      projectName: 'مشروع 3 طوابق (المرجعي)',
       selectedElement: null, // {kind:'col'|'beam', id}
     };
 
@@ -5931,7 +5929,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `StructLab_${state.designCode}_Drawings.dxf`;
+      a.download = `SAAD_structLab_pro_${state.designCode}_Drawings.dxf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -6273,7 +6271,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `StructLab_v5_Full_BOQ_${state.designCode}.csv`;
+      a.download = `SAAD_structLab_pro_Full_BOQ_${state.designCode}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -6414,7 +6412,7 @@
             <div class="flex justify-between pt-1"><span class="text-slate-400">فحص الفتل (Torsion):</span><span class="num ${b.torsionReq ? 'text-amber-400 font-bold' : 'text-emerald-400'}">${fmt(b.tu, 1)} / ${fmt(b.tThreshold, 1)} kN·m</span>
             </div>
           </div>
-        
+
           <div class="bg-slate-800/70 rounded-xl p-3 border border-amber-500/30 space-y-2 mt-2">
             <div class="text-[11px] font-bold text-amber-300">تعديل مقطع هذا الجائز / البيم (Override)</div>
             <div class="grid grid-cols-2 gap-1.5 text-[10px]">
@@ -6705,7 +6703,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `StructLab_${state.designCode}_Analysis.csv`;
+      a.download = `SAAD_structLab_pro_${state.designCode}_Analysis.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -6795,7 +6793,7 @@
       // Quick Save button in top bar
       if ($('btnQuickSaveTop')) $('btnQuickSaveTop').addEventListener('click', () => {
         readInputsToState();
-        const name = state.projectName || 'مشروع StructLab';
+        const name = state.projectName || 'مشروع SAAD structLab pro';
         const list = getSavedProjects();
         const existingIdx = list.findIndex(p => p.name === name);
         const rec = { name, date: new Date().toLocaleDateString('en-GB'), data: JSON.parse(JSON.stringify(state)) };
@@ -7053,7 +7051,7 @@
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url; a.download = 'StructLab_Project.json';
+        a.href = url; a.download = 'SAAD_structLab_pro_Project.json';
         document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
         showToast('تم تصدير ملف المشروع (JSON)');
       });
@@ -7081,8 +7079,8 @@
     let deferredInstallPrompt = null;
     function setupPWA() {
       const manifest = {
-        name: 'StructLab ETABS - التحليل الإنشائي',
-        short_name: 'StructLab',
+        name: 'SAAD structLab pro — التحليل الإنشائي',
+        short_name: 'SAAD structLab pro',
         description: 'تطبيق التحليل المصفوفي (DSM) والمخططات التنفيذية (DXF / PDF) وفق ACI 318',
         start_url: '.',
         display: 'standalone',
@@ -7124,7 +7122,7 @@
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
-          showToast('تم تثبيت تطبيق StructLab ETABS بنجاح!');
+          showToast('تم تثبيت تطبيق SAAD structLab pro بنجاح!');
           closeModal();
         }
         deferredInstallPrompt = null;
@@ -7137,7 +7135,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'StructLab_ETABS.html';
+        a.download = 'SAAD_structLab_pro.html';
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -7774,12 +7772,12 @@ document.addEventListener('DOMContentLoaded', () => {
         map[state.projectName] = { savedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) };
         setMap(map);
       }
-      const payload = { app: 'StructLab ETABS', version: 'v8.2', exportedAt: new Date().toISOString(), projects: map };
+      const payload = { app: 'SAAD structLab pro', version: 'v12.0', exportedAt: new Date().toISOString(), projects: map };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `StructLab_All_Projects_${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `SAAD_structLab_pro_All_Projects_${new Date().toISOString().slice(0,10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -8025,7 +8023,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v11.0</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.0</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -9655,7 +9653,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const blob = new Blob(['﻿' + header + body], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'StructLab_BBS_Schedule.csv';
+        a.download = 'SAAD_structLab_pro_BBS_Schedule.csv';
         a.click();
       }
 
@@ -10059,7 +10057,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const blob = new Blob([lines.join('\r\n')], { type: 'application/dxf;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'StructLab_Plan_AutoCAD.dxf';
+        a.download = 'SAAD_structLab_pro_Plan_AutoCAD.dxf';
         a.click();
         if (typeof showToast === 'function') showToast('تم تصدير ملف AutoCAD DXF بنجاح ✓');
       }
@@ -10350,7 +10348,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const blob = new Blob(['\uFEFF' + header + body], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'StructLab_WallBearing_Building.csv';
+        a.download = 'SAAD_structLab_pro_WallBearing_Building.csv';
         a.click();
       });
 
@@ -10612,7 +10610,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const header = 'Item,Quantity,UnitRate,Total\n';
         const body = lastCostRows.map(r => `"${r.name}","${r.qty}","${r.rate}",${r.tot.toFixed(0)}`).join('\n');
         const blob = new Blob(['\uFEFF' + header + body], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'StructLab_Cost_Estimate.csv'; a.click();
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'SAAD_structLab_pro_Cost_Estimate.csv'; a.click();
       });
 
       const bMxPull = $g('btnMxPullVol');
@@ -11522,7 +11520,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `StructLab_v10_${(state.projectName||'project').replace(/[^a-zA-Z0-9؀-ۿ]/g,'_')}.json`;
+        a.download = `SAAD_structLab_pro_${(state.projectName||'project').replace(/[^a-zA-Z0-9؀-ۿ]/g,'_')}.json`;
         a.click();
         if (typeof showToast === 'function') showToast('تم حفظ المشروع الكامل بصيغة JSON ✓');
       }

@@ -1,8 +1,8 @@
 {
   "id": "./index.html",
-  "name": "StructLab Pro — الخرسانة المسلحة",
-  "short_name": "StructLab Pro",
-  "description": "تطبيق هندسي ثنائي اللغة (AR/EN) للتحليل الإنشائي وتصميم الخرسانة المسلحة والمباني الحاملة للحوائط والمخططات التنفيذية (DXF / PDF) وفق كود ACI 318.",
+  "name": "SAAD structLab pro — الخرسانة المسلحة",
+  "short_name": "SAAD structLab pro",
+  "description": "تطبيق SAAD structLab pro للتحليل الإنشائي وتصميم الخرسانة المسلحة وحساب الكميات والمخططات الهندسية (PWA).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
