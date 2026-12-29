@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v10.2 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v10.3 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -501,7 +501,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v10.2 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v10.3 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -989,6 +989,7 @@
             <button id="btnToggleCritSlab" type="button" class="draw-tool-btn text-rose-300" title="كشف ورسم البلاطة الحرجة في المسقط (Critical Slab)">▲ بلاطة حرجة</button>
             <button id="btnOpenSpecSlabs" type="button" class="draw-tool-btn text-sky-300" title="رسم بلاطات كابولي أو أقواس أو مثلثات على المسقط">◔ بلاطة خاصة</button>
             <button id="btnPanPlan" type="button" class="draw-tool-btn text-teal-300" title="أداة تحريك المسقط الأفقي (Mouse/Touch Pan) — انقر مرتين لإعادة التوسيط">✋ تحريك</button>
+            <button id="btnToggleStairOnPlan" type="button" class="draw-tool-btn text-sky-300" title="إظهار / اختيار باكية السلم في المسقط 2D والمجسم 3D">🪜 سلم بالمخطط</button>
             <button id="btnOpenExGallery" type="button" class="draw-tool-btn text-yellow-300" title="معرض الأمثلة الأربعة الجاهزة بنقرة واحدة (v10.0)">★ الأمثلة (4)</button>
             <button id="btnSaveV10JSON" type="button" class="draw-tool-btn text-emerald-300" title="حفظ المشروع الكامل v10.0 (JSON Backup)">💾 حفظ JSON</button>
             <button id="btnOpenRcDetail" type="button" class="draw-tool-btn text-emerald-300" title="حاسبة طول التماسك والتشريك ld / Lap Splice">ld تشريك</button>
@@ -1696,7 +1697,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v10.2 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v10.3 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -4740,6 +4741,9 @@
       if (typeof window.drawSpecialSlabsOverlay === 'function') {
         window.drawSpecialSlabsOverlay(svg, tx, ty, scale);
       }
+      if (typeof window.drawStairInPlanOverlay === 'function') {
+        window.drawStairInPlanOverlay(svg, tx, ty, scale);
+      }
     }
 
     // =========================================================================
@@ -7596,7 +7600,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v10.2</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v10.3</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -11070,6 +11074,269 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('touchmove', onMove, { passive: false });
       window.addEventListener('touchend', onUp);
       svg.addEventListener('dblclick', () => { if (panActive) { resetVB(); if (typeof showToast === 'function') showToast('تمت إعادة توسيط المسقط ✓'); } });
+    })();
+  </script>
+
+
+  <!-- MODAL: PLACE STAIRCASE IN 2D PLAN & 3D VIEW (v10.3) -->
+  <div id="stairPlaceModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 z-50 no-print">
+    <div class="bg-[#111b2c] border border-sky-500/50 rounded-xl w-full max-w-sm p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <h3 class="text-sm font-extrabold text-sky-300">إدراج السلم في المسقط <span class="ltr">2D</span> والمجسم <span class="ltr">3D</span></h3>
+        <button type="button" id="btnCloseStP" class="text-slate-400 hover:text-white px-2">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <label class="flex items-center gap-2 bg-slate-950/70 border border-slate-700 rounded-lg p-2 cursor-pointer">
+          <input id="chkStairShow" type="checkbox" checked class="accent-sky-500 w-4 h-4">
+          <span class="text-slate-100 font-semibold">إظهار السلم فعلياً داخل المخطط <span class="ltr">2D</span> والـ <span class="ltr">3D</span></span>
+        </label>
+        <label class="block"><span class="text-slate-300">الباكية المخصّصة لبئر السلم (<span class="ltr">Stairwell Bay</span>):</span>
+          <select id="selStairBay" class="eng-input mt-1 ltr text-xs"></select>
+        </label>
+        <label class="block"><span class="text-slate-300">اتجاه الصعود</span>
+          <select id="selStairDir" class="eng-input mt-1 text-xs">
+            <option value="X">أفقي (محور X)</option>
+            <option value="Y">رأسي (محور Y)</option>
+          </select>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-700">
+        <button type="button" id="btnCancelStP" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg">إغلاق</button>
+        <button type="button" id="btnApplyStP" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-1.5 rounded-lg">تطبيق في 2D &amp; 3D</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initV103Stair2D3D() {
+      const $id = (id) => document.getElementById(id);
+
+      function ensureStairState() {
+        if (typeof state === 'undefined' || !state) return null;
+        if (!state.stairPlacement) {
+          state.stairPlacement = { show: true, bayI: 0, bayJ: 0, dir: 'X' };
+        }
+        return state;
+      }
+
+      function getCoords(s) {
+        const sx = s.spacingsX || [4.0, 4.0];
+        const sy = s.spacingsY || [4.0, 4.0];
+        const xs = [0], ys = [0];
+        sx.forEach(d => xs.push(xs[xs.length - 1] + d));
+        sy.forEach(d => ys.push(ys[ys.length - 1] + d));
+        return { xs, ys, sx, sy };
+      }
+
+      // 1. 2D PLAN STAIRWELL DRAWING
+      window.drawStairInPlanOverlay = function(svg, tx, ty, scale) {
+        const s = ensureStairState();
+        if (!s || !svg || !s.stairPlacement.show) return;
+        const { xs, ys, sx, sy } = getCoords(s);
+        const bi = Math.min(Math.max(0, s.stairPlacement.bayI), sx.length - 1);
+        const bj = Math.min(Math.max(0, s.stairPlacement.bayJ), sy.length - 1);
+
+        const NS = 'http://www.w3.org/2000/svg';
+        const old = svg.querySelector('#v103Stair2DOverlay');
+        if (old) old.remove();
+
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('id', 'v103Stair2DOverlay');
+        const mk = (tag, attrs, text) => {
+          const el = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+          if (text !== undefined) el.textContent = text;
+          return el;
+        };
+
+        const xA = Math.min(tx(xs[bi]), tx(xs[bi + 1]));
+        const yA = Math.min(ty(ys[bj]), ty(ys[bj + 1]));
+        const w = Math.abs(tx(xs[bi + 1]) - tx(xs[bi]));
+        const h = Math.abs(ty(ys[bj + 1]) - ty(ys[bj]));
+        const pad = 6;
+        const rx = xA + pad, ry = yA + pad, rw = Math.max(12, w - 2 * pad), rh = Math.max(12, h - 2 * pad);
+
+        // Stairwell background & border
+        g.appendChild(mk('rect', {
+          x: rx, y: ry, width: rw, height: rh,
+          fill: 'rgba(14,165,233,0.13)', stroke: '#38bdf8', 'stroke-width': 2.0, rx: 3, 'pointer-events': 'none'
+        }));
+
+        const nTreads = 9;
+        if (s.stairPlacement.dir === 'X') {
+          const landW = rw * 0.25;
+          const flightW = rw - landW;
+          // Mid divider for dog-leg look
+          g.appendChild(mk('line', { x1: rx, y1: ry + rh/2, x2: rx + flightW, y2: ry + rh/2, stroke: '#38bdf8', 'stroke-width': 1.4, 'pointer-events': 'none' }));
+          // Landing separator
+          g.appendChild(mk('line', { x1: rx + flightW, y1: ry, x2: rx + flightW, y2: ry + rh, stroke: '#7dd3fc', 'stroke-width': 1.5, 'pointer-events': 'none' }));
+          // Step lines
+          for (let i = 1; i < nTreads; i++) {
+            const x = rx + (flightW * i) / nTreads;
+            g.appendChild(mk('line', { x1: x, y1: ry, x2: x, y2: ry + rh, stroke: 'rgba(125,211,252,0.75)', 'stroke-width': 1.0, 'pointer-events': 'none' }));
+          }
+          // Direction UP arrow
+          const ay = ry + rh * 0.25;
+          g.appendChild(mk('line', { x1: rx + 8, y1: ay, x2: rx + flightW - 8, y2: ay, stroke: '#fbbf24', 'stroke-width': 1.8, 'pointer-events': 'none' }));
+          g.appendChild(mk('polygon', { points: `${rx+flightW-6},${ay} ${rx+flightW-14},${ay-4} ${rx+flightW-14},${ay+4}`, fill: '#fbbf24', 'pointer-events': 'none' }));
+        } else {
+          const landH = rh * 0.25;
+          const flightH = rh - landH;
+          g.appendChild(mk('line', { x1: rx + rw/2, y1: ry + landH, x2: rx + rw/2, y2: ry + rh, stroke: '#38bdf8', 'stroke-width': 1.4, 'pointer-events': 'none' }));
+          g.appendChild(mk('line', { x1: rx, y1: ry + landH, x2: rx + rw, y2: ry + landH, stroke: '#7dd3fc', 'stroke-width': 1.5, 'pointer-events': 'none' }));
+          for (let i = 1; i < nTreads; i++) {
+            const y = ry + landH + (flightH * i) / nTreads;
+            g.appendChild(mk('line', { x1: rx, y1: y, x2: rx + rw, y2: y, stroke: 'rgba(125,211,252,0.75)', 'stroke-width': 1.0, 'pointer-events': 'none' }));
+          }
+          const ax = rx + rw * 0.25;
+          g.appendChild(mk('line', { x1: ax, y1: ry + rh - 8, x2: ax, y2: ry + landH + 8, stroke: '#fbbf24', 'stroke-width': 1.8, 'pointer-events': 'none' }));
+          g.appendChild(mk('polygon', { points: `${ax},${ry+landH+6} ${ax-4},${ry+landH+14} ${ax+4},${ry+landH+14}`, fill: '#fbbf24', 'pointer-events': 'none' }));
+        }
+
+        // Badge label
+        const cx = rx + rw / 2, cy = ry + rh / 2;
+        const stInfo = (window.lastStairDesign && window.lastStairDesign.R) ? `R=${window.lastStairDesign.R.toFixed(0)}kN/m` : 'Stairwell';
+        g.appendChild(mk('rect', { x: cx - 44, y: cy - 9, width: 88, height: 18, rx: 4, fill: 'rgba(15,23,42,0.92)', stroke: '#38bdf8', 'stroke-width': 1, 'pointer-events': 'none' }));
+        g.appendChild(mk('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', fill: '#bae6fd', 'font-size': 8.8, 'font-weight': 700, 'font-family': 'Tajawal', 'pointer-events': 'none' }, `🪜 سلم (${stInfo})`));
+
+        svg.appendChild(g);
+      };
+
+      // 2. REAL 3D STEPPED STAIRCASE IN THREE.JS
+      function drawStair3D() {
+        if (typeof THREE === 'undefined' || typeof threeCtx === 'undefined' || !threeCtx || !threeCtx.scene || typeof model === 'undefined' || !model) return;
+        const old = threeCtx.scene.getObjectByName('v103Stair3DGroup');
+        if (old) threeCtx.scene.remove(old);
+        const s = ensureStairState();
+        if (!s || !s.stairPlacement.show) return;
+
+        const { xs, ys, sx, sy } = getCoords(s);
+        const totX = model.totalLx || xs[xs.length - 1];
+        const totY = model.totalLy || ys[ys.length - 1];
+        const bi = Math.min(Math.max(0, s.stairPlacement.bayI), sx.length - 1);
+        const bj = Math.min(Math.max(0, s.stairPlacement.bayJ), sy.length - 1);
+
+        const bx1 = xs[bi] - totX / 2, bx2 = xs[bi + 1] - totX / 2;
+        const bz1 = ys[bj] - totY / 2, bz2 = ys[bj + 1] - totY / 2;
+        const bw = bx2 - bx1, bd = bz2 - bz1;
+        const hs = s.storyH || 3.2;
+        const nStories = Math.max(1, s.nStories || 1);
+
+        const grp = new THREE.Group();
+        grp.name = 'v103Stair3DGroup';
+        const matStep = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.45, metalness: 0.1 });
+        const matLand = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.5 });
+
+        const stepsPerFlight = 7;
+        for (let st = 0; st < nStories; st++) {
+          const yBase = st * hs;
+          const midY = yBase + hs * 0.5;
+          const rise = (hs * 0.5) / stepsPerFlight;
+
+          if (s.stairPlacement.dir === 'X') {
+            const landLen = bw * 0.25;
+            const flLen = bw - landLen;
+            const tread = flLen / stepsPerFlight;
+            // Mid Landing
+            const lMesh = new THREE.Mesh(new THREE.BoxGeometry(landLen, 0.18, bd * 0.92), matLand);
+            lMesh.position.set(bx2 - landLen / 2, midY - 0.09, (bz1 + bz2) / 2);
+            grp.add(lMesh);
+            // Flight 1 (up to mid landing)
+            for (let i = 0; i < stepsPerFlight; i++) {
+              const sm = new THREE.Mesh(new THREE.BoxGeometry(tread, rise, bd * 0.43), matStep);
+              sm.position.set(bx1 + tread * (i + 0.5), yBase + rise * (i + 0.5), bz1 + bd * 0.24);
+              grp.add(sm);
+            }
+            // Flight 2 (return from mid landing to next floor)
+            for (let i = 0; i < stepsPerFlight; i++) {
+              const sm = new THREE.Mesh(new THREE.BoxGeometry(tread, rise, bd * 0.43), matStep);
+              sm.position.set(bx2 - landLen - tread * (i + 0.5), midY + rise * (i + 0.5), bz2 - bd * 0.24);
+              grp.add(sm);
+            }
+          } else {
+            const landLen = bd * 0.25;
+            const flLen = bd - landLen;
+            const tread = flLen / stepsPerFlight;
+            const lMesh = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.92, 0.18, landLen), matLand);
+            lMesh.position.set((bx1 + bx2) / 2, midY - 0.09, bz2 - landLen / 2);
+            grp.add(lMesh);
+            for (let i = 0; i < stepsPerFlight; i++) {
+              const sm = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.43, rise, tread), matStep);
+              sm.position.set(bx1 + bw * 0.24, yBase + rise * (i + 0.5), bz1 + tread * (i + 0.5));
+              grp.add(sm);
+            }
+            for (let i = 0; i < stepsPerFlight; i++) {
+              const sm = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.43, rise, tread), matStep);
+              sm.position.set(bx2 - bw * 0.24, midY + rise * (i + 0.5), bz2 - landLen - tread * (i + 0.5));
+              grp.add(sm);
+            }
+          }
+        }
+
+        threeCtx.scene.add(grp);
+        if (threeCtx.renderer && threeCtx.camera) {
+          threeCtx.renderer.render(threeCtx.scene, threeCtx.camera);
+        }
+      }
+
+      // Hook into existing 3D sync
+      const origSync3D = window.sync3DExtras;
+      window.sync3DExtras = function() {
+        if (typeof origSync3D === 'function') origSync3D();
+        drawStair3D();
+      };
+
+      // Modal controls
+      const modal = $id('stairPlaceModal');
+      function openModal() {
+        const s = ensureStairState();
+        if (!s || !modal) return;
+        const { sx, sy } = getCoords(s);
+        const sel = $id('selStairBay');
+        if (sel) {
+          sel.innerHTML = '';
+          for (let i = 0; i < sx.length; i++) {
+            for (let j = 0; j < sy.length; j++) {
+              const opt = document.createElement('option');
+              opt.value = `${i},${j}`;
+              opt.textContent = `Bay (${String.fromCharCode(65+i)}-${String.fromCharCode(65+i+1)} , ${j+1}-${j+2}) — ${sx[i].toFixed(1)}×${sy[j].toFixed(1)}m`;
+              sel.appendChild(opt);
+            }
+          }
+          sel.value = `${Math.min(s.stairPlacement.bayI, sx.length-1)},${Math.min(s.stairPlacement.bayJ, sy.length-1)}`;
+        }
+        if ($id('chkStairShow')) $id('chkStairShow').checked = !!s.stairPlacement.show;
+        if ($id('selStairDir')) $id('selStairDir').value = s.stairPlacement.dir || 'X';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      const closeModal = () => { if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } };
+
+      if ($id('btnToggleStairOnPlan')) $id('btnToggleStairOnPlan').addEventListener('click', openModal);
+      if ($id('btnCloseStP')) $id('btnCloseStP').addEventListener('click', closeModal);
+      if ($id('btnCancelStP')) $id('btnCancelStP').addEventListener('click', closeModal);
+      if ($id('btnApplyStP')) {
+        $id('btnApplyStP').addEventListener('click', () => {
+          const s = ensureStairState();
+          if (!s) return;
+          const [i, j] = (($id('selStairBay') && $id('selStairBay').value) || '0,0').split(',').map(Number);
+          s.stairPlacement = {
+            show: !($id('chkStairShow')) || $id('chkStairShow').checked,
+            bayI: i,
+            bayJ: j,
+            dir: ($id('selStairDir') && $id('selStairDir').value) || 'X'
+          };
+          closeModal();
+          if (typeof renderPlan === 'function') renderPlan();
+          drawStair3D();
+          if (typeof showToast === 'function') {
+            showToast(s.stairPlacement.show ? 'تم إدراج السلم فعلياً في المسقط 2D والمجسم 3D ✓' : 'تم إخفاء السلم من المخطط');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-view="3d"]').forEach(el => el.addEventListener('click', () => setTimeout(drawStair3D, 220)));
+      setTimeout(() => { ensureStairState(); if (typeof renderPlan === 'function') renderPlan(); drawStair3D(); }, 650);
     })();
   </script>
 
