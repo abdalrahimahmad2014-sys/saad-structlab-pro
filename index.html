@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v9.6.1 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v9.9 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -501,7 +501,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.6.1 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.9 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -985,11 +985,15 @@
             <button type="button" class="draw-tool-btn text-rose-300" data-drawmode="erase" title="حذف عنصر من الشبكة">✕ مسح</button>
             <button id="btnToggleLoadDist" type="button" class="draw-tool-btn text-pink-300" title="إظهار/إخفاء خطوط توزيع الأحمال 45°">◬ توزيع</button>
             <button id="btnOpenFrameLoad" type="button" class="draw-tool-btn text-orange-300" title="إسناد حمل مخصص أو مركّز لجائز (ETABS Assign Load)">↓ حمل جائز</button>
+            <button id="btnOpenSecBeam" type="button" class="draw-tool-btn text-amber-300" title="رسم كمرة محمولة على كمرتين حاملة (Beam-to-Beam Secondary Beam)">═ كمرة محمولة</button>
+            <button id="btnToggleCritSlab" type="button" class="draw-tool-btn text-rose-300" title="كشف ورسم البلاطة الحرجة في المسقط (Critical Slab)">▲ بلاطة حرجة</button>
+            <button id="btnOpenSpecSlabs" type="button" class="draw-tool-btn text-sky-300" title="رسم بلاطات كابولي أو أقواس أو مثلثات على المسقط">◔ بلاطة خاصة</button>
             <button id="btnOpenRcDetail" type="button" class="draw-tool-btn text-emerald-300" title="حاسبة طول التماسك والتشريك ld / Lap Splice">ld تشريك</button>
             <button id="btnOpenStairsSuite" type="button" class="draw-tool-btn text-sky-300" title="تحليل وتصميم جميع أنواع السلالم الخرسانية">🪜 السلالم</button>
             <button id="btnOpenRcAdvSuite" type="button" class="draw-tool-btn text-violet-300" title="حقيبة الخرسانة المتقدمة v9.4 (Flat Slab / شداد / التواء / P-M / BBS)">◆ خرسانة v9.4</button>
             <button id="btnOpenV95Suite" type="button" class="draw-tool-btn text-cyan-300" title="الأنظمة الخاصة والجانبية v9.5 (هولو بلوك / زلازل / جدار قص / خزان / DXF)">◈ أنظمة v9.5</button>
             <button id="btnOpenWBFULL" type="button" class="draw-tool-btn text-orange-300" title="تحليل وتصميم مبنى كامل بنظام الحوائط الحاملة v9.6">🧱 مبنى حوائط</button>
+            <button id="btnOpenV97Suite" type="button" class="draw-tool-btn text-lime-300" title="التكلفة والخلطة والنماذج وQA/QC v9.7">◉ تنفيذ v9.7</button>
             <button id="btnToggleBpRow" type="button" class="mr-auto shrink-0">خريطة/DXF</button>
             <button id="btnDrawUndo" type="button" class="draw-tool-btn" title="تراجع (Ctrl+Z)" disabled style="opacity:0.45">↩</button>
             <button id="btnDrawRedo" type="button" class="draw-tool-btn" title="إعادة (Ctrl+Y)" disabled style="opacity:0.45">↪</button>
@@ -1689,7 +1693,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v9.6.1 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v9.9 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -2337,6 +2341,125 @@
           </div>
         </div>
       
+      
+
+        <!-- =============================================================== -->
+        <!-- SITE EXECUTION, COST, MIX DESIGN, TEMPLATES & QA/QC SUITE v9.7  -->
+        <!-- =============================================================== -->
+        <div id="rcV97SiteSuiteCard" class="bg-slate-900 border border-lime-500/40 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-lime-300">حقيبة التنفيذ والتسعير والخلطات ومراقبة الجودة (<span class="ltr">Site &amp; Cost Suite v9.7</span>)</h3>
+              <p class="text-[10.5px] text-slate-400">تسعير المشروع (<span class="ltr">Cost / m²</span>)، تصميم خلطة الخرسانة، نماذج مباني جاهزة بنقرة واحدة، واستمارة استلام <span class="ltr">QA/QC</span></p>
+            </div>
+          </div>
+
+          <!-- 4 Sub-tabs -->
+          <div class="flex flex-wrap gap-1.5 text-[11px]" id="v97Tabs">
+            <button type="button" data-v97tab="cost" class="v97-tab bg-lime-600 text-white border border-lime-400 rounded-lg px-2.5 py-1.5 font-bold">💰 التكلفة والتسعير</button>
+            <button type="button" data-v97tab="mix" class="v97-tab bg-slate-800 text-slate-200 border border-slate-700 hover:border-lime-400 rounded-lg px-2.5 py-1.5 font-bold">🧪 خلطة الخرسانة</button>
+            <button type="button" data-v97tab="tpl" class="v97-tab bg-slate-800 text-slate-200 border border-slate-700 hover:border-lime-400 rounded-lg px-2.5 py-1.5 font-bold">🏢 نماذج جاهزة</button>
+            <button type="button" data-v97tab="qaqc" class="v97-tab bg-slate-800 text-slate-200 border border-slate-700 hover:border-lime-400 rounded-lg px-2.5 py-1.5 font-bold">✅ استمارة QA/QC</button>
+          </div>
+
+          <!-- PANEL 1: RC COST & BOQ ESTIMATOR -->
+          <div id="v97Panel-cost" class="v97-panel space-y-3 text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
+              <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">العملة</span>
+                <select id="ctCurr" class="eng-input ltr text-[11px]">
+                  <option value="SDG">SDG (ج.س)</option>
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="EGP">EGP (ج.م)</option>
+                  <option value="SAR">SAR (ر.س)</option>
+                </select>
+              </label>
+              <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">سعر م³ خرسانة</span><input id="ctConcRate" type="number" step="5" value="120" class="eng-input text-center ltr"></label>
+              <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">سعر طن حديد</span><input id="ctSteelRate" type="number" step="20" value="850" class="eng-input text-center ltr"></label>
+              <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">كمية الخرسانة (m³)</span><input id="ctConcQty" type="number" step="1" value="65" class="eng-input text-center ltr"></label>
+              <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">كمية الحديد (ton)</span><input id="ctSteelQty" type="number" step="0.5" value="6.8" class="eng-input text-center ltr"></label>
+              <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">المصنعية والشدات %</span><input id="ctLaborPct" type="number" step="2" value="22" class="eng-input text-center ltr"></label>
+            </div>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              <button type="button" id="btnCtPullProj" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[11px] font-bold px-3 py-1.5 rounded-lg">↙ سحب كميات المشروع النشط</button>
+              <button type="button" id="btnCtExportCSV" class="bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">⬇ تصدير جدول التكلفة CSV</button>
+            </div>
+            <div id="ctKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]"></div>
+            <div class="overflow-x-auto rounded-lg border border-slate-800">
+              <table class="eng-table w-full text-[11px]">
+                <thead><tr><th>البند</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead>
+                <tbody id="ctTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL 2: CONCRETE MIX DESIGN -->
+          <div id="v97Panel-mix" class="v97-panel hidden space-y-3 text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">درجة الخرسانة</span>
+                <select id="mxGrade" class="eng-input ltr text-[11px]">
+                  <option value="C20">C20 (1:2:4 — عادية/نظافة)</option>
+                  <option value="C25" selected>C25 (1:1.5:3 — إنشائية)</option>
+                  <option value="C30">C30 (عالية المقاومة)</option>
+                  <option value="C35">C35 (أعمدة/جسور)</option>
+                  <option value="C40">C40 (خاصة/مشدودة)</option>
+                </select>
+              </label>
+              <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">الحجم المطلوب صبّه (m³)</span><input id="mxVol" type="number" step="1" min="1" value="25" class="eng-input text-center ltr"></label>
+              <label class="space-y-0.5"><span class="text-slate-400 text-[10px]">نسبة الهدر (%)</span><input id="mxWaste" type="number" step="1" min="0" max="20" value="5" class="eng-input text-center ltr"></label>
+              <div class="flex items-end">
+                <button type="button" id="btnMxPullVol" class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[11px] font-bold py-1.5 rounded-lg">↙ سحب حجم الخرسانة من المشروع</button>
+              </div>
+            </div>
+            <div id="mxKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]"></div>
+            <div class="overflow-x-auto rounded-lg border border-slate-800">
+              <table class="eng-table w-full text-[11px]">
+                <thead><tr><th>المادة</th><th>لكل 1 م³</th><th>لإجمالي الصبّة (شامل الهدر)</th><th>لخلطة كيس أسمنت واحد (50kg)</th></tr></thead>
+                <tbody id="mxTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL 3: READY BUILDING TEMPLATES -->
+          <div id="v97Panel-tpl" class="v97-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="font-bold text-lime-300">فيلا دورين + ملحق</div>
+              <div class="text-[10.5px] text-slate-400">شبكة <span class="ltr">4+4+3 | 4+4</span> م · 3 طوابق · بلاطة <span class="ltr">14 cm</span> · حمل حي <span class="ltr">2.5</span></div>
+              <button type="button" data-tpl="villa" class="v97-tpl-btn w-full bg-lime-700 hover:bg-lime-600 text-white font-bold py-1.5 rounded-lg">تحميل وتحليل</button>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="font-bold text-sky-300">عمارة سكنية 4 طوابق</div>
+              <div class="text-[10.5px] text-slate-400">شبكة <span class="ltr">4+4.5+4 | 4+4+4</span> م · 4 طوابق · بلاطة <span class="ltr">15 cm</span> · حمل حي <span class="ltr">3.0</span></div>
+              <button type="button" data-tpl="apt4" class="v97-tpl-btn w-full bg-sky-700 hover:bg-sky-600 text-white font-bold py-1.5 rounded-lg">تحميل وتحليل</button>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="font-bold text-amber-300">مسجد صغير / قاعة</div>
+              <div class="text-[10.5px] text-slate-400">شبكة <span class="ltr">5+5 | 5+5</span> م · طابق واحد <span class="ltr">4.2m</span> · بلاطة <span class="ltr">16 cm</span> · حمل حي <span class="ltr">4.0</span></div>
+              <button type="button" data-tpl="hall" class="v97-tpl-btn w-full bg-amber-700 hover:bg-amber-600 text-white font-bold py-1.5 rounded-lg">تحميل وتحليل</button>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="font-bold text-violet-300">دكاكين تجارية (طابقين)</div>
+              <div class="text-[10.5px] text-slate-400">شبكة <span class="ltr">4+4+4 | 5</span> م · طابقين <span class="ltr">3.8m</span> · بلاطة <span class="ltr">16 cm</span> · حمل حي <span class="ltr">5.0</span></div>
+              <button type="button" data-tpl="shops" class="v97-tpl-btn w-full bg-violet-700 hover:bg-violet-600 text-white font-bold py-1.5 rounded-lg">تحميل وتحليل</button>
+            </div>
+          </div>
+
+          <!-- PANEL 4: SITE QA/QC CHECKLIST -->
+          <div id="v97Panel-qaqc" class="v97-panel hidden space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="qaqcProgress" class="text-[11px] font-bold text-lime-300">الجاهزية للصب: 0%</div>
+              <div class="flex gap-1.5 no-print">
+                <button type="button" id="btnQaReset" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg">إعادة ضبط</button>
+                <button type="button" id="btnQaPrint" class="bg-lime-700 hover:bg-lime-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">🖨️ طباعة استمارة QA/QC</button>
+              </div>
+            </div>
+            <div id="qaqcList" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800 text-[11px]">
+              <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 text-slate-400">المهندس المشرف / الاستشاري: ____________________</div>
+              <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 text-slate-400">مهندس الموقع / المقاول: ____________________</div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- VIEW 11: STEEL DESIGN (AISC 360 / Eurocode 3) v9.0 -->
@@ -2543,6 +2666,16 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[11px]">
             <div id="wbfBeamsBox" class="bg-slate-950/75 border border-slate-800 rounded-lg p-3 space-y-1.5"></div>
             <div id="wbfBoqBox" class="bg-slate-950/75 border border-slate-800 rounded-lg p-3 space-y-1.5"></div>
+          </div>
+          <!-- v9.7 WALL BEARING EXTRAS: LINTELS SCHEDULE + DPC + CORNER FOOTINGS -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 text-[11px]" id="wbV97ExtrasBox">
+            <div class="lg:col-span-7 overflow-x-auto rounded-lg border border-orange-500/30">
+              <table class="eng-table w-full text-[11px]">
+                <thead><tr><th>نوع الفتحة (Lintel)</th><th>العرض الصافي</th><th>الأبعاد المقترحة (cm)</th><th>التسليح</th><th>الكانات</th></tr></thead>
+                <tbody id="wbfLintelsBody"></tbody>
+              </table>
+            </div>
+            <div id="wbfDpcCornerBox" class="lg:col-span-5 bg-slate-950/75 border border-orange-500/30 rounded-lg p-3 space-y-1.5"></div>
           </div>
         </div>
 </div>
@@ -4598,6 +4731,12 @@
           renderAllViews();
         });
       });
+      if (typeof window.drawSecondaryAndCriticalOverlay === 'function') {
+        window.drawSecondaryAndCriticalOverlay(svg, tx, ty, scale);
+      }
+      if (typeof window.drawSpecialSlabsOverlay === 'function') {
+        window.drawSpecialSlabsOverlay(svg, tx, ty, scale);
+      }
     }
 
     // =========================================================================
@@ -7454,7 +7593,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.6.1</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.9</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -9779,6 +9918,823 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       });
 
       setTimeout(computeWBF, 500);
+    })();
+  </script>
+
+
+  <script>
+    (function initV97SiteSuite() {
+      const $g = (id) => document.getElementById(id);
+      const nf = (id, d) => { const el = $g(id); const v = el ? parseFloat(el.value) : NaN; return Number.isFinite(v) ? v : d; };
+
+      // 1. COST ESTIMATOR
+      let lastCostRows = [];
+      function renderCost() {
+        const curr = ($g('ctCurr') && $g('ctCurr').value) || 'USD';
+        const cRate = Math.max(0, nf('ctConcRate', 120));
+        const sRate = Math.max(0, nf('ctSteelRate', 850));
+        const cQty = Math.max(0, nf('ctConcQty', 65));
+        const sQty = Math.max(0, nf('ctSteelQty', 6.8));
+        const labPct = Math.max(0, nf('ctLaborPct', 22));
+
+        const concTot = cQty * cRate;
+        const steelTot = sQty * sRate;
+        const matSub = concTot + steelTot;
+        const labTot = matSub * (labPct / 100);
+        const grand = matSub + labTot;
+
+        const s = (typeof state !== 'undefined' && state) ? state : { spacingsX: [4,4], spacingsY: [4,4], nStories: 1 };
+        const area = Math.max(10, (s.spacingsX || [4]).reduce((a,b)=>a+b,0) * (s.spacingsY || [4]).reduce((a,b)=>a+b,0) * (s.nStories || 1));
+        const costM2 = grand / area;
+
+        lastCostRows = [
+          { name: 'خرسانة مسلحة وعادية (Concrete)', qty: `${cQty.toFixed(1)} m³`, rate: `${cRate.toLocaleString()} ${curr}`, tot: concTot },
+          { name: 'حديد تسليح (Rebar)', qty: `${sQty.toFixed(2)} ton`, rate: `${sRate.toLocaleString()} ${curr}`, tot: steelTot },
+          { name: `مصنعية وشدات خشبية (${labPct}%)`, qty: 'مقطوعية', rate: `${labPct}%`, tot: labTot }
+        ];
+
+        const kp = $g('ctKpis');
+        if (kp) kp.innerHTML = `
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">إجمالي المواد</div><div class="font-bold text-sky-300 ltr">${matSub.toLocaleString(undefined,{maximumFractionDigits:0})} ${curr}</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">المصنعية والشدات</div><div class="font-bold text-amber-300 ltr">${labTot.toLocaleString(undefined,{maximumFractionDigits:0})} ${curr}</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">التكلفة الكلية التقديرية</div><div class="font-bold text-lime-300 ltr">${grand.toLocaleString(undefined,{maximumFractionDigits:0})} ${curr}</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">تكلفة المتر المربع (تقريبية)</div><div class="font-bold text-emerald-300 ltr">${costM2.toLocaleString(undefined,{maximumFractionDigits:1})} ${curr}/m²</div></div>
+        `;
+        const tb = $g('ctTableBody');
+        if (tb) tb.innerHTML = lastCostRows.map(r => `<tr><td class="font-bold">${r.name}</td><td class="ltr">${r.qty}</td><td class="ltr">${r.rate}</td><td class="ltr font-bold text-amber-300">${r.tot.toLocaleString(undefined,{maximumFractionDigits:0})} ${curr}</td></tr>`).join('') +
+          `<tr class="bg-slate-800/60"><td colspan="3" class="font-extrabold text-lime-300">الإجمالي النهائي للمشروع</td><td class="ltr font-extrabold text-lime-300">${grand.toLocaleString(undefined,{maximumFractionDigits:0})} ${curr}</td></tr>`;
+      }
+
+      // 2. CONCRETE MIX DESIGN
+      const MIX_DATA = {
+        C20: { cemKg: 300, sandM3: 0.48, aggM3: 0.88, waterL: 165, wc: 0.55, ratio: '1 : 2 : 4' },
+        C25: { cemKg: 350, sandM3: 0.44, aggM3: 0.84, waterL: 175, wc: 0.50, ratio: '1 : 1.5 : 3' },
+        C30: { cemKg: 400, sandM3: 0.42, aggM3: 0.82, waterL: 180, wc: 0.45, ratio: '1 : 1.3 : 2.6' },
+        C35: { cemKg: 440, sandM3: 0.40, aggM3: 0.80, waterL: 185, wc: 0.42, ratio: '1 : 1.1 : 2.2' },
+        C40: { cemKg: 480, sandM3: 0.39, aggM3: 0.78, waterL: 182, wc: 0.38, ratio: '1 : 1.0 : 2.0' }
+      };
+      function renderMix() {
+        const grade = ($g('mxGrade') && $g('mxGrade').value) || 'C25';
+        const vol = Math.max(1, nf('mxVol', 25));
+        const waste = Math.max(0, nf('mxWaste', 5)) / 100;
+        const m = MIX_DATA[grade] || MIX_DATA.C25;
+        const totVol = vol * (1 + waste);
+        const totBags = Math.ceil((m.cemKg * totVol) / 50);
+        const totSand = m.sandM3 * totVol;
+        const totAgg = m.aggM3 * totVol;
+        const totWater = m.waterL * totVol;
+        const bagsPerM3 = m.cemKg / 50;
+
+        const kp = $g('mxKpis');
+        if (kp) kp.innerHTML = `
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">نسبة الخلطة / W/C</div><div class="font-bold text-lime-300 ltr">${m.ratio} (${m.wc})</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">أكياس الأسمنت (50kg)</div><div class="font-bold text-amber-300 ltr">${totBags.toLocaleString()} كيس</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">الرمل المطلوب</div><div class="font-bold text-sky-300 ltr">${totSand.toFixed(1)} m³</div></div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">الحصى/الزلط المطلوب</div><div class="font-bold text-violet-300 ltr">${totAgg.toFixed(1)} m³</div></div>
+        `;
+        const tb = $g('mxTableBody');
+        if (tb) tb.innerHTML = `
+          <tr><td class="font-bold">أسمنت بورتلاندي (Cement)</td><td class="ltr">${m.cemKg} kg (${bagsPerM3.toFixed(1)} كيس)</td><td class="ltr font-bold text-amber-300">${totBags.toLocaleString()} كيس</td><td class="ltr">1 كيس (50 kg)</td></tr>
+          <tr><td class="font-bold">رمل نظيف مغسول (Sand)</td><td class="ltr">${m.sandM3.toFixed(2)} m³</td><td class="ltr font-bold text-sky-300">${totSand.toFixed(1)} m³</td><td class="ltr">${((m.sandM3/bagsPerM3)*1000).toFixed(0)} لتر</td></tr>
+          <tr><td class="font-bold">حصى / زلط متدرج (Aggregate)</td><td class="ltr">${m.aggM3.toFixed(2)} m³</td><td class="ltr font-bold text-violet-300">${totAgg.toFixed(1)} m³</td><td class="ltr">${((m.aggM3/bagsPerM3)*1000).toFixed(0)} لتر</td></tr>
+          <tr><td class="font-bold">ماء صالح للشرب (Water)</td><td class="ltr">${m.waterL} L</td><td class="ltr">${totWater.toFixed(0)} L</td><td class="ltr">${(m.waterL/bagsPerM3).toFixed(0)} لتر (~1.25 صفيحة)</td></tr>
+        `;
+      }
+
+      // 3. READY BUILDING TEMPLATES
+      const TEMPLATES = {
+        villa: { name: 'فيلا دورين + ملحق', spacingsX: [4.0, 4.0, 3.0], spacingsY: [4.0, 4.0], nStories: 3, storyH: 3.2, slabH: 14, liveLoad: 2.5 },
+        apt4:  { name: 'عمارة سكنية 4 طوابق', spacingsX: [4.0, 4.5, 4.0], spacingsY: [4.0, 4.0, 4.0], nStories: 4, storyH: 3.1, slabH: 15, liveLoad: 3.0 },
+        hall:  { name: 'مسجد صغير / قاعة', spacingsX: [5.0, 5.0], spacingsY: [5.0, 5.0], nStories: 1, storyH: 4.2, slabH: 16, liveLoad: 4.0 },
+        shops: { name: 'دكاكين تجارية (طابقين)', spacingsX: [4.0, 4.0, 4.0], spacingsY: [5.0], nStories: 2, storyH: 3.8, slabH: 16, liveLoad: 5.0 }
+      };
+      document.querySelectorAll('.v97-tpl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = TEMPLATES[btn.dataset.tpl];
+          if (!t || typeof state === 'undefined') return;
+          state.projectName = t.name;
+          state.spacingsX = t.spacingsX.slice();
+          state.spacingsY = t.spacingsY.slice();
+          state.nStories = t.nStories;
+          state.storyH = t.storyH;
+          state.slabH = t.slabH;
+          state.liveLoad = t.liveLoad;
+          state.disabledCols = [];
+          state.disabledBeams = [];
+          if (typeof syncInputsFromState === 'function') syncInputsFromState();
+          if (typeof analyzeModel === 'function') analyzeModel();
+          if (typeof switchView === 'function') switchView('plan');
+          if (typeof showToast === 'function') showToast(`تم تحميل وتحليل نموذج: ${t.name} ✓`);
+        });
+      });
+
+      // 4. SITE QA/QC CHECKLIST
+      const QA_ITEMS = [
+        'مطابقة أقطار وأعداد وأماكن أسياخ التسليح مع المخططات التنفيذية',
+        'التحقق من طول التماسك والتشريك (ld / Lap Splice) وأماكن الوصلات',
+        'تركيب البسكوت الخرساني لتحقيق الغطاء الصافي (Cover)',
+        'متانة الشدة الخشبية/المعدنية والجاكات واستواء المناسيب والأبعاد',
+        'تنظيف القالب تماماً من النشارة والأسلاك ورشّه بالماء قبل الصب',
+        'تثبيت الكانات المغلقة بزوايا 135° وتكثيفها عند الركائز',
+        'التحقق من فتحات ومسارات الكهرباء والسباكة (Sleeves)',
+        'إجراء اختبار الهبوط (Slump Test) وأخذ مكعبات الفحص (6 مكعبات)',
+        'توفير الهزاز الميكانيكي والاحتياطي وطاقم الصب الكافي',
+        'اعتماد خطة المعالجة بالماء (Curing) لمدة 7 أيام متواصلة بعد الصب'
+      ];
+      function renderQAQC() {
+        const box = $g('qaqcList');
+        if (!box) return;
+        box.innerHTML = QA_ITEMS.map((txt, i) => `
+          <label class="flex items-start gap-2 bg-slate-950/70 border border-slate-800 rounded-lg p-2.5 cursor-pointer hover:border-lime-500/40">
+            <input type="checkbox" class="qa-chk mt-0.5 accent-lime-500 w-4 h-4 shrink-0" data-q="${i}">
+            <span class="text-[11px] text-slate-200 leading-snug">${i+1}. ${txt}</span>
+          </label>
+        `).join('');
+        box.querySelectorAll('.qa-chk').forEach(c => c.addEventListener('change', updateQaPct));
+        updateQaPct();
+      }
+      function updateQaPct() {
+        const all = document.querySelectorAll('.qa-chk');
+        const done = document.querySelectorAll('.qa-chk:checked').length;
+        const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+        const el = $g('qaqcProgress');
+        if (el) el.textContent = `الجاهزية للصب: ${pct}% (${done} / ${all.length} بند مستوفٍ)${pct===100?' — جاهز للصب ✓':''}`;
+      }
+
+      // 5. WALL BEARING EXTRAS (Lintels Schedule + DPC + Corner Footings)
+      function renderWBExtras() {
+        const lb = $g('wbfLintelsBody');
+        const dpcBox = $g('wbfDpcCornerBox');
+        if (!lb || !dpcBox) return;
+        const tw = nf('wbfTw', 25);
+        const Lx = nf('wbfLx', 12), Ly = nf('wbfLy', 10);
+        const nIntX = Math.round(nf('wbfIntX', 2)), nIntY = Math.round(nf('wbfIntY', 2));
+        const totalLen = (2 + nIntX) * Lx + (2 + nIntY) * Ly;
+        const dpcArea = totalLen * (tw / 100);
+        const lintels = [
+          ['باب داخلي / حمام', '0.90 m', `${tw} × 20`, '2Ø12 سفلي + 2Ø10 علوي', 'Ø8@150 mm'],
+          ['شباك قياسي', '1.20 m', `${tw} × 20`, '3Ø12 سفلي + 2Ø10 علوي', 'Ø8@150 mm'],
+          ['فتحة صالة / مدخل', '1.60 m', `${tw} × 25`, '3Ø14 سفلي + 2Ø10 علوي', 'Ø8@125 mm'],
+          ['فتحة واسعة / كراج', '2.40 m', `${tw} × 35`, '4Ø16 سفلي + 2Ø12 علوي', 'Ø8@125 mm']
+        ];
+        lb.innerHTML = lintels.map(r => `<tr><td class="font-bold">${r[0]}</td><td class="ltr">${r[1]}</td><td class="ltr">${r[2]}</td><td class="ltr text-sky-300 font-bold">${r[3]}</td><td class="ltr">${r[4]}</td></tr>`).join('');
+        dpcBox.innerHTML = `
+          <div class="font-bold text-orange-300 border-b border-slate-800 pb-1">العزل المائي (DPC) وتوسيع الزوايا</div>
+          <div class="flex justify-between"><span class="text-slate-400">طول طبقة العزل (DPC) أسفل المباني:</span><span class="ltr text-sky-300 font-bold">${totalLen.toFixed(1)} m</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">مساحة لفافات البيتومين / DPC:</span><span class="ltr text-amber-300 font-bold">${(dpcArea*1.1).toFixed(1)} m² (شامل التداخل)</span></div>
+          <div class="text-[10px] text-slate-300 leading-relaxed pt-1 border-t border-slate-800">
+            <strong>ملاحظة تنفيذية للزوايا والتقاطعات:</strong> عند زوايا المبنى وتقاطع الجدران على شكل (<code>T</code> أو <code>L</code>)، تُضاف <strong>كرافتات تسليح متداخلة (Corner Ties)</strong> بزاوية 90° وطول رجل لا يقل عن <code>80 cm</code> في الميدة والأساس الشريطي لمنع الشقوق المائلة.
+          </div>
+        `;
+      }
+
+      // Tabs
+      document.querySelectorAll('.v97-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.v97tab;
+          document.querySelectorAll('.v97-tab').forEach(b => {
+            b.classList.remove('bg-lime-600', 'text-white', 'border-lime-400');
+            b.classList.add('bg-slate-800', 'text-slate-200', 'border-slate-700');
+          });
+          btn.classList.add('bg-lime-600', 'text-white', 'border-lime-400');
+          btn.classList.remove('bg-slate-800', 'text-slate-200', 'border-slate-700');
+          document.querySelectorAll('.v97-panel').forEach(p => p.classList.add('hidden'));
+          const act = $g('v97Panel-' + t);
+          if (act) act.classList.remove('hidden');
+          if (t === 'cost') renderCost();
+          if (t === 'mix') renderMix();
+        });
+      });
+
+      ['ctCurr','ctConcRate','ctSteelRate','ctConcQty','ctSteelQty','ctLaborPct'].forEach(id => { const e=$g(id); if(e){ e.addEventListener('input', renderCost); e.addEventListener('change', renderCost); }});
+      ['mxGrade','mxVol','mxWaste'].forEach(id => { const e=$g(id); if(e){ e.addEventListener('input', renderMix); e.addEventListener('change', renderMix); }});
+      ['wbfTw','wbfLx','wbfLy','wbfIntX','wbfIntY'].forEach(id => { const e=$g(id); if(e){ e.addEventListener('input', renderWBExtras); e.addEventListener('change', renderWBExtras); }});
+
+      const bCtPull = $g('btnCtPullProj');
+      if (bCtPull) bCtPull.addEventListener('click', () => {
+        if (typeof model !== 'undefined' && model && model.boq) {
+          if ($g('ctConcQty')) $g('ctConcQty').value = (model.boq.concreteM3 || 65).toFixed(1);
+          if ($g('ctSteelQty')) $g('ctSteelQty').value = ((model.boq.steelKg || 6800) / 1000).toFixed(2);
+          renderCost();
+          if (typeof showToast === 'function') showToast('تم سحب كميات الخرسانة والحديد من المشروع النشط ✓');
+        }
+      });
+
+      const bCtCsv = $g('btnCtExportCSV');
+      if (bCtCsv) bCtCsv.addEventListener('click', () => {
+        if (!lastCostRows.length) renderCost();
+        const header = 'Item,Quantity,UnitRate,Total\n';
+        const body = lastCostRows.map(r => `"${r.name}","${r.qty}","${r.rate}",${r.tot.toFixed(0)}`).join('\n');
+        const blob = new Blob(['\uFEFF' + header + body], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'StructLab_Cost_Estimate.csv'; a.click();
+      });
+
+      const bMxPull = $g('btnMxPullVol');
+      if (bMxPull) bMxPull.addEventListener('click', () => {
+        if (typeof model !== 'undefined' && model && model.boq && $g('mxVol')) {
+          $g('mxVol').value = (model.boq.concreteM3 || 25).toFixed(1);
+          renderMix();
+          if (typeof showToast === 'function') showToast('تم سحب حجم الخرسانة الكلي من المشروع ✓');
+        }
+      });
+
+      const bQaR = $g('btnQaReset'); if (bQaR) bQaR.addEventListener('click', () => { document.querySelectorAll('.qa-chk').forEach(c => c.checked = false); updateQaPct(); });
+      const bQaP = $g('btnQaPrint'); if (bQaP) bQaP.addEventListener('click', () => window.print());
+
+      const bOpen = $g('btnOpenV97Suite');
+      if (bOpen) bOpen.addEventListener('click', () => {
+        if (typeof switchView === 'function') switchView('special');
+        setTimeout(() => {
+          const c = $g('rcV97SiteSuiteCard');
+          if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          renderCost(); renderMix();
+        }, 80);
+      });
+
+      setTimeout(() => { renderCost(); renderMix(); renderQAQC(); renderWBExtras(); }, 500);
+    })();
+  </script>
+
+
+  <!-- MODAL: DRAW SECONDARY / CARRIED BEAM (BEAM-TO-BEAM v9.8) -->
+  <div id="secBeamModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 z-50 no-print">
+    <div class="bg-[#111b2c] border border-amber-500/50 rounded-xl w-full max-w-md p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <h3 class="text-sm font-extrabold text-amber-300">رسم كمرة محمولة على كمرات أخرى (<span class="ltr">Secondary Beam</span>)</h3>
+        <button type="button" id="btnCloseSBM" class="text-slate-400 hover:text-white px-2">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <label class="block"><span class="text-slate-300 font-semibold">اختر الباكية / البلاطة (<span class="ltr">Slab Bay</span>):</span>
+          <select id="selSBBay" class="eng-input mt-1 ltr text-xs"></select>
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block"><span class="text-slate-300">اتجاه الكمرة المحمولة</span>
+            <select id="selSBDir" class="eng-input mt-1 text-xs">
+              <option value="X">أفقية X (محمولة على كمرات Y)</option>
+              <option value="Y">رأسية Y (محمولة على كمرات X)</option>
+            </select>
+          </label>
+          <label class="block"><span class="text-slate-300">موقعها النسبي (<span class="ltr">a/L = 0.2–0.8</span>)</span>
+            <input id="inpSBRatio" type="number" step="0.05" min="0.2" max="0.8" value="0.5" class="eng-input mt-1 text-center ltr">
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block"><span class="text-slate-300">العرض b (cm)</span>
+            <input id="inpSBB" type="number" step="5" min="15" value="25" class="eng-input mt-1 text-center ltr">
+          </label>
+          <label class="block"><span class="text-slate-300">العمق h (cm)</span>
+            <input id="inpSBH" type="number" step="5" min="30" value="45" class="eng-input mt-1 text-center ltr">
+          </label>
+        </div>
+        <label class="flex items-center gap-2 bg-slate-950/70 border border-slate-700 rounded-lg p-2 cursor-pointer">
+          <input id="chkSBPushLoad" type="checkbox" checked class="accent-amber-500 w-4 h-4">
+          <span class="text-[11px] text-slate-200">نقل رد فعل الكمرة (<code>R = wU·L/2</code>) تلقائياً كحمل مركّز <code>Point P</code> على الكمرات الحاملة</span>
+        </label>
+        <div id="sbListBox" class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 max-h-28 overflow-y-auto space-y-1 text-[10.5px]"></div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-700">
+        <button type="button" id="btnClearAllSB" class="text-xs text-rose-300 hover:text-rose-200 underline">حذف كل الكمرات المحمولة</button>
+        <div class="flex gap-2">
+          <button type="button" id="btnCancelSBM" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg">إغلاق</button>
+          <button type="button" id="btnAddSBM" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-4 py-1.5 rounded-lg">رسم وإسناد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CRITICAL SLAB REPORT BADGE ON PLAN -->
+  <div id="critSlabInfoBanner" class="hidden fixed bottom-12 left-3 z-40 max-w-xs bg-[#1b0d14]/95 border border-rose-500/60 rounded-xl p-3 shadow-2xl text-[11px] space-y-1 no-print">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-extrabold text-rose-300">▲ تحليل البلاطة الحرجة (Critical Slab)</span>
+      <button type="button" id="btnCloseCritBanner" class="text-slate-400 hover:text-white text-xs px-1">✕</button>
+    </div>
+    <div id="critSlabInfoBody" class="text-slate-200 leading-relaxed space-y-0.5"></div>
+  </div>
+
+  <script>
+    (function initV98SecondaryAndCritical() {
+      const $id = (id) => document.getElementById(id);
+      let showCritSlab = true;
+
+      function ensureState() {
+        if (typeof state === 'undefined' || !state) return null;
+        if (!Array.isArray(state.secondaryBeams)) state.secondaryBeams = [];
+        if (!state.beamCustomLoads) state.beamCustomLoads = {};
+        return state;
+      }
+
+      function computeGridCoords(s) {
+        const sx = s.spacingsX || [4.0, 4.0];
+        const sy = s.spacingsY || [4.0, 4.0];
+        const xs = [0], ys = [0];
+        sx.forEach(d => xs.push(xs[xs.length - 1] + d));
+        sy.forEach(d => ys.push(ys[ys.length - 1] + d));
+        return { xs, ys, sx, sy };
+      }
+
+      // Auto-find the most critical slab panel in the active plan
+      function findCriticalSlabPanel(s) {
+        const { xs, ys, sx, sy } = computeGridCoords(s);
+        let best = null;
+        const tsCm = s.slabH || 14;
+        for (let i = 0; i < sx.length; i++) {
+          for (let j = 0; j < sy.length; j++) {
+            const Lx = sx[i], Ly = sy[j];
+            const Lshort = Math.min(Lx, Ly), Llong = Math.max(Lx, Ly);
+            const r = Llong / Math.max(0.1, Lshort);
+            const isOneWay = r > 2.0;
+            // Effective deflection thickness threshold (ACI / BS / ECP approx)
+            const hMinCm = isOneWay ? (Lshort * 100) / 24 : (Llong * 100) / 30;
+            // If a secondary beam divides this panel, treat it with reduced effective span note
+            const hasSec = (s.secondaryBeams || []).some(sb => sb.bayI === i && sb.bayJ === j);
+            const score = (Lshort * Llong) * (isOneWay ? 1.25 : 1.0) * (hasSec ? 0.65 : 1.0);
+            if (!best || score > best.score) {
+              best = { i, j, x1: xs[i], y1: ys[j], x2: xs[i+1], y2: ys[j+1], Lx, Ly, Lshort, Llong, r, isOneWay, hMinCm, tsCm, ok: tsCm >= hMinCm, hasSec, score };
+            }
+          }
+        }
+        return best;
+      }
+
+      // Draw Secondary Beams & Critical Slab directly onto #svgPlan using exact tx, ty
+      window.drawSecondaryAndCriticalOverlay = function(svg, tx, ty, scale) {
+        const s = ensureState();
+        if (!s || !svg) return;
+        const NS = 'http://www.w3.org/2000/svg';
+        const oldG = svg.querySelector('#v98PlanOverlay');
+        if (oldG) oldG.remove();
+
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('id', 'v98PlanOverlay');
+
+        const mk = (tag, attrs, text) => {
+          const el = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+          if (text !== undefined) el.textContent = text;
+          return el;
+        };
+
+        // 1. CRITICAL SLAB HIGHLIGHT
+        if (showCritSlab) {
+          const cs = findCriticalSlabPanel(s);
+          if (cs) {
+            const xA = Math.min(tx(cs.x1), tx(cs.x2));
+            const yA = Math.min(ty(cs.y1), ty(cs.y2));
+            const w = Math.abs(tx(cs.x2) - tx(cs.x1));
+            const h = Math.abs(ty(cs.y2) - ty(cs.y1));
+
+            // Translucent rose highlight box with dashed border
+            g.appendChild(mk('rect', {
+              x: xA + 3, y: yA + 3, width: Math.max(4, w - 6), height: Math.max(4, h - 6),
+              fill: cs.ok ? 'rgba(244,63,94,0.14)' : 'rgba(244,63,94,0.24)',
+              stroke: '#f43f5e', 'stroke-width': 2.4, 'stroke-dasharray': '8,4', rx: 4,
+              'pointer-events': 'none'
+            }));
+
+            // Critical diagonal warning lines
+            g.appendChild(mk('line', {
+              x1: xA + 6, y1: yA + 6, x2: xA + w - 6, y2: yA + h - 6,
+              stroke: 'rgba(244,63,94,0.35)', 'stroke-width': 1.2, 'stroke-dasharray': '4,4', 'pointer-events': 'none'
+            }));
+            g.appendChild(mk('line', {
+              x1: xA + w - 6, y1: yA + 6, x2: xA + 6, y2: yA + h - 6,
+              stroke: 'rgba(244,63,94,0.35)', 'stroke-width': 1.2, 'stroke-dasharray': '4,4', 'pointer-events': 'none'
+            }));
+
+            // Badge
+            const cx = xA + w / 2, cy = yA + h / 2;
+            g.appendChild(mk('rect', {
+              x: cx - 58, y: cy - 22, width: 116, height: 24, rx: 5,
+              fill: 'rgba(136,19,55,0.92)', stroke: '#fb7185', 'stroke-width': 1.2, 'pointer-events': 'none'
+            }));
+            g.appendChild(mk('text', {
+              x: cx, y: cy - 6, 'text-anchor': 'middle', fill: '#ffe4e6',
+              'font-size': 10, 'font-weight': 700, 'font-family': 'Tajawal', 'pointer-events': 'none'
+            }, `▲ بلاطة حرجة (${cs.Lx.toFixed(1)}×${cs.Ly.toFixed(1)})`));
+
+            // Update info banner
+            const bBody = $id('critSlabInfoBody');
+            if (bBody) {
+              bBody.innerHTML = `
+                <div>الأبعاد: <strong class="ltr text-white">${cs.Lx.toFixed(2)} × ${cs.Ly.toFixed(2)} m</strong> (نسبة r = <strong class="ltr">${cs.r.toFixed(2)}</strong>)</div>
+                <div>التصرف: <strong class="text-amber-300">${cs.isOneWay ? 'One-Way (اتجاه واحد)' : 'Two-Way (اتجاهين)'}</strong></div>
+                <div>السماكة الحالية / المطلوبة للترخيم: <strong class="ltr ${cs.ok ? 'text-emerald-300' : 'text-rose-300'}">${cs.tsCm} / ${cs.hMinCm.toFixed(1)} cm ${cs.ok ? '✓' : '⚠'}</strong></div>
+                ${cs.hasSec ? '<div class="text-emerald-300">✓ تم تقسيمها بكمرة محمولة لتخفيف المجاز والترخيم</div>' : '<div class="text-slate-300">يمكنك استخدام <strong>═ كمرة محمولة</strong> لتقسيم البلاطة الحرجة</div>'}
+              `;
+            }
+          }
+        }
+
+        // 2. SECONDARY / CARRIED BEAMS (BEAM-TO-BEAM)
+        (s.secondaryBeams || []).forEach((sb, idx) => {
+          const px1 = tx(sb.x1), py1 = ty(sb.y1);
+          const px2 = tx(sb.x2), py2 = ty(sb.y2);
+
+          // Main carried beam shaft (distinct amber-orange double-line style)
+          g.appendChild(mk('line', {
+            x1: px1, y1: py1, x2: px2, y2: py2,
+            stroke: '#f59e0b', 'stroke-width': 6, 'stroke-linecap': 'butt', 'pointer-events': 'none'
+          }));
+          g.appendChild(mk('line', {
+            x1: px1, y1: py1, x2: px2, y2: py2,
+            stroke: '#fef3c7', 'stroke-width': 1.4, 'stroke-dasharray': '7,4', 'pointer-events': 'none'
+          }));
+
+          // Pin-support connection circles on carrying girders (NOT columns!)
+          [{ x: px1, y: py1 }, { x: px2, y: py2 }].forEach(pt => {
+            g.appendChild(mk('circle', {
+              cx: pt.x, cy: pt.y, r: 5.5,
+              fill: '#0f172a', stroke: '#f59e0b', 'stroke-width': 2.2, 'pointer-events': 'none'
+            }));
+          });
+
+          // Label mid-span
+          const mx = (px1 + px2) / 2, my = (py1 + py2) / 2;
+          g.appendChild(mk('rect', {
+            x: mx - 46, y: my + 6, width: 92, height: 17, rx: 4,
+            fill: 'rgba(15,23,42,0.92)', stroke: '#f59e0b', 'stroke-width': 1, 'pointer-events': 'none'
+          }));
+          g.appendChild(mk('text', {
+            x: mx, y: my + 18, 'text-anchor': 'middle', fill: '#fde68a',
+            'font-size': 9.2, 'font-weight': 700, 'font-family': 'Inter', 'pointer-events': 'none'
+          }, `Bsec${idx+1} (R=${(sb.reaction||0).toFixed(0)}kN)`));
+        });
+
+        svg.appendChild(g);
+      };
+
+      function refreshSBModal() {
+        const s = ensureState();
+        if (!s) return;
+        const { sx, sy } = computeGridCoords(s);
+        const sel = $id('selSBBay');
+        if (sel) {
+          sel.innerHTML = '';
+          for (let i = 0; i < sx.length; i++) {
+            for (let j = 0; j < sy.length; j++) {
+              const opt = document.createElement('option');
+              opt.value = `${i},${j}`;
+              opt.textContent = `Bay (${String.fromCharCode(65+i)}-${String.fromCharCode(65+i+1)} , ${j+1}-${j+2}) — ${sx[i].toFixed(1)}×${sy[j].toFixed(1)} m`;
+              sel.appendChild(opt);
+            }
+          }
+        }
+        const box = $id('sbListBox');
+        if (box) {
+          if (!(s.secondaryBeams || []).length) {
+            box.innerHTML = '<div class="text-slate-500 text-center py-1">لا توجد كمرات محمولة مرسومة حالياً</div>';
+          } else {
+            box.innerHTML = s.secondaryBeams.map((sb, idx) => `
+              <div class="flex items-center justify-between bg-slate-900 border border-slate-700 rounded px-2 py-1">
+                <span class="ltr text-amber-300 font-bold">Bsec${idx+1}: ${sb.dir} | L=${sb.L.toFixed(2)}m | R=${sb.reaction.toFixed(1)} kN</span>
+                <button type="button" data-delsb="${idx}" class="text-rose-400 hover:text-rose-200 font-bold px-1">✕</button>
+              </div>
+            `).join('');
+            box.querySelectorAll('[data-delsb]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                s.secondaryBeams.splice(parseInt(btn.dataset.delsb, 10), 1);
+                refreshSBModal();
+                if (typeof analyzeModel === 'function') analyzeModel();
+                if (typeof renderPlan === 'function') renderPlan();
+              });
+            });
+          }
+        }
+      }
+
+      // Open/Close Modal
+      const modal = $id('secBeamModal');
+      const bOpenSB = $id('btnOpenSecBeam');
+      if (bOpenSB && modal) {
+        bOpenSB.addEventListener('click', () => {
+          refreshSBModal();
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      }
+      const closeSB = () => { if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } };
+      if ($id('btnCloseSBM')) $id('btnCloseSBM').addEventListener('click', closeSB);
+      if ($id('btnCancelSBM')) $id('btnCancelSBM').addEventListener('click', closeSB);
+
+      // Add Secondary Beam + push reaction R to carrying girders
+      const bAdd = $id('btnAddSBM');
+      if (bAdd) {
+        bAdd.addEventListener('click', () => {
+          const s = ensureState();
+          if (!s) return;
+          const { xs, ys, sx, sy } = computeGridCoords(s);
+          const bayVal = ($id('selSBBay') && $id('selSBBay').value) || '0,0';
+          const [i, j] = bayVal.split(',').map(Number);
+          const dir = ($id('selSBDir') && $id('selSBDir').value) || 'X';
+          const ratio = Math.min(0.8, Math.max(0.2, parseFloat($id('inpSBRatio').value) || 0.5));
+          const bCm = Math.max(15, parseFloat($id('inpSBB').value) || 25);
+          const hCm = Math.max(30, parseFloat($id('inpSBH').value) || 45);
+          const pushLoad = $id('chkSBPushLoad') && $id('chkSBPushLoad').checked;
+
+          let x1, y1, x2, y2, L, tribW, cKey1, cKey2;
+          if (dir === 'X') {
+            y1 = y2 = ys[j] + sy[j] * ratio;
+            x1 = xs[i]; x2 = xs[i + 1];
+            L = sx[i]; tribW = sy[j] * 0.5;
+            cKey1 = `Y,${i},${j}`;
+            cKey2 = `Y,${i + 1},${j}`;
+          } else {
+            x1 = x2 = xs[i] + sx[i] * ratio;
+            y1 = ys[j]; y2 = ys[j + 1];
+            L = sy[j]; tribW = sx[i] * 0.5;
+            cKey1 = `X,${i},${j}`;
+            cKey2 = `X,${i},${j + 1}`;
+          }
+
+          // Calculate realistic factored load & end reaction R (kN)
+          const ow = (bCm / 100) * (hCm / 100) * (s.gammaC || 25);
+          const wSlabD = ((s.slabH || 14) / 100) * (s.gammaC || 25) + (s.deadExtra || 1.5);
+          const wSlabL = s.liveLoad || 2.5;
+          const sp = (typeof getSpec === 'function') ? getSpec() : { fD: 1.2, fL: 1.6 };
+          const wU = sp.fD * (ow + wSlabD * tribW) + sp.fL * (wSlabL * tribW);
+          const reaction = (wU * L) / 2;
+
+          s.secondaryBeams.push({ bayI: i, bayJ: j, dir, ratio, x1, y1, x2, y2, L, bCm, hCm, wU, reaction });
+
+          if (pushLoad) {
+            [cKey1, cKey2].forEach(k => {
+              const prev = s.beamCustomLoads[k] || { wExtra: 0, pLoad: 0, pPos: ratio };
+              s.beamCustomLoads[k] = {
+                wExtra: prev.wExtra || 0,
+                pLoad: +((prev.pLoad || 0) + reaction).toFixed(1),
+                pPos: ratio
+              };
+            });
+          }
+
+          refreshSBModal();
+          if (typeof analyzeModel === 'function') analyzeModel();
+          if (typeof switchView === 'function') switchView('plan');
+          if (typeof renderPlan === 'function') renderPlan();
+          if (typeof showToast === 'function') showToast(`تم رسم كمرة محمولة Bsec${s.secondaryBeams.length} — رد الفعل R = ${reaction.toFixed(1)} kN ${pushLoad ? '(تم نقله للكمرات الحاملة ✓)' : ''}`);
+        });
+      }
+
+      if ($id('btnClearAllSB')) {
+        $id('btnClearAllSB').addEventListener('click', () => {
+          const s = ensureState();
+          if (!s) return;
+          s.secondaryBeams = [];
+          refreshSBModal();
+          if (typeof analyzeModel === 'function') analyzeModel();
+          if (typeof renderPlan === 'function') renderPlan();
+        });
+      }
+
+      // Toggle Critical Slab Highlight & Banner
+      const bCrit = $id('btnToggleCritSlab');
+      const banner = $id('critSlabInfoBanner');
+      if (bCrit) {
+        bCrit.addEventListener('click', () => {
+          showCritSlab = !showCritSlab;
+          bCrit.classList.toggle('bg-rose-600/30', showCritSlab);
+          if (banner) banner.classList.toggle('hidden', !showCritSlab);
+          if (typeof switchView === 'function') switchView('plan');
+          if (typeof renderPlan === 'function') renderPlan();
+        });
+      }
+      if ($id('btnCloseCritBanner') && banner) {
+        $id('btnCloseCritBanner').addEventListener('click', () => banner.classList.add('hidden'));
+      }
+
+      // Initial render trigger
+      setTimeout(() => {
+        ensureState();
+        if (typeof renderPlan === 'function') renderPlan();
+      }, 450);
+    })();
+  </script>
+
+
+  <!-- MODAL: SPECIAL SLABS (CANTILEVER, ARCH/SEMICIRCLE, TRIANGLE v9.9) -->
+  <div id="specSlabModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 z-50 no-print">
+    <div class="bg-[#111b2c] border border-sky-500/50 rounded-xl w-full max-w-md p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <h3 class="text-sm font-extrabold text-sky-300">رسم البلاطات الخاصة (<span class="ltr">Cantilever · Arch · Triangle</span>)</h3>
+        <button type="button" id="btnCloseSSM" class="text-slate-400 hover:text-white px-2">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="grid grid-cols-3 gap-1.5" id="ssTypeBtns">
+          <button type="button" data-sstype="cant" class="ss-type-btn bg-sky-600 text-white border border-sky-400 rounded-lg py-1.5 font-bold">▭ كابولي</button>
+          <button type="button" data-sstype="arch" class="ss-type-btn bg-slate-800 text-slate-200 border border-slate-700 rounded-lg py-1.5 font-bold">◔ قوس/نصف دائرة</button>
+          <button type="button" data-sstype="tri" class="ss-type-btn bg-slate-800 text-slate-200 border border-slate-700 rounded-lg py-1.5 font-bold">△ مثلث</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block"><span class="text-slate-300">الحافة الخارجية</span>
+            <select id="selSSEdge" class="eng-input mt-1 text-xs">
+              <option value="right">اليمين (Right)</option>
+              <option value="left">اليسار (Left)</option>
+              <option value="top">الأعلى (Top)</option>
+              <option value="bottom">الأسفل (Bottom)</option>
+            </select>
+          </label>
+          <label class="block"><span class="text-slate-300" id="lblSSParam1">بروز الكابولي Lc (m)</span>
+            <input id="inpSSParam1" type="number" step="0.1" min="0.6" max="6" value="1.5" class="eng-input mt-1 text-center ltr">
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block"><span class="text-slate-300">طول القاعدة / العرض (m)</span>
+            <input id="inpSSBase" type="number" step="0.2" min="1.2" max="12" value="4.0" class="eng-input mt-1 text-center ltr">
+          </label>
+          <label class="block"><span class="text-slate-300">سماكة البلاطة ts (cm)</span>
+            <input id="inpSSTS" type="number" step="1" min="10" max="25" value="14" class="eng-input mt-1 text-center ltr">
+          </label>
+        </div>
+        <div class="text-[10.5px] text-slate-400 bg-slate-950/60 border border-slate-800 rounded-lg p-2">
+          يتم حساب المساحة الفعلية (<code>Lc×B</code> أو <code>πR²/2</code> أو <code>0.5×B×H</code>)، العزم السالب للكابولي، والحمل المكافئ على الجائز الحامل تلقائياً.
+        </div>
+        <div id="ssListBox" class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 max-h-28 overflow-y-auto space-y-1 text-[10.5px]"></div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-700">
+        <button type="button" id="btnClearAllSS" class="text-xs text-rose-300 hover:text-rose-200 underline">حذف كل البلاطات الخاصة</button>
+        <div class="flex gap-2">
+          <button type="button" id="btnCancelSSM" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg">إغلاق</button>
+          <button type="button" id="btnAddSSM" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-1.5 rounded-lg">إضافة ورسم</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initV99SpecialSlabs() {
+      const $id = (id) => document.getElementById(id);
+      let selType = 'cant';
+
+      function ensureSS() {
+        if (typeof state === 'undefined' || !state) return null;
+        if (!Array.isArray(state.specialSlabs)) state.specialSlabs = [];
+        return state;
+      }
+
+      window.drawSpecialSlabsOverlay = function(svg, tx, ty, scale) {
+        const s = ensureSS();
+        if (!s || !svg || !s.specialSlabs.length) return;
+        const NS = 'http://www.w3.org/2000/svg';
+        const old = svg.querySelector('#v99SpecialSlabsOverlay');
+        if (old) old.remove();
+
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('id', 'v99SpecialSlabsOverlay');
+
+        const mk = (tag, attrs, text) => {
+          const el = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+          if (text !== undefined) el.textContent = text;
+          return el;
+        };
+
+        const totX = (s.spacingsX || [4]).reduce((a, b) => a + b, 0);
+        const totY = (s.spacingsY || [4]).reduce((a, b) => a + b, 0);
+
+        s.specialSlabs.forEach((sl, idx) => {
+          const p = sl.p1 || 1.5; // Lc / R / H in m
+          const b = Math.min(sl.base || 4.0, (sl.edge === 'left' || sl.edge === 'right') ? totY : totX);
+          const halfB = b / 2;
+
+          let midX = 0, midY = 0;
+          if (sl.edge === 'right') { midX = totX; midY = totY / 2; }
+          else if (sl.edge === 'left') { midX = 0; midY = totY / 2; }
+          else if (sl.edge === 'top') { midX = totX / 2; midY = totY; }
+          else { midX = totX / 2; midY = 0; }
+
+          const color = sl.type === 'cant' ? '#0ea5e9' : (sl.type === 'arch' ? '#a855f7' : '#10b981');
+          const fill = sl.type === 'cant' ? 'rgba(14,165,233,0.22)' : (sl.type === 'arch' ? 'rgba(168,85,247,0.22)' : 'rgba(16,185,129,0.22)');
+
+          let labelX = tx(midX), labelY = ty(midY);
+
+          if (sl.type === 'cant') {
+            let xA, yA, xB, yB;
+            if (sl.edge === 'right') { xA = totX; xB = totX + p; yA = midY - halfB; yB = midY + halfB; labelX = tx(totX + p/2); labelY = ty(midY); }
+            else if (sl.edge === 'left') { xA = -p; xB = 0; yA = midY - halfB; yB = midY + halfB; labelX = tx(-p/2); labelY = ty(midY); }
+            else if (sl.edge === 'top') { xA = midX - halfB; xB = midX + halfB; yA = totY; yB = totY + p; labelX = tx(midX); labelY = ty(totY + p/2); }
+            else { xA = midX - halfB; xB = midX + halfB; yA = -p; yB = 0; labelX = tx(midX); labelY = ty(-p/2); }
+
+            const rx = Math.min(tx(xA), tx(xB)), ry = Math.min(ty(yA), ty(yB));
+            const rw = Math.abs(tx(xB) - tx(xA)), rh = Math.abs(ty(yB) - ty(yA));
+            g.appendChild(mk('rect', { x: rx, y: ry, width: rw, height: rh, fill, stroke: color, 'stroke-width': 2.2, 'stroke-dasharray': '6,3', rx: 2 }));
+          } else if (sl.type === 'arch') {
+            const Rpx = p * scale;
+            const cx = tx(midX), cy = ty(midY);
+            let dPath = '';
+            if (sl.edge === 'right') { dPath = `M ${cx} ${cy - Rpx} A ${Rpx} ${Rpx} 0 0 1 ${cx} ${cy + Rpx} Z`; labelX = cx + Rpx * 0.52; labelY = cy; }
+            else if (sl.edge === 'left') { dPath = `M ${cx} ${cy - Rpx} A ${Rpx} ${Rpx} 0 0 0 ${cx} ${cy + Rpx} Z`; labelX = cx - Rpx * 0.52; labelY = cy; }
+            else if (sl.edge === 'top') { dPath = `M ${cx - Rpx} ${cy} A ${Rpx} ${Rpx} 0 0 1 ${cx + Rpx} ${cy} Z`; labelX = cx; labelY = cy - Rpx * 0.52; }
+            else { dPath = `M ${cx - Rpx} ${cy} A ${Rpx} ${Rpx} 0 0 0 ${cx + Rpx} ${cy} Z`; labelX = cx; labelY = cy + Rpx * 0.52; }
+            g.appendChild(mk('path', { d: dPath, fill, stroke: color, 'stroke-width': 2.2 }));
+          } else {
+            let pts = [];
+            if (sl.edge === 'right') { pts = [[totX, midY - halfB], [totX, midY + halfB], [totX + p, midY]]; labelX = tx(totX + p * 0.36); labelY = ty(midY); }
+            else if (sl.edge === 'left') { pts = [[0, midY - halfB], [0, midY + halfB], [-p, midY]]; labelX = tx(-p * 0.36); labelY = ty(midY); }
+            else if (sl.edge === 'top') { pts = [[midX - halfB, totY], [midX + halfB, totY], [midX, totY + p]]; labelX = tx(midX); labelY = ty(totY + p * 0.36); }
+            else { pts = [[midX - halfB, 0], [midX + halfB, 0], [midX, -p]]; labelX = tx(midX); labelY = ty(-p * 0.36); }
+            const ptStr = pts.map(([x, y]) => `${tx(x).toFixed(1)},${ty(y).toFixed(1)}`).join(' ');
+            g.appendChild(mk('polygon', { points: ptStr, fill, stroke: color, 'stroke-width': 2.2 }));
+          }
+
+          // Compact info label
+          const title = sl.type === 'cant' ? `كابولي ${p.toFixed(1)}m` : (sl.type === 'arch' ? `قوس R=${p.toFixed(1)}m` : `مثلث ${p.toFixed(1)}m`);
+          g.appendChild(mk('rect', { x: labelX - 38, y: labelY - 11, width: 76, height: 18, rx: 4, fill: 'rgba(15,23,42,0.9)', stroke: color, 'stroke-width': 1 }));
+          g.appendChild(mk('text', { x: labelX, y: labelY + 2, 'text-anchor': 'middle', fill: '#f8fafc', 'font-size': 8.5, 'font-weight': 700, 'font-family': 'Tajawal' }, title));
+        });
+
+        svg.appendChild(g);
+      };
+
+      function refreshSSList() {
+        const s = ensureSS();
+        const box = $id('ssListBox');
+        if (!s || !box) return;
+        if (!s.specialSlabs.length) {
+          box.innerHTML = '<div class="text-slate-500 text-center py-1">لا توجد بلاطات خاصة مرسومة حالياً</div>';
+          return;
+        }
+        box.innerHTML = s.specialSlabs.map((sl, idx) => {
+          const nm = sl.type === 'cant' ? 'كابولي' : (sl.type === 'arch' ? 'قوس' : 'مثلث');
+          return `<div class="flex items-center justify-between bg-slate-900 border border-slate-700 rounded px-2 py-1">
+            <span class="ltr text-sky-300 font-bold">${nm} (${sl.edge}) | A=${sl.area.toFixed(1)}m² | w=${sl.wEq.toFixed(1)} kN/m</span>
+            <button type="button" data-delss="${idx}" class="text-rose-400 hover:text-rose-200 font-bold px-1">✕</button>
+          </div>`;
+        }).join('');
+        box.querySelectorAll('[data-delss]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            s.specialSlabs.splice(parseInt(btn.dataset.delss, 10), 1);
+            refreshSSList();
+            if (typeof renderPlan === 'function') renderPlan();
+          });
+        });
+      }
+
+      // Type buttons
+      document.querySelectorAll('.ss-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selType = btn.dataset.sstype;
+          document.querySelectorAll('.ss-type-btn').forEach(b => {
+            b.classList.remove('bg-sky-600', 'text-white', 'border-sky-400');
+            b.classList.add('bg-slate-800', 'text-slate-200', 'border-slate-700');
+          });
+          btn.classList.add('bg-sky-600', 'text-white', 'border-sky-400');
+          btn.classList.remove('bg-slate-800', 'text-slate-200', 'border-slate-700');
+          const lbl = $id('lblSSParam1');
+          if (lbl) lbl.textContent = selType === 'cant' ? 'بروز الكابولي Lc (m)' : (selType === 'arch' ? 'نصف القطر R (m)' : 'ارتفاع المثلث H (m)');
+        });
+      });
+
+      const modal = $id('specSlabModal');
+      if ($id('btnOpenSpecSlabs') && modal) {
+        $id('btnOpenSpecSlabs').addEventListener('click', () => {
+          refreshSSList();
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      }
+      const closeM = () => { if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } };
+      if ($id('btnCloseSSM')) $id('btnCloseSSM').addEventListener('click', closeM);
+      if ($id('btnCancelSSM')) $id('btnCancelSSM').addEventListener('click', closeM);
+
+      if ($id('btnAddSSM')) {
+        $id('btnAddSSM').addEventListener('click', () => {
+          const s = ensureSS();
+          if (!s) return;
+          const edge = ($id('selSSEdge') && $id('selSSEdge').value) || 'right';
+          const p1 = Math.max(0.6, Math.min(6, parseFloat($id('inpSSParam1').value) || 1.5));
+          const base = Math.max(1.2, parseFloat($id('inpSSBase').value) || 4.0);
+          const ts = Math.max(10, parseFloat($id('inpSSTS').value) || 14);
+
+          const sp = (typeof getSpec === 'function') ? getSpec() : { fD: 1.2, fL: 1.6 };
+          const wD = (ts / 100) * (s.gammaC || 25) + (s.deadExtra || 1.5);
+          const wL = s.liveLoad || 2.5;
+          const wU = sp.fD * wD + sp.fL * wL;
+
+          let area = 0, spanEff = base, wEq = 0;
+          if (selType === 'cant') { area = p1 * base; wEq = wU * p1; }
+          else if (selType === 'arch') { area = Math.PI * p1 * p1 / 2; spanEff = 2 * p1; wEq = (area * wU) / Math.max(0.5, spanEff); }
+          else { area = 0.5 * base * p1; wEq = (area * wU) / Math.max(0.5, base); }
+
+          s.specialSlabs.push({ type: selType, edge, p1, base, ts, area, wU, wEq });
+          refreshSSList();
+          if (typeof switchView === 'function') switchView('plan');
+          if (typeof renderPlan === 'function') renderPlan();
+          if (typeof showToast === 'function') {
+            const label = selType === 'cant' ? `كابولي ${p1}m` : (selType === 'arch' ? `قوس R=${p1}m` : `مثلث H=${p1}m`);
+            showToast(`تم رسم بلاطة ${label} — المساحة ${area.toFixed(1)} m² | الحمل المكافئ ${wEq.toFixed(1)} kN/m ✓`);
+          }
+        });
+      }
+
+      if ($id('btnClearAllSS')) {
+        $id('btnClearAllSS').addEventListener('click', () => {
+          const s = ensureSS();
+          if (!s) return;
+          s.specialSlabs = [];
+          refreshSSList();
+          if (typeof renderPlan === 'function') renderPlan();
+        });
+      }
     })();
   </script>
 
