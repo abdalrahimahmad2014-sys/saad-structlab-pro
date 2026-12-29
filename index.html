@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v9.9 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v10.0 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -501,7 +501,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v9.9 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v10.0 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -988,6 +988,8 @@
             <button id="btnOpenSecBeam" type="button" class="draw-tool-btn text-amber-300" title="رسم كمرة محمولة على كمرتين حاملة (Beam-to-Beam Secondary Beam)">═ كمرة محمولة</button>
             <button id="btnToggleCritSlab" type="button" class="draw-tool-btn text-rose-300" title="كشف ورسم البلاطة الحرجة في المسقط (Critical Slab)">▲ بلاطة حرجة</button>
             <button id="btnOpenSpecSlabs" type="button" class="draw-tool-btn text-sky-300" title="رسم بلاطات كابولي أو أقواس أو مثلثات على المسقط">◔ بلاطة خاصة</button>
+            <button id="btnOpenExGallery" type="button" class="draw-tool-btn text-yellow-300" title="معرض الأمثلة الأربعة الجاهزة بنقرة واحدة (v10.0)">★ الأمثلة (4)</button>
+            <button id="btnSaveV10JSON" type="button" class="draw-tool-btn text-emerald-300" title="حفظ المشروع الكامل v10.0 (JSON Backup)">💾 حفظ JSON</button>
             <button id="btnOpenRcDetail" type="button" class="draw-tool-btn text-emerald-300" title="حاسبة طول التماسك والتشريك ld / Lap Splice">ld تشريك</button>
             <button id="btnOpenStairsSuite" type="button" class="draw-tool-btn text-sky-300" title="تحليل وتصميم جميع أنواع السلالم الخرسانية">🪜 السلالم</button>
             <button id="btnOpenRcAdvSuite" type="button" class="draw-tool-btn text-violet-300" title="حقيبة الخرسانة المتقدمة v9.4 (Flat Slab / شداد / التواء / P-M / BBS)">◆ خرسانة v9.4</button>
@@ -1693,7 +1695,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v9.9 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v10.0 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -7593,7 +7595,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v9.9</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v10.0</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -9601,6 +9603,28 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           }
         }
 
+        // v10.0 Secondary Beams (layer SEC_BEAMS)
+        (s.secondaryBeams || []).forEach((sb, idx) => {
+          addLine('SEC_BEAMS', sb.x1, sb.y1, sb.x2, sb.y2);
+          addText('TEXT', (sb.x1+sb.x2)/2, (sb.y1+sb.y2)/2, `Bsec${idx+1}`, 0.22);
+        });
+        // v10.0 Special Slabs (layer SPEC_SLABS)
+        (s.specialSlabs || []).forEach((sl, idx) => {
+          const p = sl.p1 || 1.5, hb = (sl.base || 4.0) / 2;
+          let mx = 0, my = 0;
+          if (sl.edge === 'right') { mx = maxX; my = maxY / 2; }
+          else if (sl.edge === 'left') { mx = 0; my = maxY / 2; }
+          else if (sl.edge === 'top') { mx = maxX / 2; my = maxY; }
+          else { mx = maxX / 2; my = 0; }
+          if (sl.type === 'cant') {
+            if (sl.edge === 'right') addRect('SPEC_SLABS', mx + p/2, my, p, hb*2);
+            else if (sl.edge === 'left') addRect('SPEC_SLABS', mx - p/2, my, p, hb*2);
+            else if (sl.edge === 'top') addRect('SPEC_SLABS', mx, my + p/2, hb*2, p);
+            else addRect('SPEC_SLABS', mx, my - p/2, hb*2, p);
+          } else {
+            addText('SPEC_SLABS', mx, my, `${sl.type.toUpperCase()}_${idx+1}(${p}m)`, 0.25);
+          }
+        });
         add('0','ENDSEC','0','EOF');
         const blob = new Blob([lines.join('\r\n')], { type: 'application/dxf;charset=utf-8;' });
         const a = document.createElement('a');
@@ -10735,6 +10759,206 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           if (typeof renderPlan === 'function') renderPlan();
         });
       }
+    })();
+  </script>
+
+
+  <!-- MODAL: BUILT-IN 4 EXAMPLES GALLERY (v10.0) -->
+  <div id="exGalleryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 z-50 no-print">
+    <div class="bg-[#111b2c] border border-yellow-500/50 rounded-xl w-full max-w-2xl p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <h3 class="text-sm font-extrabold text-yellow-300">معرض الأمثلة الأربعة الجاهزة (<span class="ltr">Yasser El-Leathy RC Gallery — v10.0</span>)</h3>
+        <button type="button" id="btnCloseExG" class="text-slate-400 hover:text-white px-2">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="font-bold text-amber-300">المثال 1: توزيع الأحمال + كابولي 1.5م</div>
+          <p class="text-[10.5px] text-slate-400">شبكة <span class="ltr">3+4 | 3+3</span> م، كمرة محمولة <span class="ltr">B1</span>، كابولي يمين <span class="ltr">1.5 m</span>.</p>
+          <button type="button" data-ex="1" class="v10-ex-btn w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-1.5 rounded-lg">تحميل ورسم المثال 1</button>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="font-bold text-purple-300">المثال 2: بلاطة قوسية / نصف دائرية</div>
+          <p class="text-[10.5px] text-slate-400">شبكة <span class="ltr">3+6 | 4</span> م + قوس نصف دائري <span class="ltr">R=3.0 m</span> على الحافة السفلية.</p>
+          <button type="button" data-ex="2" class="v10-ex-btn w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-1.5 rounded-lg">تحميل ورسم المثال 2</button>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="font-bold text-emerald-300">المثال 3: بلاطة جناح مثلث + كابولي</div>
+          <p class="text-[10.5px] text-slate-400">بلاطة <span class="ltr">4.5+2.0 | 6.0</span> م + جناح مثلث بارز على الجانب + كابولي <span class="ltr">1.2 m</span>.</p>
+          <button type="button" data-ex="3" class="v10-ex-btn w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 rounded-lg">تحميل ورسم المثال 3</button>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="font-bold text-sky-300">المثال 4: مبنى سكني كامل (Skeleton Type)</div>
+          <p class="text-[10.5px] text-slate-400">شبكة <span class="ltr">4+2+4 | 3+4</span> م + كابولي <span class="ltr">1.5 m</span> + كمرات محمولة داخلية.</p>
+          <button type="button" data-ex="4" class="v10-ex-btn w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-1.5 rounded-lg">تحميل ورسم المثال 4</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-700 text-[10.5px] text-slate-400">
+        <span>يتم حفظ الكمرات المحمولة والبلاطات الخاصة تلقائياً في المتصفح (v10.0).</span>
+        <button type="button" id="btnRestoreV10LS" class="text-emerald-300 hover:text-emerald-200 underline">استعادة آخر حفظ تلقائي</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initV10Milestone() {
+      const $id = (id) => document.getElementById(id);
+      const LS_KEY = 'structlab_v10_extras';
+
+      // 1. PERSISTENCE (Auto-save / restore secondaryBeams, specialSlabs, beamCustomLoads)
+      function saveV10Extras() {
+        try {
+          if (typeof state === 'undefined' || !state) return;
+          const payload = {
+            secondaryBeams: state.secondaryBeams || [],
+            specialSlabs: state.specialSlabs || [],
+            beamCustomLoads: state.beamCustomLoads || {}
+          };
+          localStorage.setItem(LS_KEY, JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function restoreV10Extras() {
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (!raw || typeof state === 'undefined' || !state) return false;
+          const p = JSON.parse(raw);
+          if (Array.isArray(p.secondaryBeams)) state.secondaryBeams = p.secondaryBeams;
+          if (Array.isArray(p.specialSlabs)) state.specialSlabs = p.specialSlabs;
+          if (p.beamCustomLoads && typeof p.beamCustomLoads === 'object') state.beamCustomLoads = p.beamCustomLoads;
+          return true;
+        } catch (e) { return false; }
+      }
+
+      // 2. THREE.JS 3D EXTRAS (Draw secondary beams & special slabs in 3D scene!)
+      function sync3DExtras() {
+        if (typeof THREE === 'undefined' || typeof threeCtx === 'undefined' || !threeCtx || !threeCtx.scene || typeof model === 'undefined' || !model) return;
+        const old = threeCtx.scene.getObjectByName('v10Extras3DGroup');
+        if (old) threeCtx.scene.remove(old);
+        if (typeof state === 'undefined' || !state) return;
+
+        const grp = new THREE.Group();
+        grp.name = 'v10Extras3DGroup';
+        const totX = model.totalLx || 8, totY = model.totalLy || 8;
+        const yTop = (state.nStories || 1) * (state.storyH || 3.2);
+        const tsM = (state.slabH || 14) / 100;
+
+        // Secondary beams in amber
+        (state.secondaryBeams || []).forEach(sb => {
+          const dx = sb.x2 - sb.x1, dz = sb.y2 - sb.y1;
+          const len = Math.max(0.2, Math.hypot(dx, dz));
+          const geom = new THREE.BoxGeometry(len, (sb.hCm||45)/100, (sb.bCm||25)/100);
+          const mat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 });
+          const mesh = new THREE.Mesh(geom, mat);
+          mesh.position.set((sb.x1+sb.x2)/2 - totX/2, yTop - (sb.hCm||45)/200, (sb.y1+sb.y2)/2 - totY/2);
+          mesh.rotation.y = -Math.atan2(dz, dx);
+          grp.add(mesh);
+        });
+
+        // Special slabs in 3D
+        (state.specialSlabs || []).forEach(sl => {
+          const p = sl.p1 || 1.5, b = sl.base || 4.0;
+          const t = (sl.ts || 14) / 100;
+          const col = sl.type === 'cant' ? 0x0ea5e9 : (sl.type === 'arch' ? 0xa855f7 : 0x10b981);
+          const mat = new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.78, roughness: 0.5 });
+          let cx = 0, cz = 0;
+          if (sl.edge === 'right') { cx = totX/2 + p/2; cz = 0; }
+          else if (sl.edge === 'left') { cx = -totX/2 - p/2; cz = 0; }
+          else if (sl.edge === 'top') { cx = 0; cz = totY/2 + p/2; }
+          else { cx = 0; cz = -totY/2 - p/2; }
+
+          const mesh = (sl.type === 'arch')
+            ? new THREE.Mesh(new THREE.CylinderGeometry(p, p, t, 20, 1, false, 0, Math.PI), mat)
+            : new THREE.Mesh(new THREE.BoxGeometry((sl.edge==='left'||sl.edge==='right')?p:b, t, (sl.edge==='left'||sl.edge==='right')?b:p), mat);
+          mesh.position.set(cx, yTop - t/2, cz);
+          grp.add(mesh);
+        });
+
+        threeCtx.scene.add(grp);
+        if (typeof threeCtx.renderer !== 'undefined' && threeCtx.renderer && threeCtx.camera) {
+          threeCtx.renderer.render(threeCtx.scene, threeCtx.camera);
+        }
+      }
+
+      // 3. BUILT-IN 4 EXAMPLES GALLERY
+      function loadGalleryExample(num) {
+        if (typeof state === 'undefined') return;
+        state.secondaryBeams = [];
+        state.specialSlabs = [];
+        state.beamCustomLoads = {};
+        state.disabledCols = [];
+        state.disabledBeams = [];
+        state.nStories = 1;
+        state.storyH = 3.2;
+
+        if (num === 1) {
+          state.projectName = 'مثال 1: توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)';
+          state.spacingsX = [3.0, 4.0]; state.spacingsY = [3.0, 3.0];
+          state.slabH = 12; state.deadExtra = 1.5; state.liveLoad = 2.0;
+          state.specialSlabs = [{ type: 'cant', edge: 'right', p1: 1.5, base: 6.0, ts: 12, area: 9.0, wU: 8.6, wEq: 12.9 }];
+          state.secondaryBeams = [{ bayI: 0, bayJ: 0, dir: 'X', ratio: 0.5, x1: 0, y1: 3.0, x2: 3.0, y2: 3.0, L: 3.0, bCm: 25, hCm: 45, wU: 15.0, reaction: 22.5 }];
+        } else if (num === 2) {
+          state.projectName = 'مثال 2: بلاطة نصف دائرية (R=3.0m)';
+          state.spacingsX = [3.0, 6.0]; state.spacingsY = [4.0];
+          state.slabH = 16; state.deadExtra = 2.0; state.liveLoad = 2.0;
+          state.specialSlabs = [{ type: 'arch', edge: 'bottom', p1: 3.0, base: 6.0, ts: 16, area: 14.1, wU: 10.4, wEq: 24.4 }];
+        } else if (num === 3) {
+          state.projectName = 'مثال 3: جناح مثلث + كابولي 1.2م';
+          state.spacingsX = [4.5, 2.0]; state.spacingsY = [3.0, 3.0];
+          state.slabH = 16; state.deadExtra = 1.5; state.liveLoad = 3.0;
+          state.specialSlabs = [
+            { type: 'tri', edge: 'right', p1: 2.0, base: 6.0, ts: 16, area: 6.0, wU: 11.4, wEq: 11.4 },
+            { type: 'cant', edge: 'left', p1: 1.2, base: 6.0, ts: 16, area: 7.2, wU: 11.4, wEq: 13.7 }
+          ];
+        } else {
+          state.projectName = 'مثال 4: مبنى سكني كامل (Skeleton Type)';
+          state.spacingsX = [4.0, 2.0, 4.0]; state.spacingsY = [3.0, 4.0];
+          state.slabH = 12; state.deadExtra = 1.5; state.liveLoad = 2.0;
+          state.specialSlabs = [{ type: 'cant', edge: 'right', p1: 1.5, base: 3.0, ts: 12, area: 4.5, wU: 8.6, wEq: 12.9 }];
+          state.secondaryBeams = [{ bayI: 2, bayJ: 1, dir: 'Y', ratio: 0.5, x1: 8.0, y1: 3.0, x2: 8.0, y2: 7.0, L: 4.0, bCm: 25, hCm: 45, wU: 16.5, reaction: 33.0 }];
+        }
+
+        saveV10Extras();
+        if (typeof syncInputsFromState === 'function') syncInputsFromState();
+        if (typeof analyzeModel === 'function') analyzeModel();
+        if (typeof switchView === 'function') switchView('plan');
+        if (typeof renderPlan === 'function') renderPlan();
+        setTimeout(sync3DExtras, 180);
+        const gm = $id('exGalleryModal');
+        if (gm) { gm.classList.add('hidden'); gm.classList.remove('flex'); }
+        if (typeof showToast === 'function') showToast(`تم تحميل ورسم ${state.projectName} ✓`);
+      }
+
+      // 4. JSON FULL BACKUP EXPORT
+      function exportFullV10JSON() {
+        if (typeof state === 'undefined') return;
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `StructLab_v10_${(state.projectName||'project').replace(/[^a-zA-Z0-9؀-ۿ]/g,'_')}.json`;
+        a.click();
+        if (typeof showToast === 'function') showToast('تم حفظ المشروع الكامل بصيغة JSON ✓');
+      }
+
+      // Bindings
+      const gm = $id('exGalleryModal');
+      if ($id('btnOpenExGallery') && gm) $id('btnOpenExGallery').addEventListener('click', () => { gm.classList.remove('hidden'); gm.classList.add('flex'); });
+      if ($id('btnCloseExG') && gm) $id('btnCloseExG').addEventListener('click', () => { gm.classList.add('hidden'); gm.classList.remove('flex'); });
+      document.querySelectorAll('.v10-ex-btn').forEach(b => b.addEventListener('click', () => loadGalleryExample(parseInt(b.dataset.ex, 10))));
+      if ($id('btnSaveV10JSON')) $id('btnSaveV10JSON').addEventListener('click', exportFullV10JSON);
+      if ($id('btnRestoreV10LS')) $id('btnRestoreV10LS').addEventListener('click', () => {
+        if (restoreV10Extras()) {
+          if (typeof analyzeModel === 'function') analyzeModel();
+          if (typeof renderPlan === 'function') renderPlan();
+          sync3DExtras();
+          if (typeof showToast === 'function') showToast('تمت استعادة آخر حفظ تلقائي بنجاح ✓');
+        }
+      });
+
+      // Auto-save periodically & sync 3D on view tab click
+      document.querySelectorAll('[data-view="3d"]').forEach(el => el.addEventListener('click', () => setTimeout(sync3DExtras, 200)));
+      setInterval(saveV10Extras, 8000);
+      setTimeout(() => { restoreV10Extras(); if (typeof renderPlan === 'function') renderPlan(); sync3DExtras(); }, 600);
+      window.sync3DExtras = sync3DExtras;
     })();
   </script>
 
