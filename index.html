@@ -566,6 +566,210 @@
     }
   </style>
 
+
+  <style id="cadStudioV114Theme">
+    /* === StructLab Pro v11.4 — CAD / BIM Dark Amber Studio Theme === */
+    :root {
+      --cad-bg: #1c212b;
+      --cad-ribbon: #252b36;
+      --cad-menubar: #1f2530;
+      --cad-panel: #232934;
+      --cad-viewport: #2b3340;
+      --cad-input: #1a202a;
+      --cad-border: #3a4456;
+      --cad-border-soft: #2e3747;
+      --cad-amber: #f59e0b;
+      --cad-amber-deep: #d97706;
+      --cad-amber-soft: rgba(245, 158, 11, 0.16);
+      --cad-text: #e5e9f0;
+      --cad-muted: #9aa5b5;
+      --cad-slab-blue: #2563eb;
+      --cad-cant-red: #dc2626;
+    }
+
+    html, body {
+      background: var(--cad-bg) !important;
+      color: var(--cad-text) !important;
+    }
+
+    /* Top CAD Ribbon Header */
+    header {
+      background: linear-gradient(180deg, #2a313e 0%, #232934 100%) !important;
+      border-bottom: 1px solid var(--cad-border) !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+      padding-top: 6px !important;
+      padding-bottom: 6px !important;
+    }
+    header h1 span.text-blue-400 {
+      color: var(--cad-amber) !important;
+    }
+    header .bg-gradient-to-br.from-blue-500.to-cyan-500 {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35) !important;
+    }
+    #selCodeTop {
+      background: var(--cad-amber-soft) !important;
+      color: #fcd34d !important;
+      border-color: rgba(245, 158, 11, 0.48) !important;
+    }
+    #selCodeTop:hover {
+      background: rgba(245, 158, 11, 0.28) !important;
+    }
+    header button {
+      border-color: var(--cad-border) !important;
+    }
+
+    /* Minimalist Dark Menu / Mode Strip with Amber Active Highlight */
+    .etabs-v11-menubar {
+      background: var(--cad-menubar) !important;
+      border-bottom: 1px solid var(--cad-border) !important;
+      padding: 2px 8px !important;
+      gap: 3px !important;
+    }
+    .etabs-v11-mbtn {
+      color: #cbd5e1 !important;
+      font-weight: 600 !important;
+      border-radius: 3px !important;
+      padding: 3px 9px !important;
+    }
+    .etabs-v11-mbtn:hover,
+    .etabs-v11-mbtn.open {
+      background: var(--cad-amber) !important;
+      color: #111827 !important;
+      font-weight: 700 !important;
+    }
+    .etabs-v11-dd {
+      background: #202631 !important;
+      border: 1px solid var(--cad-amber) !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65) !important;
+    }
+    .etabs-v11-dd button:hover {
+      background: var(--cad-amber) !important;
+      color: #111827 !important;
+    }
+    .etabs-v11-dd .dd-sep {
+      background: var(--cad-border) !important;
+    }
+
+    /* Main Workspace & Dominant Charcoal-Navy 3D Viewport */
+    main {
+      background: var(--cad-viewport) !important;
+    }
+    #view-3d {
+      background: radial-gradient(circle at 50% 42%, #333d4f 0%, #2b3340 62%, #232a36 100%) !important;
+    }
+
+    /* View Tabs — Amber Active Underline & Pill */
+    main > div:first-child {
+      background: #202631 !important;
+      border-bottom: 1px solid var(--cad-border) !important;
+    }
+    .tab-btn {
+      color: var(--cad-muted) !important;
+      border-bottom: 2px solid transparent !important;
+      border-radius: 0 !important;
+      transition: color 0.15s, border-color 0.15s, background 0.15s !important;
+    }
+    .tab-btn:hover {
+      color: #f3f4f6 !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+    }
+    .tab-btn.active,
+    .tab-btn.bg-blue-600,
+    .tab-btn.text-blue-400,
+    .tab-btn[aria-selected="true"] {
+      color: #fbbf24 !important;
+      border-bottom: 2px solid var(--cad-amber) !important;
+      background: rgba(245, 158, 11, 0.10) !important;
+    }
+
+    /* Plan Drawing Tools Strip (preserves btnPanPlan) */
+    #drawToolsRow {
+      background: #212733 !important;
+      border: 1px solid var(--cad-border) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    }
+
+    /* Sidebars & Sleek Right-Side Property Inspector */
+    #leftSidebar,
+    #rightInspector {
+      background: var(--cad-panel) !important;
+      border-color: var(--cad-border) !important;
+    }
+    #rightInspector > div:first-child {
+      background: #1e242f !important;
+      border-bottom: 1px solid var(--cad-border) !important;
+    }
+    #rightInspector h2,
+    #rightInspector h3,
+    #rightInspector .text-sky-300,
+    #rightInspector .text-blue-300,
+    #rightInspector .text-cyan-300 {
+      color: #fbbf24 !important;
+    }
+    #rightInspector input,
+    #rightInspector select,
+    #rightInspector textarea,
+    #leftSidebar input,
+    #leftSidebar select {
+      background: var(--cad-input) !important;
+      border-color: var(--cad-border) !important;
+      color: #f1f5f9 !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    #rightInspector input:focus,
+    #rightInspector select:focus,
+    #leftSidebar input:focus,
+    #leftSidebar select:focus {
+      border-color: var(--cad-amber) !important;
+      outline: none !important;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45) !important;
+    }
+
+    /* Model Explorer Tree */
+    #etabsModelTree {
+      background: #1d232e !important;
+      border-color: var(--cad-border) !important;
+    }
+    .me-head {
+      color: #fbbf24 !important;
+      border-bottom-color: var(--cad-border-soft) !important;
+    }
+
+    /* Subtle Steel Cards Inside Views */
+    #view-2d, #view-loads, #view-analysis, #view-design, #view-drawings, #view-special, #view-wallbearing {
+      background: #202631 !important;
+    }
+
+    /* Ultra-Slim CAD Bottom Status Bar with Amber Mode Badge */
+    #etabsStatusBar {
+      background: var(--cad-bg) !important;
+      border-top: 1px solid var(--cad-border) !important;
+      color: #cbd5e1 !important;
+      padding: 2px 10px !important;
+      min-height: 22px !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    #sbProject {
+      color: #f59e0b !important;
+    }
+    #sbCode {
+      color: #fbbf24 !important;
+    }
+    #sbCursor {
+      color: #93c5fd !important;
+    }
+    #cadStudioBadge {
+      background: var(--cad-amber);
+      color: #111827;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 9.5px;
+      letter-spacing: 0.02em;
+    }
+  </style>
+
 </head>
 <body class="flex flex-col min-h-screen lg:h-screen lg:overflow-hidden">
 
@@ -2903,7 +3107,6 @@
           اختر أي <span class="text-slate-200 font-semibold">عمود</span> أو <span class="text-slate-200 font-semibold">جائز</span> من المسقط الأفقي أو جدول التحليل لعرض القوى الداخلية وتفاصيل التسليح.
         </div>
       </div>
-    </aside>
 
   
         <!-- v7.5 PRO TOOLS: TRANSFER BEAM, EXPANSION JOINT & FREE LINE LOAD -->
@@ -3156,7 +3359,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">CAD Studio v11.4</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -4232,7 +4435,7 @@
       const h = wrap.clientHeight || 420;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x0b1120);
+      scene.background = new THREE.Color(0x2b3340);
 
       const camera = new THREE.PerspectiveCamera(42, w / h, 0.2, 400);
       const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -4339,7 +4542,19 @@
 
       // Base grid
       const gridSize = Math.max(model.totalLx, model.totalLy) + 10;
-      const grid = new THREE.GridHelper(Math.ceil(gridSize), Math.ceil(gridSize / 2), 0x334155, 0x1e293b);
+      const grid = new THREE.GridHelper(Math.ceil(gridSize), Math.ceil(gridSize / 2), 0x4b5563, 0x374151);
+      // Crisp CAD XYZ axis lines (+X Red, +Z Green, +Y Blue)
+      const axLen = Math.max(10, gridSize * 0.72);
+      const mkAxisLine = (x1, y1, z1, x2, y2, z2, colorHex) => {
+        const g = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(x1, y1, z1),
+          new THREE.Vector3(x2, y2, z2)
+        ]);
+        return new THREE.Line(g, new THREE.LineBasicMaterial({ color: colorHex, linewidth: 2 }));
+      };
+      structGroup.add(mkAxisLine(ox - 2.5, 0.02, oz, ox + axLen, 0.02, oz, 0xef4444));
+      structGroup.add(mkAxisLine(ox, 0.02, oz - 2.5, ox, 0.02, oz + axLen, 0x22c55e));
+      structGroup.add(mkAxisLine(ox, 0.0, oz, ox, Math.max(6, (model.totalH || 9) + 2.5), oz, 0x3b82f6));
       grid.position.y = -0.02;
       structGroup.add(grid);
 
@@ -4356,7 +4571,7 @@
 
       // Columns
       for (const c of model.columns) {
-        const colColor = state.colorByDC ? dcColor(c.dc) : c.color;
+        const colColor = state.colorByDC ? dcColor(c.dc) : '#b0b8c4';
         const isSel = state.selectedElement?.kind === 'col' && state.selectedElement.id === c.id;
         const mat = new THREE.MeshStandardMaterial({
           color: new THREE.Color(colColor),
@@ -4380,7 +4595,7 @@
       const bW = state.beamB / 100;
       const bH = state.beamH / 100;
       for (const b of model.beams) {
-        const bColor = state.colorByDC ? dcColor(b.dc) : '#94a3b8';
+        const bColor = state.colorByDC ? dcColor(b.dc) : '#b0b8c4';
         const isSel = state.selectedElement?.kind === 'beam' && state.selectedElement.id === b.id;
         const mat = new THREE.MeshStandardMaterial({
           color: new THREE.Color(bColor),
@@ -4448,19 +4663,21 @@
       // Slabs (translucent cyan)
       const sH = state.slabH / 100;
       const slabMat = new THREE.MeshStandardMaterial({
-        color: 0x38bdf8,
+        color: 0x2563eb,
         transparent: true,
-        opacity: state.showDeformed ? 0.16 : 0.28,
-        roughness: 0.3,
+        opacity: state.showDeformed ? 0.26 : 0.58,
+        roughness: 0.32,
+        metalness: 0.08,
         side: THREE.DoubleSide
       });
       const voidSet3D = new Set(state.voidBays || []);
       const cants3D = state.cantilevers || { right: 0, left: 0, top: 0, bottom: 0 };
       const cantMat = new THREE.MeshStandardMaterial({
-        color: 0xfb923c,
+        color: 0xdc2626,
         transparent: true,
-        opacity: state.showDeformed ? 0.25 : 0.42,
+        opacity: state.showDeformed ? 0.40 : 0.80,
         roughness: 0.35,
+        metalness: 0.05,
         side: THREE.DoubleSide
       });
       const cx0 = model.totalLx / 2, cy0 = model.totalLy / 2;
@@ -4506,6 +4723,7 @@
       // Subtle axis line labels via grid border
       orbit.target.set(0, model.totalH * 0.45, 0);
       updateCamera();
+      if (typeof window.drawStair3D === 'function') window.drawStair3D();
     }
 
     function setCameraPreset(mode) {
@@ -11228,7 +11446,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         (state.specialSlabs || []).forEach(sl => {
           const p = sl.p1 || 1.5, b = sl.base || 4.0;
           const t = (sl.ts || 14) / 100;
-          const col = sl.type === 'cant' ? 0x0ea5e9 : (sl.type === 'arch' ? 0xa855f7 : 0x10b981);
+          const col = sl.type === 'cant' ? 0xdc2626 : (sl.type === 'arch' ? 0x2563eb : 0x3b82f6);
           const mat = new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.78, roughness: 0.5 });
           let cx = 0, cz = 0;
           if (sl.edge === 'right') { cx = totX/2 + p/2; cz = 0; }
@@ -11432,6 +11650,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             <option value="Y">رأسي (محور Y)</option>
           </select>
         </label>
+        <label class="block"><span class="text-slate-300">توزيع السلم في الطوابق</span>
+          <select id="selStairStories" class="eng-input mt-1 text-xs">
+            <option value="all">كل الطوابق (متكرر حتى السطح)</option>
+            <option value="first">الدور الأرضي فقط</option>
+          </select>
+        </label>
       </div>
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-700">
         <button type="button" id="btnCancelStP" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg">إغلاق</button>
@@ -11447,7 +11671,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       function ensureStairState() {
         if (typeof state === 'undefined' || !state) return null;
         if (!state.stairPlacement) {
-          state.stairPlacement = { show: true, bayI: 0, bayJ: 0, dir: 'X' };
+          state.stairPlacement = { show: true, bayI: 0, bayJ: 0, dir: 'X', storiesMode: 'all' };
+        } else if (!state.stairPlacement.storiesMode) {
+          state.stairPlacement.storiesMode = 'all';
         }
         return state;
       }
@@ -11535,7 +11761,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         svg.appendChild(g);
       };
 
-      // 2. REAL 3D STEPPED STAIRCASE IN THREE.JS
+      // 2. REAL 3D STEPPED STAIRCASE IN THREE.JS (ALL STORIES SYNCED — v11.3)
       function drawStair3D() {
         if (typeof THREE === 'undefined' || typeof threeCtx === 'undefined' || !threeCtx || !threeCtx.scene || typeof model === 'undefined' || !model) return;
         const old = threeCtx.scene.getObjectByName('v103Stair3DGroup');
@@ -11543,17 +11769,26 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const s = ensureStairState();
         if (!s || !s.stairPlacement.show) return;
 
-        const { xs, ys, sx, sy } = getCoords(s);
+        const fb = getCoords(s);
+        const sx = (model.sx && model.sx.length) ? model.sx : fb.sx;
+        const sy = (model.sy && model.sy.length) ? model.sy : fb.sy;
+        const xs = (model.xs && model.xs.length === sx.length + 1) ? model.xs : fb.xs;
+        const ys = (model.ys && model.ys.length === sy.length + 1) ? model.ys : fb.ys;
         const totX = model.totalLx || xs[xs.length - 1];
         const totY = model.totalLy || ys[ys.length - 1];
         const bi = Math.min(Math.max(0, s.stairPlacement.bayI), sx.length - 1);
         const bj = Math.min(Math.max(0, s.stairPlacement.bayJ), sy.length - 1);
 
         const bx1 = xs[bi] - totX / 2, bx2 = xs[bi + 1] - totX / 2;
-        const bz1 = ys[bj] - totY / 2, bz2 = ys[bj + 1] - totY / 2;
-        const bw = bx2 - bx1, bd = bz2 - bz1;
-        const hs = s.storyH || 3.2;
-        const nStories = Math.max(1, s.nStories || 1);
+        const bzMin = -(ys[bj + 1] - totY / 2), bzMax = -(ys[bj] - totY / 2);
+        const bw = bx2 - bx1, bd = bzMax - bzMin;
+
+        const nStoriesAll = Math.max(
+          1,
+          parseInt(s.stories, 10) || (model.storyHeights && model.storyHeights.length) || parseInt(s.nStories, 10) || 1
+        );
+        const nStories = (s.stairPlacement.storiesMode === 'first') ? 1 : nStoriesAll;
+        const defaultHs = parseFloat(s.hTyp) || parseFloat(s.storyH) || 3.2;
 
         const grp = new THREE.Group();
         grp.name = 'v103Stair3DGroup';
@@ -11562,7 +11797,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
         const stepsPerFlight = 7;
         for (let st = 0; st < nStories; st++) {
-          const yBase = st * hs;
+          const yBase = (model.elevations && Number.isFinite(model.elevations[st])) ? model.elevations[st] : (st * defaultHs);
+          const yTop = (model.elevations && Number.isFinite(model.elevations[st + 1])) ? model.elevations[st + 1] : (yBase + defaultHs);
+          const hs = Math.max(1.5, yTop - yBase);
           const midY = yBase + hs * 0.5;
           const rise = (hs * 0.5) / stepsPerFlight;
 
@@ -11572,18 +11809,18 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             const tread = flLen / stepsPerFlight;
             // Mid Landing
             const lMesh = new THREE.Mesh(new THREE.BoxGeometry(landLen, 0.18, bd * 0.92), matLand);
-            lMesh.position.set(bx2 - landLen / 2, midY - 0.09, (bz1 + bz2) / 2);
+            lMesh.position.set(bx2 - landLen / 2, midY - 0.09, (bzMin + bzMax) / 2);
             grp.add(lMesh);
             // Flight 1 (up to mid landing)
             for (let i = 0; i < stepsPerFlight; i++) {
               const sm = new THREE.Mesh(new THREE.BoxGeometry(tread, rise, bd * 0.43), matStep);
-              sm.position.set(bx1 + tread * (i + 0.5), yBase + rise * (i + 0.5), bz1 + bd * 0.24);
+              sm.position.set(bx1 + tread * (i + 0.5), yBase + rise * (i + 0.5), bzMin + bd * 0.24);
               grp.add(sm);
             }
             // Flight 2 (return from mid landing to next floor)
             for (let i = 0; i < stepsPerFlight; i++) {
               const sm = new THREE.Mesh(new THREE.BoxGeometry(tread, rise, bd * 0.43), matStep);
-              sm.position.set(bx2 - landLen - tread * (i + 0.5), midY + rise * (i + 0.5), bz2 - bd * 0.24);
+              sm.position.set(bx2 - landLen - tread * (i + 0.5), midY + rise * (i + 0.5), bzMax - bd * 0.24);
               grp.add(sm);
             }
           } else {
@@ -11591,16 +11828,16 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             const flLen = bd - landLen;
             const tread = flLen / stepsPerFlight;
             const lMesh = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.92, 0.18, landLen), matLand);
-            lMesh.position.set((bx1 + bx2) / 2, midY - 0.09, bz2 - landLen / 2);
+            lMesh.position.set((bx1 + bx2) / 2, midY - 0.09, bzMax - landLen / 2);
             grp.add(lMesh);
             for (let i = 0; i < stepsPerFlight; i++) {
               const sm = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.43, rise, tread), matStep);
-              sm.position.set(bx1 + bw * 0.24, yBase + rise * (i + 0.5), bz1 + tread * (i + 0.5));
+              sm.position.set(bx1 + bw * 0.24, yBase + rise * (i + 0.5), bzMin + tread * (i + 0.5));
               grp.add(sm);
             }
             for (let i = 0; i < stepsPerFlight; i++) {
               const sm = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.43, rise, tread), matStep);
-              sm.position.set(bx2 - bw * 0.24, midY + rise * (i + 0.5), bz2 - landLen - tread * (i + 0.5));
+              sm.position.set(bx2 - bw * 0.24, midY + rise * (i + 0.5), bzMax - landLen - tread * (i + 0.5));
               grp.add(sm);
             }
           }
@@ -11611,6 +11848,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           threeCtx.renderer.render(threeCtx.scene, threeCtx.camera);
         }
       }
+      window.drawStair3D = drawStair3D;
 
       // Hook into existing 3D sync
       const origSync3D = window.sync3DExtras;
@@ -11640,6 +11878,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         }
         if ($id('chkStairShow')) $id('chkStairShow').checked = !!s.stairPlacement.show;
         if ($id('selStairDir')) $id('selStairDir').value = s.stairPlacement.dir || 'X';
+        if ($id('selStairStories')) $id('selStairStories').value = s.stairPlacement.storiesMode || 'all';
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
@@ -11657,7 +11896,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             show: !($id('chkStairShow')) || $id('chkStairShow').checked,
             bayI: i,
             bayJ: j,
-            dir: ($id('selStairDir') && $id('selStairDir').value) || 'X'
+            dir: ($id('selStairDir') && $id('selStairDir').value) || 'X',
+            storiesMode: ($id('selStairStories') && $id('selStairStories').value) || 'all'
           };
           closeModal();
           if (typeof renderPlan === 'function') renderPlan();
