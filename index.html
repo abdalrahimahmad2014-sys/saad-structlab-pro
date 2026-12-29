@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v11.0 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v11.1 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11701,6 +11701,27 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script id="v105-i18n-engine">
 (function() {
   'use strict';
+  // Bridge lexical `let state` to window.state so AR <-> EN works across all classic scripts
+  const getState = () => {
+    try {
+      if (typeof state !== 'undefined' && state) {
+        if (window.state !== state) window.state = state;
+        return state;
+      }
+    } catch (e) {}
+    return window.state || null;
+  };
+  const isEnglish = () => {
+    const st = getState();
+    if (st && (st.lang === 'en' || st.lang === 'ar')) return st.lang === 'en';
+    try {
+      const saved = localStorage.getItem('structlab_lang');
+      if (saved === 'en' || saved === 'ar') return saved === 'en';
+    } catch (e) {}
+    return document.documentElement.lang === 'en';
+  };
+  getState();
+
 
   const origTextMap = new WeakMap();
   const origAttrMap = new WeakMap(); // el -> { title?, placeholder?, ariaLabel? }
@@ -11851,6 +11872,18 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     ["مصري", "Egypt"],
     ["مشروع", "Project"],
     ["الحالي", "Current"],
+    // v11.0 ETABS Workspace Edition phrases
+    ["حالة قفل النموذج بعد التحليل (Unlock/Lock Model مثل ETABS)", "Model lock status after analysis (Unlock/Lock Model like ETABS)"],
+    ["تم تشغيل التحليل المصفوفي (F5) وقفل النموذج", "Matrix analysis (F5) completed and model locked"],
+    ["النموذج مقفول (نتائج التحليل نشطة)", "Model locked (analysis results active)"],
+    ["تم فتح قفل النموذج للتعديل (Unlocked)", "Model unlocked for editing"],
+    ["اكتمل التحليل المصفوفي", "Matrix analysis completed"],
+    ["المشروع: الحالي", "Project: Current"],
+    ["نسخة احتياطية", "Backup"],
+    ["مشروع جديد", "New Project"],
+    ["حفظ سريع", "Quick Save"],
+    ["تراجع", "Undo"],
+    ["إعادة", "Redo"],
   ];
 
   // Compile regexes safely only for pure Arabic/mixed literal replacements
@@ -12006,10 +12039,16 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     isApplying = true;
     try {
       const isEn = (lang === 'en');
+      const st = getState();
+      if (st) st.lang = isEn ? 'en' : 'ar';
       if (typeof prevApply === 'function') {
-        prevApply(isEn ? 'en' : 'ar');
+        try {
+          prevApply(isEn ? 'en' : 'ar');
+        } catch (e) {
+          console.warn('i18n prevApply error:', e);
+        }
       }
-      if (window.state) window.state.lang = isEn ? 'en' : 'ar';
+      if (st) st.lang = isEn ? 'en' : 'ar';
       try { localStorage.setItem('structlab_lang', isEn ? 'en' : 'ar'); } catch (e) {}
       document.documentElement.dir = isEn ? 'ltr' : 'rtl';
       document.documentElement.lang = isEn ? 'en' : 'ar';
@@ -12023,7 +12062,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         if (isApplying) return;
         isApplying = true;
         try {
-          const stillEn = (window.state && window.state.lang === 'en');
+          const stillEn = isEnglish();
           applyExplicitControls(stillEn);
           walkAndTranslate(document.body, stillEn);
         } finally {
@@ -12041,7 +12080,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const freshBtn = oldBtn.cloneNode(true);
     oldBtn.parentNode.replaceChild(freshBtn, oldBtn);
     freshBtn.addEventListener('click', () => {
-      const next = (window.state && window.state.lang === 'en') ? 'ar' : 'en';
+      const next = isEnglish() ? 'ar' : 'en';
       window.applyLanguage(next);
       if (typeof window.showToast === 'function') {
         window.showToast(next === 'en' ? 'Interface switched to English (LTR)' : 'تم التبديل الكامل إلى العربية (RTL)');
@@ -12051,10 +12090,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   // Keep dynamic renders (Inspector, SVG Plan, KPIs, Modals) automatically translated in EN mode
   const mo = new MutationObserver(() => {
-    if (isApplying || !window.state || window.state.lang !== 'en') return;
+    if (isApplying || !isEnglish()) return;
     if (observerTimer) clearTimeout(observerTimer);
     observerTimer = setTimeout(() => {
-      if (isApplying || !window.state || window.state.lang !== 'en') return;
+      if (isApplying || !isEnglish()) return;
       isApplying = true;
       try {
         applyExplicitControls(true);
@@ -12070,7 +12109,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   // Update mobile/desktop Run button text on resize
   window.addEventListener('resize', () => {
-    const isEn = !!(window.state && window.state.lang === 'en');
+    const isEn = isEnglish();
     const runSp = document.querySelector('#btnRunAnalysis span');
     if (runSp) {
       const compact = window.innerWidth <= 640;
