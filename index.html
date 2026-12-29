@@ -568,7 +568,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.0 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.1 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -770,6 +770,101 @@
     }
   </style>
 
+
+  <style id="v121-mobile-inputs-fix">
+    /* === SAAD structLab pro v12.1 — Accessible Grid / Sections / Loads Inputs Fix === */
+    #sidebarMobileHeader {
+      display: none;
+    }
+    #sidebarTabsBar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+    }
+    @media (max-width: 1023px) {
+      #leftSidebar {
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        width: 100% !important;
+        border-bottom: 2px solid #f59e0b !important;
+        flex-shrink: 0 !important;
+      }
+      #leftSidebar.hidden {
+        display: none !important;
+      }
+      #sidebarMobileHeader {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 10px;
+        background: #171c25;
+        border-bottom: 1px solid #3a4456;
+        font-size: 11px;
+        font-weight: 800;
+        color: #fbbf24;
+      }
+      #btnCloseSidebarMobile {
+        background: rgba(239, 68, 68, 0.16);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.45);
+        border-radius: 6px;
+        padding: 3px 9px;
+        font-size: 10.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #btnCloseSidebarMobile:hover {
+        background: rgba(239, 68, 68, 0.3);
+        color: #fff;
+      }
+      #etabsModelTree {
+        padding: 4px 6px !important;
+        margin: 6px 8px 4px !important;
+        max-height: 220px;
+        overflow-y: auto;
+      }
+      #etabsModelTree.me-compact-collapsed .me-branch-group {
+        display: none !important;
+      }
+      #etabsModelTree .me-head {
+        cursor: pointer;
+        user-select: none;
+        padding: 3px 4px !important;
+        margin-bottom: 0 !important;
+        border-bottom: none !important;
+      }
+      #etabsModelTree:not(.me-compact-collapsed) .me-head {
+        border-bottom: 1px solid #323b4b !important;
+        margin-bottom: 4px !important;
+        padding-bottom: 5px !important;
+      }
+      #sidebarBody {
+        display: block !important;
+        flex: none !important;
+        min-height: 240px !important;
+        max-height: 70vh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 10px 12px 14px !important;
+      }
+      #sidebarTabsBar {
+        background: #1a202c !important;
+        border-top: 1px solid #323b4b !important;
+        border-bottom: 1px solid #3a4456 !important;
+      }
+      #sidebarTabsBar .tab-btn {
+        padding: 8px 4px !important;
+        font-size: 11.5px !important;
+      }
+    }
+    /* Quick toggle pill on mobile workflow bar */
+    #btnWfLoadsQuick {
+      border-color: rgba(245, 158, 11, 0.45) !important;
+      color: #fcd34d !important;
+    }
+  </style>
 </head>
 <body class="flex flex-col min-h-screen lg:h-screen lg:overflow-hidden">
 
@@ -867,7 +962,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.0 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.1 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -875,6 +970,8 @@
     <button type="button" class="wf-step active" data-wf="1"><span class="wf-num">1</span> الشبكة</button>
     <span class="text-slate-600 text-[10px]">←</span>
     <button type="button" class="wf-step" data-wf="2"><span class="wf-num">2</span> المقاطع</button>
+    <span class="text-slate-600 text-[10px]">←</span>
+    <button type="button" id="btnWfLoadsQuick" class="wf-step" data-wf="loads"><span class="wf-num">↓</span> الأحمال</button>
     <span class="text-slate-600 text-[10px]">←</span>
     <button type="button" class="wf-step" data-wf="3"><span class="wf-num">3</span> الرسم</button>
     <span class="text-slate-600 text-[10px]">←</span>
@@ -917,20 +1014,23 @@
     <aside id="leftSidebar" class="hidden lg:flex w-full lg:w-80 bg-slate-900 border-b lg:border-b-0 lg:border-l border-slate-700/80 flex-col shrink-0 lg:h-full overflow-hidden">
       <!-- ETABS MODEL EXPLORER TREE (v11.0) -->
       <div id="etabsModelTree" class="no-print">
-        <div class="me-head">
-          <span>🗂 Model Explorer</span>
-          <span class="text-[9.5px] text-amber-400/90 ltr">v12.0</span>
+        <div class="me-head" id="meTreeToggleHead" title="إظهار / إخفاء شجرة النموذج">
+          <span><span id="meTreeArrow">▸</span> 🗂 Model Explorer</span>
+          <span class="text-[9.5px] text-amber-400/90 ltr">v12.1</span>
         </div>
-        <div>
+        <div class="me-branch-group">
           <button type="button" class="me-branch-btn" data-me="bModel">▾ 📁 Model</button>
           <div class="me-leaves" id="me-bModel">
+            <button type="button" class="me-leaf" data-meact="stab:geom">⊞ Grid &amp; Stories (الشبكة)</button>
+            <button type="button" class="me-leaf" data-meact="stab:sec">◫ Sections &amp; Materials (المقاطع)</button>
+            <button type="button" class="me-leaf" data-meact="stab:loads">↓ Loads &amp; Combos (الأحمال)</button>
             <button type="button" class="me-leaf" data-meact="view:plan">Plan View (2D Grid)</button>
             <button type="button" class="me-leaf" data-meact="view:3d">3D Extruded View</button>
             <button type="button" class="me-leaf" data-meact="view:elev">Elevation (M3 / V2)</button>
             <button type="button" class="me-leaf" data-meact="click:btnOpenExGallery">★ Examples Gallery (4)</button>
           </div>
         </div>
-        <div>
+        <div class="me-branch-group">
           <button type="button" class="me-branch-btn" data-me="bDraw">▾ ✎ Draw / Assign</button>
           <div class="me-leaves" id="me-bDraw">
             <button type="button" class="me-leaf" data-meact="click:btnOpenSecBeam">Secondary Beam (Carried)</button>
@@ -939,7 +1039,7 @@
             <button type="button" class="me-leaf" data-meact="click:btnPanPlan">Pan Plan (Move)</button>
           </div>
         </div>
-        <div>
+        <div class="me-branch-group">
           <button type="button" class="me-branch-btn" data-me="bDesign">▾ ⚙ RC Design</button>
           <div class="me-leaves" id="me-bDesign">
             <button type="button" class="me-leaf" data-meact="click:btnOpenStairsSuite">Staircase Suite Pro (6 Types)</button>
@@ -949,7 +1049,7 @@
             <button type="button" class="me-leaf" data-meact="click:btnOpenRcDetail">ld / Lap Splice Calculator</button>
           </div>
         </div>
-        <div>
+        <div class="me-branch-group">
           <button type="button" class="me-branch-btn" data-me="bOut">▾ 📄 Tables &amp; Reports</button>
           <div class="me-leaves" id="me-bOut">
             <button type="button" class="me-leaf" data-meact="view:tables">Analysis &amp; Design Tables</button>
@@ -960,8 +1060,14 @@
         </div>
       </div>
 
+      <!-- Mobile Sidebar Header (v12.1) -->
+      <div id="sidebarMobileHeader" class="no-print">
+        <span>إدخال البيانات: الشبكة · المقاطع · الأحمال</span>
+        <button id="btnCloseSidebarMobile" type="button">إخفاء اللوحة ✕</button>
+      </div>
+
       <!-- Sidebar Tabs -->
-      <div class="grid grid-cols-4 gap-1 p-2 bg-slate-950/60 border-b border-slate-800 shrink-0">
+      <div id="sidebarTabsBar" class="grid grid-cols-4 gap-1 p-2 bg-slate-950/60 border-b border-slate-800 shrink-0">
         <button class="tab-btn active text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="geom">الشبكة</button>
         <button class="tab-btn text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="sec">المقاطع</button>
         <button class="tab-btn text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="loads">الأحمال</button>
@@ -969,7 +1075,7 @@
       </div>
 
       <!-- Sidebar Body -->
-      <div class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+      <div id="sidebarBody" class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
 
         <!-- TAB 1: GEOMETRY & GRID -->
         <div id="stab-geom" class="space-y-3">
@@ -2108,7 +2214,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.0 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.1 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -3357,7 +3463,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.0</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.1</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -7772,7 +7878,7 @@ document.addEventListener('DOMContentLoaded', () => {
         map[state.projectName] = { savedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) };
         setMap(map);
       }
-      const payload = { app: 'SAAD structLab pro', version: 'v12.0', exportedAt: new Date().toISOString(), projects: map };
+      const payload = { app: 'SAAD structLab pro', version: 'v12.1', exportedAt: new Date().toISOString(), projects: map };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -7885,9 +7991,28 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         document.querySelectorAll('.wf-step').forEach(b => b.classList.toggle('active', b.dataset.wf === String(step)));
       }
       function openSidebarTab(tabName) {
+        const sb = document.getElementById('leftSidebar');
+        if (sb && sb.classList.contains('hidden')) {
+          sb.classList.remove('hidden');
+        }
+        if (window.innerWidth < 1024) {
+          const tree = document.getElementById('etabsModelTree');
+          const arrow = document.getElementById('meTreeArrow');
+          if (tree) tree.classList.add('me-compact-collapsed');
+          if (arrow) arrow.textContent = '▸';
+        }
         const btn = document.querySelector(`.tab-btn[data-stab="${tabName}"]`);
         if (btn) btn.click();
+        const tabsBar = document.getElementById('sidebarTabsBar');
+        const bodyEl = document.getElementById('sidebarBody');
+        if (bodyEl) bodyEl.scrollTop = 0;
+        if (window.innerWidth < 1024 && tabsBar) {
+          setTimeout(() => {
+            try { tabsBar.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+          }, 40);
+        }
       }
+      window.openSidebarTab = openSidebarTab;
 
       // Hook status bar + print header updates into renderAllViews
       if (typeof window.renderAllViews === 'function') {
@@ -7905,7 +8030,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         btn.addEventListener('click', () => {
           const act = btn.dataset.etabsAct;
           if (act === 'file') switchView('projects');
-          else if (act === 'grid') { setWfActive(1); if ($('btnOpenGridModal')) $('btnOpenGridModal').click(); }
+          else if (act === 'grid') { setWfActive(1); openSidebarTab('geom'); }
           else if (act === 'define') { setWfActive(2); openSidebarTab('sec'); }
           else if (act === 'draw') { setWfActive(3); switchView('plan'); }
           else if (act === 'analyze') { setWfActive(4); if ($('btnRunAnalysis')) $('btnRunAnalysis').click(); }
@@ -7923,7 +8048,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         btn.addEventListener('click', () => {
           const s = btn.dataset.wf;
           setWfActive(s);
-          if (s === '1') { openSidebarTab('geom'); if ($('btnOpenGridModal')) $('btnOpenGridModal').click(); }
+          if (s === '1') { openSidebarTab('geom'); showToast('الخطوة 1: عدّل محاور الشبكة والطوابق من اللوحة بالأعلى'); } else if (s === 'loads') { openSidebarTab('loads'); showToast('إدخال الأحمال: عدّل الأحمال الميتة والحية وتراكيب الأحمال'); }
           else if (s === '2') { openSidebarTab('sec'); showToast('الخطوة 2: عرّف مقاطع الأعمدة والجوائز والبلاطات من اللوحة الجانبية'); }
           else if (s === '3') { switchView('plan'); showToast('الخطوة 3: استخدم أدوات الرسم بالأعلى لإضافة/تعديل العناصر على الشبكة'); }
           else if (s === '4') { if ($('btnRunAnalysis')) $('btnRunAnalysis').click(); switchView('elev'); }
@@ -8023,7 +8148,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.0</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.1</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -12487,7 +12612,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       document.querySelectorAll('.me-leaf').forEach(leaf => {
         leaf.addEventListener('click', () => {
           const act = leaf.dataset.meact || '';
-          if (act.startsWith('view:')) {
+          if (act.startsWith('stab:')) {
+            if (typeof window.openSidebarTab === 'function') window.openSidebarTab(act.slice(5));
+          } else if (act.startsWith('view:')) {
             const v = act.slice(5);
             if (typeof switchView === 'function') switchView(v);
           } else if (act.startsWith('click:')) {
@@ -12561,5 +12688,60 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     })();
   </script>
 
+
+  <script id="v121-mobile-inputs-script">
+    (function() {
+      const tree = document.getElementById('etabsModelTree');
+      const head = document.getElementById('meTreeToggleHead');
+      const arrow = document.getElementById('meTreeArrow');
+      const sb = document.getElementById('leftSidebar');
+      const closeBtn = document.getElementById('btnCloseSidebarMobile');
+
+      function setTreeCollapsed(collapsed) {
+        if (!tree) return;
+        tree.classList.toggle('me-compact-collapsed', collapsed);
+        if (arrow) arrow.textContent = collapsed ? '▸' : '▾';
+      }
+
+      // Collapse Model Explorer on mobile by default so Grid / Sections / Loads inputs are always immediately visible
+      if (window.innerWidth < 1024) {
+        setTreeCollapsed(true);
+      } else {
+        setTreeCollapsed(false);
+      }
+
+      if (head && tree) {
+        head.addEventListener('click', () => {
+          const isCollapsed = tree.classList.contains('me-compact-collapsed');
+          setTreeCollapsed(!isCollapsed);
+        });
+      }
+
+      if (closeBtn && sb) {
+        closeBtn.addEventListener('click', () => {
+          sb.classList.add('hidden');
+        });
+      }
+
+      // Also ensure clicking any of the 4 sidebar tabs collapses the Model Explorer on mobile & scrolls body to top
+      document.querySelectorAll('#sidebarTabsBar [data-stab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (window.innerWidth < 1024) {
+            setTreeCollapsed(true);
+          }
+          const bodyEl = document.getElementById('sidebarBody');
+          if (bodyEl) bodyEl.scrollTop = 0;
+        });
+      });
+
+      // Keep Model Explorer expanded on desktop if user resizes up
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024 && tree) {
+          tree.classList.remove('me-compact-collapsed');
+          if (arrow) arrow.textContent = '▾';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
