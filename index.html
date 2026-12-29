@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v10.5 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v11.0 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -422,6 +422,148 @@
       #svgElev text { font-size: 9.5px; }
     }
   </style>
+
+  <style id="etabsV11Theme">
+    /* Authentic CSI ETABS CAD Chrome & Precision Borders */
+    :root {
+      --etabs-bg: #0b111c;
+      --etabs-chrome: #131e2e;
+      --etabs-panel: #0f1927;
+      --etabs-border: #26364c;
+      --etabs-accent: #0ea5e9;
+      --etabs-gold: #f59e0b;
+    }
+    body { background: var(--etabs-bg) !important; }
+    header { background: #101928 !important; border-bottom: 1px solid var(--etabs-border) !important; }
+    #leftSidebar, #rightInspector { background: var(--etabs-panel) !important; border-color: var(--etabs-border) !important; }
+    .etabs-v11-menubar {
+      background: #172336;
+      border-bottom: 1px solid #2a3c55;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 8px;
+      font-size: 11px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+      z-index: 25;
+      position: relative;
+    }
+    .etabs-v11-mbtn {
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-weight: 600;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .etabs-v11-mbtn:hover, .etabs-v11-mbtn.open {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .etabs-v11-dd {
+      position: fixed;
+      min-width: 205px;
+      background: #111c2d;
+      border: 1px solid #38bdf8;
+      border-radius: 4px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+      padding: 4px 0;
+      z-index: 90;
+      font-size: 11.5px;
+    }
+    .etabs-v11-dd button {
+      width: 100%;
+      text-align: start;
+      padding: 6px 12px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11.5px;
+    }
+    .etabs-v11-dd button:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+    .etabs-v11-dd .dd-sep {
+      height: 1px;
+      background: #24354b;
+      margin: 3px 0;
+    }
+    .etabs-v11-dd .dd-key {
+      font-size: 9.5px;
+      color: #94a3b8;
+      font-family: Inter, monospace;
+    }
+    /* Model Explorer Tree */
+    #etabsModelTree {
+      background: #0c1421;
+      border: 1px solid #26364c;
+      border-radius: 6px;
+      padding: 6px;
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+    .me-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      color: #38bdf8;
+      padding: 2px 4px 5px;
+      border-bottom: 1px solid #1f3044;
+      margin-bottom: 4px;
+    }
+    .me-branch-btn {
+      width: 100%;
+      text-align: start;
+      padding: 3px 4px;
+      font-weight: 700;
+      color: #e2e8f0;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .me-branch-btn:hover { background: #1a2a40; }
+    .me-leaves { padding-inline-start: 14px; display: flex; flex-direction: column; gap: 1px; margin-bottom: 3px; }
+    .me-leaves.collapsed { display: none; }
+    .me-leaf {
+      text-align: start;
+      padding: 2.5px 6px;
+      border-radius: 3px;
+      color: #94a3b8;
+      font-size: 10.5px;
+    }
+    .me-leaf:hover { background: #0284c7; color: #fff; }
+    /* Lock badge */
+    #btnEtabsLock {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid #334155;
+      background: #162235;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    #btnEtabsLock.locked {
+      border-color: #22c55e;
+      background: rgba(22,163,74,0.18);
+      color: #86efac;
+    }
+    @media (max-width: 767px) {
+      .etabs-v11-menubar { display: none; }
+    }
+  </style>
+
 </head>
 <body class="flex flex-col min-h-screen lg:h-screen lg:overflow-hidden">
 
@@ -490,6 +632,24 @@
     </div>
   </header>
 
+  <!-- CLASSIC CSI ETABS MENU BAR (v11.0) -->
+  <nav id="etabsV11MenuBar" class="etabs-v11-menubar no-print" aria-label="ETABS Menu Bar">
+    <button type="button" class="etabs-v11-mbtn" data-menu="file">File</button>
+    <button type="button" class="etabs-v11-mbtn" data-menu="edit">Edit</button>
+    <button type="button" class="etabs-v11-mbtn" data-menu="view">View</button>
+    <button type="button" class="etabs-v11-mbtn" data-menu="define">Define</button>
+    <button type="button" class="etabs-v11-mbtn" data-menu="draw">Draw</button>
+    <button type="button" class="etabs-v11-mbtn" data-menu="assign">Assign</button>
+    <button type="button" class="etabs-v11-mbtn" data-menu="analyze">Analyze</button>
+    <button type="button" class="etabs-v11-mbtn" data-menu="display">Display</button>
+    <button type="button" class="etabs-v11-mbtn" data-menu="design">Design</button>
+    <button type="button" class="etabs-v11-mbtn" data-menu="detail">Detailing</button>
+    <span class="flex-1"></span>
+    <button type="button" id="btnEtabsLock" class="locked" title="حالة قفل النموذج بعد التحليل (Unlock/Lock Model مثل ETABS)">🔒 Locked</button>
+    <span class="text-[10px] text-cyan-300 font-semibold px-2 ltr">Units: kN, m, C</span>
+  </nav>
+
+
   <!-- ETABS-STYLE MENU BAR -->
   <nav id="etabsMenuBar" class="bg-[#162030] border-b border-slate-700/80 px-2 py-1 flex items-center gap-1 overflow-x-auto shrink-0 no-print">
     <button type="button" class="etabs-menu-btn" data-etabs-act="file">ملف <span class="ltr text-[10px] text-slate-400">File</span></button>
@@ -501,7 +661,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v10.5 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v11.0 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -549,6 +709,51 @@
 
     <!-- LEFT SIDEBAR: MODEL INPUTS -->
     <aside id="leftSidebar" class="hidden lg:flex w-full lg:w-80 bg-slate-900 border-b lg:border-b-0 lg:border-l border-slate-700/80 flex-col shrink-0 lg:h-full overflow-hidden">
+      <!-- ETABS MODEL EXPLORER TREE (v11.0) -->
+      <div id="etabsModelTree" class="no-print">
+        <div class="me-head">
+          <span>🗂 Model Explorer</span>
+          <span class="text-[9.5px] text-slate-400 ltr">ETABS v11.0</span>
+        </div>
+        <div>
+          <button type="button" class="me-branch-btn" data-me="bModel">▾ 📁 Model</button>
+          <div class="me-leaves" id="me-bModel">
+            <button type="button" class="me-leaf" data-meact="view:plan">Plan View (2D Grid)</button>
+            <button type="button" class="me-leaf" data-meact="view:3d">3D Extruded View</button>
+            <button type="button" class="me-leaf" data-meact="view:elev">Elevation (M3 / V2)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenExGallery">★ Examples Gallery (4)</button>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="me-branch-btn" data-me="bDraw">▾ ✎ Draw / Assign</button>
+          <div class="me-leaves" id="me-bDraw">
+            <button type="button" class="me-leaf" data-meact="click:btnOpenSecBeam">Secondary Beam (Carried)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenSpecSlabs">Cantilever / Arch / Triangle</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenFrameLoad">Assign Frame Loads (P / w)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnPanPlan">Pan Plan (Move)</button>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="me-branch-btn" data-me="bDesign">▾ ⚙ RC Design</button>
+          <div class="me-leaves" id="me-bDesign">
+            <button type="button" class="me-leaf" data-meact="click:btnOpenStairsSuite">Staircase Suite Pro (6 Types)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenRcAdvSuite">Flat Slab · Strap · Tu · P-M</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenV95Suite">Hollow Block · Seismic · Tank</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenWBFULL">Load-Bearing Building</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenRcDetail">ld / Lap Splice Calculator</button>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="me-branch-btn" data-me="bOut">▾ 📄 Tables &amp; Reports</button>
+          <div class="me-leaves" id="me-bOut">
+            <button type="button" class="me-leaf" data-meact="view:tables">Analysis &amp; Design Tables</button>
+            <button type="button" class="me-leaf" data-meact="view:drawings">Engineer Output Sheet (A4)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenV97Suite">Cost · Mix · Templates · QA/QC</button>
+            <button type="button" class="me-leaf" data-meact="click:btnExportDXFv95">Export AutoCAD (.DXF)</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Sidebar Tabs -->
       <div class="grid grid-cols-4 gap-1 p-2 bg-slate-950/60 border-b border-slate-800 shrink-0">
         <button class="tab-btn active text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="geom">الشبكة</button>
@@ -1697,7 +1902,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v10.5 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v11.0 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -7600,7 +7805,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v10.5</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v11.0</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -11467,7 +11672,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   </script>
 
 
-<!-- ==================== v10.5 BILINGUAL i18n ENGINE (AR ⇄ EN) ==================== -->
+<!-- ==================== v11.0 BILINGUAL i18n ENGINE (AR ⇄ EN) ==================== -->
 <style id="v105-i18n-css">
   html[dir="ltr"] body { direction: ltr; text-align: left; }
   html[dir="rtl"] body { direction: rtl; text-align: right; }
@@ -11794,7 +11999,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     });
   }
 
-  // Wrap existing applyLanguage so every legacy mapping + v10.5 overhaul runs together
+  // Wrap existing applyLanguage so every legacy mapping + v11.0 overhaul runs together
   const prevApply = window.applyLanguage;
   window.applyLanguage = function(lang) {
     if (isApplying) return;
@@ -11884,6 +12089,198 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   } catch (e) {}
 })();
 </script>
+
+
+  <script>
+    (function initETABSv11Workspace() {
+      const $id = (id) => document.getElementById(id);
+      let openMenuEl = null;
+      let modelLocked = true;
+
+      // Dropdown menu definitions matching authentic CSI ETABS structure
+      const MENUS = {
+        file: [
+          { label: 'New Project / مشروع جديد', key: 'Ctrl+N', fn: () => $id('btnNewProjectTop')?.click() },
+          { label: 'Save Project / حفظ سريع', key: 'Ctrl+S', fn: () => $id('btnQuickSaveTop')?.click() },
+          { label: 'Backup JSON / نسخة احتياطية', key: '', fn: () => $id('btnSaveV10JSON')?.click() },
+          { sep: true },
+          { label: 'Export AutoCAD DXF', key: '', fn: () => $id('btnExportDXFv95')?.click() },
+          { label: 'Print Engineer Output Sheet (A4)', key: 'Ctrl+P', fn: () => { if (typeof switchView === 'function') switchView('drawings'); setTimeout(() => window.print(), 200); } }
+        ],
+        edit: [
+          { label: 'Undo / تراجع', key: 'Ctrl+Z', fn: () => $id('btnUndoAction')?.click() },
+          { label: 'Redo / إعادة', key: 'Ctrl+Y', fn: () => $id('btnRedoAction')?.click() },
+          { sep: true },
+          { label: 'Examples Gallery (4)', key: '', fn: () => $id('btnOpenExGallery')?.click() }
+        ],
+        view: [
+          { label: '3D Extruded View', key: '', fn: () => typeof switchView === 'function' && switchView('3d') },
+          { label: '2D Plan View', key: '', fn: () => typeof switchView === 'function' && switchView('plan') },
+          { label: 'Elevation (M3 / V2 / P)', key: '', fn: () => typeof switchView === 'function' && switchView('elev') },
+          { sep: true },
+          { label: 'Pan Plan (Move)', key: '', fn: () => $id('btnPanPlan')?.click() }
+        ],
+        define: [
+          { label: 'Design Code / Materials', key: '', fn: () => $id('selCodeTop')?.focus() },
+          { label: 'Ready Building Templates (4)', key: '', fn: () => $id('btnOpenV97Suite')?.click() },
+          { label: 'Concrete Mix Design (C20–C40)', key: '', fn: () => $id('btnOpenV97Suite')?.click() }
+        ],
+        draw: [
+          { label: 'Select Mode', key: 'Esc', fn: () => { if (typeof state !== 'undefined') state.drawMode = 'select'; } },
+          { label: 'Secondary Beam (Carried)', key: '', fn: () => $id('btnOpenSecBeam')?.click() },
+          { label: 'Cantilever / Arch / Triangle', key: '', fn: () => $id('btnOpenSpecSlabs')?.click() },
+          { label: 'Critical Slab Highlight', key: '', fn: () => $id('btnToggleCritSlab')?.click() }
+        ],
+        assign: [
+          { label: 'Frame Loads (w / Point P)', key: '', fn: () => $id('btnOpenFrameLoad')?.click() },
+          { label: '45° Load Distribution Overlay', key: '', fn: () => $id('btnToggleLoadDist')?.click() }
+        ],
+        analyze: [
+          { label: 'Run Analysis (DSM)', key: 'F5', fn: () => { if (typeof analyzeModel === 'function') { analyzeModel(); modelLocked = true; updateLock(); if (typeof showToast === 'function') showToast('تم تشغيل التحليل المصفوفي (F5) وقفل النموذج ✓'); } } },
+          { label: 'Unlock / Lock Model', key: '', fn: () => toggleLock() }
+        ],
+        display: [
+          { label: 'Force/Stress Diagrams (BMD/SFD)', key: '', fn: () => typeof switchView === 'function' && switchView('elev') },
+          { label: 'Show Tables', key: '', fn: () => typeof switchView === 'function' && switchView('tables') },
+          { label: 'Charts & Analytics', key: '', fn: () => typeof switchView === 'function' && switchView('charts') }
+        ],
+        design: [
+          { label: 'RC Staircase Suite Pro (6)', key: '', fn: () => $id('btnOpenStairsSuite')?.click() },
+          { label: 'Flat Slab · Strap · Torsion · P-M', key: '', fn: () => $id('btnOpenRcAdvSuite')?.click() },
+          { label: 'Hollow Block · Seismic · Wall · Tank', key: '', fn: () => $id('btnOpenV95Suite')?.click() },
+          { label: 'Whole-Building Load-Bearing Walls', key: '', fn: () => $id('btnOpenWBFULL')?.click() }
+        ],
+        detail: [
+          { label: 'ld / Lap Splice / Cover', key: '', fn: () => $id('btnOpenRcDetail')?.click() },
+          { label: 'Bar Bending Schedule (BBS)', key: '', fn: () => $id('btnOpenRcAdvSuite')?.click() },
+          { label: 'Site QA/QC Checklist', key: '', fn: () => $id('btnOpenV97Suite')?.click() },
+          { label: 'Engineer Output Sheet (A4)', key: '', fn: () => typeof switchView === 'function' && switchView('drawings') }
+        ]
+      };
+
+      function closeMenu() {
+        if (openMenuEl) { openMenuEl.remove(); openMenuEl = null; }
+        document.querySelectorAll('.etabs-v11-mbtn.open').forEach(b => b.classList.remove('open'));
+      }
+
+      document.querySelectorAll('.etabs-v11-mbtn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const key = btn.dataset.menu;
+          const wasOpen = btn.classList.contains('open');
+          closeMenu();
+          if (wasOpen || !MENUS[key]) return;
+          btn.classList.add('open');
+          const rect = btn.getBoundingClientRect();
+          const dd = document.createElement('div');
+          dd.className = 'etabs-v11-dd';
+          dd.style.top = (rect.bottom + 1) + 'px';
+          if (document.documentElement.dir === 'rtl') {
+            dd.style.right = Math.max(8, window.innerWidth - rect.right) + 'px';
+          } else {
+            dd.style.left = Math.max(8, rect.left) + 'px';
+          }
+          MENUS[key].forEach(it => {
+            if (it.sep) {
+              const s = document.createElement('div'); s.className = 'dd-sep'; dd.appendChild(s); return;
+            }
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.innerHTML = `<span>${it.label}</span>${it.key ? `<span class="dd-key">${it.key}</span>` : ''}`;
+            b.addEventListener('click', () => { closeMenu(); it.fn(); });
+            dd.appendChild(b);
+          });
+          document.body.appendChild(dd);
+          openMenuEl = dd;
+        });
+      });
+      document.addEventListener('click', closeMenu);
+
+      // Model Explorer collapsible branches
+      document.querySelectorAll('.me-branch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = $id('me-' + btn.dataset.me);
+          if (!target) return;
+          const collapsed = target.classList.toggle('collapsed');
+          btn.textContent = (collapsed ? '▸ ' : '▾ ') + btn.textContent.slice(2);
+        });
+      });
+      document.querySelectorAll('.me-leaf').forEach(leaf => {
+        leaf.addEventListener('click', () => {
+          const act = leaf.dataset.meact || '';
+          if (act.startsWith('view:')) {
+            const v = act.slice(5);
+            if (typeof switchView === 'function') switchView(v);
+          } else if (act.startsWith('click:')) {
+            const id = act.slice(6);
+            $id(id)?.click();
+          }
+        });
+      });
+
+      // Lock / Unlock Model toggle (authentic ETABS workflow)
+      const lockBtn = $id('btnEtabsLock');
+      function updateLock() {
+        if (!lockBtn) return;
+        lockBtn.classList.toggle('locked', modelLocked);
+        lockBtn.textContent = modelLocked ? '🔒 Locked' : '🔓 Unlocked';
+      }
+      function toggleLock() {
+        modelLocked = !modelLocked;
+        updateLock();
+        if (typeof showToast === 'function') {
+          showToast(modelLocked ? 'النموذج مقفول (نتائج التحليل نشطة)' : 'تم فتح قفل النموذج للتعديل (Unlocked)');
+        }
+      }
+      if (lockBtn) lockBtn.addEventListener('click', toggleLock);
+
+      // Keyboard Shortcuts (F5 Run Analysis, Ctrl+S Save, Esc Select)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'F5') {
+          e.preventDefault();
+          if (typeof analyzeModel === 'function') {
+            analyzeModel();
+            modelLocked = true;
+            updateLock();
+            if (typeof showToast === 'function') showToast('F5: اكتمل التحليل المصفوفي ✓');
+          }
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          $id('btnQuickSaveTop')?.click();
+        }
+      });
+
+      // Authentic ETABS X-Y-Z Axis Triad in bottom corner of #svgPlan
+      const origOverlay = window.drawSecondaryAndCriticalOverlay;
+      function addAxisTriad() {
+        const svg = $id('svgPlan');
+        if (!svg) return;
+        const NS = 'http://www.w3.org/2000/svg';
+        const old = svg.querySelector('#etabsAxisTriad');
+        if (old) old.remove();
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('id', 'etabsAxisTriad');
+        g.setAttribute('transform', 'translate(34, 646)');
+        g.innerHTML = `
+          <line x1="0" y1="0" x2="34" y2="0" stroke="#ef4444" stroke-width="2.2"/>
+          <polygon points="36,0 29,-3.5 29,3.5" fill="#ef4444"/>
+          <text x="41" y="4" fill="#fca5a5" font-size="10" font-weight="700" font-family="Inter">X</text>
+          <line x1="0" y1="0" x2="0" y2="-34" stroke="#22c55e" stroke-width="2.2"/>
+          <polygon points="0,-36 -3.5,-29 3.5,-29" fill="#22c55e"/>
+          <text x="-4" y="-40" fill="#86efac" font-size="10" font-weight="700" font-family="Inter">Y</text>
+          <circle cx="0" cy="0" r="3" fill="#38bdf8"/>
+        `;
+        svg.appendChild(g);
+      }
+      if (typeof origOverlay === 'function') {
+        window.drawSecondaryAndCriticalOverlay = function(svg, tx, ty, scale) {
+          origOverlay(svg, tx, ty, scale);
+          addAxisTriad();
+        };
+      }
+      setTimeout(addAxisTriad, 500);
+    })();
+  </script>
 
 </body>
 </html>
