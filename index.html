@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StructLab ETABS v10.3 — التحليل الإنشائي وتصميم المباني</title>
+  <title>StructLab ETABS v10.5 — التحليل الإنشائي وتصميم المباني</title>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -501,7 +501,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v10.3 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">StructLab ETABS v10.5 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -1697,7 +1697,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v10.3 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة StructLab ETABS v10.5 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -7600,7 +7600,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v10.3</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة StructLab ETABS v10.5</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -10409,11 +10409,82 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             }));
           });
 
-          // Label mid-span
+          // v10.4: Split the parent bay into 2 sub-slabs & draw live 45° yield-line load distribution + transferred load!
+          const { xs: gxs, ys: gys, sx: gsx, sy: gsy } = computeGridCoords(s);
+          if (Number.isInteger(sb.bayI) && Number.isInteger(sb.bayJ) && sb.bayI >= 0 && sb.bayI < gsx.length && sb.bayJ >= 0 && sb.bayJ < gsy.length) {
+            const bx1 = gxs[sb.bayI], bx2 = gxs[sb.bayI + 1];
+            const by1 = gys[sb.bayJ], by2 = gys[sb.bayJ + 1];
+            const subSlabs = sb.dir === 'X'
+              ? [ { x1: bx1, y1: by1, x2: bx2, y2: sb.y1 }, { x1: bx1, y1: sb.y1, x2: bx2, y2: by2 } ]
+              : [ { x1: bx1, y1: by1, x2: sb.x1, y2: by2 }, { x1: sb.x1, y1: by1, x2: bx2, y2: by2 } ];
+
+            const spL = (typeof getSpec === 'function') ? getSpec() : { fD: 1.2, fL: 1.6 };
+            const wSlabU = spL.fD * (((s.slabH || 14) / 100) * (s.gammaC || 25) + (s.deadExtra || 1.5)) + spL.fL * (s.liveLoad || 2.5);
+
+            subSlabs.forEach((sub, sIdx) => {
+              const slX = sub.x2 - sub.x1, slY = sub.y2 - sub.y1;
+              if (slX < 0.2 || slY < 0.2) return;
+              const pxA = tx(sub.x1), pxB = tx(sub.x2);
+              const pyA = ty(sub.y1), pyB = ty(sub.y2);
+              const sMin = Math.min(slX, slY), sMax = Math.max(slX, slY);
+              const isOneW = (sMax / Math.max(0.1, sMin)) > 2.0;
+
+              // Draw crisp 45° sub-slab highlight & yield lines (triangle / trapezoid)
+              g.appendChild(mk('rect', {
+                x: Math.min(pxA, pxB) + 2, y: Math.min(pyA, pyB) + 2,
+                width: Math.max(2, Math.abs(pxB - pxA) - 4), height: Math.max(2, Math.abs(pyB - pyA) - 4),
+                fill: 'rgba(244,114,182,0.09)', stroke: '#f472b6', 'stroke-width': 1, 'stroke-dasharray': '4,3', 'pointer-events': 'none'
+              }));
+
+              if (isOneW) {
+                // One-way distribution dashed center line
+                const isXShort = slX < slY;
+                if (isXShort) {
+                  g.appendChild(mk('line', { x1: (pxA+pxB)/2, y1: pyA, x2: (pxA+pxB)/2, y2: pyB, stroke: '#f472b6', 'stroke-width': 1.2, 'stroke-dasharray': '5,3', 'pointer-events': 'none' }));
+                } else {
+                  g.appendChild(mk('line', { x1: pxA, y1: (pyA+pyB)/2, x2: pxB, y2: (pyA+pyB)/2, stroke: '#f472b6', 'stroke-width': 1.2, 'stroke-dasharray': '5,3', 'pointer-events': 'none' }));
+                }
+              } else {
+                // Two-way 45° yield lines
+                const offM = sMin / 2;
+                const d1x = tx(sub.x1 + offM), d2x = tx(sub.x2 - offM);
+                const d1y = ty(sub.y1 + offM), d2y = ty(sub.y2 - offM);
+                if (slX >= slY) {
+                  const midYp = (pyA + pyB) / 2;
+                  g.appendChild(mk('line', { x1: pxA, y1: pyA, x2: d1x, y2: midYp, stroke: '#f472b6', 'stroke-width': 1.3, 'stroke-dasharray': '4,2', 'pointer-events': 'none' }));
+                  g.appendChild(mk('line', { x1: pxA, y1: pyB, x2: d1x, y2: midYp, stroke: '#f472b6', 'stroke-width': 1.3, 'stroke-dasharray': '4,2', 'pointer-events': 'none' }));
+                  g.appendChild(mk('line', { x1: pxB, y1: pyA, x2: d2x, y2: midYp, stroke: '#f472b6', 'stroke-width': 1.3, 'stroke-dasharray': '4,2', 'pointer-events': 'none' }));
+                  g.appendChild(mk('line', { x1: pxB, y1: pyB, x2: d2x, y2: midYp, stroke: '#f472b6', 'stroke-width': 1.3, 'stroke-dasharray': '4,2', 'pointer-events': 'none' }));
+                  g.appendChild(mk('line', { x1: d1x, y1: midYp, x2: d2x, y2: midYp, stroke: '#f472b6', 'stroke-width': 1.4, 'pointer-events': 'none' }));
+                } else {
+                  const midXp = (pxA + pxB) / 2;
+                  g.appendChild(mk('line', { x1: pxA, y1: pyA, x2: midXp, y2: d1y, stroke: '#f472b6', 'stroke-width': 1.3, 'stroke-dasharray': '4,2', 'pointer-events': 'none' }));
+                  g.appendChild(mk('line', { x1: pxB, y1: pyA, x2: midXp, y2: d1y, stroke: '#f472b6', 'stroke-width': 1.3, 'stroke-dasharray': '4,2', 'pointer-events': 'none' }));
+                  g.appendChild(mk('line', { x1: pxA, y1: pyB, x2: midXp, y2: d2y, stroke: '#f472b6', 'stroke-width': 1.3, 'stroke-dasharray': '4,2', 'pointer-events': 'none' }));
+                  g.appendChild(mk('line', { x1: pxB, y1: pyB, x2: midXp, y2: d2y, stroke: '#f472b6', 'stroke-width': 1.3, 'stroke-dasharray': '4,2', 'pointer-events': 'none' }));
+                  g.appendChild(mk('line', { x1: midXp, y1: d1y, x2: midXp, y2: d2y, stroke: '#f472b6', 'stroke-width': 1.4, 'pointer-events': 'none' }));
+                }
+              }
+
+              // Transferred load label inside each sub-slab
+              const wToSec = wSlabU * (sMin / 2) * (isOneW ? 1.0 : 0.67);
+              const scx = (pxA + pxB) / 2, scy = (pyA + pyB) / 2;
+              g.appendChild(mk('rect', {
+                x: scx - 42, y: scy - 9, width: 84, height: 17, rx: 3,
+                fill: 'rgba(131,24,67,0.88)', stroke: '#f472b6', 'stroke-width': 0.9, 'pointer-events': 'none'
+              }));
+              g.appendChild(mk('text', {
+                x: scx, y: scy + 3, 'text-anchor': 'middle', fill: '#fce7f3',
+                'font-size': 8.2, 'font-weight': 700, 'font-family': 'Inter', 'pointer-events': 'none'
+              }, `S${sIdx+1}: ${wToSec.toFixed(1)} kN/m`));
+            });
+          }
+
+          // Label mid-span of the secondary beam itself
           const mx = (px1 + px2) / 2, my = (py1 + py2) / 2;
           g.appendChild(mk('rect', {
-            x: mx - 46, y: my + 6, width: 92, height: 17, rx: 4,
-            fill: 'rgba(15,23,42,0.92)', stroke: '#f59e0b', 'stroke-width': 1, 'pointer-events': 'none'
+            x: mx - 50, y: my + 6, width: 100, height: 18, rx: 4,
+            fill: 'rgba(15,23,42,0.95)', stroke: '#f59e0b', 'stroke-width': 1.1, 'pointer-events': 'none'
           }));
           g.appendChild(mk('text', {
             x: mx, y: my + 18, 'text-anchor': 'middle', fill: '#fde68a',
@@ -10585,13 +10656,16 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           <button type="button" data-sstype="arch" class="ss-type-btn bg-slate-800 text-slate-200 border border-slate-700 rounded-lg py-1.5 font-bold">◔ قوس/نصف دائرة</button>
           <button type="button" data-sstype="tri" class="ss-type-btn bg-slate-800 text-slate-200 border border-slate-700 rounded-lg py-1.5 font-bold">△ مثلث</button>
         </div>
+        <label class="block"><span class="text-slate-300 font-semibold">اختر الباكية / البلاطة (<span class="ltr">Target Slab Bay</span>):</span>
+          <select id="selSSBay" class="eng-input mt-1 ltr text-xs"></select>
+        </label>
         <div class="grid grid-cols-2 gap-2">
-          <label class="block"><span class="text-slate-300">الحافة الخارجية</span>
+          <label class="block"><span class="text-slate-300">جهة البلاطة بالنسبة للباكية</span>
             <select id="selSSEdge" class="eng-input mt-1 text-xs">
-              <option value="right">اليمين (Right)</option>
-              <option value="left">اليسار (Left)</option>
-              <option value="top">الأعلى (Top)</option>
-              <option value="bottom">الأسفل (Bottom)</option>
+              <option value="right">يمين الباكية (Right)</option>
+              <option value="left">يسار الباكية (Left)</option>
+              <option value="top">فوق الباكية (Top)</option>
+              <option value="bottom">تحت الباكية (Bottom)</option>
             </select>
           </label>
           <label class="block"><span class="text-slate-300" id="lblSSParam1">بروز الكابولي Lc (m)</span>
@@ -10652,28 +10726,41 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const totX = (s.spacingsX || [4]).reduce((a, b) => a + b, 0);
         const totY = (s.spacingsY || [4]).reduce((a, b) => a + b, 0);
 
+        const sxArr = s.spacingsX || [4], syArr = s.spacingsY || [4];
+        const xsArr = [0], ysArr = [0];
+        sxArr.forEach(d => xsArr.push(xsArr[xsArr.length - 1] + d));
+        syArr.forEach(d => ysArr.push(ysArr[ysArr.length - 1] + d));
+
         s.specialSlabs.forEach((sl, idx) => {
           const p = sl.p1 || 1.5; // Lc / R / H in m
-          const b = Math.min(sl.base || 4.0, (sl.edge === 'left' || sl.edge === 'right') ? totY : totX);
+          const hasBay = Number.isInteger(sl.bayI) && Number.isInteger(sl.bayJ) && sl.bayI >= 0 && sl.bayI < sxArr.length && sl.bayJ >= 0 && sl.bayJ < syArr.length;
+
+          // Compute exact anchor rectangle (either selected bay or whole building for legacy slabs)
+          const x1 = hasBay ? xsArr[sl.bayI] : 0;
+          const x2 = hasBay ? xsArr[sl.bayI + 1] : totX;
+          const y1 = hasBay ? ysArr[sl.bayJ] : 0;
+          const y2 = hasBay ? ysArr[sl.bayJ + 1] : totY;
+          const edgeLen = (sl.edge === 'left' || sl.edge === 'right') ? (y2 - y1) : (x2 - x1);
+          const b = Math.min(sl.base || edgeLen, edgeLen);
           const halfB = b / 2;
 
           let midX = 0, midY = 0;
-          if (sl.edge === 'right') { midX = totX; midY = totY / 2; }
-          else if (sl.edge === 'left') { midX = 0; midY = totY / 2; }
-          else if (sl.edge === 'top') { midX = totX / 2; midY = totY; }
-          else { midX = totX / 2; midY = 0; }
+          if (sl.edge === 'right') { midX = x2; midY = (y1 + y2) / 2; }
+          else if (sl.edge === 'left') { midX = x1; midY = (y1 + y2) / 2; }
+          else if (sl.edge === 'top') { midX = (x1 + x2) / 2; midY = y2; }
+          else { midX = (x1 + x2) / 2; midY = y1; }
 
           const color = sl.type === 'cant' ? '#0ea5e9' : (sl.type === 'arch' ? '#a855f7' : '#10b981');
-          const fill = sl.type === 'cant' ? 'rgba(14,165,233,0.22)' : (sl.type === 'arch' ? 'rgba(168,85,247,0.22)' : 'rgba(16,185,129,0.22)');
+          const fill = sl.type === 'cant' ? 'rgba(14,165,233,0.24)' : (sl.type === 'arch' ? 'rgba(168,85,247,0.24)' : 'rgba(16,185,129,0.24)');
 
           let labelX = tx(midX), labelY = ty(midY);
 
           if (sl.type === 'cant') {
             let xA, yA, xB, yB;
-            if (sl.edge === 'right') { xA = totX; xB = totX + p; yA = midY - halfB; yB = midY + halfB; labelX = tx(totX + p/2); labelY = ty(midY); }
-            else if (sl.edge === 'left') { xA = -p; xB = 0; yA = midY - halfB; yB = midY + halfB; labelX = tx(-p/2); labelY = ty(midY); }
-            else if (sl.edge === 'top') { xA = midX - halfB; xB = midX + halfB; yA = totY; yB = totY + p; labelX = tx(midX); labelY = ty(totY + p/2); }
-            else { xA = midX - halfB; xB = midX + halfB; yA = -p; yB = 0; labelX = tx(midX); labelY = ty(-p/2); }
+            if (sl.edge === 'right') { xA = x2; xB = x2 + p; yA = midY - halfB; yB = midY + halfB; labelX = tx(x2 + p/2); labelY = ty(midY); }
+            else if (sl.edge === 'left') { xA = x1 - p; xB = x1; yA = midY - halfB; yB = midY + halfB; labelX = tx(x1 - p/2); labelY = ty(midY); }
+            else if (sl.edge === 'top') { xA = midX - halfB; xB = midX + halfB; yA = y2; yB = y2 + p; labelX = tx(midX); labelY = ty(y2 + p/2); }
+            else { xA = midX - halfB; xB = midX + halfB; yA = y1 - p; yB = y1; labelX = tx(midX); labelY = ty(y1 - p/2); }
 
             const rx = Math.min(tx(xA), tx(xB)), ry = Math.min(ty(yA), ty(yB));
             const rw = Math.abs(tx(xB) - tx(xA)), rh = Math.abs(ty(yB) - ty(yA));
@@ -10689,10 +10776,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             g.appendChild(mk('path', { d: dPath, fill, stroke: color, 'stroke-width': 2.2 }));
           } else {
             let pts = [];
-            if (sl.edge === 'right') { pts = [[totX, midY - halfB], [totX, midY + halfB], [totX + p, midY]]; labelX = tx(totX + p * 0.36); labelY = ty(midY); }
-            else if (sl.edge === 'left') { pts = [[0, midY - halfB], [0, midY + halfB], [-p, midY]]; labelX = tx(-p * 0.36); labelY = ty(midY); }
-            else if (sl.edge === 'top') { pts = [[midX - halfB, totY], [midX + halfB, totY], [midX, totY + p]]; labelX = tx(midX); labelY = ty(totY + p * 0.36); }
-            else { pts = [[midX - halfB, 0], [midX + halfB, 0], [midX, -p]]; labelX = tx(midX); labelY = ty(-p * 0.36); }
+            if (sl.edge === 'right') { pts = [[x2, midY - halfB], [x2, midY + halfB], [x2 + p, midY]]; labelX = tx(x2 + p * 0.36); labelY = ty(midY); }
+            else if (sl.edge === 'left') { pts = [[x1, midY - halfB], [x1, midY + halfB], [x1 - p, midY]]; labelX = tx(x1 - p * 0.36); labelY = ty(midY); }
+            else if (sl.edge === 'top') { pts = [[midX - halfB, y2], [midX + halfB, y2], [midX, y2 + p]]; labelX = tx(midX); labelY = ty(y2 + p * 0.36); }
+            else { pts = [[midX - halfB, y1], [midX + halfB, y1], [midX, y1 - p]]; labelX = tx(midX); labelY = ty(y1 - p * 0.36); }
             const ptStr = pts.map(([x, y]) => `${tx(x).toFixed(1)},${ty(y).toFixed(1)}`).join(' ');
             g.appendChild(mk('polygon', { points: ptStr, fill, stroke: color, 'stroke-width': 2.2 }));
           }
@@ -10706,8 +10793,42 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         svg.appendChild(g);
       };
 
+      function populateSSBaySelect() {
+        const s = ensureSS();
+        const sel = $id('selSSBay');
+        if (!s || !sel) return;
+        const sx = s.spacingsX || [4], sy = s.spacingsY || [4];
+        const prev = sel.value;
+        sel.innerHTML = '';
+        for (let i = 0; i < sx.length; i++) {
+          for (let j = 0; j < sy.length; j++) {
+            const opt = document.createElement('option');
+            opt.value = `${i},${j}`;
+            opt.textContent = `Bay (${String.fromCharCode(65+i)}-${String.fromCharCode(65+i+1)} , ${j+1}-${j+2}) — ${sx[i].toFixed(1)}×${sy[j].toFixed(1)} m`;
+            sel.appendChild(opt);
+          }
+        }
+        if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+        // Sync default base width to match selected bay edge
+        const updateBase = () => {
+          if (!sel.value) return;
+          const [i, j] = sel.value.split(',').map(Number);
+          const ed = ($id('selSSEdge') && $id('selSSEdge').value) || 'right';
+          const len = (ed === 'left' || ed === 'right') ? (sy[j] || 4) : (sx[i] || 4);
+          if ($id('inpSSBase')) $id('inpSSBase').value = len.toFixed(1);
+        };
+        if (!sel.dataset.boundSS) {
+          sel.dataset.boundSS = '1';
+          sel.addEventListener('change', updateBase);
+          const edSel = $id('selSSEdge');
+          if (edSel) edSel.addEventListener('change', updateBase);
+        }
+        updateBase();
+      }
+
       function refreshSSList() {
         const s = ensureSS();
+        populateSSBaySelect();
         const box = $id('ssListBox');
         if (!s || !box) return;
         if (!s.specialSlabs.length) {
@@ -10716,8 +10837,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         }
         box.innerHTML = s.specialSlabs.map((sl, idx) => {
           const nm = sl.type === 'cant' ? 'كابولي' : (sl.type === 'arch' ? 'قوس' : 'مثلث');
+          const bayTxt = (Number.isInteger(sl.bayI) && Number.isInteger(sl.bayJ))
+            ? `Bay ${String.fromCharCode(65+sl.bayI)}-${String.fromCharCode(65+sl.bayI+1)},${sl.bayJ+1}-${sl.bayJ+2}`
+            : 'المبنى';
           return `<div class="flex items-center justify-between bg-slate-900 border border-slate-700 rounded px-2 py-1">
-            <span class="ltr text-sky-300 font-bold">${nm} (${sl.edge}) | A=${sl.area.toFixed(1)}m² | w=${sl.wEq.toFixed(1)} kN/m</span>
+            <span class="ltr text-sky-300 font-bold">${nm} [${bayTxt} · ${sl.edge}] | A=${sl.area.toFixed(1)}m² | w=${sl.wEq.toFixed(1)} kN/m</span>
             <button type="button" data-delss="${idx}" class="text-rose-400 hover:text-rose-200 font-bold px-1">✕</button>
           </div>`;
         }).join('');
@@ -10776,7 +10900,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           else if (selType === 'arch') { area = Math.PI * p1 * p1 / 2; spanEff = 2 * p1; wEq = (area * wU) / Math.max(0.5, spanEff); }
           else { area = 0.5 * base * p1; wEq = (area * wU) / Math.max(0.5, base); }
 
-          s.specialSlabs.push({ type: selType, edge, p1, base, ts, area, wU, wEq });
+          const bayVal = ($id('selSSBay') && $id('selSSBay').value) || '0,0';
+          const [bayI, bayJ] = bayVal.split(',').map(Number);
+          s.specialSlabs.push({ type: selType, bayI, bayJ, edge, p1, base, ts, area, wU, wEq });
           refreshSSList();
           if (typeof switchView === 'function') switchView('plan');
           if (typeof renderPlan === 'function') renderPlan();
@@ -11339,6 +11465,425 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       setTimeout(() => { ensureStairState(); if (typeof renderPlan === 'function') renderPlan(); drawStair3D(); }, 650);
     })();
   </script>
+
+
+<!-- ==================== v10.5 BILINGUAL i18n ENGINE (AR ⇄ EN) ==================== -->
+<style id="v105-i18n-css">
+  html[dir="ltr"] body { direction: ltr; text-align: left; }
+  html[dir="rtl"] body { direction: rtl; text-align: right; }
+  @media (max-width: 640px) {
+    header #btnRunAnalysis {
+      padding: 4px 8px !important;
+      font-size: 10.5px !important;
+      max-width: 96px;
+      overflow: hidden;
+    }
+    header #btnRunAnalysis span {
+      display: inline !important;
+      white-space: nowrap;
+    }
+    header #selCodeTop {
+      max-width: 118px !important;
+      font-size: 9.5px !important;
+      padding: 2px 5px !important;
+    }
+    header #btnToggleLang {
+      padding: 4px 7px !important;
+      font-size: 10px !important;
+    }
+  }
+</style>
+<script id="v105-i18n-engine">
+(function() {
+  'use strict';
+
+  const origTextMap = new WeakMap();
+  const origAttrMap = new WeakMap(); // el -> { title?, placeholder?, ariaLabel? }
+  let isApplying = false;
+  let observerTimer = null;
+
+  // Ordered longest-first dictionary for dynamic DOM & SVG text translation (AR -> EN)
+  const PHRASES_AR_EN = [
+    // Plan bottom hint & legends
+    ["استخدم أدوات الرسم بالأعلى لوضع أو مسح الأعمدة والجوائز والفراغات مباشرةً على الشبكة كما في برنامج ETABS",
+     "Use the draw tools above to place or delete columns, beams, and openings directly on the grid as in ETABS"],
+    ["القيم فوق الأعمدة: الحمل المصعد", "Column labels: Factored Load"],
+    ["القيم فوق الأعمدة: الضغط المصعد", "Column labels: Factored Compression"],
+    ["الأبعاد الكلية:", "Overall Dims:"],
+    ["الوزن الكلي الميت (", "Total Dead Load ("],
+    ["الحمل المصعد (", "Factored Load ("],
+    ["أقصى نسبة إجهاد أعمدة (", "Max Column Stress Ratio ("],
+    ["أقصى نسبة عزم جوائز (", "Max Beam Moment Ratio ("],
+    ["العناصر:", "Elements:"],
+
+    // Right Inspector headings & badges
+    ["مفتش العنصر والتصميم", "Element & Design Inspector"],
+    ["اختر عنصراً لعرض تفاصيل التحليل والتصميم", "Select an element to view analysis and design details"],
+    ["القوى المحورية (Axial Loads)", "Axial Loads"],
+    ["التصميم للانحناء والقص", "Flexure & Shear Design"],
+    ["الأحمال الموزعة (kN/m)", "Distributed Loads (kN/m)"],
+    ["تخصيص مقطع هذا العمود فقط (v6.0)", "Override this column section only (v6.0)"],
+    ["تمت استعادة المقطع الافتراضي للعمود", "Default column section restored"],
+    ["تم تخصيص مقطع العمود", "Column section overridden"],
+    ["دائري (Circular)", "Circular"],
+    ["مستطيل (Rectangular)", "Rectangular"],
+    ["عرض / قطر (cm)", "Width / Dia. (cm)"],
+    ["عمق (cm)", "Depth (cm)"],
+    ["عزم جانبي (P-M)", "Lateral Moment (P-M)"],
+    ["فحص الفتل (Torsion)", "Torsion Check"],
+    ["السهم (الترخيم)", "Deflection"],
+    ["وزن الجائز الذاتي", "Beam Self-Weight"],
+    ["حمل الجدار/الستارة", "Wall / Parapet Load"],
+    ["المساحة الإجمالية", "Gross Area"],
+    ["المساحة المغذاة", "Tributary Area"],
+    ["التسليح المطلوب", "Required Steel"],
+    ["التسليح الأدنى", "Min. Steel"],
+    ["تصميم التسليح", "Reinf. Design"],
+    ["نسبة الإجهاد", "Stress Ratio"],
+    ["نسبة التحميل", "Load Ratio"],
+    ["نسبة التسليح", "Reinf. Ratio"],
+    ["جائز طابق متكرر", "Typical Floor Beam"],
+    ["جائز سطح", "Roof Beam"],
+    ["الميت الكلي", "Total Dead"],
+    ["ميت تراكمي", "Cum. Dead"],
+    ["حي تراكمي", "Cum. Live"],
+    ["يتطلب تكبير مقاطع", "Requires section upsize"],
+    ["آمن إنشائياً", "Structurally Safe"],
+    ["الأعمدة الآمنة", "Safe Columns"],
+    ["عمود · Column", "Column"],
+    ["جائز · Beam", "Beam"],
+    ["آمن OK", "Safe OK"],
+    ["غير آمن", "Unsafe"],
+
+    // Single exact terms in Inspector / KPI / SVG
+    ["باتجاه X)", "X-Dir)"],
+    ["باتجاه Y)", "Y-Dir)"],
+    ["الطابق", "Story"],
+    ["المحور", "Axis"],
+    ["المقترح", "Proposed"],
+    ["القدرة", "Capacity"],
+    ["المصعد", "Factored"],
+    ["القص", "Shear"],
+    ["الحي", "Live"],
+    ["مستطيل", "Rect"],
+    ["دائري", "Circular"],
+    ["خارجي", "Exterior"],
+    ["داخلي", "Interior"],
+    ["علوي", "Top"],
+    ["سفلي", "Bottom"],
+    ["كانات", "Stirrups"],
+    ["مصعد", "Factored"],
+    ["مقطع العمود النشط عند الرسم", "Active column section when drawing"],
+
+    // Special slabs, secondary beams, stairs, critical slab in SVG & modals
+    ["كمرات محمولة على كمرات", "Secondary / Carried Beams"],
+    ["كمرة محمولة", "Carried Beam"],
+    ["بلاطة حرجة", "Critical Slab"],
+    ["بلاطات خاصة", "Special Slabs"],
+    ["بلاطة خاصة", "Special Slab"],
+    ["حمل جائز إضافي", "Assign Frame Load"],
+    ["حمل جائز", "Frame Load"],
+    ["سلم بالمخطط", "Plan Stair"],
+    ["الأمثلة (4)", "Examples (4)"],
+    ["حفظ JSON", "Save JSON"],
+    ["ld تشريك", "ld Lap"],
+    ["السلالم", "Stairs"],
+    ["خرسانة v9.4", "RC v9.4"],
+    ["أنظمة v9.5", "Systems v9.5"],
+    ["مبنى حوائط", "Wall-Bearing"],
+    ["تنفيذ v9.7", "Site v9.7"],
+    ["كابولي", "Cant."],
+    ["قوس", "Arch"],
+    ["مثلث", "Tri"],
+    ["سلم", "Stair"],
+    ["تحريك", "Pan"],
+    ["ثنائي الاتجاه", "Two-Way"],
+    ["أحادي الاتجاه", "One-Way"],
+    ["فتحة", "Void"],
+    ["توزيع", "Load Dist"],
+    ["استعادة", "Reset"],
+    ["تطبيق", "Apply"],
+    ["إلغاء", "Cancel"],
+    ["إغلاق", "Close"],
+    ["مسح الكل", "Clear All"],
+    ["إضافة", "Add"],
+    ["حذف", "Delete"],
+    ["حفظ", "Save"],
+    ["تصدير", "Export"],
+    ["طباعة", "Print"],
+
+    // Suite / modal headers (v9.2 - v10.4)
+    ["حاسبة طول التماسك والتشريك", "Development & Lap Splice Calculator"],
+    ["تصميم السلالم الخرسانية", "RC Staircase Design Suite"],
+    ["جناح الخرسانة المسلحة المتقدم", "RC Advanced Design Suite"],
+    ["الأنظمة الإنشائية الخاصة والأحمال الجانبية", "Special & Lateral Systems Suite"],
+    ["تصميم مبنى الحوائط الحاملة بالكامل", "Whole-Building Load-Bearing Masonry"],
+    ["التنفيذ والموقع والتكلفة والخلطات", "Site Execution, Cost & Mix Design"],
+    ["معرض الأمثلة الجاهزة", "Built-in Examples Gallery"],
+    ["قوالب مباني جاهزة بنقرة واحدة", "One-Click Building Templates"],
+    ["فيلا دورين + ملحق", "2-Story Villa + Annex"],
+    ["عمارة 4 طوابق", "4-Story Residential Bldg"],
+    ["مسجد / قاعة", "Mosque / Hall"],
+    ["دكاكين تجارية", "Commercial Shops"],
+
+    // Counts inside KPI & labels
+    ["عمود", "Col"],
+    ["جائز", "Beam"],
+    ["الأعمدة", "Columns"],
+    ["الجوائز", "Beams"],
+    ["البلاطات", "Slabs"],
+    ["القواعد", "Footings"],
+    ["طوابق", "Stories"],
+    ["طابق", "Story"],
+    ["ركني", "Corner"],
+    ["طرفي", "Edge"],
+    ["ملاحظة", "Note"],
+    ["تحذير", "Warning"],
+    ["جاهز", "Ready"],
+    ["أمريكي", "US"],
+    ["بريطاني", "UK"],
+    ["أوروبي", "EU"],
+    ["مصري", "Egypt"],
+    ["مشروع", "Project"],
+    ["الحالي", "Current"],
+  ];
+
+  // Compile regexes safely only for pure Arabic/mixed literal replacements
+  const hasArabic = (s) => /[\u0600-\u06FF]/.test(s);
+
+  function translateTextValue(text) {
+    if (!text || !hasArabic(text)) return text;
+    let out = text;
+    for (let i = 0; i < PHRASES_AR_EN.length; i++) {
+      const ar = PHRASES_AR_EN[i][0];
+      const en = PHRASES_AR_EN[i][1];
+      if (out.indexOf(ar) !== -1) {
+        out = out.split(ar).join(en);
+        if (!hasArabic(out)) break;
+      }
+    }
+    // Convert trailing meter unit e.g. "1.5م" -> "1.5m"
+    out = out.replace(/(\d+(?:\.\d+)?)\s*م(?![\u0600-\u06FF])/g, '$1m');
+    return out;
+  }
+
+  function applyExplicitControls(isEn) {
+    const setText = (id, ar, en) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = isEn ? en : ar;
+    };
+
+    // Mobile-friendly Run Analysis button
+    const runSp = document.querySelector('#btnRunAnalysis span');
+    if (runSp) {
+      const compact = window.innerWidth <= 640;
+      runSp.textContent = isEn ? (compact ? 'Run' : 'Run Analysis') : (compact ? 'تشغيل' : 'تشغيل التحليل');
+    }
+
+    // Header buttons
+    setText('btnMobileEtabsMenu', '☰ القائمة', '☰ Menu');
+    const instSp = document.querySelector('#btnInstallApp span');
+    if (instSp) instSp.textContent = isEn ? 'Install' : 'تثبيت';
+
+    // Design code dropdown options
+    const selCode = document.getElementById('selCodeTop');
+    if (selCode) {
+      const codeMap = {
+        ACI: ['ACI 318-19 (أمريكي)', 'ACI 318-19 (US)'],
+        BS:  ['BS 8110-97 (بريطاني)', 'BS 8110-97 (UK)'],
+        EC2: ['Eurocode 2 (أوروبي)', 'Eurocode 2 (EU)'],
+        ECP: ['ECP 203-2020 (مصري)', 'ECP 203-2020 (Egypt)']
+      };
+      Array.from(selCode.options).forEach(opt => {
+        if (codeMap[opt.value]) opt.textContent = isEn ? codeMap[opt.value][1] : codeMap[opt.value][0];
+      });
+    }
+
+    // Property column section dropdown
+    const selCol = document.getElementById('selDrawColSec');
+    if (selCol) {
+      const colMap = {
+        corner: ['C1 (ركني)', 'C1 (Corner)'],
+        edge:   ['C2 (طرفي)', 'C2 (Edge)'],
+        int:    ['C3 (داخلي)', 'C3 (Interior)']
+      };
+      Array.from(selCol.options).forEach(opt => {
+        if (colMap[opt.value]) opt.textContent = isEn ? colMap[opt.value][1] : colMap[opt.value][0];
+      });
+    }
+
+    // All #drawToolsRow buttons (including v9.2 - v10.4)
+    const drawBtns = [
+      ['btnToggleLoadDist',    '◬ توزيع',        '◬ Load Dist'],
+      ['btnOpenFrameLoad',     '↓ حمل جائز',     '↓ Frame Load'],
+      ['btnOpenSecBeam',       '═ كمرة محمولة',  '═ Sec. Beam'],
+      ['btnToggleCritSlab',    '▲ بلاطة حرجة',   '▲ Crit. Slab'],
+      ['btnOpenSpecSlabs',     '◔ بلاطة خاصة',   '◔ Spec. Slab'],
+      ['btnPanPlan',           '✋ تحريك',        '✋ Pan'],
+      ['btnToggleStairOnPlan', '🪜 سلم بالمخطط', '🪜 Plan Stair'],
+      ['btnOpenExGallery',     '★ الأمثلة (4)',  '★ Examples (4)'],
+      ['btnSaveV10JSON',       '💾 حفظ JSON',    '💾 Save JSON'],
+      ['btnOpenRcDetail',      'ld تشريك',       'ld Lap'],
+      ['btnOpenStairsSuite',   '🪜 السلالم',     '🪜 Stairs'],
+      ['btnOpenRcAdvSuite',    '◆ خرسانة v9.4',  '◆ RC v9.4'],
+      ['btnOpenV95Suite',      '◈ أنظمة v9.5',   '◈ Systems v9.5'],
+      ['btnOpenWBFULL',        '🧱 مبنى حوائط',  '🧱 Wall-Bearing'],
+      ['btnOpenV97Suite',      '◉ تنفيذ v9.7',   '◉ Site v9.7'],
+      ['btnToggleBpRow',       'خريطة/DXF',      'Map/DXF'],
+      ['btnResetCustomDraw',   'استعادة',        'Reset'],
+    ];
+    drawBtns.forEach(([id, ar, en]) => setText(id, ar, en));
+
+    // Toggle Lang button label
+    const langBtn = document.getElementById('btnToggleLang');
+    if (langBtn) langBtn.textContent = isEn ? 'عربي / AR' : 'EN / عربي';
+  }
+
+  function walkAndTranslate(root, toEn) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName ? p.tagName.toUpperCase() : '';
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'CODE' || tag === 'PRE') {
+          return NodeFilter.FILTER_REJECT;
+        }
+        // Skip the language switch button itself
+        if (p.id === 'btnToggleLang') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    let node;
+    while ((node = walker.nextNode())) {
+      const cur = node.nodeValue;
+      if (toEn) {
+        if (hasArabic(cur)) {
+          if (!origTextMap.has(node)) origTextMap.set(node, cur);
+          const next = translateTextValue(cur);
+          if (next !== cur) node.nodeValue = next;
+        }
+      } else {
+        if (origTextMap.has(node)) {
+          const orig = origTextMap.get(node);
+          if (node.nodeValue !== orig) node.nodeValue = orig;
+        }
+      }
+    }
+
+    // Translate title / placeholder / aria-label attributes
+    const attrEls = root.querySelectorAll('[title],[placeholder],[aria-label]');
+    attrEls.forEach(el => {
+      if (el.id === 'btnToggleLang') return;
+      ['title', 'placeholder', 'aria-label'].forEach(attr => {
+        const val = el.getAttribute(attr);
+        if (!val) return;
+        let rec = origAttrMap.get(el);
+        if (toEn) {
+          if (hasArabic(val)) {
+            if (!rec) { rec = {}; origAttrMap.set(el, rec); }
+            if (!(attr in rec)) rec[attr] = val;
+            const next = translateTextValue(val);
+            if (next !== val) el.setAttribute(attr, next);
+          }
+        } else if (rec && (attr in rec)) {
+          if (val !== rec[attr]) el.setAttribute(attr, rec[attr]);
+        }
+      });
+    });
+  }
+
+  // Wrap existing applyLanguage so every legacy mapping + v10.5 overhaul runs together
+  const prevApply = window.applyLanguage;
+  window.applyLanguage = function(lang) {
+    if (isApplying) return;
+    isApplying = true;
+    try {
+      const isEn = (lang === 'en');
+      if (typeof prevApply === 'function') {
+        prevApply(isEn ? 'en' : 'ar');
+      }
+      if (window.state) window.state.lang = isEn ? 'en' : 'ar';
+      try { localStorage.setItem('structlab_lang', isEn ? 'en' : 'ar'); } catch (e) {}
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      document.documentElement.lang = isEn ? 'en' : 'ar';
+      if (document.body) document.body.dir = isEn ? 'ltr' : 'rtl';
+
+      applyExplicitControls(isEn);
+      walkAndTranslate(document.body, isEn);
+
+      // Re-apply once more after async view renders settle
+      setTimeout(() => {
+        if (isApplying) return;
+        isApplying = true;
+        try {
+          const stillEn = (window.state && window.state.lang === 'en');
+          applyExplicitControls(stillEn);
+          walkAndTranslate(document.body, stillEn);
+        } finally {
+          isApplying = false;
+        }
+      }, 90);
+    } finally {
+      isApplying = false;
+    }
+  };
+
+  // Re-bind #btnToggleLang cleanly to the wrapped applyLanguage
+  const oldBtn = document.getElementById('btnToggleLang');
+  if (oldBtn && oldBtn.parentNode) {
+    const freshBtn = oldBtn.cloneNode(true);
+    oldBtn.parentNode.replaceChild(freshBtn, oldBtn);
+    freshBtn.addEventListener('click', () => {
+      const next = (window.state && window.state.lang === 'en') ? 'ar' : 'en';
+      window.applyLanguage(next);
+      if (typeof window.showToast === 'function') {
+        window.showToast(next === 'en' ? 'Interface switched to English (LTR)' : 'تم التبديل الكامل إلى العربية (RTL)');
+      }
+    });
+  }
+
+  // Keep dynamic renders (Inspector, SVG Plan, KPIs, Modals) automatically translated in EN mode
+  const mo = new MutationObserver(() => {
+    if (isApplying || !window.state || window.state.lang !== 'en') return;
+    if (observerTimer) clearTimeout(observerTimer);
+    observerTimer = setTimeout(() => {
+      if (isApplying || !window.state || window.state.lang !== 'en') return;
+      isApplying = true;
+      try {
+        applyExplicitControls(true);
+        walkAndTranslate(document.body, true);
+      } finally {
+        isApplying = false;
+      }
+    }, 60);
+  });
+  if (document.body) {
+    mo.observe(document.body, { childList: true, subtree: true, characterData: false });
+  }
+
+  // Update mobile/desktop Run button text on resize
+  window.addEventListener('resize', () => {
+    const isEn = !!(window.state && window.state.lang === 'en');
+    const runSp = document.querySelector('#btnRunAnalysis span');
+    if (runSp) {
+      const compact = window.innerWidth <= 640;
+      runSp.textContent = isEn ? (compact ? 'Run' : 'Run Analysis') : (compact ? 'تشغيل' : 'تشغيل التحليل');
+    }
+  });
+
+  // Restore saved language reliably after all scripts initialize
+  try {
+    const saved = localStorage.getItem('structlab_lang');
+    if (saved === 'en') {
+      setTimeout(() => window.applyLanguage('en'), 180);
+    } else {
+      setTimeout(() => applyExplicitControls(false), 180);
+    }
+  } catch (e) {}
+})();
+</script>
 
 </body>
 </html>
