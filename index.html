@@ -423,6 +423,56 @@
     @media (max-width: 767px) {
       #svgElev text { font-size: 9.5px; }
     }
+  
+    /* v12.3: Full-width Model Explorer inside #view-inputs (no left sidebar) */
+    #leftSidebar { display: none !important; width: 0 !important; }
+    #modelExplorerMainPanel #etabsModelTree {
+      border: none !important;
+      background: transparent !important;
+      padding: 10px 12px !important;
+    }
+    #modelExplorerMainPanel .me-head {
+      padding: 6px 4px 10px !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      cursor: pointer;
+    }
+    #modelExplorerMainPanel .me-branch-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (min-width: 640px) {
+      #modelExplorerMainPanel .me-branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      #modelExplorerMainPanel .me-branch-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    #modelExplorerMainPanel .me-branch-group {
+      background: #141922;
+      border: 1px solid var(--cad-border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+    #modelExplorerMainPanel .me-leaves {
+      display: flex !important;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    #modelExplorerMainPanel .me-leaf {
+      text-align: right;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+    #modelExplorerMainPanel #etabsModelTree.me-compact-collapsed .me-branch-grid {
+      display: none !important;
+    }
+    #view-inputs {
+      padding-bottom: 24px;
+    }
   </style>
 
   <style id="etabsV11Theme">
@@ -568,7 +618,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.1 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.3 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -771,98 +821,56 @@
   </style>
 
 
-  <style id="v121-mobile-inputs-fix">
-    /* === SAAD structLab pro v12.1 — Accessible Grid / Sections / Loads Inputs Fix === */
-    #sidebarMobileHeader {
-      display: none;
+  <style id="v122-dedicated-inputs-view">
+    /* === SAAD structLab pro v12.3 — Dedicated Full-Width Inputs View (#view-inputs) === */
+    #view-inputs {
+      -webkit-overflow-scrolling: touch;
     }
-    #sidebarTabsBar {
+    #view-inputs #sidebarTabsBar {
       position: sticky;
       top: 0;
-      z-index: 15;
+      z-index: 20;
+    }
+    #view-inputs #sidebarTabsBar .tab-btn {
+      padding: 10px 8px;
+      font-size: 12px;
+      border: 1px solid #3a4456;
+      background: #252b36;
+      color: #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    #view-inputs #sidebarTabsBar .tab-btn:hover {
+      border-color: #f59e0b;
+      color: #fff;
+    }
+    #view-inputs #sidebarTabsBar .tab-btn.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fde68a;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+    #view-inputs .inputs-stab-grid.hidden {
+      display: none !important;
+    }
+    #view-inputs #sidebarBody {
+      display: block !important;
+      overflow: visible !important;
+      max-height: none !important;
     }
     @media (max-width: 1023px) {
       #leftSidebar {
-        max-height: none !important;
-        height: auto !important;
-        overflow: visible !important;
         width: 100% !important;
+        max-height: 60vh !important;
+        overflow-y: auto !important;
         border-bottom: 2px solid #f59e0b !important;
-        flex-shrink: 0 !important;
       }
       #leftSidebar.hidden {
         display: none !important;
       }
-      #sidebarMobileHeader {
-        display: flex !important;
-        align-items: center;
-        justify-content: space-between;
-        padding: 6px 10px;
-        background: #171c25;
-        border-bottom: 1px solid #3a4456;
-        font-size: 11px;
-        font-weight: 800;
-        color: #fbbf24;
-      }
-      #btnCloseSidebarMobile {
-        background: rgba(239, 68, 68, 0.16);
-        color: #fca5a5;
-        border: 1px solid rgba(239, 68, 68, 0.45);
-        border-radius: 6px;
-        padding: 3px 9px;
-        font-size: 10.5px;
-        font-weight: 700;
-        cursor: pointer;
-        white-space: nowrap;
-      }
-      #btnCloseSidebarMobile:hover {
-        background: rgba(239, 68, 68, 0.3);
-        color: #fff;
-      }
-      #etabsModelTree {
-        padding: 4px 6px !important;
-        margin: 6px 8px 4px !important;
-        max-height: 220px;
-        overflow-y: auto;
-      }
-      #etabsModelTree.me-compact-collapsed .me-branch-group {
-        display: none !important;
-      }
-      #etabsModelTree .me-head {
-        cursor: pointer;
-        user-select: none;
-        padding: 3px 4px !important;
-        margin-bottom: 0 !important;
-        border-bottom: none !important;
-      }
-      #etabsModelTree:not(.me-compact-collapsed) .me-head {
-        border-bottom: 1px solid #323b4b !important;
-        margin-bottom: 4px !important;
-        padding-bottom: 5px !important;
-      }
-      #sidebarBody {
-        display: block !important;
-        flex: none !important;
-        min-height: 240px !important;
-        max-height: 70vh !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        padding: 10px 12px 14px !important;
-      }
-      #sidebarTabsBar {
-        background: #1a202c !important;
-        border-top: 1px solid #323b4b !important;
-        border-bottom: 1px solid #3a4456 !important;
-      }
-      #sidebarTabsBar .tab-btn {
-        padding: 8px 4px !important;
-        font-size: 11.5px !important;
-      }
     }
-    /* Quick toggle pill on mobile workflow bar */
     #btnWfLoadsQuick {
-      border-color: rgba(245, 158, 11, 0.45) !important;
-      color: #fcd34d !important;
+      border-color: rgba(245, 158, 11, 0.55) !important;
+      color: #fde68a !important;
     }
   </style>
 </head>
@@ -927,8 +935,8 @@
         <span>تثبيت</span>
       </button>
 
-      <button id="btnToggleSidebar" class="lg:hidden bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg">
-        الإعدادات
+      <button id="btnToggleSidebar" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/60 text-amber-200 text-xs font-bold px-2.5 py-1.5 rounded-lg" title="فتح مركز إدخال البيانات والمستكشف">
+        المدخلات
       </button>
     </div>
   </header>
@@ -962,7 +970,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.1 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.3 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -1010,64 +1018,79 @@
   <!-- MAIN WORKSPACE -->
   <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
 
-    <!-- LEFT SIDEBAR: MODEL INPUTS -->
-    <aside id="leftSidebar" class="hidden lg:flex w-full lg:w-80 bg-slate-900 border-b lg:border-b-0 lg:border-l border-slate-700/80 flex-col shrink-0 lg:h-full overflow-hidden">
-      <!-- ETABS MODEL EXPLORER TREE (v11.0) -->
-      <div id="etabsModelTree" class="no-print">
-        <div class="me-head" id="meTreeToggleHead" title="إظهار / إخفاء شجرة النموذج">
-          <span><span id="meTreeArrow">▸</span> 🗂 Model Explorer</span>
-          <span class="text-[9.5px] text-amber-400/90 ltr">v12.1</span>
+    <!-- LEFT SIDEBAR REMOVED IN v12.3: All inputs & Model Explorer moved into main viewport (#view-inputs) -->
+
+    <!-- CENTER VIEWPORT -->
+    <main class="flex-1 flex flex-col min-w-0 min-h-[460px] lg:min-h-0 bg-slate-950 overflow-hidden">
+      <!-- View Tabs -->
+      <div class="flex items-center justify-between bg-slate-900 border-b border-slate-800 px-2 overflow-x-auto shrink-0">
+        <div class="flex items-center">
+          <button class="view-tab px-3 py-2 text-xs font-bold text-amber-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="inputs">
+            <span>إدخال البيانات (الشبكة/المقاطع/الأحمال)</span>
+          </button>
+          <button class="view-tab active px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="3d">
+            <span>مجسم ثلاثي الأبعاد (3D)</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="plan">
+            <span>المسقط الأفقي (Plan)</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="elev">
+            <span>الواجهة والمخططات (Elevation)</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="tables">
+            <span>جداول التحليل والتصميم</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="charts">
+            <span>الرسوم البيانية</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-amber-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="advanced">
+            <span>P-M والزلازل والأساسات</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-emerald-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="drawings">
+            <span>المخططات التنفيذية (CAD/PDF)</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-purple-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="projects">
+            <span>المشاريع والتسعير (BOQ)</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-teal-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="special">
+            <span>سلم · لبشة · استنادي</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-orange-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="wallbearing">
+            <span>حوائط حاملة (Wall Bearing)</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-sky-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="steel">
+            <span>هياكل معدنية (Steel)</span>
+          </button>
         </div>
-        <div class="me-branch-group">
-          <button type="button" class="me-branch-btn" data-me="bModel">▾ 📁 Model</button>
-          <div class="me-leaves" id="me-bModel">
-            <button type="button" class="me-leaf" data-meact="stab:geom">⊞ Grid &amp; Stories (الشبكة)</button>
-            <button type="button" class="me-leaf" data-meact="stab:sec">◫ Sections &amp; Materials (المقاطع)</button>
-            <button type="button" class="me-leaf" data-meact="stab:loads">↓ Loads &amp; Combos (الأحمال)</button>
-            <button type="button" class="me-leaf" data-meact="view:plan">Plan View (2D Grid)</button>
-            <button type="button" class="me-leaf" data-meact="view:3d">3D Extruded View</button>
-            <button type="button" class="me-leaf" data-meact="view:elev">Elevation (M3 / V2)</button>
-            <button type="button" class="me-leaf" data-meact="click:btnOpenExGallery">★ Examples Gallery (4)</button>
-          </div>
-        </div>
-        <div class="me-branch-group">
-          <button type="button" class="me-branch-btn" data-me="bDraw">▾ ✎ Draw / Assign</button>
-          <div class="me-leaves" id="me-bDraw">
-            <button type="button" class="me-leaf" data-meact="click:btnOpenSecBeam">Secondary Beam (Carried)</button>
-            <button type="button" class="me-leaf" data-meact="click:btnOpenSpecSlabs">Cantilever / Arch / Triangle</button>
-            <button type="button" class="me-leaf" data-meact="click:btnOpenFrameLoad">Assign Frame Loads (P / w)</button>
-            <button type="button" class="me-leaf" data-meact="click:btnPanPlan">Pan Plan (Move)</button>
-          </div>
-        </div>
-        <div class="me-branch-group">
-          <button type="button" class="me-branch-btn" data-me="bDesign">▾ ⚙ RC Design</button>
-          <div class="me-leaves" id="me-bDesign">
-            <button type="button" class="me-leaf" data-meact="click:btnOpenStairsSuite">Staircase Suite Pro (6 Types)</button>
-            <button type="button" class="me-leaf" data-meact="click:btnOpenRcAdvSuite">Flat Slab · Strap · Tu · P-M</button>
-            <button type="button" class="me-leaf" data-meact="click:btnOpenV95Suite">Hollow Block · Seismic · Tank</button>
-            <button type="button" class="me-leaf" data-meact="click:btnOpenWBFULL">Load-Bearing Building</button>
-            <button type="button" class="me-leaf" data-meact="click:btnOpenRcDetail">ld / Lap Splice Calculator</button>
-          </div>
-        </div>
-        <div class="me-branch-group">
-          <button type="button" class="me-branch-btn" data-me="bOut">▾ 📄 Tables &amp; Reports</button>
-          <div class="me-leaves" id="me-bOut">
-            <button type="button" class="me-leaf" data-meact="view:tables">Analysis &amp; Design Tables</button>
-            <button type="button" class="me-leaf" data-meact="view:drawings">Engineer Output Sheet (A4)</button>
-            <button type="button" class="me-leaf" data-meact="click:btnOpenV97Suite">Cost · Mix · Templates · QA/QC</button>
-            <button type="button" class="me-leaf" data-meact="click:btnExportDXFv95">Export AutoCAD (.DXF)</button>
-          </div>
+
+        <!-- Contextual Selector (Story for Plan / Grid for Elevation) -->
+        <div id="viewContextCtrl" class="flex items-center gap-2 py-1 pr-2">
+          <select id="selStoryPlan" class="hidden eng-input py-1 text-[11px] w-36"></select>
+          <select id="selElevAxis" class="hidden eng-input py-1 text-[11px] w-32"></select>
+          <select id="selElevDiagram" class="hidden eng-input py-1 text-[11px] w-36">
+            <option value="bmd">العزم M3 (BMD)</option>
+            <option value="sfd">القص V2 (SFD)</option>
+            <option value="axial">المحوري P (Axial)</option>
+            <option value="none">الهيكل فقط</option>
+          </select>
         </div>
       </div>
 
-      <!-- Mobile Sidebar Header (v12.1) -->
-      <div id="sidebarMobileHeader" class="no-print">
-        <span>إدخال البيانات: الشبكة · المقاطع · الأحمال</span>
-        <button id="btnCloseSidebarMobile" type="button">إخفاء اللوحة ✕</button>
-      </div>
-
-      <!-- Sidebar Tabs -->
-      <div id="sidebarTabsBar" class="grid grid-cols-4 gap-1 p-2 bg-slate-950/60 border-b border-slate-800 shrink-0">
+      <!-- VIEW 0: DEDICATED MAIN INPUTS VIEW (v12.3 - Moved out of sidebar) -->
+      <div id="view-inputs" class="flex-1 hidden overflow-y-auto bg-[#1b2029]">
+        <div class="bg-[#161b23] border-b border-slate-700/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-amber-300">مركز إدخال بيانات المشروع</h2>
+            <p class="text-[11px] text-slate-400">الشبكة والطوابق · المقاطع والمواد · الأحمال والتراكيب · إعدادات التصميم</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="const p=document.getElementById('modelExplorerMainPanel');if(p){const t=document.getElementById('etabsModelTree');if(t)t.classList.remove('me-compact-collapsed');p.scrollIntoView({behavior:'smooth'});}" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300">🗂 المستكشف</button>
+            <button type="button" onclick="if(typeof switchView==='function')switchView('plan');" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200">المسقط (Plan)</button>
+            <button type="button" onclick="if(typeof switchView==='function')switchView('3d');" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-200">المجسم (3D)</button>
+          </div>
+        </div>
+        <!-- Sidebar Tabs -->
+      <div id="sidebarTabsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 sm:px-5 bg-[#1a202c] border-b border-slate-700/80 shrink-0">
         <button class="tab-btn active text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="geom">الشبكة</button>
         <button class="tab-btn text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="sec">المقاطع</button>
         <button class="tab-btn text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="loads">الأحمال</button>
@@ -1075,10 +1098,10 @@
       </div>
 
       <!-- Sidebar Body -->
-      <div id="sidebarBody" class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+      <div id="sidebarBody" class="w-full max-w-6xl mx-auto p-3 sm:p-5 space-y-4 text-xs pb-12">
 
         <!-- TAB 1: GEOMETRY & GRID -->
-        <div id="stab-geom" class="space-y-3">
+        <div id="stab-geom" class="inputs-stab-grid space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-start">
           <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3 space-y-2.5">
             <h3 class="text-xs font-bold text-blue-300 flex items-center justify-between">
               <span>بيانات الطوابق (Story Data)</span>
@@ -1165,7 +1188,7 @@
         </div>
 
         <!-- TAB 2: SECTIONS & MATERIALS -->
-        <div id="stab-sec" class="space-y-3 hidden">
+        <div id="stab-sec" class="inputs-stab-grid hidden space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-start">
           <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3 space-y-2.5">
             <h3 class="text-xs font-bold text-blue-300">خصائص المواد (Materials)</h3>
             <div class="grid grid-cols-2 gap-2">
@@ -1279,7 +1302,7 @@
         </div>
 
         <!-- TAB 3: LOADS -->
-        <div id="stab-loads" class="space-y-3 hidden">
+        <div id="stab-loads" class="inputs-stab-grid hidden space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-start">
           <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3 space-y-2.5">
             <h3 class="text-xs font-bold text-blue-300">أحمال البلاطات (kN/m²)</h3>
             <div class="grid grid-cols-2 gap-2">
@@ -1377,7 +1400,7 @@
         </div>
 
         <!-- TAB 4: DESIGN SUMMARY -->
-        <div id="stab-design" class="space-y-3 hidden">
+        <div id="stab-design" class="inputs-stab-grid hidden space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-start">
           <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-bold text-blue-300">خيارات العرض اللوني</h3>
@@ -1410,59 +1433,58 @@
         </div>
 
       </div>
-    </aside>
-
-    <!-- CENTER VIEWPORT -->
-    <main class="flex-1 flex flex-col min-w-0 min-h-[460px] lg:min-h-0 bg-slate-950 overflow-hidden">
-      <!-- View Tabs -->
-      <div class="flex items-center justify-between bg-slate-900 border-b border-slate-800 px-2 overflow-x-auto shrink-0">
-        <div class="flex items-center">
-          <button class="view-tab active px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="3d">
-            <span>مجسم ثلاثي الأبعاد (3D)</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="plan">
-            <span>المسقط الأفقي (Plan)</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="elev">
-            <span>الواجهة والمخططات (Elevation)</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="tables">
-            <span>جداول التحليل والتصميم</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="charts">
-            <span>الرسوم البيانية</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-amber-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="advanced">
-            <span>P-M والزلازل والأساسات</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-emerald-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="drawings">
-            <span>المخططات التنفيذية (CAD/PDF)</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-purple-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="projects">
-            <span>المشاريع والتسعير (BOQ)</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-teal-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="special">
-            <span>سلم · لبشة · استنادي</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-orange-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="wallbearing">
-            <span>حوائط حاملة (Wall Bearing)</span>
-          </button>
-          <button class="view-tab px-3 py-2 text-xs font-bold text-sky-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="steel">
-            <span>هياكل معدنية (Steel)</span>
-          </button>
+      
+        <!-- MODEL EXPLORER (v12.3 - Moved completely out of left sidebar) -->
+        <section id="modelExplorerMainPanel" class="mx-2 sm:mx-5 my-4 rounded-xl border border-slate-700/80 bg-[#1a202c] overflow-hidden no-print">
+          <div id="etabsModelTree" class="no-print">
+        <div class="me-head" id="meTreeToggleHead" title="إظهار / إخفاء شجرة النموذج">
+          <span><span id="meTreeArrow">▾</span> 🗂 مستكشف النموذج (Model Explorer)</span>
+          <span class="text-[9.5px] text-amber-400/90 ltr">v12.3</span>
         </div>
-
-        <!-- Contextual Selector (Story for Plan / Grid for Elevation) -->
-        <div id="viewContextCtrl" class="flex items-center gap-2 py-1 pr-2">
-          <select id="selStoryPlan" class="hidden eng-input py-1 text-[11px] w-36"></select>
-          <select id="selElevAxis" class="hidden eng-input py-1 text-[11px] w-32"></select>
-          <select id="selElevDiagram" class="hidden eng-input py-1 text-[11px] w-36">
-            <option value="bmd">العزم M3 (BMD)</option>
-            <option value="sfd">القص V2 (SFD)</option>
-            <option value="axial">المحوري P (Axial)</option>
-            <option value="none">الهيكل فقط</option>
-          </select>
+        <div class="me-branch-grid">
+          <div class="me-branch-group">
+          <button type="button" class="me-branch-btn" data-me="bModel">▾ 📁 Model</button>
+          <div class="me-leaves" id="me-bModel">
+            <button type="button" class="me-leaf" data-meact="stab:geom">⊞ Grid &amp; Stories (الشبكة)</button>
+            <button type="button" class="me-leaf" data-meact="stab:sec">◫ Sections &amp; Materials (المقاطع)</button>
+            <button type="button" class="me-leaf" data-meact="stab:loads">↓ Loads &amp; Combos (الأحمال)</button>
+            <button type="button" class="me-leaf" data-meact="view:plan">Plan View (2D Grid)</button>
+            <button type="button" class="me-leaf" data-meact="view:3d">3D Extruded View</button>
+            <button type="button" class="me-leaf" data-meact="view:elev">Elevation (M3 / V2)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenExGallery">★ Examples Gallery (4)</button>
+          </div>
         </div>
+        <div class="me-branch-group">
+          <button type="button" class="me-branch-btn" data-me="bDraw">▾ ✎ Draw / Assign</button>
+          <div class="me-leaves" id="me-bDraw">
+            <button type="button" class="me-leaf" data-meact="click:btnOpenSecBeam">Secondary Beam (Carried)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenSpecSlabs">Cantilever / Arch / Triangle</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenFrameLoad">Assign Frame Loads (P / w)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnPanPlan">Pan Plan (Move)</button>
+          </div>
+        </div>
+        <div class="me-branch-group">
+          <button type="button" class="me-branch-btn" data-me="bDesign">▾ ⚙ RC Design</button>
+          <div class="me-leaves" id="me-bDesign">
+            <button type="button" class="me-leaf" data-meact="click:btnOpenStairsSuite">Staircase Suite Pro (6 Types)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenRcAdvSuite">Flat Slab · Strap · Tu · P-M</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenV95Suite">Hollow Block · Seismic · Tank</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenWBFULL">Load-Bearing Building</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenRcDetail">ld / Lap Splice Calculator</button>
+          </div>
+        </div>
+        <div class="me-branch-group">
+          <button type="button" class="me-branch-btn" data-me="bOut">▾ 📄 Tables &amp; Reports</button>
+          <div class="me-leaves" id="me-bOut">
+            <button type="button" class="me-leaf" data-meact="view:tables">Analysis &amp; Design Tables</button>
+            <button type="button" class="me-leaf" data-meact="view:drawings">Engineer Output Sheet (A4)</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenV97Suite">Cost · Mix · Templates · QA/QC</button>
+            <button type="button" class="me-leaf" data-meact="click:btnExportDXFv95">Export AutoCAD (.DXF)</button>
+          </div>
+        </div>
+              </div>
+      </div>
+        </section>
       </div>
 
       <!-- VIEW 1: 3D VIEW -->
@@ -2214,7 +2236,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.1 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.3 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -3463,7 +3485,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.1</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.3</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -6786,7 +6808,7 @@
     function switchView(v) {
       state.activeView = v;
       document.querySelectorAll('.view-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === v));
-      ['3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings', 'projects', 'special', 'wallbearing', 'steel'].forEach(id => {
+      ['inputs', '3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings', 'projects', 'special', 'wallbearing', 'steel'].forEach(id => {
         $(`view-${id}`).classList.toggle('hidden', id !== v);
       });
       $('selStoryPlan').classList.toggle('hidden', v !== 'plan');
@@ -7177,7 +7199,11 @@
       });
 
       $('btnToggleSidebar').addEventListener('click', () => {
-        $('leftSidebar').classList.toggle('hidden');
+        if (typeof openSidebarTab === 'function') {
+          openSidebarTab('geom');
+        } else if (typeof switchView === 'function') {
+          switchView('inputs');
+        }
       });
     }
 
@@ -7878,7 +7904,7 @@ document.addEventListener('DOMContentLoaded', () => {
         map[state.projectName] = { savedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) };
         setMap(map);
       }
-      const payload = { app: 'SAAD structLab pro', version: 'v12.1', exportedAt: new Date().toISOString(), projects: map };
+      const payload = { app: 'SAAD structLab pro', version: 'v12.3', exportedAt: new Date().toISOString(), projects: map };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -7991,26 +8017,16 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         document.querySelectorAll('.wf-step').forEach(b => b.classList.toggle('active', b.dataset.wf === String(step)));
       }
       function openSidebarTab(tabName) {
-        const sb = document.getElementById('leftSidebar');
-        if (sb && sb.classList.contains('hidden')) {
-          sb.classList.remove('hidden');
+        if (typeof switchView === 'function') {
+          switchView('inputs');
         }
-        if (window.innerWidth < 1024) {
-          const tree = document.getElementById('etabsModelTree');
-          const arrow = document.getElementById('meTreeArrow');
-          if (tree) tree.classList.add('me-compact-collapsed');
-          if (arrow) arrow.textContent = '▸';
-        }
+        // v12.3: No leftSidebar exists; inputs & Model Explorer live in #view-inputs.
         const btn = document.querySelector(`.tab-btn[data-stab="${tabName}"]`);
         if (btn) btn.click();
-        const tabsBar = document.getElementById('sidebarTabsBar');
+        const vi = document.getElementById('view-inputs');
+        if (vi) vi.scrollTop = 0;
         const bodyEl = document.getElementById('sidebarBody');
         if (bodyEl) bodyEl.scrollTop = 0;
-        if (window.innerWidth < 1024 && tabsBar) {
-          setTimeout(() => {
-            try { tabsBar.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-          }, 40);
-        }
       }
       window.openSidebarTab = openSidebarTab;
 
@@ -8048,8 +8064,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         btn.addEventListener('click', () => {
           const s = btn.dataset.wf;
           setWfActive(s);
-          if (s === '1') { openSidebarTab('geom'); showToast('الخطوة 1: عدّل محاور الشبكة والطوابق من اللوحة بالأعلى'); } else if (s === 'loads') { openSidebarTab('loads'); showToast('إدخال الأحمال: عدّل الأحمال الميتة والحية وتراكيب الأحمال'); }
-          else if (s === '2') { openSidebarTab('sec'); showToast('الخطوة 2: عرّف مقاطع الأعمدة والجوائز والبلاطات من اللوحة الجانبية'); }
+          if (s === '1') { openSidebarTab('geom'); showToast('الخطوة 1: عدّل محاور الشبكة والطوابق من نافذة إدخال البيانات'); } else if (s === 'loads') { openSidebarTab('loads'); showToast('إدخال الأحمال: عدّل الأحمال الميتة والحية وتراكيب الأحمال'); }
+          else if (s === '2') { openSidebarTab('sec'); showToast('الخطوة 2: عرّف مقاطع الأعمدة والجوائز والبلاطات من نافذة إدخال البيانات'); }
           else if (s === '3') { switchView('plan'); showToast('الخطوة 3: استخدم أدوات الرسم بالأعلى لإضافة/تعديل العناصر على الشبكة'); }
           else if (s === '4') { if ($('btnRunAnalysis')) $('btnRunAnalysis').click(); switchView('elev'); }
         });
@@ -8148,7 +8164,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.1</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.3</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -12689,13 +12705,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   </script>
 
 
-  <script id="v121-mobile-inputs-script">
+  <script id="v123-no-left-sidebar-script">
     (function() {
       const tree = document.getElementById('etabsModelTree');
       const head = document.getElementById('meTreeToggleHead');
       const arrow = document.getElementById('meTreeArrow');
-      const sb = document.getElementById('leftSidebar');
-      const closeBtn = document.getElementById('btnCloseSidebarMobile');
 
       function setTreeCollapsed(collapsed) {
         if (!tree) return;
@@ -12703,12 +12717,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         if (arrow) arrow.textContent = collapsed ? '▸' : '▾';
       }
 
-      // Collapse Model Explorer on mobile by default so Grid / Sections / Loads inputs are always immediately visible
-      if (window.innerWidth < 1024) {
-        setTreeCollapsed(true);
-      } else {
-        setTreeCollapsed(false);
-      }
+      // Expanded by default inside #view-inputs on both mobile and desktop
+      setTreeCollapsed(false);
 
       if (head && tree) {
         head.addEventListener('click', () => {
@@ -12717,29 +12727,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         });
       }
 
-      if (closeBtn && sb) {
-        closeBtn.addEventListener('click', () => {
-          sb.classList.add('hidden');
-        });
-      }
-
-      // Also ensure clicking any of the 4 sidebar tabs collapses the Model Explorer on mobile & scrolls body to top
+      // Keep scroll at top when switching between الشبكة / المقاطع / الأحمال / التصميم
       document.querySelectorAll('#sidebarTabsBar [data-stab]').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (window.innerWidth < 1024) {
-            setTreeCollapsed(true);
-          }
-          const bodyEl = document.getElementById('sidebarBody');
-          if (bodyEl) bodyEl.scrollTop = 0;
+          const vi = document.getElementById('view-inputs');
+          if (vi) vi.scrollTop = 0;
         });
-      });
-
-      // Keep Model Explorer expanded on desktop if user resizes up
-      window.addEventListener('resize', () => {
-        if (window.innerWidth >= 1024 && tree) {
-          tree.classList.remove('me-compact-collapsed');
-          if (arrow) arrow.textContent = '▾';
-        }
       });
     })();
   </script>
