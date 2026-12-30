@@ -839,7 +839,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.12 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.13 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -1043,7 +1043,7 @@
 
 
   <style id="v122-dedicated-inputs-view">
-    /* === SAAD structLab pro v12.12 — Dedicated Full-Width Inputs View (#view-inputs) === */
+    /* === SAAD structLab pro v12.13 — Dedicated Full-Width Inputs View (#view-inputs) === */
     #view-inputs {
       -webkit-overflow-scrolling: touch;
     }
@@ -1191,7 +1191,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.12 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.13 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -2459,7 +2459,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.12 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.13 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -4214,7 +4214,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.12</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.13</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -8893,7 +8893,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.12</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.13</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -12141,6 +12141,16 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         <label class="block"><span class="text-slate-300 font-semibold">اختر الباكية / البلاطة (<span class="ltr">Target Slab Bay</span>):</span>
           <select id="selSSBay" class="eng-input mt-1 ltr text-xs"></select>
         </label>
+        <label class="block"><span class="text-slate-300 font-semibold">الطابق (<span class="ltr">Story Level</span>):</span>
+          <select id="selSSStories" class="eng-input mt-1 text-xs">
+            <option value="all">كل الطوابق</option>
+            <option value="first">الأرضي فقط (طابق 1)</option>
+            <option value="story:2">الأول فقط (طابق 2)</option>
+            <option value="story:3">الثاني فقط (طابق 3)</option>
+            <option value="story:4">الثالث فقط (طابق 4)</option>
+            <option value="story:5">الرابع فقط (طابق 5)</option>
+          </select>
+        </label>
         <div class="grid grid-cols-2 gap-2">
           <label class="block"><span class="text-slate-300">جهة البلاطة بالنسبة للباكية</span>
             <select id="selSSEdge" class="eng-input mt-1 text-xs">
@@ -12384,7 +12394,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
           const bayVal = ($id('selSSBay') && $id('selSSBay').value) || '0,0';
           const [bayI, bayJ] = bayVal.split(',').map(Number);
-          s.specialSlabs.push({ type: selType, bayI, bayJ, edge, p1, base, ts, area, wU, wEq });
+          const storiesMode = ($id('selSSStories') && $id('selSSStories').value) || 'all';
+          s.specialSlabs.push({ type: selType, bayI, bayJ, edge, p1, base, ts, area, wU, wEq, storiesMode });
           refreshSSList();
           if (typeof switchView === 'function') switchView('plan');
           if (typeof renderPlan === 'function') renderPlan();
@@ -12528,22 +12539,39 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           else if (sl.edge === 'top')   { cx = midX; cz = (totY / 2 - by2) - p / 2; }
           else                          { cx = midX; cz = (totY / 2 - by1) + p / 2; }
 
+          const _nStAll = Math.max(1, parseInt(state.nStories || 1, 10));
+          const _defH = parseFloat(state.storyH || 3.2);
+          const _elevs = (typeof model !== 'undefined' && model && Array.isArray(model.elevations)) ? model.elevations : null;
+          let _ssStories = [];
+          const _sm = sl.storiesMode || 'all';
+          if (_sm === 'first' || _sm === 'story:1') {
+            _ssStories = [0];
+          } else if (typeof _sm === 'string' && _sm.startsWith('story:')) {
+            const _k = parseInt(_sm.split(':')[1], 10) - 1;
+            if (_k >= 0 && _k < _nStAll) _ssStories = [_k];
+          } else {
+            for (let _si = 0; _si < _nStAll; _si++) _ssStories.push(_si);
+          }
+
           const geo = (sl.type === 'arch')
             ? new THREE.CylinderGeometry(p, p, t, 24, 1, false, 0, Math.PI)
             : new THREE.BoxGeometry(isLR ? p : b, t, isLR ? b : p);
-          const mesh = new THREE.Mesh(geo, mat);
-          mesh.position.set(cx, yTop - t / 2 + 0.02, cz);
-          if (sl.type === 'arch') {
-            if (sl.edge === 'top') mesh.rotation.y = Math.PI / 2;
-            else if (sl.edge === 'bottom') mesh.rotation.y = -Math.PI / 2;
-            else if (sl.edge === 'left') mesh.rotation.y = Math.PI;
-          }
-          grp.add(mesh);
-          // Crisp wireframe border so special slab stands out clearly in Top & Perspective 3D
-          const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
-          edges.position.copy(mesh.position);
-          edges.rotation.copy(mesh.rotation);
-          grp.add(edges);
+
+          _ssStories.forEach(_stIdx => {
+            const _yS = (_elevs && Number.isFinite(_elevs[_stIdx + 1])) ? _elevs[_stIdx + 1] : ((_stIdx + 1) * _defH);
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(cx, _yS - t / 2 + 0.02, cz);
+            if (sl.type === 'arch') {
+              if (sl.edge === 'top') mesh.rotation.y = Math.PI / 2;
+              else if (sl.edge === 'bottom') mesh.rotation.y = -Math.PI / 2;
+              else if (sl.edge === 'left') mesh.rotation.y = Math.PI;
+            }
+            grp.add(mesh);
+            const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+            edges.position.copy(mesh.position);
+            edges.rotation.copy(mesh.rotation);
+            grp.add(edges);
+          });
         });
 
         threeCtx.scene.add(grp);
@@ -13823,7 +13851,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           <label class="block"><span class="text-slate-300">الطوابق</span>
             <select id="selCBStories" class="eng-input mt-1 text-xs">
               <option value="all">كل الطوابق</option>
-              <option value="first">الأرضي فقط</option>
+              <option value="first">الأرضي فقط (طابق 1)</option>
+              <option value="story:2">الأول فقط (طابق 2)</option>
+              <option value="story:3">الثاني فقط (طابق 3)</option>
+              <option value="story:4">الثالث فقط (طابق 4)</option>
+              <option value="story:5">الرابع فقط (طابق 5)</option>
             </select>
           </label>
         </div>
@@ -14003,8 +14035,16 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           const z0 = -(ys[j] - totY / 2);
           const bw = Math.max(0.15, cb.b / 100);
           const bh = Math.max(0.25, cb.h / 100);
-          const nSt = cb.storiesMode === 'first' ? 1 : nStoriesAll;
-          for (let st = 0; st < nSt; st++) {
+          let cbStories = [];
+          if (cb.storiesMode === 'first' || cb.storiesMode === 'story:1') {
+            cbStories = [0];
+          } else if (typeof cb.storiesMode === 'string' && cb.storiesMode.startsWith('story:')) {
+            const k = parseInt(cb.storiesMode.split(':')[1], 10) - 1;
+            if (k >= 0 && k < nStoriesAll) cbStories = [k];
+          } else {
+            for (let si = 0; si < nStoriesAll; si++) cbStories.push(si);
+          }
+          cbStories.forEach(st => {
             const yTop = (model.elevations && Number.isFinite(model.elevations[st + 1])) ? model.elevations[st + 1] : ((st + 1) * defaultHs);
             let geo, mx = x0, mz = z0;
             if (cb.dir === '+X' || cb.dir === '-X') {
@@ -14017,7 +14057,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             const mesh = new THREE.Mesh(geo, matCB);
             mesh.position.set(mx, yTop - bh / 2, mz);
             grp.add(mesh);
-          }
+          });
         });
         threeCtx.scene.add(grp);
         if (threeCtx.renderer && threeCtx.camera) threeCtx.renderer.render(threeCtx.scene, threeCtx.camera);
