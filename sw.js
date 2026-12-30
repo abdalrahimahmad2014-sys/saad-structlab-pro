@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saad-structlab-pro-v12-6';
+const CACHE_NAME = 'saad-structlab-pro-v12-8';
 const ASSETS = [
   './',
   './index.html',
