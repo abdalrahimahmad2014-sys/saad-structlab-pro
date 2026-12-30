@@ -668,7 +668,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.4 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.6 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -872,7 +872,7 @@
 
 
   <style id="v122-dedicated-inputs-view">
-    /* === SAAD structLab pro v12.4 — Dedicated Full-Width Inputs View (#view-inputs) === */
+    /* === SAAD structLab pro v12.6 — Dedicated Full-Width Inputs View (#view-inputs) === */
     #view-inputs {
       -webkit-overflow-scrolling: touch;
     }
@@ -1020,7 +1020,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.4 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.6 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -1489,7 +1489,7 @@
           <div id="etabsModelTree" class="no-print">
         <div class="me-head" id="meTreeToggleHead" title="إظهار / إخفاء شجرة النموذج">
           <span><span id="meTreeArrow">▾</span> 🗂 مستكشف النموذج (Model Explorer)</span>
-          <span class="text-[9.5px] text-amber-400/90 ltr">v12.4</span>
+          <span class="text-[9.5px] text-amber-400/90 ltr">v12.6</span>
         </div>
         <div class="me-branch-grid">
           <div class="me-branch-group">
@@ -1509,6 +1509,7 @@
           <div class="me-leaves" id="me-bDraw">
             <button type="button" class="me-leaf" data-meact="click:btnOpenSecBeam">Secondary Beam (Carried)</button>
             <button type="button" class="me-leaf" data-meact="click:btnOpenSpecSlabs">Cantilever / Arch / Triangle</button>
+            <button type="button" class="me-leaf" data-meact="click:btnOpenCantBeam">Cantilever Beam (بيم كانتليفر)</button>
             <button type="button" class="me-leaf" data-meact="click:btnOpenFrameLoad">Assign Frame Loads (P / w)</button>
             <button type="button" class="me-leaf" data-meact="click:btnPanPlan">Pan Plan (Move)</button>
           </div>
@@ -1575,6 +1576,7 @@
             <button id="btnToggleLoadDist" type="button" class="draw-tool-btn text-pink-300" title="إظهار/إخفاء خطوط توزيع الأحمال 45°">◬ توزيع</button>
             <button id="btnOpenFrameLoad" type="button" class="draw-tool-btn text-orange-300" title="إسناد حمل مخصص أو مركّز لجائز (ETABS Assign Load)">↓ حمل جائز</button>
             <button id="btnOpenSecBeam" type="button" class="draw-tool-btn text-amber-300" title="رسم كمرة محمولة على كمرتين حاملة (Beam-to-Beam Secondary Beam)">═ كمرة محمولة</button>
+            <button id="btnOpenCantBeam" type="button" class="draw-tool-btn text-orange-300" title="إضافة بيم كانتليفر (كابولي) حر على أي عمود/محور في المسقط">↗ بيم كانتليفر</button>
             <button id="btnToggleCritSlab" type="button" class="draw-tool-btn text-rose-300" title="كشف ورسم البلاطة الحرجة في المسقط (Critical Slab)">▲ بلاطة حرجة</button>
             <button id="btnOpenSpecSlabs" type="button" class="draw-tool-btn text-sky-300" title="رسم بلاطات كابولي أو أقواس أو مثلثات على المسقط">◔ بلاطة خاصة</button>
             <button id="btnPanPlan" type="button" class="draw-tool-btn text-teal-300" title="أداة تحريك المسقط الأفقي (Mouse/Touch Pan) — انقر مرتين لإعادة التوسيط">✋ تحريك</button>
@@ -2286,7 +2288,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.4 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.6 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -2503,6 +2505,16 @@
                       <option value="cont1">مستمر من طرف واحد (One End Cont. — wL²/10)</option>
                       <option value="fixed">مثبّت الطرفين (Both Ends Fixed — wL²/12)</option>
                     </select>
+                  </div>
+                  <div class="col-span-3 bg-amber-950/30 border border-amber-500/40 rounded-lg p-2 flex flex-wrap items-center justify-between gap-2">
+                    <label class="flex items-center gap-1.5 cursor-pointer text-[10.5px] font-bold text-amber-200">
+                      <input id="chkStProLandOut" type="checkbox" class="accent-amber-400" />
+                      <span>بسطة ممتدة للخارج (كانتليفر)</span>
+                    </label>
+                    <div class="flex items-center gap-1.5 text-[10px]">
+                      <span class="text-slate-300">البروز L_ext (m):</span>
+                      <input id="stLandOutL" type="number" step="0.1" min="0.5" max="3.0" value="1.2" class="eng-input w-16 text-center ltr py-0.5 text-[11px]" />
+                    </div>
                   </div>
                 </div>
 
@@ -3535,7 +3547,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.4</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.6</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -8214,7 +8226,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.4</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.6</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -9077,6 +9089,13 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           if (d.type === 'scissor' || d.type === 'dogleg') {
             out += `<text x="${xLand1+65}" y="${y0+34}" fill="#fbbf24" font-size="8.5" font-family="Tajawal">تفصيل مقص (Scissor)</text>`;
           }
+          if (d.stProLandOut) {
+            const xExt = Math.min(590, xLand2 + 48);
+            out += `<rect x="${xLand2}" y="${yTop}" width="${xExt - xLand2}" height="22" fill="rgba(245,158,11,0.3)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,2"/>`;
+            out += `<path d="M${xTop+18},${yTop+5} L${xExt-4},${yTop+5}" fill="none" stroke="#ef4444" stroke-width="2.6"/>`;
+            out += `<text x="${(xLand2+xExt)/2}" y="${yTop-6}" fill="#fde68a" font-size="8.5" font-weight="700" text-anchor="middle" font-family="Tajawal">بارزة +${(d.stLandOutL||1.2).toFixed(1)}m</text>`;
+            out += `<text x="${(xLand2+xExt)/2}" y="${yTop+36}" fill="#fbbf24" font-size="7.8" text-anchor="middle" font-family="Inter">Mu-=${(d.muLandNeg||0).toFixed(1)}</text>`;
+          }
         }
         svg.innerHTML = out;
       }
@@ -9148,10 +9167,23 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           R = vu;
         }
 
+        // v12.5 Outward projecting cantilevered landing calculation
+        const stProLandOut = !!(document.getElementById('chkStProLandOut') && document.getElementById('chkStProLandOut').checked);
+        const stLandOutL = Math.max(0.5, Math.min(3.0, getVal('stLandOutL', 1.2)));
+        let muLandNeg = 0, vuLandOut = 0, landHMinCm = 0;
+        if (stProLandOut && currentStairType !== 'cantilever' && currentStairType !== 'helical') {
+          muLandNeg = wULand * stLandOutL * stLandOutL / 2;
+          vuLandOut = wULand * stLandOutL;
+          muNeg = Math.max(muNeg, muLandNeg);
+          vu = Math.max(vu, vuLandOut);
+          R = Math.max(R, vuLandOut);
+          landHMinCm = (stLandOutL * 100) / 10;
+        }
+
         // Deflection min thickness check
         const defDiv = currentStairType === 'cantilever' ? 10 : (sup === 'fixed' ? 28 : (sup === 'cont1' ? 24 : 20));
-        const hMinCm = (effSpan * 100) / defDiv;
-        const defOk = ts >= hMinCm;
+        const hMinCm = Math.max((effSpan * 100) / defDiv, landHMinCm);
+        const defOk = (ts >= (effSpan * 100) / defDiv) && (!stProLandOut || landT >= landHMinCm);
 
         // Flexure & Shear design (1 m strip)
         const dEffMm = (ts * 10) - 25 - 6; // 25mm cover + half bar
@@ -9181,7 +9213,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const dataObj = {
           type: currentStairType, name: meta.name, L, landL, B, H, ts, landT, r, t,
           blondel, blondelOk, nRisersTotal, nStepsFlight, thetaDeg,
-          wUFlight, wULand, wUavg, muPos, muNeg, mt, vu, phiVc, shearOk,
+          wUFlight, wULand, wUavg, muPos, muNeg, muLandNeg, vuLandOut, stProLandOut, stLandOutL, mt, vu, phiVc, shearOk,
           hMinCm, defOk, R, asMain, asTop, asDist, mainBar, topBar, distBar, concVol, estSteelKg
         };
         window.lastStairDesign = dataObj;
@@ -9368,7 +9400,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       });
 
       // Bind inputs
-      ['stL','stLandL','stWidth','stH','stWaist','stLandT','stRiser','stTread','stFC','stLL','stSupport'].forEach(id => {
+      ['stL','stLandL','stWidth','stH','stWaist','stLandT','stRiser','stTread','stFC','stLL','stSupport','chkStProLandOut','stLandOutL'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', computeAndRenderStairPro);
         if (el) el.addEventListener('change', computeAndRenderStairPro);
@@ -11845,6 +11877,24 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             <option value="first">الدور الأرضي فقط</option>
           </select>
         </label>
+        <div class="col-span-2 bg-amber-950/30 border border-amber-500/40 rounded-lg p-2.5 space-y-2">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chkStairLandOut" type="checkbox" class="accent-amber-400" />
+            <span class="font-bold text-amber-200 text-xs">البسطة الوسطية تمتد للخارج (كانتليفر / بارزة)</span>
+          </label>
+          <div id="wrapStairExt" class="grid grid-cols-2 gap-2 items-end">
+            <label class="block"><span class="text-[11px] text-slate-300">بروز البسطة للخارج (m)</span>
+              <input id="inpStairExtLen" type="number" step="0.1" min="0.5" max="3.0" value="1.2" class="eng-input mt-1 text-center ltr text-xs" />
+            </label>
+            <label class="block"><span class="text-[11px] text-slate-300">جهة الامتداد</span>
+              <select id="selStairExtSide" class="eng-input mt-1 text-xs">
+                <option value="pos">للخارج (+X / أعلى +Y)</option>
+                <option value="neg">للطرف المقابل (-X / أسفل -Y)</option>
+              </select>
+            </label>
+          </div>
+          <p class="text-[10px] text-amber-200/80">تُحمل البسطة البارزة على كابوليين جانبيين وتُظهر خارج خط الأعمدة في 2D و3D.</p>
+        </div>
       </div>
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-700">
         <button type="button" id="btnCancelStP" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg">إغلاق</button>
@@ -11860,9 +11910,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       function ensureStairState() {
         if (typeof state === 'undefined' || !state) return null;
         if (!state.stairPlacement) {
-          state.stairPlacement = { show: true, bayI: 0, bayJ: 0, dir: 'X', storiesMode: 'all' };
-        } else if (!state.stairPlacement.storiesMode) {
-          state.stairPlacement.storiesMode = 'all';
+          state.stairPlacement = { show: true, bayI: 0, bayJ: 0, dir: 'X', storiesMode: 'all', landOut: false, extLen: 1.2, extSide: 'pos' };
+        } else {
+          if (!state.stairPlacement.storiesMode) state.stairPlacement.storiesMode = 'all';
+          if (typeof state.stairPlacement.landOut !== 'boolean') state.stairPlacement.landOut = false;
+          if (!Number.isFinite(parseFloat(state.stairPlacement.extLen))) state.stairPlacement.extLen = 1.2;
+          if (!state.stairPlacement.extSide) state.stairPlacement.extSide = 'pos';
         }
         return state;
       }
@@ -11911,34 +11964,82 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         }));
 
         const nTreads = 9;
+        const landOut = !!s.stairPlacement.landOut;
+        const extLen = Math.max(0.5, parseFloat(s.stairPlacement.extLen) || 1.2);
+        const extSide = s.stairPlacement.extSide === 'neg' ? 'neg' : 'pos';
+        const extPx = Math.max(18, extLen * scale);
+
         if (s.stairPlacement.dir === 'X') {
-          const landW = rw * 0.25;
-          const flightW = rw - landW;
-          // Mid divider for dog-leg look
-          g.appendChild(mk('line', { x1: rx, y1: ry + rh/2, x2: rx + flightW, y2: ry + rh/2, stroke: '#38bdf8', 'stroke-width': 1.4, 'pointer-events': 'none' }));
-          // Landing separator
-          g.appendChild(mk('line', { x1: rx + flightW, y1: ry, x2: rx + flightW, y2: ry + rh, stroke: '#7dd3fc', 'stroke-width': 1.5, 'pointer-events': 'none' }));
-          // Step lines
-          for (let i = 1; i < nTreads; i++) {
-            const x = rx + (flightW * i) / nTreads;
-            g.appendChild(mk('line', { x1: x, y1: ry, x2: x, y2: ry + rh, stroke: 'rgba(125,211,252,0.75)', 'stroke-width': 1.0, 'pointer-events': 'none' }));
+          if (landOut) {
+            const lx = extSide === 'pos' ? (xA + w) : (xA - extPx);
+            // Flights occupy full bay width
+            g.appendChild(mk('line', { x1: rx, y1: ry + rh/2, x2: rx + rw, y2: ry + rh/2, stroke: '#38bdf8', 'stroke-width': 1.4, 'pointer-events': 'none' }));
+            for (let i = 1; i < nTreads; i++) {
+              const x = rx + (rw * i) / nTreads;
+              g.appendChild(mk('line', { x1: x, y1: ry, x2: x, y2: ry + rh, stroke: 'rgba(125,211,252,0.75)', 'stroke-width': 1.0, 'pointer-events': 'none' }));
+            }
+            // Outward projecting cantilevered landing slab + side cantilever beams
+            g.appendChild(mk('rect', {
+              x: lx, y: ry, width: extPx, height: rh,
+              fill: 'rgba(245,158,11,0.22)', stroke: '#f59e0b', 'stroke-width': 2.2, 'stroke-dasharray': '5,3', rx: 2, 'pointer-events': 'none'
+            }));
+            g.appendChild(mk('line', { x1: lx, y1: ry, x2: lx + extPx, y2: ry, stroke: '#fb923c', 'stroke-width': 3.2, 'pointer-events': 'none' }));
+            g.appendChild(mk('line', { x1: lx, y1: ry + rh, x2: lx + extPx, y2: ry + rh, stroke: '#fb923c', 'stroke-width': 3.2, 'pointer-events': 'none' }));
+            g.appendChild(mk('text', { x: lx + extPx/2, y: ry + rh/2 - 6, 'text-anchor': 'middle', fill: '#fde68a', 'font-size': 8.2, 'font-weight': 800, 'font-family': 'Tajawal', 'pointer-events': 'none' }, 'بسطة بارزة'));
+            g.appendChild(mk('text', { x: lx + extPx/2, y: ry + rh/2 + 8, 'text-anchor': 'middle', fill: '#fbbf24', 'font-size': 8, 'font-weight': 700, 'font-family': 'Inter', 'pointer-events': 'none' }, `+${extLen.toFixed(1)}m`));
+            const ay = ry + rh * 0.25;
+            const ax1 = extSide === 'pos' ? (rx + 8) : (rx + rw - 8);
+            const ax2 = extSide === 'pos' ? (rx + rw - 8) : (rx + 8);
+            const tip = extSide === 'pos' ? `${ax2+2},${ay} ${ax2-6},${ay-4} ${ax2-6},${ay+4}` : `${ax2-2},${ay} ${ax2+6},${ay-4} ${ax2+6},${ay+4}`;
+            g.appendChild(mk('line', { x1: ax1, y1: ay, x2: ax2, y2: ay, stroke: '#fbbf24', 'stroke-width': 1.8, 'pointer-events': 'none' }));
+            g.appendChild(mk('polygon', { points: tip, fill: '#fbbf24', 'pointer-events': 'none' }));
+          } else {
+            const landW = rw * 0.25;
+            const flightW = rw - landW;
+            g.appendChild(mk('line', { x1: rx, y1: ry + rh/2, x2: rx + flightW, y2: ry + rh/2, stroke: '#38bdf8', 'stroke-width': 1.4, 'pointer-events': 'none' }));
+            g.appendChild(mk('line', { x1: rx + flightW, y1: ry, x2: rx + flightW, y2: ry + rh, stroke: '#7dd3fc', 'stroke-width': 1.5, 'pointer-events': 'none' }));
+            for (let i = 1; i < nTreads; i++) {
+              const x = rx + (flightW * i) / nTreads;
+              g.appendChild(mk('line', { x1: x, y1: ry, x2: x, y2: ry + rh, stroke: 'rgba(125,211,252,0.75)', 'stroke-width': 1.0, 'pointer-events': 'none' }));
+            }
+            const ay = ry + rh * 0.25;
+            g.appendChild(mk('line', { x1: rx + 8, y1: ay, x2: rx + flightW - 8, y2: ay, stroke: '#fbbf24', 'stroke-width': 1.8, 'pointer-events': 'none' }));
+            g.appendChild(mk('polygon', { points: `${rx+flightW-6},${ay} ${rx+flightW-14},${ay-4} ${rx+flightW-14},${ay+4}`, fill: '#fbbf24', 'pointer-events': 'none' }));
           }
-          // Direction UP arrow
-          const ay = ry + rh * 0.25;
-          g.appendChild(mk('line', { x1: rx + 8, y1: ay, x2: rx + flightW - 8, y2: ay, stroke: '#fbbf24', 'stroke-width': 1.8, 'pointer-events': 'none' }));
-          g.appendChild(mk('polygon', { points: `${rx+flightW-6},${ay} ${rx+flightW-14},${ay-4} ${rx+flightW-14},${ay+4}`, fill: '#fbbf24', 'pointer-events': 'none' }));
         } else {
-          const landH = rh * 0.25;
-          const flightH = rh - landH;
-          g.appendChild(mk('line', { x1: rx + rw/2, y1: ry + landH, x2: rx + rw/2, y2: ry + rh, stroke: '#38bdf8', 'stroke-width': 1.4, 'pointer-events': 'none' }));
-          g.appendChild(mk('line', { x1: rx, y1: ry + landH, x2: rx + rw, y2: ry + landH, stroke: '#7dd3fc', 'stroke-width': 1.5, 'pointer-events': 'none' }));
-          for (let i = 1; i < nTreads; i++) {
-            const y = ry + landH + (flightH * i) / nTreads;
-            g.appendChild(mk('line', { x1: rx, y1: y, x2: rx + rw, y2: y, stroke: 'rgba(125,211,252,0.75)', 'stroke-width': 1.0, 'pointer-events': 'none' }));
+          if (landOut) {
+            const ly = extSide === 'pos' ? (yA - extPx) : (yA + h);
+            g.appendChild(mk('line', { x1: rx + rw/2, y1: ry, x2: rx + rw/2, y2: ry + rh, stroke: '#38bdf8', 'stroke-width': 1.4, 'pointer-events': 'none' }));
+            for (let i = 1; i < nTreads; i++) {
+              const y = ry + (rh * i) / nTreads;
+              g.appendChild(mk('line', { x1: rx, y1: y, x2: rx + rw, y2: y, stroke: 'rgba(125,211,252,0.75)', 'stroke-width': 1.0, 'pointer-events': 'none' }));
+            }
+            g.appendChild(mk('rect', {
+              x: rx, y: ly, width: rw, height: extPx,
+              fill: 'rgba(245,158,11,0.22)', stroke: '#f59e0b', 'stroke-width': 2.2, 'stroke-dasharray': '5,3', rx: 2, 'pointer-events': 'none'
+            }));
+            g.appendChild(mk('line', { x1: rx, y1: ly, x2: rx, y2: ly + extPx, stroke: '#fb923c', 'stroke-width': 3.2, 'pointer-events': 'none' }));
+            g.appendChild(mk('line', { x1: rx + rw, y1: ly, x2: rx + rw, y2: ly + extPx, stroke: '#fb923c', 'stroke-width': 3.2, 'pointer-events': 'none' }));
+            g.appendChild(mk('text', { x: rx + rw/2, y: ly + extPx/2 + 3, 'text-anchor': 'middle', fill: '#fde68a', 'font-size': 8.2, 'font-weight': 800, 'font-family': 'Tajawal', 'pointer-events': 'none' }, `بسطة بارزة +${extLen.toFixed(1)}m`));
+            const ax = rx + rw * 0.25;
+            const ay1 = extSide === 'pos' ? (ry + rh - 8) : (ry + 8);
+            const ay2 = extSide === 'pos' ? (ry + 8) : (ry + rh - 8);
+            const tip = extSide === 'pos' ? `${ax},${ay2-2} ${ax-4},${ay2+6} ${ax+4},${ay2+6}` : `${ax},${ay2+2} ${ax-4},${ay2-6} ${ax+4},${ay2-6}`;
+            g.appendChild(mk('line', { x1: ax, y1: ay1, x2: ax, y2: ay2, stroke: '#fbbf24', 'stroke-width': 1.8, 'pointer-events': 'none' }));
+            g.appendChild(mk('polygon', { points: tip, fill: '#fbbf24', 'pointer-events': 'none' }));
+          } else {
+            const landH = rh * 0.25;
+            const flightH = rh - landH;
+            g.appendChild(mk('line', { x1: rx + rw/2, y1: ry + landH, x2: rx + rw/2, y2: ry + rh, stroke: '#38bdf8', 'stroke-width': 1.4, 'pointer-events': 'none' }));
+            g.appendChild(mk('line', { x1: rx, y1: ry + landH, x2: rx + rw, y2: ry + landH, stroke: '#7dd3fc', 'stroke-width': 1.5, 'pointer-events': 'none' }));
+            for (let i = 1; i < nTreads; i++) {
+              const y = ry + landH + (flightH * i) / nTreads;
+              g.appendChild(mk('line', { x1: rx, y1: y, x2: rx + rw, y2: y, stroke: 'rgba(125,211,252,0.75)', 'stroke-width': 1.0, 'pointer-events': 'none' }));
+            }
+            const ax = rx + rw * 0.25;
+            g.appendChild(mk('line', { x1: ax, y1: ry + rh - 8, x2: ax, y2: ry + landH + 8, stroke: '#fbbf24', 'stroke-width': 1.8, 'pointer-events': 'none' }));
+            g.appendChild(mk('polygon', { points: `${ax},${ry+landH+6} ${ax-4},${ry+landH+14} ${ax+4},${ry+landH+14}`, fill: '#fbbf24', 'pointer-events': 'none' }));
           }
-          const ax = rx + rw * 0.25;
-          g.appendChild(mk('line', { x1: ax, y1: ry + rh - 8, x2: ax, y2: ry + landH + 8, stroke: '#fbbf24', 'stroke-width': 1.8, 'pointer-events': 'none' }));
-          g.appendChild(mk('polygon', { points: `${ax},${ry+landH+6} ${ax-4},${ry+landH+14} ${ax+4},${ry+landH+14}`, fill: '#fbbf24', 'pointer-events': 'none' }));
         }
 
         // Badge label
@@ -11992,42 +12093,62 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           const midY = yBase + hs * 0.5;
           const rise = (hs * 0.5) / stepsPerFlight;
 
+          const landOut3D = !!s.stairPlacement.landOut;
+          const extLen3D = Math.max(0.5, parseFloat(s.stairPlacement.extLen) || 1.2);
+          const extNeg3D = s.stairPlacement.extSide === 'neg';
+          const matCantBeam = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4, metalness: 0.15 });
+
           if (s.stairPlacement.dir === 'X') {
-            const landLen = bw * 0.25;
-            const flLen = bw - landLen;
+            const landLen = landOut3D ? extLen3D : bw * 0.25;
+            const flLen = landOut3D ? bw : (bw - landLen);
             const tread = flLen / stepsPerFlight;
-            // Mid Landing
-            const lMesh = new THREE.Mesh(new THREE.BoxGeometry(landLen, 0.18, bd * 0.92), matLand);
-            lMesh.position.set(bx2 - landLen / 2, midY - 0.09, (bzMin + bzMax) / 2);
+            const lxCenter = landOut3D
+              ? (extNeg3D ? (bx1 - landLen / 2) : (bx2 + landLen / 2))
+              : (bx2 - landLen / 2);
+            const lMesh = new THREE.Mesh(new THREE.BoxGeometry(landLen, 0.18, bd * 0.92), landOut3D ? matCantBeam : matLand);
+            lMesh.position.set(lxCenter, midY - 0.09, (bzMin + bzMax) / 2);
             grp.add(lMesh);
-            // Flight 1 (up to mid landing)
-            for (let i = 0; i < stepsPerFlight; i++) {
-              const sm = new THREE.Mesh(new THREE.BoxGeometry(tread, rise, bd * 0.43), matStep);
-              sm.position.set(bx1 + tread * (i + 0.5), yBase + rise * (i + 0.5), bzMin + bd * 0.24);
-              grp.add(sm);
+            if (landOut3D) {
+              for (const zBeam of [bzMin + bd * 0.04, bzMax - bd * 0.04]) {
+                const cb = new THREE.Mesh(new THREE.BoxGeometry(landLen, 0.40, 0.22), matCantBeam);
+                cb.position.set(lxCenter, midY - 0.20, zBeam);
+                grp.add(cb);
+              }
             }
-            // Flight 2 (return from mid landing to next floor)
             for (let i = 0; i < stepsPerFlight; i++) {
+              const xStep1 = (landOut3D && extNeg3D) ? (bx2 - tread * (i + 0.5)) : (bx1 + tread * (i + 0.5));
+              const xStep2 = (landOut3D && extNeg3D) ? (bx1 + tread * (i + 0.5)) : ((landOut3D ? bx2 : (bx2 - landLen)) - tread * (i + 0.5));
               const sm = new THREE.Mesh(new THREE.BoxGeometry(tread, rise, bd * 0.43), matStep);
-              sm.position.set(bx2 - landLen - tread * (i + 0.5), midY + rise * (i + 0.5), bzMax - bd * 0.24);
+              sm.position.set(xStep1, yBase + rise * (i + 0.5), bzMin + bd * 0.24);
               grp.add(sm);
+              const sm2 = new THREE.Mesh(new THREE.BoxGeometry(tread, rise, bd * 0.43), matStep);
+              sm2.position.set(xStep2, midY + rise * (i + 0.5), bzMax - bd * 0.24);
+              grp.add(sm2);
             }
           } else {
-            const landLen = bd * 0.25;
-            const flLen = bd - landLen;
+            const landLen = landOut3D ? extLen3D : bd * 0.25;
+            const flLen = landOut3D ? bd : (bd - landLen);
             const tread = flLen / stepsPerFlight;
-            const lMesh = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.92, 0.18, landLen), matLand);
-            lMesh.position.set((bx1 + bx2) / 2, midY - 0.09, bzMax - landLen / 2);
+            const lzCenter = landOut3D
+              ? (extNeg3D ? (bzMax + landLen / 2) : (bzMin - landLen / 2))
+              : (bzMax - landLen / 2);
+            const lMesh = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.92, 0.18, landLen), landOut3D ? matCantBeam : matLand);
+            lMesh.position.set((bx1 + bx2) / 2, midY - 0.09, lzCenter);
             grp.add(lMesh);
+            if (landOut3D) {
+              for (const xBeam of [bx1 + bw * 0.04, bx2 - bw * 0.04]) {
+                const cb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.40, landLen), matCantBeam);
+                cb.position.set(xBeam, midY - 0.20, lzCenter);
+                grp.add(cb);
+              }
+            }
             for (let i = 0; i < stepsPerFlight; i++) {
               const sm = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.43, rise, tread), matStep);
               sm.position.set(bx1 + bw * 0.24, yBase + rise * (i + 0.5), bzMin + tread * (i + 0.5));
               grp.add(sm);
-            }
-            for (let i = 0; i < stepsPerFlight; i++) {
-              const sm = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.43, rise, tread), matStep);
-              sm.position.set(bx2 - bw * 0.24, midY + rise * (i + 0.5), bzMax - landLen - tread * (i + 0.5));
-              grp.add(sm);
+              const sm2 = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.43, rise, tread), matStep);
+              sm2.position.set(bx2 - bw * 0.24, midY + rise * (i + 0.5), (landOut3D ? bzMax : (bzMax - landLen)) - tread * (i + 0.5));
+              grp.add(sm2);
             }
           }
         }
@@ -12068,6 +12189,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         if ($id('chkStairShow')) $id('chkStairShow').checked = !!s.stairPlacement.show;
         if ($id('selStairDir')) $id('selStairDir').value = s.stairPlacement.dir || 'X';
         if ($id('selStairStories')) $id('selStairStories').value = s.stairPlacement.storiesMode || 'all';
+        if ($id('chkStairLandOut')) $id('chkStairLandOut').checked = !!s.stairPlacement.landOut;
+        if ($id('inpStairExtLen')) $id('inpStairExtLen').value = (s.stairPlacement.extLen || 1.2).toFixed(1);
+        if ($id('selStairExtSide')) $id('selStairExtSide').value = s.stairPlacement.extSide || 'pos';
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
@@ -12086,7 +12210,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             bayI: i,
             bayJ: j,
             dir: ($id('selStairDir') && $id('selStairDir').value) || 'X',
-            storiesMode: ($id('selStairStories') && $id('selStairStories').value) || 'all'
+            storiesMode: ($id('selStairStories') && $id('selStairStories').value) || 'all',
+            landOut: !!($id('chkStairLandOut') && $id('chkStairLandOut').checked),
+            extLen: Math.max(0.5, Math.min(3.0, parseFloat($id('inpStairExtLen')?.value) || 1.2)),
+            extSide: ($id('selStairExtSide') && $id('selStairExtSide').value) || 'pos'
           };
           closeModal();
           if (typeof renderPlan === 'function') renderPlan();
@@ -12784,6 +12911,337 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           if (vi) vi.scrollTop = 0;
         });
       });
+    })();
+  </script>
+
+  <!-- v12.5: CANTILEVER BEAMS ON PLAN MODAL -->
+  <div id="cantBeamModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center z-[9995] p-3">
+    <div class="bg-[#181e29] border border-amber-500/50 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden text-xs">
+      <div class="bg-[#111722] border-b border-slate-700/80 px-4 py-3 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-amber-300">↗ إضافة بيم كانتليفر (كابولي) للمخطط</h3>
+          <p class="text-[10.5px] text-slate-400">يثبت في أي عمود أو تقاطع محاور ويمتد للخارج مع تصميم فوري (2D + 3D)</p>
+        </div>
+        <button type="button" id="btnCloseCB" class="text-slate-400 hover:text-white text-lg leading-none px-2">✕</button>
+      </div>
+      <div class="p-4 space-y-3 max-h-[75vh] overflow-y-auto">
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="block"><span class="text-slate-300">نقطة الارتكاز (العمود / المحور)</span>
+            <select id="selCBNode" class="eng-input mt-1 text-xs"></select>
+          </label>
+          <label class="block"><span class="text-slate-300">اتجاه البروز للخارج</span>
+            <select id="selCBDir" class="eng-input mt-1 text-xs">
+              <option value="+X">يمين (+X)</option>
+              <option value="-X">يسار (-X)</option>
+              <option value="+Y">أعلى (+Y)</option>
+              <option value="-Y">أسفل (-Y)</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="block"><span class="text-slate-300">طول الكانتليفر L (m)</span>
+            <input id="inpCBLen" type="number" step="0.1" min="0.3" max="6" value="1.5" class="eng-input mt-1 text-center ltr" />
+          </label>
+          <label class="block"><span class="text-slate-300">العرض b (cm)</span>
+            <input id="inpCBB" type="number" step="5" min="15" max="60" value="25" class="eng-input mt-1 text-center ltr" />
+          </label>
+          <label class="block"><span class="text-slate-300">العمق h (cm)</span>
+            <input id="inpCBH" type="number" step="5" min="25" max="120" value="50" class="eng-input mt-1 text-center ltr" />
+          </label>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="block"><span class="text-slate-300">حمل موزع w (kN/m)</span>
+            <input id="inpCBw" type="number" step="1" min="0" max="150" value="15" class="eng-input mt-1 text-center ltr" />
+          </label>
+          <label class="block"><span class="text-slate-300">حمل طرفي P (kN)</span>
+            <input id="inpCBP" type="number" step="1" min="0" max="300" value="0" class="eng-input mt-1 text-center ltr" />
+          </label>
+          <label class="block"><span class="text-slate-300">الطوابق</span>
+            <select id="selCBStories" class="eng-input mt-1 text-xs">
+              <option value="all">كل الطوابق</option>
+              <option value="first">الأرضي فقط</option>
+            </select>
+          </label>
+        </div>
+        <div id="cbLivePreview" class="bg-slate-900/90 border border-amber-500/30 rounded-lg p-2.5 text-[11px] space-y-1"></div>
+        <button type="button" id="btnAddCB" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2 rounded-lg transition text-xs">
+          + إضافة البيم الكانتليفر للمخطط (2D &amp; 3D)
+        </button>
+        <div class="border-t border-slate-700/80 pt-2.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-200">أبيام الكانتليفر المضافة</span>
+            <button type="button" id="btnClearCB" class="text-[10.5px] text-rose-400 hover:text-rose-200 underline">مسح الكل</button>
+          </div>
+          <div id="cbListBox" class="space-y-1 max-h-36 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="v125-cant-beams-script">
+    (function initV125CantBeams() {
+      const $id = (id) => document.getElementById(id);
+
+      function ensureCBState() {
+        if (typeof state === 'undefined' || !state) return null;
+        if (!Array.isArray(state.cantBeams)) state.cantBeams = [];
+        return state;
+      }
+
+      function getCoords(s) {
+        const sx = (s && s.spacingsX && s.spacingsX.length) ? s.spacingsX : [4.0, 4.0];
+        const sy = (s && s.spacingsY && s.spacingsY.length) ? s.spacingsY : [4.0, 4.0];
+        const xs = [0], ys = [0];
+        sx.forEach(d => xs.push(xs[xs.length - 1] + d));
+        sy.forEach(d => ys.push(ys[ys.length - 1] + d));
+        return { xs, ys, sx, sy };
+      }
+
+      function calcCantBeam(L, bCm, hCm, w, P) {
+        const fy = (typeof state !== 'undefined' && state && state.fy) ? state.fy : 420;
+        const sw = (bCm / 100) * (hCm / 100) * 25;
+        const wTot = w + sw * 1.2;
+        const muNeg = (wTot * L * L) / 2 + P * L;
+        const vuMax = wTot * L + P;
+        const dMm = Math.max(100, hCm * 10 - 40);
+        const asTop = Math.max((muNeg * 1e6) / (0.9 * fy * 0.88 * dMm), 0.0033 * bCm * 10 * dMm);
+        const defRatio = (L * 1000) / dMm;
+        const defOk = defRatio <= 10;
+        return { sw, wTot, muNeg, vuMax, dMm, asTop, defRatio, defOk };
+      }
+
+      function updateCBPreview() {
+        const prev = $id('cbLivePreview');
+        if (!prev) return;
+        const L = Math.max(0.3, parseFloat($id('inpCBLen')?.value) || 1.5);
+        const b = Math.max(15, parseFloat($id('inpCBB')?.value) || 25);
+        const h = Math.max(25, parseFloat($id('inpCBH')?.value) || 50);
+        const w = Math.max(0, parseFloat($id('inpCBw')?.value) || 0);
+        const P = Math.max(0, parseFloat($id('inpCBP')?.value) || 0);
+        const c = calcCantBeam(L, b, h, w, P);
+        prev.innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-400">العزم السالب الأقصى (<span class="ltr">Mu-</span>):</span><span class="font-bold text-amber-300 ltr">${c.muNeg.toFixed(2)} kN·m</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">القص الأقصى (<span class="ltr">Vu</span>):</span><span class="font-bold text-sky-300 ltr">${c.vuMax.toFixed(2)} kN</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">التسليح العلوي المطلوب (<span class="ltr">As,top</span>):</span><span class="font-bold text-rose-300 ltr">${Math.round(c.asTop)} mm²</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">فحص الترخيم (<span class="ltr">L/d ≤ 10</span>):</span><span class="font-bold ${c.defOk ? 'text-emerald-300' : 'text-rose-400'} ltr">${c.defRatio.toFixed(1)} ${c.defOk ? '✓ آمن' : '⚠ زِد العمق h'}</span></div>
+        `;
+      }
+
+      function populateCBNodeSelect() {
+        const s = ensureCBState();
+        const sel = $id('selCBNode');
+        if (!s || !sel) return;
+        const { xs, ys } = getCoords(s);
+        const prev = sel.value;
+        sel.innerHTML = '';
+        for (let i = 0; i < xs.length; i++) {
+          for (let j = 0; j < ys.length; j++) {
+            const opt = document.createElement('option');
+            opt.value = `${i},${j}`;
+            opt.textContent = `${String.fromCharCode(65 + i)}${j + 1} (${xs[i].toFixed(1)}m, ${ys[j].toFixed(1)}m)`;
+            sel.appendChild(opt);
+          }
+        }
+        if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+      }
+
+      function refreshCBList() {
+        const s = ensureCBState();
+        const box = $id('cbListBox');
+        if (!s || !box) return;
+        if (!s.cantBeams.length) {
+          box.innerHTML = '<div class="text-slate-500 text-center py-2">لا توجد أبيام كانتليفر مضافة حالياً</div>';
+          return;
+        }
+        box.innerHTML = s.cantBeams.map((cb, idx) => {
+          const node = `${String.fromCharCode(65 + cb.nodeI)}${cb.nodeJ + 1}`;
+          return `<div class="flex items-center justify-between bg-slate-900 border border-slate-700 rounded px-2 py-1.5">
+            <span class="ltr text-amber-300 font-bold text-[10.5px]">CB${idx+1} [${node} ${cb.dir}] L=${cb.len.toFixed(1)}m · ${cb.b}×${cb.h} · Mu-=${cb.muNeg.toFixed(1)}kN·m</span>
+            <button type="button" data-delcb="${idx}" class="text-rose-400 hover:text-rose-200 font-bold px-1.5">✕</button>
+          </div>`;
+        }).join('');
+        box.querySelectorAll('[data-delcb]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            s.cantBeams.splice(parseInt(btn.dataset.delcb, 10), 1);
+            if (typeof saveState === 'function') saveState();
+            refreshCBList();
+            if (typeof renderPlan === 'function') renderPlan();
+            if (typeof window.sync3DExtras === 'function') window.sync3DExtras();
+          });
+        });
+      }
+
+      window.drawCantBeamsOverlay = function(svg, tx, ty, scale) {
+        const s = ensureCBState();
+        if (!s || !svg || !s.cantBeams.length) return;
+        const { xs, ys } = getCoords(s);
+        const NS = 'http://www.w3.org/2000/svg';
+        const old = svg.querySelector('#v125CantBeamsOverlay');
+        if (old) old.remove();
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('id', 'v125CantBeamsOverlay');
+        const mk = (tag, attrs, text) => {
+          const el = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+          if (text !== undefined) el.textContent = text;
+          return el;
+        };
+
+        s.cantBeams.forEach((cb, idx) => {
+          const i = Math.min(Math.max(0, cb.nodeI), xs.length - 1);
+          const j = Math.min(Math.max(0, cb.nodeJ), ys.length - 1);
+          const x0 = xs[i], y0 = ys[j];
+          let x1 = x0, y1 = y0;
+          if (cb.dir === '+X') x1 += cb.len;
+          else if (cb.dir === '-X') x1 -= cb.len;
+          else if (cb.dir === '+Y') y1 += cb.len;
+          else y1 -= cb.len;
+
+          const px0 = tx(x0), py0 = ty(y0), px1 = tx(x1), py1 = ty(y1);
+          // Fixed support anchor block
+          g.appendChild(mk('rect', { x: px0 - 5, y: py0 - 5, width: 10, height: 10, fill: '#f59e0b', stroke: '#0f172a', 'stroke-width': 1.5, rx: 1.5 }));
+          // Cantilever beam shaft
+          g.appendChild(mk('line', { x1: px0, y1: py0, x2: px1, y2: py1, stroke: '#fb923c', 'stroke-width': 6.5, 'stroke-linecap': 'butt' }));
+          g.appendChild(mk('line', { x1: px0, y1: py0, x2: px1, y2: py1, stroke: '#fde68a', 'stroke-width': 1.6, 'stroke-dasharray': '5,3' }));
+          // Free tip marker / point load indicator
+          g.appendChild(mk('circle', { cx: px1, cy: py1, r: cb.P > 0 ? 5.5 : 3.5, fill: cb.P > 0 ? '#ef4444' : '#fbbf24', stroke: '#0f172a', 'stroke-width': 1.2 }));
+          // Callout label
+          const lx = (px0 + px1) / 2, ly = (py0 + py1) / 2 - 14;
+          const label = `CB${idx+1} ${cb.len.toFixed(1)}m (${cb.muNeg.toFixed(0)}kN·m)`;
+          g.appendChild(mk('rect', { x: lx - 48, y: ly - 10, width: 96, height: 16, rx: 4, fill: 'rgba(15,23,42,0.92)', stroke: '#f59e0b', 'stroke-width': 1 }));
+          g.appendChild(mk('text', { x: lx, y: ly + 1.5, 'text-anchor': 'middle', fill: '#fde68a', 'font-size': 8.2, 'font-weight': 700, 'font-family': 'Inter' }, label));
+        });
+        svg.appendChild(g);
+      };
+
+      function drawCantBeams3D() {
+        if (typeof THREE === 'undefined' || typeof threeCtx === 'undefined' || !threeCtx || !threeCtx.scene || typeof model === 'undefined' || !model) return;
+        const old = threeCtx.scene.getObjectByName('v125CantBeams3DGroup');
+        if (old) threeCtx.scene.remove(old);
+        const s = ensureCBState();
+        if (!s || !s.cantBeams.length) return;
+        const fb = getCoords(s);
+        const xs = (model.xs && model.xs.length) ? model.xs : fb.xs;
+        const ys = (model.ys && model.ys.length) ? model.ys : fb.ys;
+        const totX = model.totalLx || xs[xs.length - 1];
+        const totY = model.totalLy || ys[ys.length - 1];
+        const nStoriesAll = Math.max(1, parseInt(s.stories, 10) || (model.storyHeights && model.storyHeights.length) || 1);
+        const defaultHs = parseFloat(s.hTyp) || 3.2;
+
+        const grp = new THREE.Group();
+        grp.name = 'v125CantBeams3DGroup';
+        const matCB = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.2 });
+
+        s.cantBeams.forEach(cb => {
+          const i = Math.min(Math.max(0, cb.nodeI), xs.length - 1);
+          const j = Math.min(Math.max(0, cb.nodeJ), ys.length - 1);
+          const x0 = xs[i] - totX / 2;
+          const z0 = -(ys[j] - totY / 2);
+          const bw = Math.max(0.15, cb.b / 100);
+          const bh = Math.max(0.25, cb.h / 100);
+          const nSt = cb.storiesMode === 'first' ? 1 : nStoriesAll;
+          for (let st = 0; st < nSt; st++) {
+            const yTop = (model.elevations && Number.isFinite(model.elevations[st + 1])) ? model.elevations[st + 1] : ((st + 1) * defaultHs);
+            let geo, mx = x0, mz = z0;
+            if (cb.dir === '+X' || cb.dir === '-X') {
+              geo = new THREE.BoxGeometry(cb.len, bh, bw);
+              mx += (cb.dir === '+X' ? cb.len / 2 : -cb.len / 2);
+            } else {
+              geo = new THREE.BoxGeometry(bw, bh, cb.len);
+              mz += (cb.dir === '+Y' ? -cb.len / 2 : cb.len / 2);
+            }
+            const mesh = new THREE.Mesh(geo, matCB);
+            mesh.position.set(mx, yTop - bh / 2, mz);
+            grp.add(mesh);
+          }
+        });
+        threeCtx.scene.add(grp);
+        if (threeCtx.renderer && threeCtx.camera) threeCtx.renderer.render(threeCtx.scene, threeCtx.camera);
+      }
+
+      // Hook into drawSecondaryAndCriticalOverlay and sync3DExtras
+      const origOverlay = window.drawSecondaryAndCriticalOverlay;
+      window.drawSecondaryAndCriticalOverlay = function(svg, tx, ty, scale) {
+        if (typeof origOverlay === 'function') origOverlay(svg, tx, ty, scale);
+        window.drawCantBeamsOverlay(svg, tx, ty, scale);
+      };
+      const origSync = window.sync3DExtras;
+      window.sync3DExtras = function() {
+        if (typeof origSync === 'function') origSync();
+        drawCantBeams3D();
+      };
+
+      const modal = $id('cantBeamModal');
+      const openCBModal = () => {
+        populateCBNodeSelect();
+        refreshCBList();
+        updateCBPreview();
+        if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+      };
+      const closeCBModal = () => {
+        if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+      };
+
+      if ($id('btnOpenCantBeam')) $id('btnOpenCantBeam').addEventListener('click', openCBModal);
+      if ($id('btnCloseCB')) $id('btnCloseCB').addEventListener('click', closeCBModal);
+      ['inpCBLen', 'inpCBB', 'inpCBH', 'inpCBw', 'inpCBP'].forEach(id => {
+        const el = $id(id);
+        if (el) el.addEventListener('input', updateCBPreview);
+      });
+      if ($id('btnAddCB')) {
+        $id('btnAddCB').addEventListener('click', () => {
+          const s = ensureCBState();
+          if (!s) return;
+          const [nodeI, nodeJ] = (($id('selCBNode')?.value) || '0,0').split(',').map(Number);
+          const dir = $id('selCBDir')?.value || '+X';
+          const len = Math.max(0.3, Math.min(6.0, parseFloat($id('inpCBLen')?.value) || 1.5));
+          const b = Math.max(15, parseFloat($id('inpCBB')?.value) || 25);
+          const h = Math.max(25, parseFloat($id('inpCBH')?.value) || 50);
+          const w = Math.max(0, parseFloat($id('inpCBw')?.value) || 0);
+          const P = Math.max(0, parseFloat($id('inpCBP')?.value) || 0);
+          const storiesMode = $id('selCBStories')?.value || 'all';
+          const calc = calcCantBeam(len, b, h, w, P);
+          s.cantBeams.push({ nodeI, nodeJ, dir, len, b, h, w, P, storiesMode, ...calc });
+          if (typeof saveState === 'function') saveState();
+          refreshCBList();
+          if (typeof renderPlan === 'function') renderPlan();
+          if (typeof window.sync3DExtras === 'function') window.sync3DExtras();
+          if (typeof showToast === 'function') showToast(`✓ تمت إضافة بيم كانتليفر L=${len.toFixed(1)}m (Mu-=${calc.muNeg.toFixed(1)} kN·m)`);
+        });
+      }
+      if ($id('btnClearCB')) {
+        $id('btnClearCB').addEventListener('click', () => {
+          const s = ensureCBState();
+          if (!s) return;
+          s.cantBeams = [];
+          if (typeof saveState === 'function') saveState();
+          refreshCBList();
+          if (typeof renderPlan === 'function') renderPlan();
+          if (typeof window.sync3DExtras === 'function') window.sync3DExtras();
+        });
+      }
+      setTimeout(() => {
+        if (typeof renderPlan === 'function') renderPlan();
+        drawCantBeams3D();
+      }, 650);
+    })();
+  </script>
+
+  <script id="v126-sw-force-update">
+    (function() {
+      if ('serviceWorker' in navigator) {
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.getRegistrations().then(regs => {
+            regs.forEach(r => r.update().catch(() => {}));
+          }).catch(() => {});
+        });
+      }
     })();
   </script>
 </body>
