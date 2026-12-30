@@ -839,7 +839,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.10 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.12 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -1043,7 +1043,7 @@
 
 
   <style id="v122-dedicated-inputs-view">
-    /* === SAAD structLab pro v12.10 — Dedicated Full-Width Inputs View (#view-inputs) === */
+    /* === SAAD structLab pro v12.12 — Dedicated Full-Width Inputs View (#view-inputs) === */
     #view-inputs {
       -webkit-overflow-scrolling: touch;
     }
@@ -1191,7 +1191,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.10 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.12 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -2459,7 +2459,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.10 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.12 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -4214,7 +4214,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.10</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.12</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -8893,7 +8893,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.10</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.12</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -11201,66 +11201,179 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           <span class="text-amber-300 font-bold">إجمالي الفتحات/طابق: ${dwTotalAreaFloor.toFixed(2)} m² (${(openPct*100).toFixed(1)}%)</span>
         `;
 
-        // Render Plan SVG
+        // Render Plan SVG (v12.12: exact room grid from model spacingsX/spacingsY + cantilevers + clean labels)
         const pSvg = $w('svgWBFPlan');
         if (pSvg) {
-          const pad = 42, W = 600, H = 260;
-          const sc = Math.min((W - 2*pad) / Lx, (H - 2*pad) / Ly);
-          const ox = (W - Lx * sc) / 2, oy = (H - Ly * sc) / 2;
+          pSvg.setAttribute('viewBox', '0 0 600 290');
+          pSvg.style.direction = 'ltr';
+          const sxArr = (Array.isArray(state.spacingsX) && state.spacingsX.length) ? state.spacingsX : Array(nIntY + 1).fill(Lx / (nIntY + 1));
+          const syArr = (Array.isArray(state.spacingsY) && state.spacingsY.length) ? state.spacingsY : Array(nIntX + 1).fill(Ly / (nIntX + 1));
+          const mLx = sxArr.reduce((a, b) => a + b, 0);
+          const mLy = syArr.reduce((a, b) => a + b, 0);
+          const xsM = [0], ysM = [0];
+          sxArr.forEach(d => xsM.push(xsM[xsM.length - 1] + d));
+          syArr.forEach(d => ysM.push(ysM[ysM.length - 1] + d));
+
+          // Extra margins if special cantilever slabs exist
+          const specs = Array.isArray(state.specialSlabs) ? state.specialSlabs : [];
+          let extraTop = 0, extraBot = 0, extraL = 0, extraR = 0;
+          specs.forEach(sl => {
+            const p = Math.max(0.2, sl.p1 || 1.5);
+            if (sl.edge === 'top') extraTop = Math.max(extraTop, p);
+            else if (sl.edge === 'bottom') extraBot = Math.max(extraBot, p);
+            else if (sl.edge === 'left') extraL = Math.max(extraL, p);
+            else if (sl.edge === 'right') extraR = Math.max(extraR, p);
+          });
+
+          const W = 600, H = 290, padX = 56, padT = 40, padB = 42;
+          const totalW = mLx + extraL + extraR;
+          const totalH = mLy + extraTop + extraBot;
+          const sc = Math.min((W - 2 * padX) / totalW, (H - padT - padB) / totalH);
+          const ox = (W - totalW * sc) / 2 + extraL * sc;
+          const oy = padT + (H - padT - padB - totalH * sc) / 2 + extraTop * sc;
+          const toX = x => ox + x * sc;
+          const toY = y => oy + (mLy - y) * sc; // match 2D Plan: y=0 bottom, y=mLy top
+
           const extXRow = rows.find(r => r.name.includes('Ext-X'));
           const intXRow = rows.find(r => r.name.includes('Int-X'));
           const extYRow = rows.find(r => r.name.includes('Ext-Y'));
           const intYRow = rows.find(r => r.name.includes('Int-Y'));
-          const col = (r) => !r ? '#64748b' : (r.dc <= 0.85 ? '#10b981' : (r.dc <= 1.0 ? '#f59e0b' : '#f43f5e'));
+          const col = (r) => !r ? '#10b981' : (r.dc <= 0.85 ? '#10b981' : (r.dc <= 1.0 ? '#f59e0b' : '#f43f5e'));
 
-          let g = `<rect x="${ox-6}" y="${oy-6}" width="${Lx*sc+12}" height="${Ly*sc+12}" fill="rgba(249,115,22,0.06)" stroke="#fb923c" stroke-width="1" stroke-dasharray="5,3"/>`;
-          // Horizontal X walls
-          for (let i = 0; i <= nIntX + 1; i++) {
-            const y = oy + (Ly * sc) * (i / (nIntX + 1));
-            const isExt = i === 0 || i === nIntX + 1;
+          let g = `<rect x="${toX(0)-8}" y="${toY(mLy)-8}" width="${mLx*sc+16}" height="${mLy*sc+16}" fill="rgba(249,115,22,0.06)" stroke="#fb923c" stroke-width="1.2" stroke-dasharray="5,3"/>`;
+
+          // Draw slab bays + bay dims
+          for (let i = 0; i < sxArr.length; i++) {
+            for (let j = 0; j < syArr.length; j++) {
+              const bx = toX(xsM[i]), by = toY(ysM[j + 1]);
+              const bw = sxArr[i] * sc, bh = syArr[j] * sc;
+              g += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="rgba(56,189,248,0.07)"/>`;
+              g += `<text x="${bx+bw/2}" y="${by+bh/2+4}" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" font-family="Inter">${sxArr[i].toFixed(1)}×${syArr[j].toFixed(1)} m</text>`;
+            }
+          }
+
+          // Draw special cantilever slabs from model
+          specs.forEach(sl => {
+            const p = Math.max(0.2, sl.p1 || 1.5);
+            const hasBay = Number.isInteger(sl.bayI) && Number.isInteger(sl.bayJ) && sl.bayI >= 0 && sl.bayI < sxArr.length && sl.bayJ >= 0 && sl.bayJ < syArr.length;
+            const bx1 = hasBay ? xsM[sl.bayI] : 0, bx2 = hasBay ? xsM[sl.bayI + 1] : mLx;
+            const by1 = hasBay ? ysM[sl.bayJ] : 0, by2 = hasBay ? ysM[sl.bayJ + 1] : mLy;
+            let rx = 0, ry = 0, rw = 0, rh = 0;
+            if (sl.edge === 'top')    { rx = toX(bx1); ry = toY(by2 + p); rw = (bx2 - bx1) * sc; rh = p * sc; }
+            else if (sl.edge === 'bottom') { rx = toX(bx1); ry = toY(by1); rw = (bx2 - bx1) * sc; rh = p * sc; }
+            else if (sl.edge === 'left')   { rx = toX(bx1 - p); ry = toY(by2); rw = p * sc; rh = (by2 - by1) * sc; }
+            else                           { rx = toX(bx2); ry = toY(by2); rw = p * sc; rh = (by2 - by1) * sc; }
+            g += `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="rgba(14,165,233,0.18)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5,3"/>`;
+            g += `<text x="${rx+rw/2}" y="${ry+rh/2+3}" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="700" font-family="Inter">Cant ${p.toFixed(1)}m</text>`;
+          });
+
+          // Horizontal X walls (from actual model grid)
+          ysM.forEach((yv, idxY) => {
+            const isExt = idxY === 0 || idxY === ysM.length - 1;
             const r = isExt ? extXRow : intXRow;
-            g += `<line x1="${ox}" y1="${y}" x2="${ox+Lx*sc}" y2="${y}" stroke="${col(r)}" stroke-width="${isExt?6:4.5}" stroke-linecap="square"/>`;
-            if (r) g += `<text x="${ox+Lx*sc/2}" y="${y-6}" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="Inter">${r.totalServ.toFixed(0)} kN/m (B=${r.stripB.toFixed(2)}m)</text>`;
-          }
-          // Vertical Y walls
-          for (let j = 0; j <= nIntY + 1; j++) {
-            const x = ox + (Lx * sc) * (j / (nIntY + 1));
-            const isExt = j === 0 || j === nIntY + 1;
+            const py = toY(yv);
+            g += `<line x1="${toX(0)}" y1="${py}" x2="${toX(mLx)}" y2="${py}" stroke="${col(r)}" stroke-width="${isExt?6.5:4.5}" stroke-linecap="square"/>`;
+            if (r) {
+              const ly = idxY === 0 ? py + 15 : py - 7;
+              g += `<text x="${toX(mLx/2)}" y="${ly}" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="600" font-family="Inter">${r.totalServ.toFixed(0)} kN/m · B=${r.stripB.toFixed(2)}m</text>`;
+            }
+          });
+          // Vertical Y walls (from actual model grid)
+          xsM.forEach((xv, idxX) => {
+            const isExt = idxX === 0 || idxX === xsM.length - 1;
             const r = isExt ? extYRow : intYRow;
-            g += `<line x1="${x}" y1="${oy}" x2="${x}" y2="${oy+Ly*sc}" stroke="${col(r)}" stroke-width="${isExt?6:4.5}" stroke-linecap="square"/>`;
-          }
-          g += `<text x="${W/2}" y="20" text-anchor="middle" fill="#fdba74" font-size="10.5" font-weight="700" font-family="Inter">Lx = ${Lx.toFixed(1)} m × Ly = ${Ly.toFixed(1)} m | tw = ${twCm} cm | ${N} Stories</text>`;
-          g += `<text x="${W/2}" y="${H-10}" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Tajawal">أخضر: آمن · كهرماني: حرج · أحمر: غير آمن | الخط المتقطع: حدود الأساس الشريطي</text>`;
+            const px = toX(xv);
+            g += `<line x1="${px}" y1="${toY(mLy)}" x2="${px}" y2="${toY(0)}" stroke="${col(r)}" stroke-width="${isExt?6.5:4.5}" stroke-linecap="square"/>`;
+          });
+
+          // Bottom overall dimension
+          g += `<line x1="${toX(0)}" y1="${H-24}" x2="${toX(mLx)}" y2="${H-24}" stroke="#94a3b8" stroke-width="1"/>`;
+          g += `<text x="${toX(mLx/2)}" y="${H-10}" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="600" font-family="Inter">أخضر: آمن | كهرماني: حرج | أحمر: غير آمن | متقطع برتقالي: أساس شريطي | أزرق: كابولي</text>`;
+          g += `<text x="${W/2}" y="18" text-anchor="middle" fill="#fdba74" font-size="11" font-weight="700" font-family="Inter">Lx = ${mLx.toFixed(1)} m × Ly = ${mLy.toFixed(1)} m | tw = ${twCm} cm | ${N} ${N>1?'Stories':'Story'}</text>`;
           pSvg.innerHTML = g;
         }
 
-        // Render Section Elevation SVG
+        // Render Section Elevation SVG (v12.12: true cross-section with left/right/internal bearing walls, continuous lintel strictly within walls, door/window, slab & cantilever)
         const sSvg = $w('svgWBFSection');
         if (sSvg) {
-          const baseY = 205, topY = 40;
+          sSvg.setAttribute('viewBox', '0 0 600 285');
+          sSvg.style.direction = 'ltr';
+          const bL = 120, bR = 445, bW = bR - bL;
+          const wtPx = 18; // wall thickness visual px
+          const baseY = 216, topY = 48;
           const hStep = (baseY - topY) / N;
-          const wx1 = 155, wx2 = 180;
-          let g = `<rect x="85" y="${baseY+18}" width="170" height="14" fill="#475569" stroke="#94a3b8"/>`;
-          g += `<rect x="98" y="${baseY}" width="144" height="18" fill="rgba(249,115,22,0.35)" stroke="#fb923c" stroke-width="1.6"/>`;
-          g += `<rect x="${wx1-2}" y="${baseY-10}" width="${wx2-wx1+4}" height="10" fill="#38bdf8"/>`; // Plinth beam
-          if (lintelAllWalls) {
-            for (let kL = 0; kL < N; kL++) {
-              const yLintel = baseY - kL * hStep - hStep * 0.68;
-              g += `<rect x="45" y="${yLintel.toFixed(1)}" width="330" height="6" fill="rgba(245,158,11,0.85)" stroke="#fef08a" stroke-width="0.6"/>`;
-            }
-            g += `<text x="378" y="${(baseY - hStep * 0.68 + 4).toFixed(1)}" fill="#fcd34d" font-size="8" font-family="Tajawal" text-anchor="end">بيم العتب المستمر (${twCm}×${lintelHCm})</text>`;
-          }
+          const stripBVal = (rows[0] && rows[0].stripB) ? rows[0].stripB : 0.60;
+
+          // Wall X centers (external left + internal + external right)
+          const sxArrS = (Array.isArray(state.spacingsX) && state.spacingsX.length) ? state.spacingsX : [Lx];
+          const mLxS = sxArrS.reduce((a, b) => a + b, 0);
+          const xsMS = [0];
+          sxArrS.forEach(d => xsMS.push(xsMS[xsMS.length - 1] + d));
+          const wallXs = xsMS.map(x => bL + (x / mLxS) * bW);
+
+          // Check cantilever on top/right/left for section overhang visual
+          const specsS = Array.isArray(state.specialSlabs) ? state.specialSlabs : [];
+          const hasCantR = specsS.some(sl => sl.edge === 'right' || sl.edge === 'top');
+          const cantPx = hasCantR ? 54 : 0;
+
+          let g = `<line x1="35" y1="${baseY}" x2="565" y2="${baseY}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+          g += `<text x="42" y="${baseY-5}" fill="#94a3b8" font-size="8.5" font-family="Inter">G.L. (0.00)</text>`;
+
+          // Strip footings + PCC under every bearing wall
+          wallXs.forEach(wx => {
+            g += `<rect x="${wx-28}" y="${baseY+26}" width="56" height="10" fill="#475569" stroke="#94a3b8" stroke-width="0.8"/>`; // PCC
+            g += `<rect x="${wx-22}" y="${baseY+10}" width="44" height="16" fill="rgba(249,115,22,0.38)" stroke="#fb923c" stroke-width="1.4"/>`; // RC Strip
+            g += `<rect x="${wx-wtPx/2}" y="${baseY}" width="${wtPx}" height="10" fill="#38bdf8" opacity="0.85"/>`; // Plinth / DPC
+          });
+
+          // Stories: walls, doors/windows, continuous lintel STRICTLY between outer walls, RC slab + ring beam
           for (let k = 0; k < N; k++) {
             const yBot = baseY - k * hStep;
             const yTop = yBot - hStep;
-            g += `<rect x="${wx1}" y="${yTop+8}" width="${wx2-wx1}" height="${hStep-8}" fill="rgba(234,88,12,0.22)" stroke="#fb923c" stroke-width="1.2"/>`;
-            g += `<rect x="115" y="${yTop}" width="190" height="8" fill="#38bdf8" stroke="#7dd3fc" stroke-width="1"/>`;
-            g += `<text x="315" y="${yTop + hStep/2}" fill="#cbd5e1" font-size="9.5" font-family="Tajawal">دور ${k+1} (${Hs}m)</text>`;
+            const slabT = 9;
+            const yLintel = yTop + Math.max(20, hStep * 0.28);
+
+            // Bearing walls
+            wallXs.forEach(wx => {
+              g += `<rect x="${wx-wtPx/2}" y="${yTop+slabT}" width="${wtPx}" height="${hStep-slabT}" fill="rgba(234,88,12,0.28)" stroke="#fb923c" stroke-width="1.2"/>`;
+            });
+
+            // Door & Window openings (background schematic)
+            const openY = yLintel + 7;
+            const openH = Math.max(18, yBot - openY - 2);
+            const winH = Math.max(14, openH * 0.52);
+            if (wallXs.length >= 2) {
+              const mid1 = (wallXs[0] + wallXs[1]) / 2;
+              g += `<rect x="${mid1-18}" y="${openY}" width="36" height="${winH}" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1"/>`;
+              g += `<line x1="${mid1}" y1="${openY}" x2="${mid1}" y2="${openY+winH}" stroke="#38bdf8" stroke-width="0.8"/>`;
+            }
+
+            // Sudanese continuous lintel beam (STRICTLY from left external wall face to right external wall face!)
+            if (lintelAllWalls) {
+              g += `<rect x="${bL-wtPx/2}" y="${yLintel}" width="${bW+wtPx}" height="7" fill="rgba(245,158,11,0.9)" stroke="#fef08a" stroke-width="0.7"/>`;
+            }
+
+            // RC Slab + Ring Beam (spanning walls + cantilever if present)
+            g += `<rect x="${bL-wtPx/2}" y="${yTop}" width="${bW+wtPx+cantPx}" height="${slabT}" fill="#38bdf8" stroke="#bae6fd" stroke-width="1"/>`;
+            if (cantPx > 0) {
+              g += `<text x="${bR+wtPx/2+cantPx/2}" y="${yTop-4}" text-anchor="middle" fill="#7dd3fc" font-size="8" font-weight="700" font-family="Inter">كابولي</text>`;
+            }
+            g += `<text x="${bL-wtPx/2-8}" y="${yTop+hStep/2+3}" text-anchor="end" fill="#e2e8f0" font-size="9" font-weight="700" font-family="Inter">دور ${k+1} (${Hs.toFixed(1)}m)</text>`;
           }
-          g += `<text x="170" y="${baseY+46}" text-anchor="middle" fill="#fdba74" font-size="9.5" font-weight="700" font-family="Inter">Strip B ≈ ${maxStripB.toFixed(2)} m + PCC 15cm</text>`;
-          g += `<text x="20" y="24" fill="#7dd3fc" font-size="9.5" font-family="Tajawal">الأزرق: بلاطات وكمرات الربط</text>`;
+
+          // Right side legend (clean, zero clipping)
+          const lx = 582;
+          g += `<text x="${lx}" y="${topY+14}" text-anchor="end" fill="#7dd3fc" font-size="8.5" font-weight="700" font-family="Inter">■ بلاطة + حزام السقف</text>`;
+          if (lintelAllWalls) {
+            g += `<text x="${lx}" y="${topY+30}" text-anchor="end" fill="#fcd34d" font-size="8.5" font-weight="700" font-family="Inter">■ بيم عتب (${twCm}×${lintelHCm})</text>`;
+          }
+          g += `<text x="${lx}" y="${topY+46}" text-anchor="end" fill="#fb923c" font-size="8.5" font-weight="700" font-family="Inter">■ حوائط حاملة (${twCm}cm)</text>`;
+          g += `<text x="${(bL+bR)/2}" y="272" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700" font-family="Inter">أساس شريطي B ≈ ${stripBVal.toFixed(2)} m + خرسانة نظافة PCC 15cm | الميدا + DPC عند منسوب الصفر</text>`;
+          g += `<text x="300" y="20" text-anchor="middle" fill="#fdba74" font-size="10.5" font-weight="700" font-family="Inter">المقطع الرأسي الإنشائي الكامل — ${N} ${N>1?'طوابق':'طابق'}</text>`;
           sSvg.innerHTML = g;
         }
+
+
       }
 
       // Bindings
@@ -12386,23 +12499,51 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           grp.add(mesh);
         });
 
-        // Special slabs in 3D
+        // Special slabs in 3D (aligned with 2D Plan coordinates: top=-Z, bottom=+Z, left=-X, right=+X + bayI/bayJ)
+        const _sx3 = state.spacingsX || [4], _sy3 = state.spacingsY || [4];
+        const _xs3 = [0], _ys3 = [0];
+        _sx3.forEach(d => _xs3.push(_xs3[_xs3.length - 1] + d));
+        _sy3.forEach(d => _ys3.push(_ys3[_ys3.length - 1] + d));
         (state.specialSlabs || []).forEach(sl => {
-          const p = sl.p1 || 1.5, b = sl.base || 4.0;
-          const t = (sl.ts || 14) / 100;
-          const col = sl.type === 'cant' ? 0xdc2626 : (sl.type === 'arch' ? 0x2563eb : 0x3b82f6);
-          const mat = new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.78, roughness: 0.5 });
-          let cx = 0, cz = 0;
-          if (sl.edge === 'right') { cx = totX/2 + p/2; cz = 0; }
-          else if (sl.edge === 'left') { cx = -totX/2 - p/2; cz = 0; }
-          else if (sl.edge === 'top') { cx = 0; cz = totY/2 + p/2; }
-          else { cx = 0; cz = -totY/2 - p/2; }
+          const p = Math.max(0.2, sl.p1 || 1.5);
+          const hasBay = Number.isInteger(sl.bayI) && Number.isInteger(sl.bayJ) && sl.bayI >= 0 && sl.bayI < _sx3.length && sl.bayJ >= 0 && sl.bayJ < _sy3.length;
+          const bx1 = hasBay ? _xs3[sl.bayI] : 0;
+          const bx2 = hasBay ? _xs3[sl.bayI + 1] : totX;
+          const by1 = hasBay ? _ys3[sl.bayJ] : 0;
+          const by2 = hasBay ? _ys3[sl.bayJ + 1] : totY;
+          const edgeLen = (sl.edge === 'left' || sl.edge === 'right') ? (by2 - by1) : (bx2 - bx1);
+          const b = Math.max(0.5, Math.min(sl.base || edgeLen, edgeLen > 0 ? edgeLen : (sl.base || 4.0)));
+          const t = Math.max(0.10, (sl.ts || 14) / 100);
+          const col = sl.type === 'cant' ? 0x0ea5e9 : (sl.type === 'arch' ? 0x2563eb : 0x3b82f6);
+          const mat = new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.72, roughness: 0.45, metalness: 0.05 });
+          const edgeMat = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
 
-          const mesh = (sl.type === 'arch')
-            ? new THREE.Mesh(new THREE.CylinderGeometry(p, p, t, 20, 1, false, 0, Math.PI), mat)
-            : new THREE.Mesh(new THREE.BoxGeometry((sl.edge==='left'||sl.edge==='right')?p:b, t, (sl.edge==='left'||sl.edge==='right')?b:p), mat);
-          mesh.position.set(cx, yTop - t/2, cz);
+          // Map Plan coords (x in [0..totX], y in [0..totY]) -> Three.js (X = x - totX/2, Z = totY/2 - y)
+          const midX = ((bx1 + bx2) / 2) - totX / 2;
+          const midZ = totY / 2 - ((by1 + by2) / 2);
+          let cx = midX, cz = midZ;
+          const isLR = (sl.edge === 'left' || sl.edge === 'right');
+          if (sl.edge === 'right')      { cx = (bx2 - totX / 2) + p / 2; cz = midZ; }
+          else if (sl.edge === 'left')  { cx = (bx1 - totX / 2) - p / 2; cz = midZ; }
+          else if (sl.edge === 'top')   { cx = midX; cz = (totY / 2 - by2) - p / 2; }
+          else                          { cx = midX; cz = (totY / 2 - by1) + p / 2; }
+
+          const geo = (sl.type === 'arch')
+            ? new THREE.CylinderGeometry(p, p, t, 24, 1, false, 0, Math.PI)
+            : new THREE.BoxGeometry(isLR ? p : b, t, isLR ? b : p);
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(cx, yTop - t / 2 + 0.02, cz);
+          if (sl.type === 'arch') {
+            if (sl.edge === 'top') mesh.rotation.y = Math.PI / 2;
+            else if (sl.edge === 'bottom') mesh.rotation.y = -Math.PI / 2;
+            else if (sl.edge === 'left') mesh.rotation.y = Math.PI;
+          }
           grp.add(mesh);
+          // Crisp wireframe border so special slab stands out clearly in Top & Perspective 3D
+          const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+          edges.position.copy(mesh.position);
+          edges.rotation.copy(mesh.rotation);
+          grp.add(edges);
         });
 
         threeCtx.scene.add(grp);
