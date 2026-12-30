@@ -839,7 +839,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.9 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.10 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -1043,7 +1043,7 @@
 
 
   <style id="v122-dedicated-inputs-view">
-    /* === SAAD structLab pro v12.9 — Dedicated Full-Width Inputs View (#view-inputs) === */
+    /* === SAAD structLab pro v12.10 — Dedicated Full-Width Inputs View (#view-inputs) === */
     #view-inputs {
       -webkit-overflow-scrolling: touch;
     }
@@ -1191,7 +1191,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.9 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.10 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -2459,7 +2459,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.9 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.10 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -4214,7 +4214,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.9</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.10</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -8893,7 +8893,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.9</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.10</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -11041,6 +11041,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           else { dwWinCount += (parseInt(item.count,10)||0); dwWinArea += area; }
         });
         const dwTotalAreaFloor = dwDoorArea + dwWinArea;
+        const nIntX = Math.max(0, Math.min(6, Math.round(val('wbfIntX', 2))));
+        const nIntY = Math.max(0, Math.min(6, Math.round(val('wbfIntY', 2))));
         const _grossWallAreaAllFloor = ((2 + nIntX) * Lx + (2 + nIntY) * Ly) * Hs;
         const useDW = !!($w('wbfUseDWOpenings') && $w('wbfUseDWOpenings').checked);
         const calcOpenPct = _grossWallAreaAllFloor > 0 ? Math.min(0.50, dwTotalAreaFloor / _grossWallAreaAllFloor) : 0;
@@ -11048,8 +11050,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           ? calcOpenPct
           : Math.max(0, Math.min(45, val('wbfOpen', 20))) / 100;
         if (useDW && $w('wbfOpen')) $w('wbfOpen').value = (openPct * 100).toFixed(1);
-        const nIntX = Math.max(0, Math.min(6, Math.round(val('wbfIntX', 2))));
-        const nIntY = Math.max(0, Math.min(6, Math.round(val('wbfIntY', 2))));
         const fk = Math.max(2, val('wbfFk', 6.0)); // MPa characteristic masonry compressive strength
         const qa = Math.max(50, val('wbfQa', 150)); // kN/m2 soil bearing
         const tsCm = Math.max(10, val('wbfTs', 14));
