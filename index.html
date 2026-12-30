@@ -471,7 +471,57 @@
       display: none !important;
     }
     #view-inputs {
-      padding-bottom: 24px;
+      padding-bottom: 28px;
+      scroll-behavior: smooth;
+    }
+    /* v12.4: Mobile-first touch & screen coordination for Axes & Loads inputs */
+    #sidebarBody .eng-input {
+      min-height: 36px;
+      font-size: 13px;
+    }
+    #sidebarTabsBar .tab-btn {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      padding: 6px 4px;
+      border: 1px solid rgba(58, 68, 86, 0.7);
+      background: #141922;
+    }
+    #sidebarTabsBar .tab-btn.active {
+      background: #2563eb !important;
+      border-color: #60a5fa !important;
+      color: #ffffff !important;
+    }
+    #etabsWorkflowBar {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #etabsWorkflowBar::-webkit-scrollbar {
+      display: none;
+    }
+    #etabsWorkflowBar .wf-step {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 639px) {
+      #view-inputs .inputs-stab-grid > div {
+        padding: 12px !important;
+      }
+      #sidebarBody {
+        padding: 10px 10px 32px !important;
+      }
+      #etabsWorkflowBar .wf-step {
+        font-size: 10.5px !important;
+        padding: 4px 7px !important;
+      }
+      #modelExplorerMainPanel {
+        margin: 10px 10px 24px !important;
+      }
+      #btnOpenGridModal, #btnOpenStoryModal {
+        min-height: 34px;
+      }
     }
   </style>
 
@@ -618,7 +668,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.3 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.4 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -822,7 +872,7 @@
 
 
   <style id="v122-dedicated-inputs-view">
-    /* === SAAD structLab pro v12.3 — Dedicated Full-Width Inputs View (#view-inputs) === */
+    /* === SAAD structLab pro v12.4 — Dedicated Full-Width Inputs View (#view-inputs) === */
     #view-inputs {
       -webkit-overflow-scrolling: touch;
     }
@@ -970,7 +1020,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.3 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.4 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -1026,7 +1076,7 @@
       <div class="flex items-center justify-between bg-slate-900 border-b border-slate-800 px-2 overflow-x-auto shrink-0">
         <div class="flex items-center">
           <button class="view-tab px-3 py-2 text-xs font-bold text-amber-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="inputs">
-            <span>إدخال البيانات (الشبكة/المقاطع/الأحمال)</span>
+            <span>الإدخال (المحاور / الأحمال)</span>
           </button>
           <button class="view-tab active px-3 py-2 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="3d">
             <span>مجسم ثلاثي الأبعاد (3D)</span>
@@ -1090,7 +1140,7 @@
           </div>
         </div>
         <!-- Sidebar Tabs -->
-      <div id="sidebarTabsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 sm:px-5 bg-[#1a202c] border-b border-slate-700/80 shrink-0">
+      <div id="sidebarTabsBar" class="sticky top-0 z-20 grid grid-cols-4 gap-1.5 p-2 sm:px-5 bg-[#1a202c]/95 backdrop-blur border-b border-slate-700/80 shrink-0 shadow-md">
         <button class="tab-btn active text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="geom">الشبكة</button>
         <button class="tab-btn text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="sec">المقاطع</button>
         <button class="tab-btn text-[11px] font-bold py-1.5 px-1 rounded-md text-slate-300 hover:bg-slate-800" data-stab="loads">الأحمال</button>
@@ -1158,8 +1208,8 @@
             </p>
           </div>
 
-          <button id="btnApplyGeom" class="w-full bg-slate-700 hover:bg-blue-600 text-white font-bold py-2 rounded-lg transition text-xs">
-            تحديث الشبكة وإعادة التحليل
+          <button id="btnApplyGeom" class="w-full md:col-span-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-lg transition text-xs shadow-lg shadow-amber-900/30">
+            ✓ تحديث الشبكة والمحاور وإعادة التحليل
           </button>
           <!-- v7.4 Irregular Plans (Void Bays & Cantilevers) -->
           <div class="bg-slate-800/60 border border-amber-500/30 rounded-lg p-2.5 space-y-2">
@@ -1394,8 +1444,8 @@
             </div>
           </div>
 
-          <button id="btnApplyLoads" class="w-full bg-slate-700 hover:bg-blue-600 text-white font-bold py-2 rounded-lg transition text-xs">
-            تحديث الأحمال وإعادة التحليل
+          <button id="btnApplyLoads" class="w-full md:col-span-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-lg transition text-xs shadow-lg shadow-amber-900/30">
+            ✓ تحديث الأحمال وإعادة التحليل
           </button>
         </div>
 
@@ -1439,7 +1489,7 @@
           <div id="etabsModelTree" class="no-print">
         <div class="me-head" id="meTreeToggleHead" title="إظهار / إخفاء شجرة النموذج">
           <span><span id="meTreeArrow">▾</span> 🗂 مستكشف النموذج (Model Explorer)</span>
-          <span class="text-[9.5px] text-amber-400/90 ltr">v12.3</span>
+          <span class="text-[9.5px] text-amber-400/90 ltr">v12.4</span>
         </div>
         <div class="me-branch-grid">
           <div class="me-branch-group">
@@ -2236,7 +2286,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.3 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.4 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -3485,7 +3535,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.3</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.4</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -8164,7 +8214,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.3</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.4</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -12717,8 +12767,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         if (arrow) arrow.textContent = collapsed ? '▸' : '▾';
       }
 
-      // Expanded by default inside #view-inputs on both mobile and desktop
-      setTreeCollapsed(false);
+      // v12.4: Collapsed by default on mobile so Axes & Loads inputs fill the screen cleanly
+      setTreeCollapsed(window.innerWidth < 1024);
 
       if (head && tree) {
         head.addEventListener('click', () => {
