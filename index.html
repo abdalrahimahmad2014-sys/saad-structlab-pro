@@ -839,7 +839,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.23 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.25 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -1043,7 +1043,7 @@
 
 
   <style id="v122-dedicated-inputs-view">
-    /* === SAAD structLab pro v12.23 — Dedicated Full-Width Inputs View (#view-inputs) === */
+    /* === SAAD structLab pro v12.25 — Dedicated Full-Width Inputs View (#view-inputs) === */
     #view-inputs {
       -webkit-overflow-scrolling: touch;
     }
@@ -1191,7 +1191,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.23 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.25 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -2464,7 +2464,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.23 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.25 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -3825,6 +3825,65 @@
         <div id="archSummaryStrip" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-[11px]"></div>
 
         <!-- 4 Architectural & Foundation Drawing Plates -->
+        <!-- FREE CAD DRAWING TOOLS PANEL (v12.25): Draw offset beams, setback columns, and custom slabs/terraces step-by-step -->
+        <div id="archFreeCadPanel" class="bg-slate-900 border border-sky-500/40 rounded-xl p-3 space-y-2.5 text-[11px]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-sky-300 flex items-center gap-2">
+              <span>أدوات الرسم الحر بالخطوات (أعمدة مزاحة · بيمات خارج المحاور · تراسات وبلاطات)</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btnCadUndo" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold">تراجع عن آخر عنصر</button>
+              <button id="btnCadClear" type="button" class="px-2.5 py-1 rounded bg-rose-900/50 hover:bg-rose-800/60 text-rose-200 border border-rose-500/40 font-bold">مسح العناصر الحرة</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+            <!-- 1. Add Custom Column (x, y) -->
+            <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
+              <div class="font-bold text-emerald-300">+ إضافة عمود بإحداثيات (m)</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <label class="text-slate-400">X (m)<input id="cadColX" type="number" step="0.01" value="1.03" class="w-full mt-0.5 px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <label class="text-slate-400">Y (m)<input id="cadColY" type="number" step="0.01" value="0.00" class="w-full mt-0.5 px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+              </div>
+              <button id="btnCadAddCol" type="button" class="w-full py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold">إضافة العمود</button>
+            </div>
+
+            <!-- 2. Add Custom Beam (x1, y1 -> x2, y2, b x h mm) -->
+            <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
+              <div class="font-bold text-sky-300">+ إضافة بيم مخصص / مزاح (m, mm)</div>
+              <div class="grid grid-cols-4 gap-1">
+                <label class="text-slate-400">X1<input id="cadBmX1" type="number" step="0.01" value="3.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <label class="text-slate-400">Y1<input id="cadBmY1" type="number" step="0.01" value="7.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <label class="text-slate-400">X2<input id="cadBmX2" type="number" step="0.01" value="6.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <label class="text-slate-400">Y2<input id="cadBmY2" type="number" step="0.01" value="7.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 items-end">
+                <label class="text-slate-400">عرض b (mm)<input id="cadBmB" type="number" step="10" value="120" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <label class="text-slate-400">عمق h (mm)<input id="cadBmH" type="number" step="10" value="400" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <button id="btnCadAddBeam" type="button" class="py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold">إضافة البيم</button>
+              </div>
+            </div>
+
+            <!-- 3. Add Custom Slab / Terrace / Porch (x1, y1 -> x2, y2, t mm) -->
+            <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
+              <div class="font-bold text-amber-300">+ إضافة بلاطة / تراس / مدخل (m, mm)</div>
+              <div class="grid grid-cols-4 gap-1">
+                <label class="text-slate-400">X1<input id="cadSlX1" type="number" step="0.01" value="-0.60" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <label class="text-slate-400">Y1<input id="cadSlY1" type="number" step="0.01" value="0.00" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <label class="text-slate-400">X2<input id="cadSlX2" type="number" step="0.01" value="1.03" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <label class="text-slate-400">Y2<input id="cadSlY2" type="number" step="0.01" value="6.62" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 items-end">
+                <label class="text-slate-400">السُمك (mm)<input id="cadSlT" type="number" step="10" value="120" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                <label class="text-slate-400">التسمية<input id="cadSlLbl" type="text" value="Terrace" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white"></label>
+                <button id="btnCadAddSlab" type="button" class="py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold">إضافة البلاطة</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="cadElementsSummary" class="text-[10.5px] text-slate-300 border-t border-slate-800 pt-1.5"></div>
+        </div>
+
         <div id="archPlatesGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-4">
           <!-- Plate 1: Architectural Plan -->
           <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
@@ -4372,7 +4431,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.23</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.25</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -9058,7 +9117,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.23</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.25</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -15364,6 +15423,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     theme: 'paper', // 'paper' | 'cad'
     selectedBrush: 'Reception',
     colMode: false,
+    freeCad: (function(){ try { const d = JSON.parse(localStorage.getItem('saad_arch_freecad_v1') || '{}'); return { cols: Array.isArray(d.cols)?d.cols:[], beams: Array.isArray(d.beams)?d.beams:[], slabs: Array.isArray(d.slabs)?d.slabs:[], hist: [] }; } catch(e){ return { cols: [], beams: [], slabs: [], hist: [] }; } })(),
     manualCols: (function(){ try { return JSON.parse(localStorage.getItem('saad_arch_manual_cols_v1') || '{}') || {}; } catch(e){ return {}; } })(),
     bayRooms: (function(){ try { return JSON.parse(localStorage.getItem('saad_arch_bay_rooms_v1') || '{}') || {}; } catch(e){ return {}; } })()
   };
@@ -15569,6 +15629,67 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     };
   }
 
+  function saveFreeCad() {
+    try {
+      localStorage.setItem('saad_arch_freecad_v1', JSON.stringify({
+        cols: archState.freeCad.cols,
+        beams: archState.freeCad.beams,
+        slabs: archState.freeCad.slabs
+      }));
+    } catch (e) {}
+  }
+
+  function renderFreeCadOverlay(sx, sy, sc, p, mode) {
+    const fc = archState.freeCad;
+    let out = '';
+    // Custom Slabs / Terraces / Porches
+    fc.slabs.forEach(sl => {
+      const x1 = sx(Math.min(sl.x1, sl.x2)), y1 = sy(Math.min(sl.y1, sl.y2));
+      const w = Math.max(4, Math.abs(sl.x2 - sl.x1) * sc), h = Math.max(4, Math.abs(sl.y2 - sl.y1) * sc);
+      if (mode !== 'found') {
+        out += `<rect x="${x1.toFixed(1)}" y="${y1.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${p.cantFill}" stroke="${p.cantStroke}" stroke-width="1.3" stroke-dasharray="4 2"/>`;
+        if (mode === 'struct') {
+          out += diamondTag(x1 + w / 2, y1 + h / 2, sl.t || 120, p);
+        } else if (sl.lbl) {
+          out += `<text x="${(x1 + w / 2).toFixed(1)}" y="${(y1 + h / 2 + 3).toFixed(1)}" fill="${p.cantStroke}" font-size="9" font-weight="700" text-anchor="middle">${escHtml(sl.lbl)}</text>`;
+        }
+      }
+    });
+    // Custom / Offset Beams (drawn from x1,y1 to x2,y2 with exact b×h label!)
+    fc.beams.forEach(bm => {
+      const bw = Math.max(4, ((bm.b || 250) / 1000) * sc);
+      const isHoriz = Math.abs(bm.y2 - bm.y1) <= Math.abs(bm.x2 - bm.x1);
+      if (isHoriz) {
+        const x1 = sx(Math.min(bm.x1, bm.x2)), w = Math.max(6, Math.abs(bm.x2 - bm.x1) * sc);
+        const ym = sy((bm.y1 + bm.y2) / 2);
+        out += `<rect x="${x1.toFixed(1)}" y="${(ym - bw / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${bw.toFixed(1)}" fill="${mode === 'found' ? p.tieBeam : '#e2e8f0'}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
+        if (mode === 'struct') {
+          out += `<text x="${(x1 + w / 2).toFixed(1)}" y="${(ym - bw / 2 - 3).toFixed(1)}" fill="#1d4ed8" font-size="8.2" font-weight="800" text-anchor="middle">(${bm.b || 250}×${bm.h || 400})</text>`;
+        }
+      } else {
+        const y1 = sy(Math.min(bm.y1, bm.y2)), h = Math.max(6, Math.abs(bm.y2 - bm.y1) * sc);
+        const xm = sx((bm.x1 + bm.x2) / 2);
+        out += `<rect x="${(xm - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${mode === 'found' ? p.tieBeam : '#e2e8f0'}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
+        if (mode === 'struct') {
+          out += `<text x="${(xm - bw / 2 - 4).toFixed(1)}" y="${(y1 + h / 2).toFixed(1)}" fill="#1d4ed8" font-size="8.2" font-weight="800" text-anchor="middle" transform="rotate(-90 ${(xm - bw / 2 - 4).toFixed(1)} ${(y1 + h / 2).toFixed(1)})">(${bm.b || 250}×${bm.h || 400})</text>`;
+        }
+      }
+    });
+    // Custom / Setback Columns (x, y)
+    const cw = Math.max(9, 0.34 * sc);
+    const pccS = Math.max(32, 1.45 * sc);
+    const rcS = Math.max(24, 1.05 * sc);
+    fc.cols.forEach(c => {
+      const cx = sx(c.x), cy = sy(c.y);
+      if (mode === 'found') {
+        out += `<rect x="${(cx - pccS / 2).toFixed(1)}" y="${(cy - pccS / 2).toFixed(1)}" width="${pccS.toFixed(1)}" height="${pccS.toFixed(1)}" fill="${p.pccFill}" stroke="${p.footStroke}" stroke-width="1"/>`;
+        out += `<rect x="${(cx - rcS / 2).toFixed(1)}" y="${(cy - rcS / 2).toFixed(1)}" width="${rcS.toFixed(1)}" height="${rcS.toFixed(1)}" fill="${p.footFill}" stroke="${p.footStroke}" stroke-width="1.5"/>`;
+      }
+      out += `<rect x="${(cx - cw / 2).toFixed(1)}" y="${(cy - cw / 2).toFixed(1)}" width="${cw.toFixed(1)}" height="${cw.toFixed(1)}" fill="${p.colFill}" stroke="#0284c7" stroke-width="1.8"/>`;
+    });
+    return out;
+  }
+
   function buildPlanSVG(m) {
     const p = palette();
     const cant = getCantileverExtents(m);
@@ -15745,6 +15866,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       out += renderDimV(ox - 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
       out += renderDimV(ox + m.Lx * sc + 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
     });
+    out += renderFreeCadOverlay(sx, sy, sc, p, 'arch');
     out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
 
     out += `</svg>`;
@@ -15963,6 +16085,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     });
     out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
 
+    out += renderFreeCadOverlay(sx, sy, sc, p, 'found');
     out += `<text x="${W / 2}" y="${H - 12}" fill="${p.textMuted}" font-size="10" font-weight="700" text-anchor="middle">Foundation Depth = -${archState.foundDepth.toFixed(2)} m | ${isWB ? 'Strip Footing + PCC Blinding' : 'Isolated RC Footings + PCC + Tie Beams (الميدا)'}</text>`;
     out += `</svg>`;
     return out;
@@ -16090,6 +16213,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     });
     out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
 
+    out += renderFreeCadOverlay(sx, sy, sc, p, 'struct');
     out += `<text x="${W / 2}" y="${H - 10}" fill="${p.textMuted}" font-size="9.5" font-weight="700" text-anchor="middle">Red Diamond = Slab Thickness (mm) | ${isWB ? 'Continuous Bearing Walls (No Beams/Columns)' : 'RC Beams + Columns + Solid Slab'}</text>`;
     out += `</svg>`;
     return out;
@@ -16263,6 +16387,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       ['svgArchStructSecAAWrap', buildStructuralSectionSVG(m, 'A-A')],
       ['svgArchStructSecBBWrap', buildStructuralSectionSVG(m, 'B-B')]
     ];
+    const cadSum = document.getElementById('cadElementsSummary');
+    if (cadSum) {
+      const fc = archState.freeCad;
+      cadSum.innerHTML = `العناصر المرسومة يدوياً: <b class="text-emerald-300">${fc.cols.length} عمود حر</b> · <b class="text-sky-300">${fc.beams.length} بيم مخصص</b> · <b class="text-amber-300">${fc.slabs.length} بلاطة/تراس</b> (تُحفَظ تلقائياً وتظهر في المعماري والإنشائي والأساسات).`;
+    }
     const colRep = document.getElementById('archColReport');
     if (colRep) {
       if (archState.system === 'wallbearing') {
@@ -16358,7 +16487,69 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (byId('btnArchColMode')) {
       byId('btnArchColMode').onclick = () => {
         archState.colMode = !archState.colMode;
-        refreshColModeBtn();
+        if (byId('btnCadAddCol')) {
+      byId('btnCadAddCol').onclick = () => {
+        const x = parseFloat(byId('cadColX')?.value);
+        const y = parseFloat(byId('cadColY')?.value);
+        if (isNaN(x) || isNaN(y)) return;
+        archState.freeCad.cols.push({ x, y });
+        archState.freeCad.hist.push('cols');
+        saveFreeCad();
+        renderArchSuite();
+        if (typeof showToast === 'function') showToast(`تمت إضافة عمود عند (${x.toFixed(2)}, ${y.toFixed(2)}) m`);
+      };
+    }
+    if (byId('btnCadAddBeam')) {
+      byId('btnCadAddBeam').onclick = () => {
+        const x1 = parseFloat(byId('cadBmX1')?.value);
+        const y1 = parseFloat(byId('cadBmY1')?.value);
+        const x2 = parseFloat(byId('cadBmX2')?.value);
+        const y2 = parseFloat(byId('cadBmY2')?.value);
+        const b = Math.max(100, parseInt(byId('cadBmB')?.value, 10) || 250);
+        const h = Math.max(200, parseInt(byId('cadBmH')?.value, 10) || 400);
+        if ([x1, y1, x2, y2].some(isNaN)) return;
+        archState.freeCad.beams.push({ x1, y1, x2, y2, b, h });
+        archState.freeCad.hist.push('beams');
+        saveFreeCad();
+        renderArchSuite();
+        if (typeof showToast === 'function') showToast(`تمت إضافة بيم (${b}×${h} mm)`);
+      };
+    }
+    if (byId('btnCadAddSlab')) {
+      byId('btnCadAddSlab').onclick = () => {
+        const x1 = parseFloat(byId('cadSlX1')?.value);
+        const y1 = parseFloat(byId('cadSlY1')?.value);
+        const x2 = parseFloat(byId('cadSlX2')?.value);
+        const y2 = parseFloat(byId('cadSlY2')?.value);
+        const t = Math.max(80, parseInt(byId('cadSlT')?.value, 10) || 120);
+        const lbl = (byId('cadSlLbl')?.value || '').trim();
+        if ([x1, y1, x2, y2].some(isNaN)) return;
+        archState.freeCad.slabs.push({ x1, y1, x2, y2, t, lbl });
+        archState.freeCad.hist.push('slabs');
+        saveFreeCad();
+        renderArchSuite();
+        if (typeof showToast === 'function') showToast(`تمت إضافة بلاطة/تراس (${t} mm)`);
+      };
+    }
+    if (byId('btnCadUndo')) {
+      byId('btnCadUndo').onclick = () => {
+        const last = archState.freeCad.hist.pop();
+        if (last && archState.freeCad[last]?.length) {
+          archState.freeCad[last].pop();
+          saveFreeCad();
+          renderArchSuite();
+        }
+      };
+    }
+    if (byId('btnCadClear')) {
+      byId('btnCadClear').onclick = () => {
+        archState.freeCad = { cols: [], beams: [], slabs: [], hist: [] };
+        saveFreeCad();
+        renderArchSuite();
+        if (typeof showToast === 'function') showToast('تم مسح جميع العناصر المرسومة يدوياً.');
+      };
+    }
+    refreshColModeBtn();
         renderArchSuite();
       };
     }
