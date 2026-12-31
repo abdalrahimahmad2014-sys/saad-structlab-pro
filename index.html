@@ -839,7 +839,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.14 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.19 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -1043,7 +1043,7 @@
 
 
   <style id="v122-dedicated-inputs-view">
-    /* === SAAD structLab pro v12.14 — Dedicated Full-Width Inputs View (#view-inputs) === */
+    /* === SAAD structLab pro v12.19 — Dedicated Full-Width Inputs View (#view-inputs) === */
     #view-inputs {
       -webkit-overflow-scrolling: touch;
     }
@@ -1191,7 +1191,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.14 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.19 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -1275,6 +1275,9 @@
           </button>
           <button class="view-tab px-3 py-2 text-xs font-bold text-teal-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="special">
             <span>سلم · لبشة · استنادي</span>
+          </button>
+          <button class="view-tab px-3 py-2 text-xs font-bold text-emerald-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="arch">
+            <span>معماري (Arch)</span>
           </button>
           <button class="view-tab px-3 py-2 text-xs font-bold text-orange-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap" data-view="wallbearing">
             <span>حوائط حاملة (Wall Bearing)</span>
@@ -1761,6 +1764,7 @@
             <button id="btnOpenWBFULL" type="button" class="draw-tool-btn text-orange-300" title="تحليل وتصميم مبنى كامل بنظام الحوائط الحاملة v9.6">🧱 مبنى حوائط</button>
             <button id="btnOpenV97Suite" type="button" class="draw-tool-btn text-lime-300" title="التكلفة والخلطة والنماذج وQA/QC v9.7">◉ تنفيذ v9.7</button>
             <button id="btnToggleBpRow" type="button" class="mr-auto shrink-0">خريطة/DXF</button>
+            <button id="btnOpenCylLayers" type="button" class="draw-tool-btn text-emerald-300" title="شبكة أسطوانية/قطبية (ETABS Cylindrical Grid) والطبقات">◎ قطبي وطبقات</button>
             <button id="btnDrawUndo" type="button" class="draw-tool-btn" title="تراجع (Ctrl+Z)" disabled style="opacity:0.45">↩</button>
             <button id="btnDrawRedo" type="button" class="draw-tool-btn" title="إعادة (Ctrl+Y)" disabled style="opacity:0.45">↪</button>
             <button id="btnResetCustomDraw" type="button" class="text-[10.5px] text-amber-300 hover:text-amber-200 underline whitespace-nowrap shrink-0">استعادة</button>
@@ -2459,7 +2463,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.14 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.19 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -3734,6 +3738,145 @@
 
       </div>
 
+      <!-- VIEW 12: ARCHITECTURAL SUITE (v12.18) -->
+      <div id="view-arch" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-emerald-500/40 rounded-xl p-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-emerald-300 flex items-center gap-2">
+              <span>اللوحات المعمارية والأساسات</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">Architectural + Foundations Suite</span>
+            </h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              حزمة اللوحات الكاملة (7 لوحات) للنظامين Skeleton Type وWall Bearing Type: المسقط المعماري، القطاعات المعمارية A-A/B-B، المسقط الإنشائي للأسقف، القطاعات الإنشائية A-A/B-B شاملة الأساسات تحت الأرض، ولوحة الأساسات.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnArchRefresh" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600">
+              🔄 تحديث من الموديل
+            </button>
+            <button id="btnArchPrint" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">
+              🖨️ طباعة اللوحات المعمارية
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-slate-900 border border-slate-700 rounded-xl p-3">
+          <div class="md:col-span-4 space-y-1.5">
+            <label class="block text-[11px] font-bold text-slate-300">النظام الإنشائي للمبنى (Structural System)</label>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btnArchSysSkeleton" type="button" class="px-2 py-2 rounded-lg text-[11px] font-bold border bg-emerald-600/25 border-emerald-400 text-emerald-200">
+                Skeleton Type<br><span class="text-[10px] font-normal text-slate-200">هيكل خرساني وأعمدة</span>
+              </button>
+              <button id="btnArchSysWB" type="button" class="px-2 py-2 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-600 text-slate-300">
+                Wall Bearing Type<br><span class="text-[10px] font-normal text-slate-300">حوائط حاملة (وال بيرينق)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-2 space-y-1">
+            <label for="inpArchFFL" class="block text-[11px] font-bold text-slate-300">منسوب الأرضية (+m)</label>
+            <input id="inpArchFFL" type="number" step="0.05" min="0" max="2.5" value="0.45" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-600 text-xs text-white font-mono">
+          </div>
+
+          <div class="md:col-span-2 space-y-1">
+            <label for="inpArchFoundDepth" class="block text-[11px] font-bold text-slate-300">عمق التأسيس (m)</label>
+            <input id="inpArchFoundDepth" type="number" step="0.1" min="0.6" max="5" value="1.80" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-600 text-xs text-white font-mono">
+          </div>
+
+          <div class="md:col-span-2 space-y-1">
+            <label for="selArchWallT" class="block text-[11px] font-bold text-slate-300">سُمك الحائط</label>
+            <select id="selArchWallT" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-600 text-xs text-white">
+              <option value="0.25" selected>25 cm (طوب كامل)</option>
+              <option value="0.20">20 cm (بلوك)</option>
+              <option value="0.12">12 cm (نصف طوبة)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2 space-y-1">
+            <label for="selArchTheme" class="block text-[11px] font-bold text-slate-300">نمط اللوحة</label>
+            <select id="selArchTheme" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-600 text-xs text-white">
+              <option value="paper" selected>ورقي هندسي (أبيض)</option>
+              <option value="cad">شاشة CAD (داكن)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-12 space-y-1">
+            <label for="inpArchRooms" class="block text-[11px] font-bold text-slate-300">أسماء الغرف والفراغات (مفصولة بفاصلة — تُوزّع تلقائياً على البواكي)</label>
+            <input id="inpArchRooms" type="text" value="Reception, Living Room, Bed Room, Kitchen, Bath Room, Entrance, Bed Room, Terrace, Hall" class="w-full px-2.5 py-1.5 rounded bg-slate-950 border border-slate-600 text-xs text-emerald-200">
+          </div>
+        </div>
+
+        <!-- Live Model Summary Strip -->
+        <div id="archSummaryStrip" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-[11px]"></div>
+
+        <!-- 4 Architectural & Foundation Drawing Plates -->
+        <div id="archPlatesGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- Plate 1: Architectural Plan -->
+          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">1. Architectural Plan — المسقط المعماري الأفقي</h3>
+              <span id="badgeArchPlanSys" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">SKELETON TYPE</span>
+            </div>
+            <div id="svgArchPlanWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+          </div>
+
+          <!-- Plate 2: Plan of Foundations -->
+          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">2. Plan of Foundations — لوحة الأساسات والميدات</h3>
+              <span id="badgeArchFoundSys" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ISOLATED + TIE BEAMS</span>
+            </div>
+            <div id="svgArchFoundWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+          </div>
+
+          <!-- Plate 3: Cross Section A-A -->
+          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">3. Architectural Cross Section (A-A) — قطاع معماري رأسي</h3>
+              <span class="text-[10px] font-mono text-slate-400">Axes 1 → N</span>
+            </div>
+            <div id="svgArchSecAAWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+          </div>
+
+          <!-- Plate 4: Cross Section B-B -->
+          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">4. Architectural Cross Section (B-B) — قطاع معماري رأسي</h3>
+              <span class="text-[10px] font-mono text-slate-400">Axes A → Z</span>
+            </div>
+            <div id="svgArchSecBBWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+          </div>
+        
+          <!-- Plate 5: Structural Plan (Slab + Beams/Walls + Thickness Diamonds) -->
+          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2 xl:col-span-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">5. Structural Plan — المسقط الإنشائي للأسقف</h3>
+              <span id="badgeArchStructPlanSys" class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">SKELETON TYPE (BEAMS + COLS)</span>
+            </div>
+            <div id="svgArchStructPlanWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+          </div>
+
+          <!-- Plate 6: Structural Cross Section A-A -->
+          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">6. Structural Cross Section (A-A) — قطاع إنشائي رأسي بالأساسات</h3>
+              <span class="text-[10px] font-mono text-slate-400">±0.00 / -Found</span>
+            </div>
+            <div id="svgArchStructSecAAWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+          </div>
+
+          <!-- Plate 7: Structural Cross Section B-B -->
+          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">7. Structural Cross Section (B-B) — قطاع إنشائي رأسي بالأساسات</h3>
+              <span class="text-[10px] font-mono text-slate-400">±0.00 / -Found</span>
+            </div>
+            <div id="svgArchStructSecBBWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- VIEW 10: WALL BEARING MASONRY DESIGN (BS 5628 · TMS 402/ACI 530 · EUROCODE 6) -->
       <div id="view-wallbearing" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-orange-500/35 rounded-xl p-3">
@@ -4214,7 +4357,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.14</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.19</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -6021,6 +6164,12 @@
       if (typeof window.drawSpecialSlabsOverlay === 'function') {
         window.drawSpecialSlabsOverlay(svg, tx, ty, scale);
       }
+      if (typeof window.drawCylindricalGridsOverlay === 'function') {
+        window.drawCylindricalGridsOverlay(svg, tx, ty, scale);
+      }
+      if (typeof window.applyPlanLayers === 'function') {
+        window.applyPlanLayers(svg);
+      }
       if (typeof window.drawStairInPlanOverlay === 'function') {
         window.drawStairInPlanOverlay(svg, tx, ty, scale);
       }
@@ -7537,12 +7686,13 @@
     function switchView(v) {
       state.activeView = v;
       document.querySelectorAll('.view-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === v));
-      ['inputs', '3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings', 'projects', 'special', 'wallbearing', 'steel'].forEach(id => {
+      ['inputs', '3d', 'plan', 'elev', 'tables', 'charts', 'advanced', 'drawings', 'projects', 'special', 'wallbearing', 'steel', 'arch'].forEach(id => {
         $(`view-${id}`).classList.toggle('hidden', id !== v);
       });
       $('selStoryPlan').classList.toggle('hidden', v !== 'plan');
       $('selElevAxis').classList.toggle('hidden', v !== 'elev');
       if (v === 'wallbearing' && typeof window.__renderWallBearing === 'function') window.__renderWallBearing();
+      if (v === 'arch' && typeof window.renderArchSuite === 'function') window.renderArchSuite();
       $('selElevDiagram').classList.toggle('hidden', v !== 'elev');
       renderAllViews();
     }
@@ -8893,7 +9043,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.14</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.19</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -14663,6 +14813,1382 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       if (btn) btn.addEventListener('click', () => setTimeout(window.__saadBackupNow, 60));
     });
   });
+})();
+</script>
+
+
+<script id="v1215UniversalSavePrint">
+(() => {
+  'use strict';
+
+  function ensureExportModal() {
+    let m = document.getElementById('saadExportModal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'saadExportModal';
+    m.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(2,6,23,0.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px;';
+    m.innerHTML = `
+      <div style="background:#161b24;border:1px solid #f59e0b;border-radius:14px;width:100%;max-width:460px;padding:14px;color:#f1f5f9;box-shadow:0 20px 55px rgba(0,0,0,0.7);direction:rtl;">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334155;padding-bottom:8px;margin-bottom:10px;">
+          <div style="font-weight:800;font-size:13.5px;color:#f59e0b;" id="saadExpTitle">حفظ / مشاركة الملف</div>
+          <button type="button" id="saadExpClose" style="background:#252b36;color:#cbd5e1;border:1px solid #475569;border-radius:7px;padding:3px 9px;font-weight:700;cursor:pointer;">✕</button>
+        </div>
+        <div id="saadExpInfo" style="font-size:12px;color:#cbd5e1;margin-bottom:10px;line-height:1.5;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <button type="button" id="saadExpShare" style="flex:1;min-width:130px;background:#059669;color:#fff;border:none;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:800;cursor:pointer;">📤 مشاركة / حفظ في Drive</button>
+          <button type="button" id="saadExpCopy" style="flex:1;min-width:130px;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:800;cursor:pointer;">📋 نسخ البيانات</button>
+          <button type="button" id="saadExpOpenChrome" style="width:100%;background:#f59e0b;color:#111827;border:none;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;display:none;">🌐 فتح في Chrome للطباعة PDF والتنزيل</button>
+        </div>
+        <textarea id="saadExpText" readonly style="width:100%;height:110px;background:#0b0f17;color:#7dd3fc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:10.5px;direction:ltr;resize:vertical;"></textarea>
+      </div>
+    `;
+    document.body.appendChild(m);
+    document.getElementById('saadExpClose').onclick = () => { m.style.display = 'none'; };
+    m.addEventListener('click', (e) => { if (e.target === m) m.style.display = 'none'; });
+    return m;
+  }
+
+  let _lastExport = { name: 'SAAD_structLab_backup.json', text: '', mime: 'application/json' };
+  const isWebView = /; wv\)/i.test(navigator.userAgent) || Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+
+  window.__saadOpenExportSheet = function(name, text, mime, modeLabel) {
+    _lastExport = { name, text: String(text || ''), mime: mime || 'text/plain;charset=utf-8' };
+    const m = ensureExportModal();
+    document.getElementById('saadExpTitle').textContent = modeLabel || 'حفظ ومشاركة الملف';
+    document.getElementById('saadExpInfo').textContent =
+      'اسم الملف: ' + name + (isWebView
+        ? ' — داخل نسخة APK قد يعطّل أندرويد التنزيل التلقائي؛ استخدم «مشاركة / حفظ في Drive» أو «نسخ البيانات» بالأسفل.'
+        : ' — إذا لم يظهر في مجلد Downloads، اضغط «مشاركة / حفظ في Drive» أو «نسخ البيانات».');
+    const ta = document.getElementById('saadExpText');
+    ta.value = _lastExport.text.slice(0, 60000);
+    ta.style.display = _lastExport.text ? 'block' : 'none';
+
+    const btnShare = document.getElementById('saadExpShare');
+    btnShare.onclick = async () => {
+      try {
+        const blob = new Blob([_lastExport.text], { type: _lastExport.mime });
+        const file = new File([blob], _lastExport.name, { type: _lastExport.mime });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: _lastExport.name });
+          return;
+        }
+        if (navigator.share) {
+          await navigator.share({ title: _lastExport.name, text: _lastExport.text.slice(0, 4000) });
+          return;
+        }
+      } catch (e) {}
+      if (typeof window.__saadShowSaveToast === 'function') {
+        window.__saadShowSaveToast('المشاركة غير مدعومة هنا — اضغط «نسخ البيانات» أو افتح في Chrome', true);
+      }
+    };
+
+    const btnCopy = document.getElementById('saadExpCopy');
+    btnCopy.onclick = async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(_lastExport.text);
+        } else {
+          ta.select();
+          document.execCommand('copy');
+        }
+        if (typeof window.__saadShowSaveToast === 'function') window.__saadShowSaveToast('✅ تم نسخ محتوى الملف بالكامل', false);
+      } catch (e) {
+        if (typeof window.__saadShowSaveToast === 'function') window.__saadShowSaveToast('حدد النص وانسخه يدوياً', true);
+      }
+    };
+
+    const btnChrome = document.getElementById('saadExpOpenChrome');
+    btnChrome.style.display = isWebView ? 'block' : 'none';
+    btnChrome.onclick = () => {
+      try { window.open('https://abdalrahimahmad2014-sys.github.io/saad-structlab-pro/', '_system'); } catch (e) {}
+    };
+
+    m.style.display = 'flex';
+  };
+
+  // Intercept blob: anchor clicks so user ALWAYS gets the Share/Copy fallback modal too
+  const _origAnchorClick = HTMLAnchorElement.prototype.click;
+  const _blobTextMap = new Map();
+  const _origCreateObjURL = URL.createObjectURL.bind(URL);
+  URL.createObjectURL = function(obj) {
+    const url = _origCreateObjURL(obj);
+    try {
+      if (obj instanceof Blob && obj.size < 2500000) {
+        const reader = new FileReader();
+        reader.onload = () => _blobTextMap.set(url, { text: String(reader.result || ''), mime: obj.type || 'text/plain' });
+        reader.readAsText(obj);
+      }
+    } catch (e) {}
+    return url;
+  };
+
+  HTMLAnchorElement.prototype.click = function() {
+    const isDl = this.hasAttribute('download') || (typeof this.download === 'string' && this.download.length > 0);
+    const fname = this.download || 'SAAD_structLab_export.txt';
+    const href = this.href || '';
+    const res = _origAnchorClick.apply(this, arguments);
+    if (isDl) {
+      const cached = _blobTextMap.get(href);
+      if (cached && cached.text) {
+        setTimeout(() => window.__saadOpenExportSheet(fname, cached.text, cached.mime, 'حفظ ومشاركة: ' + fname), 250);
+      } else if (isWebView) {
+        const fallbackJson = (typeof state !== 'undefined') ? JSON.stringify(state, null, 2) : '';
+        setTimeout(() => window.__saadOpenExportSheet(fname, fallbackJson, 'application/json', 'حفظ نسخة احتياطية'), 250);
+      }
+    }
+    return res;
+  };
+
+  // Intercept window.print() so APK WebView users get a real alternative (printable HTML report / Chrome link)
+  const _origPrint = window.print ? window.print.bind(window) : null;
+  window.print = function() {
+    if (isWebView) {
+      const title = (typeof state !== 'undefined' && state.projectName) ? state.projectName : 'SAAD structLab pro Report';
+      const summary = (typeof state !== 'undefined')
+        ? `المشروع: ${title}\nالكود: ${state.designCode || 'ACI'}\nالأبعاد X: ${(state.spacingsX||[]).join(' + ')} m\nالأبعاد Y: ${(state.spacingsY||[]).join(' + ')} m\nعدد الطوابق: ${state.nStories || 1}\nارتفاع الدور: ${state.storyH || 3.2} m\nسماكة البلاطة: ${state.slabH || 16} cm\nالحمل الحي: ${state.liveLoad || 2.0} kN/m²`
+        : title;
+      window.__saadOpenExportSheet('SAAD_structLab_Report.txt', summary, 'text/plain;charset=utf-8', 'الطباعة غير متاحة داخل APK WebView');
+      return;
+    }
+    if (_origPrint) return _origPrint();
+  };
+})();
+</script>
+
+
+<!-- ETABS Add New Grid System Quick & Layers Modal v12.17 -->
+<div id="cylGridLayersModal" class="hidden" style="position:fixed;inset:0;z-index:100001;background:rgba(2,6,23,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:10px;">
+  <div style="background:#1e2430;border:1px solid #475569;border-radius:10px;width:100%;max-width:560px;max-height:94vh;overflow-y:auto;color:#f1f5f9;box-shadow:0 22px 60px rgba(0,0,0,0.75);direction:ltr;font-family:Inter,Cairo,system-ui,sans-serif;">
+    <!-- Classic ETABS Titlebar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#111827;border-bottom:1px solid #334155;padding:9px 14px;border-radius:10px 10px 0 0;">
+      <div style="font-weight:700;font-size:13px;color:#f8fafc;">Add New Grid System Quick <span style="color:#34d399;font-size:11px;">(ETABS Style)</span></div>
+      <button type="button" id="btnCloseCylModal" style="background:transparent;color:#94a3b8;border:none;font-size:15px;font-weight:700;cursor:pointer;padding:2px 6px;">✕</button>
+    </div>
+
+    <div style="padding:12px 14px;">
+      <!-- Mode Tabs: Grid Quick vs Layers -->
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button type="button" id="cylTabGrid" style="flex:1;background:#2563eb;color:#fff;border:none;border-radius:6px;padding:6px;font-size:11.5px;font-weight:700;cursor:pointer;">Quick New Grid</button>
+        <button type="button" id="cylTabLayers" style="flex:1;background:#2a3342;color:#cbd5e1;border:1px solid #475569;border-radius:6px;padding:6px;font-size:11.5px;font-weight:700;cursor:pointer;">Layers (الطبقات)</button>
+      </div>
+
+      <!-- TAB 1: EXACT ETABS ADD NEW GRID SYSTEM QUICK -->
+      <div id="cylPaneGrid">
+        <!-- Preset strip -->
+        <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+          <button type="button" id="btnCylPresetETABS" style="flex:1;background:rgba(245,158,11,0.14);color:#fcd34d;border:1px solid #f59e0b;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;">⚡ مثال ETABS: G2 Cylindrical (6.75, 0, 180°, R=2@2.75, T=19@10°)</button>
+        </div>
+
+        <!-- 2-Column ETABS Layout -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:11.5px;">
+          <!-- LEFT COLUMN -->
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <fieldset style="border:1px solid #475569;border-radius:6px;padding:8px 10px;margin:0;">
+              <legend style="color:#7dd3fc;font-size:10.5px;font-weight:700;padding:0 5px;">Grid System Name</legend>
+              <input id="cgName" type="text" value="G2" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:5px 7px;font-size:12px;font-weight:700;">
+            </fieldset>
+
+            <fieldset style="border:1px solid #475569;border-radius:6px;padding:8px 10px;margin:0;">
+              <legend style="color:#7dd3fc;font-size:10.5px;font-weight:700;padding:0 5px;">Grid System Type</legend>
+              <div style="display:flex;gap:14px;align-items:center;padding:2px 0;">
+                <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="radio" name="cgType" id="cgTypeCart" value="cartesian" style="accent-color:#38bdf8;"> Cartesian</label>
+                <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="radio" name="cgType" id="cgTypeCyl" value="cylindrical" checked style="accent-color:#10b981;"> Cylindrical</label>
+              </div>
+            </fieldset>
+
+            <fieldset style="border:1px solid #475569;border-radius:6px;padding:8px 10px;margin:0;">
+              <legend id="cgLegR" style="color:#7dd3fc;font-size:10.5px;font-weight:700;padding:0 5px;">R Grid Labeling</legend>
+              <div style="display:grid;grid-template-columns:1fr 90px;gap:6px;align-items:center;margin-bottom:5px;">
+                <span style="color:#cbd5e1;">First Grid Label</span>
+                <input id="cgFirstR" type="text" value="A" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11.5px;text-align:center;">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 118px;gap:6px;align-items:center;">
+                <span style="color:#cbd5e1;">Labeling Direction</span>
+                <select id="cgDirR" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px;font-size:10.5px;">
+                  <option value="away">Away from Center</option>
+                  <option value="toward">Toward Center</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset style="border:1px solid #475569;border-radius:6px;padding:8px 10px;margin:0;">
+              <legend id="cgLegT" style="color:#7dd3fc;font-size:10.5px;font-weight:700;padding:0 5px;">T Grid Labeling</legend>
+              <div style="display:grid;grid-template-columns:1fr 90px;gap:6px;align-items:center;margin-bottom:5px;">
+                <span style="color:#cbd5e1;">First Grid Label</span>
+                <input id="cgFirstT" type="text" value="1" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11.5px;text-align:center;">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 118px;gap:6px;align-items:center;">
+                <span style="color:#cbd5e1;">Labeling Direction</span>
+                <select id="cgDirT" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px;font-size:10.5px;">
+                  <option value="cw">Clockwise</option>
+                  <option value="ccw">Counterclockwise</option>
+                </select>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <fieldset style="border:1px solid #475569;border-radius:6px;padding:8px 10px;margin:0;">
+              <legend style="color:#7dd3fc;font-size:10.5px;font-weight:700;padding:0 5px;">Grid System Origin and Orientation (Plan)</legend>
+              <div style="display:grid;grid-template-columns:1fr 82px 26px;gap:5px;align-items:center;margin-bottom:5px;">
+                <span style="color:#cbd5e1;">Global X</span>
+                <input id="cgX" type="number" step="0.25" value="6.75" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11.5px;text-align:right;">
+                <span style="color:#94a3b8;font-size:10.5px;">m</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 82px 26px;gap:5px;align-items:center;margin-bottom:5px;">
+                <span style="color:#cbd5e1;">Global Y</span>
+                <input id="cgY" type="number" step="0.25" value="0" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11.5px;text-align:right;">
+                <span style="color:#94a3b8;font-size:10.5px;">m</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 82px 26px;gap:5px;align-items:center;">
+                <span style="color:#cbd5e1;">Rotation about Global Z</span>
+                <input id="cgRot" type="number" step="5" value="180" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11.5px;text-align:right;">
+                <span style="color:#94a3b8;font-size:10.5px;">deg</span>
+              </div>
+            </fieldset>
+
+            <fieldset style="border:1px solid #475569;border-radius:6px;padding:8px 10px;margin:0;">
+              <legend style="color:#7dd3fc;font-size:10.5px;font-weight:700;padding:0 5px;">Grid Dimensions (Plan)</legend>
+              <div style="display:grid;grid-template-columns:1fr 68px 26px;gap:5px;align-items:center;margin-bottom:5px;">
+                <span id="cgLblNumR" style="color:#cbd5e1;">Number of Grid Lines in R Direction</span>
+                <input id="cgNumR" type="number" step="1" min="1" max="12" value="2" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11.5px;text-align:right;">
+                <span></span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 68px 26px;gap:5px;align-items:center;margin-bottom:5px;">
+                <span id="cgLblNumT" style="color:#cbd5e1;">Number of Grid Lines in T Direction</span>
+                <input id="cgNumT" type="number" step="1" min="2" max="72" value="19" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11.5px;text-align:right;">
+                <span></span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 68px 26px;gap:5px;align-items:center;margin-bottom:5px;">
+                <span id="cgLblSpR" style="color:#cbd5e1;">Spacing of Grids in R Direction</span>
+                <input id="cgSpR" type="number" step="0.25" min="0.5" value="2.75" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11.5px;text-align:right;">
+                <span style="color:#94a3b8;font-size:10.5px;">m</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 68px 26px;gap:5px;align-items:center;">
+                <span id="cgLblSpT" style="color:#cbd5e1;">Spacing of Grids in T Direction</span>
+                <input id="cgSpT" type="number" step="1" min="1" max="90" value="10" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11.5px;text-align:right;">
+                <span id="cgUnitT" style="color:#94a3b8;font-size:10.5px;">deg</span>
+              </div>
+            </fieldset>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#111827;border:1px solid #334155;border-radius:6px;padding:5px 9px;">
+              <span style="color:#94a3b8;font-size:11px;">Grid Color</span>
+              <input id="cgColor" type="color" value="#10b981" style="background:#0f172a;border:1px solid #475569;border-radius:4px;width:54px;height:24px;padding:1px;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Classic ETABS OK / Cancel / Clear Footer -->
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #334155;">
+          <button type="button" id="btnAddCylGrid" style="min-width:110px;background:#2563eb;color:#fff;border:1px solid #60a5fa;border-radius:5px;padding:6px 18px;font-size:12px;font-weight:700;cursor:pointer;">OK</button>
+          <button type="button" id="btnCancelCylModal" style="min-width:110px;background:#334155;color:#f1f5f9;border:1px solid #64748b;border-radius:5px;padding:6px 18px;font-size:12px;font-weight:700;cursor:pointer;">Cancel</button>
+          <button type="button" id="btnClearCylGrids" style="background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:5px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">Clear All</button>
+        </div>
+
+        <div id="cylGridList" style="margin-top:10px;display:flex;flex-direction:column;gap:5px;font-size:11px;"></div>
+      </div>
+
+      <!-- TAB 2: LAYERS -->
+      <div id="cylPaneLayers" style="display:none;font-size:12px;direction:rtl;">
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <label style="display:flex;align-items:center;justify-content:space-between;background:#0f172a;border:1px solid #334155;border-radius:7px;padding:9px 11px;cursor:pointer;">
+            <span>◎ الشبكة الأسطوانية / القطبية (Cylindrical Grid)</span><input type="checkbox" id="lyrCyl" checked style="width:17px;height:17px;accent-color:#10b981;">
+          </label>
+          <label style="display:flex;align-items:center;justify-content:space-between;background:#0f172a;border:1px solid #334155;border-radius:7px;padding:9px 11px;cursor:pointer;">
+            <span>◔ البلاطات الخاصة والكانتليفر (Special Slabs)</span><input type="checkbox" id="lyrSpecial" checked style="width:17px;height:17px;accent-color:#38bdf8;">
+          </label>
+          <label style="display:flex;align-items:center;justify-content:space-between;background:#0f172a;border:1px solid #334155;border-radius:7px;padding:9px 11px;cursor:pointer;">
+            <span>目 السلم بالمخطط (Stairs)</span><input type="checkbox" id="lyrStair" checked style="width:17px;height:17px;accent-color:#f59e0b;">
+          </label>
+          <label style="display:flex;align-items:center;justify-content:space-between;background:#0f172a;border:1px solid #334155;border-radius:7px;padding:9px 11px;cursor:pointer;">
+            <span># الأبعاد والنصوص (Labels & Texts)</span><input type="checkbox" id="lyrText" checked style="width:17px;height:17px;accent-color:#a78bfa;">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="v1217QuickNewGrid">
+(() => {
+  'use strict';
+  const LS_GRIDS = 'structlab_cyl_grids_v1';
+  const LS_LAYERS = 'structlab_plan_layers_v1';
+  const $ = id => document.getElementById(id);
+
+  let cylGrids = [];
+  let layers = { cyl: true, special: true, stair: true, text: true };
+  try {
+    const g = JSON.parse(localStorage.getItem(LS_GRIDS) || '[]');
+    if (Array.isArray(g)) cylGrids = g;
+    const l = JSON.parse(localStorage.getItem(LS_LAYERS) || 'null');
+    if (l && typeof l === 'object') layers = Object.assign(layers, l);
+  } catch (e) {}
+
+  function saveAll() {
+    try {
+      localStorage.setItem(LS_GRIDS, JSON.stringify(cylGrids));
+      localStorage.setItem(LS_LAYERS, JSON.stringify(layers));
+    } catch (e) {}
+  }
+
+  function redrawPlan() {
+    if (typeof renderPlan === 'function') renderPlan();
+    else {
+      const svg = $('svgPlan');
+      if (svg) window.applyPlanLayers(svg);
+    }
+  }
+
+  function nextLabel(start, idx) {
+    const s = String(start || 'A').trim();
+    if (/^\d+$/.test(s)) return String(parseInt(s, 10) + idx);
+    const code = s.toUpperCase().charCodeAt(0) || 65;
+    return String.fromCharCode(code + idx);
+  }
+
+  window.drawCylindricalGridsOverlay = function(svg, tx, ty, scale) {
+    if (!svg || typeof tx !== 'function' || typeof ty !== 'function') return;
+    const old = svg.querySelector('#v1216CylGridsOverlay');
+    if (old) old.remove();
+    if (!layers.cyl || !cylGrids.length) return;
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('id', 'v1216CylGridsOverlay');
+    const mk = (tag, attrs, text) => {
+      const el = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+      if (text !== undefined) el.textContent = text;
+      return el;
+    };
+
+    cylGrids.forEach(cg => {
+      const cx = parseFloat(cg.x) || 0, cy = parseFloat(cg.y) || 0;
+      const rotDeg = parseFloat(cg.rot) || 0;
+      const numR = Math.max(1, parseInt(cg.numR, 10) || 2);
+      const spR = Math.max(0.2, parseFloat(cg.spR) || 2.75);
+      const numT = Math.max(2, parseInt(cg.numT, 10) || 19);
+      const spT = Math.max(1, parseFloat(cg.spT) || 10);
+      const color = cg.color || '#10b981';
+      const firstR = cg.firstR || 'A', dirR = cg.dirR || 'away';
+      const firstT = cg.firstT || '1', dirT = cg.dirT || 'cw';
+
+      const sx0 = tx(cx), sy0 = ty(cy);
+      const maxR = numR * spR;
+      const totalDeg = (numT - 1) * spT;
+
+      // R Rings
+      for (let rIdx = 1; rIdx <= numR; rIdx++) {
+        const radM = rIdx * spR;
+        const radPx = radM * scale;
+        const a0 = rotDeg * Math.PI / 180;
+        const a1 = (rotDeg + (dirT === 'cw' ? totalDeg : -totalDeg)) * Math.PI / 180;
+        if (totalDeg >= 359.5) {
+          g.appendChild(mk('circle', { cx: sx0, cy: sy0, r: radPx, fill: 'none', stroke: color, 'stroke-width': 1.1, 'stroke-dasharray': '4,3', opacity: 0.9 }));
+        } else {
+          const xS = tx(cx + radM * Math.cos(a0)), yS = ty(cy + radM * Math.sin(a0));
+          const xE = tx(cx + radM * Math.cos(a1)), yE = ty(cy + radM * Math.sin(a1));
+          const large = totalDeg > 180 ? 1 : 0;
+          const sweep = dirT === 'cw' ? 0 : 1;
+          g.appendChild(mk('path', { d: `M ${xS.toFixed(1)} ${yS.toFixed(1)} A ${radPx.toFixed(1)} ${radPx.toFixed(1)} 0 ${large} ${sweep} ${xE.toFixed(1)} ${yE.toFixed(1)}`, fill: 'none', stroke: color, 'stroke-width': 1.15, 'stroke-dasharray': '4,3', opacity: 0.92 }));
+        }
+        const lblIdx = dirR === 'away' ? (rIdx - 1) : (numR - rIdx);
+        const lbl = nextLabel(firstR, lblIdx);
+        const midA = (rotDeg + (dirT === 'cw' ? totalDeg : -totalDeg) / 2) * Math.PI / 180;
+        g.appendChild(mk('text', { x: tx(cx + (radM + 0.35) * Math.cos(midA)), y: ty(cy + (radM + 0.35) * Math.sin(midA)), fill: color, 'font-size': 8.5, 'font-weight': 700, 'text-anchor': 'middle' }, `${cg.name}:${lbl}(${radM.toFixed(2)}m)`));
+      }
+
+      // T Rays
+      for (let tIdx = 0; tIdx < numT; tIdx++) {
+        const ang = (rotDeg + (dirT === 'cw' ? 1 : -1) * tIdx * spT) * Math.PI / 180;
+        g.appendChild(mk('line', { x1: sx0, y1: sy0, x2: tx(cx + maxR * Math.cos(ang)), y2: ty(cy + maxR * Math.sin(ang)), stroke: color, 'stroke-width': (tIdx === 0 || tIdx === numT - 1) ? 1.4 : 0.75, opacity: 0.78 }));
+        if (tIdx % Math.max(1, Math.floor(numT / 6)) === 0 || tIdx === numT - 1) {
+          const bx = tx(cx + (maxR + 0.45) * Math.cos(ang)), by = ty(cy + (maxR + 0.45) * Math.sin(ang));
+          g.appendChild(mk('circle', { cx: bx, cy: by, r: 7, fill: '#0b0f17', stroke: color, 'stroke-width': 1 }));
+          g.appendChild(mk('text', { x: bx, y: by + 2.7, fill: color, 'font-size': 7.5, 'font-weight': 700, 'text-anchor': 'middle' }, nextLabel(firstT, tIdx)));
+        }
+      }
+      g.appendChild(mk('circle', { cx: sx0, cy: sy0, r: 4, fill: color, stroke: '#0b0f17', 'stroke-width': 1.2 }));
+    });
+    svg.appendChild(g);
+  };
+
+  window.applyPlanLayers = function(svg) {
+    if (!svg) return;
+    const tog = (sel, show) => svg.querySelectorAll(sel).forEach(el => { el.style.display = show ? '' : 'none'; });
+    tog('#v1216CylGridsOverlay', layers.cyl);
+    tog('#v99SpecialSlabsOverlay', layers.special);
+    tog('#v102StairPlanOverlay', layers.stair);
+    tog('text', layers.text);
+  };
+
+  function syncTypeLabels() {
+    const isCyl = $('cgTypeCyl')?.checked;
+    if ($('cgLegR')) $('cgLegR').textContent = isCyl ? 'R Grid Labeling' : 'X Grid Labeling';
+    if ($('cgLegT')) $('cgLegT').textContent = isCyl ? 'T Grid Labeling' : 'Y Grid Labeling';
+    if ($('cgLblNumR')) $('cgLblNumR').textContent = isCyl ? 'Number of Grid Lines in R Direction' : 'Number of Grid Lines in X Direction';
+    if ($('cgLblNumT')) $('cgLblNumT').textContent = isCyl ? 'Number of Grid Lines in T Direction' : 'Number of Grid Lines in Y Direction';
+    if ($('cgLblSpR')) $('cgLblSpR').textContent = isCyl ? 'Spacing of Grids in R Direction' : 'Spacing of Grids in X Direction';
+    if ($('cgLblSpT')) $('cgLblSpT').textContent = isCyl ? 'Spacing of Grids in T Direction' : 'Spacing of Grids in Y Direction';
+    if ($('cgUnitT')) $('cgUnitT').textContent = isCyl ? 'deg' : 'm';
+  }
+
+  function renderCylList() {
+    const box = $('cylGridList');
+    if (!box) return;
+    if (!cylGrids.length) {
+      box.innerHTML = '<div style="color:#64748b;text-align:center;padding:5px;">No cylindrical grids added yet.</div>';
+      return;
+    }
+    box.innerHTML = cylGrids.map((cg, i) => `
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;">
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:99px;background:${cg.color};margin-right:6px;"></span><strong>${cg.name}</strong> (${cg.x}, ${cg.y}) · Rot ${cg.rot}° · R=${cg.numR}@${cg.spR}m · T=${cg.numT}@${cg.spT}°</div>
+        <button type="button" data-delcyl="${i}" style="background:#7f1d1d;color:#fecaca;border:none;border-radius:4px;padding:2px 7px;cursor:pointer;">Del</button>
+      </div>`).join('');
+    box.querySelectorAll('[data-delcyl]').forEach(b => b.addEventListener('click', () => {
+      cylGrids.splice(parseInt(b.dataset.delcyl, 10), 1);
+      saveAll(); renderCylList(); redrawPlan();
+    }));
+  }
+
+  function bindUI() {
+    const m = $('cylGridLayersModal');
+    const close = () => { m.style.display = 'none'; m.classList.add('hidden'); };
+    $('btnOpenCylLayers')?.addEventListener('click', () => {
+      m.style.display = 'flex'; m.classList.remove('hidden');
+      $('lyrCyl').checked = layers.cyl; $('lyrSpecial').checked = layers.special;
+      $('lyrStair').checked = layers.stair; $('lyrText').checked = layers.text;
+      syncTypeLabels(); renderCylList();
+    });
+    $('btnCloseCylModal')?.addEventListener('click', close);
+    $('btnCancelCylModal')?.addEventListener('click', close);
+    m?.addEventListener('click', e => { if (e.target === m) close(); });
+
+    $('cgTypeCart')?.addEventListener('change', syncTypeLabels);
+    $('cgTypeCyl')?.addEventListener('change', syncTypeLabels);
+
+    $('cylTabGrid')?.addEventListener('click', () => {
+      $('cylPaneGrid').style.display = 'block'; $('cylPaneLayers').style.display = 'none';
+      $('cylTabGrid').style.background = '#2563eb'; $('cylTabGrid').style.color = '#fff';
+      $('cylTabLayers').style.background = '#2a3342'; $('cylTabLayers').style.color = '#cbd5e1';
+    });
+    $('cylTabLayers')?.addEventListener('click', () => {
+      $('cylPaneGrid').style.display = 'none'; $('cylPaneLayers').style.display = 'block';
+      $('cylTabLayers').style.background = '#2563eb'; $('cylTabLayers').style.color = '#fff';
+      $('cylTabGrid').style.background = '#2a3342'; $('cylTabGrid').style.color = '#cbd5e1';
+    });
+
+    $('btnCylPresetETABS')?.addEventListener('click', () => {
+      $('cgTypeCyl').checked = true; syncTypeLabels();
+      $('cgName').value = 'G2'; $('cgFirstR').value = 'A'; $('cgDirR').value = 'away';
+      $('cgFirstT').value = '1'; $('cgDirT').value = 'cw';
+      $('cgX').value = '6.75'; $('cgY').value = '0'; $('cgRot').value = '180';
+      $('cgNumR').value = '2'; $('cgNumT').value = '19';
+      $('cgSpR').value = '2.75'; $('cgSpT').value = '10'; $('cgColor').value = '#10b981';
+    });
+
+    $('btnAddCylGrid')?.addEventListener('click', () => {
+      if ($('cgTypeCart')?.checked) {
+        // Apply directly to main Cartesian model grid!
+        const nx = Math.max(2, parseInt($('cgNumR').value, 10) || 3);
+        const ny = Math.max(2, parseInt($('cgNumT').value, 10) || 3);
+        const sx = Math.max(1, parseFloat($('cgSpR').value) || 4);
+        const sy = Math.max(1, parseFloat($('cgSpT').value) || 4);
+        if (typeof state !== 'undefined') {
+          state.spacingsX = Array(nx - 1).fill(sx);
+          state.spacingsY = Array(ny - 1).fill(sy);
+          if (typeof syncInputsFromState === 'function') syncInputsFromState();
+          if (typeof analyzeAndRender === 'function') analyzeAndRender();
+          else redrawPlan();
+        }
+        if (typeof window.__saadShowSaveToast === 'function') window.__saadShowSaveToast('✅ تم تحديث الشبكة الديكارتية (Cartesian Grid)', false);
+        close();
+        return;
+      }
+      cylGrids.push({
+        name: $('cgName').value || 'G2',
+        color: $('cgColor').value || '#10b981',
+        firstR: $('cgFirstR').value || 'A',
+        dirR: $('cgDirR').value || 'away',
+        firstT: $('cgFirstT').value || '1',
+        dirT: $('cgDirT').value || 'cw',
+        x: parseFloat($('cgX').value) || 0,
+        y: parseFloat($('cgY').value) || 0,
+        rot: parseFloat($('cgRot').value) || 0,
+        numR: parseInt($('cgNumR').value, 10) || 2,
+        spR: parseFloat($('cgSpR').value) || 2.75,
+        numT: parseInt($('cgNumT').value, 10) || 19,
+        spT: parseFloat($('cgSpT').value) || 10
+      });
+      saveAll(); renderCylList(); redrawPlan();
+      if (typeof window.__saadShowSaveToast === 'function') window.__saadShowSaveToast('◎ تمت إضافة الشبكة القطبية على المسقط', false);
+      close();
+    });
+
+    $('btnClearCylGrids')?.addEventListener('click', () => { cylGrids = []; saveAll(); renderCylList(); redrawPlan(); });
+
+    [['lyrCyl','cyl'], ['lyrSpecial','special'], ['lyrStair','stair'], ['lyrText','text']].forEach(([id, key]) => {
+      $(id)?.addEventListener('change', e => { layers[key] = e.target.checked; saveAll(); redrawPlan(); });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindUI);
+  else bindUI();
+})();
+</script>
+
+<script id="v1218ArchSuiteScript">
+(function () {
+  const archState = {
+    system: 'skeleton', // 'skeleton' | 'wallbearing'
+    ffl: 0.45,
+    foundDepth: 1.80,
+    wallT: 0.25,
+    theme: 'paper', // 'paper' | 'cad'
+    roomsText: 'Reception, Living Room, Bed Room, Kitchen, Bath Room, Entrance, Bed Room, Terrace, Hall'
+  };
+
+  function colLabel(i) {
+    return String.fromCharCode(65 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : '');
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getModel() {
+    const st = (typeof state !== 'undefined' && state) ? state : (window.state || {});
+    const rawX = Array.isArray(st.spacingsX) && st.spacingsX.length ? st.spacingsX : [3.82, 3.00, 3.06];
+    const rawY = Array.isArray(st.spacingsY) && st.spacingsY.length ? st.spacingsY : [3.07, 3.55, 3.06];
+    const spX = rawX.map(v => Math.max(0.8, Number(v) || 3.0));
+    const spY = rawY.map(v => Math.max(0.8, Number(v) || 3.0));
+    const xs = [0];
+    spX.forEach(d => xs.push(xs[xs.length - 1] + d));
+    const ys = [0];
+    spY.forEach(d => ys.push(ys[ys.length - 1] + d));
+    const nStories = Math.max(1, Math.min(8, Number(st.nStories) || 1));
+    const storyH = Math.max(2.4, Number(st.storyH) || 3.50);
+    const slabH = Math.max(0.10, Number(st.slabH) || 0.14);
+    const specialSlabs = Array.isArray(st.specialSlabs) ? st.specialSlabs : [];
+    return {
+      spX, spY, xs, ys,
+      Lx: xs[xs.length - 1],
+      Ly: ys[ys.length - 1],
+      nStories, storyH, slabH, specialSlabs
+    };
+  }
+
+  function palette() {
+    if (archState.theme === 'cad') {
+      return {
+        bg: '#0b1220',
+        grid: '#60a5fa',
+        bubbleFill: '#111827',
+        bubbleStroke: '#f87171',
+        bubbleText: '#fca5a5',
+        dim: '#4ade80',
+        dimText: '#86efac',
+        wallFill: '#475569',
+        wallStroke: '#e2e8f0',
+        colFill: '#38bdf8',
+        colStroke: '#f8fafc',
+        door: '#60a5fa',
+        win: '#38bdf8',
+        roomText: '#f8fafc',
+        titleText: '#fda4af',
+        slabFill: '#64748b',
+        pccFill: '#334155',
+        footFill: '#1e293b',
+        footStroke: '#cbd5e1',
+        tieBeam: '#94a3b8',
+        cantFill: 'rgba(16,185,129,0.22)',
+        cantStroke: '#34d399',
+        secLine: '#c084fc',
+        ground: '#4ade80',
+        textMuted: '#cbd5e1'
+      };
+    }
+    return {
+      bg: '#ffffff',
+      grid: '#3b82f6',
+      bubbleFill: '#ffffff',
+      bubbleStroke: '#dc2626',
+      bubbleText: '#dc2626',
+      dim: '#15803d',
+      dimText: '#166534',
+      wallFill: '#cbd5e1',
+      wallStroke: '#1e293b',
+      colFill: '#1e293b',
+      colStroke: '#0f172a',
+      door: '#1d4ed8',
+      win: '#0284c7',
+      roomText: '#0f172a',
+      titleText: '#b91c1c',
+      slabFill: '#94a3b8',
+      pccFill: '#e2e8f0',
+      footFill: '#f8fafc',
+      footStroke: '#1e293b',
+      tieBeam: '#94a3b8',
+      cantFill: 'rgba(16,185,129,0.25)',
+      cantStroke: '#059669',
+      secLine: '#7e22ce',
+      ground: '#15803d',
+      textMuted: '#334155'
+    };
+  }
+
+  function hatchDefs(p, uid) {
+    return `<defs>
+      <pattern id="${uid}_hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="${p.wallStroke}" stroke-width="0.9" opacity="0.45"/>
+      </pattern>
+      <pattern id="${uid}_conc" width="10" height="10" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="3" r="0.7" fill="${p.wallStroke}" opacity="0.5"/>
+        <circle cx="7" cy="7" r="0.8" fill="${p.wallStroke}" opacity="0.5"/>
+        <circle cx="8" cy="2" r="0.5" fill="${p.wallStroke}" opacity="0.4"/>
+      </pattern>
+      <marker id="${uid}_arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L8,5 L0,9 z" fill="${p.secLine}"/>
+      </marker>
+    </defs>`;
+  }
+
+  function renderDimH(x1, x2, y, label, p) {
+    return `
+      <line x1="${x1.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
+      <line x1="${x1.toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${x1.toFixed(1)}" y2="${(y + 5).toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
+      <line x1="${x2.toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${x2.toFixed(1)}" y2="${(y + 5).toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
+      <line x1="${(x1 - 3).toFixed(1)}" y1="${(y + 3).toFixed(1)}" x2="${(x1 + 3).toFixed(1)}" y2="${(y - 3).toFixed(1)}" stroke="${p.dim}" stroke-width="1.3"/>
+      <line x1="${(x2 - 3).toFixed(1)}" y1="${(y + 3).toFixed(1)}" x2="${(x2 + 3).toFixed(1)}" y2="${(y - 3).toFixed(1)}" stroke="${p.dim}" stroke-width="1.3"/>
+      <text x="${((x1 + x2) / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" fill="${p.dimText}" font-size="10" font-weight="700" text-anchor="middle">${label}</text>
+    `;
+  }
+
+  function renderDimV(x, y1, y2, label, p) {
+    const ym = (y1 + y2) / 2;
+    return `
+      <line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
+      <line x1="${(x - 5).toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
+      <line x1="${(x - 5).toFixed(1)}" y1="${y2.toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
+      <line x1="${(x - 3).toFixed(1)}" y1="${(y1 + 3).toFixed(1)}" x2="${(x + 3).toFixed(1)}" y2="${(y1 - 3).toFixed(1)}" stroke="${p.dim}" stroke-width="1.3"/>
+      <line x1="${(x - 3).toFixed(1)}" y1="${(y2 + 3).toFixed(1)}" x2="${(x + 3).toFixed(1)}" y2="${(y2 - 3).toFixed(1)}" stroke="${p.dim}" stroke-width="1.3"/>
+      <text x="${(x - 7).toFixed(1)}" y="${ym.toFixed(1)}" fill="${p.dimText}" font-size="10" font-weight="700" text-anchor="middle" transform="rotate(-90 ${(x - 7).toFixed(1)} ${ym.toFixed(1)})">${label}</text>
+    `;
+  }
+
+  function bubble(cx, cy, txt, p, strokeColor) {
+    const sc = strokeColor || p.bubbleStroke;
+    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="${p.bubbleFill}" stroke="${sc}" stroke-width="1.6"/>
+      <text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" fill="${sc}" font-size="11" font-weight="800" text-anchor="middle">${txt}</text>`;
+  }
+
+  function getRoomsList() {
+    const raw = (archState.roomsText || '').split(',').map(s => s.trim()).filter(Boolean);
+    return raw.length ? raw : ['Reception', 'Living Room', 'Bed Room', 'Kitchen', 'Bath Room', 'Entrance'];
+  }
+
+  function getCantileverExtents(m) {
+    let top = 0, bottom = 0, left = 0, right = 0;
+    m.specialSlabs.forEach(s => {
+      const ext = Math.max(0.5, Number(s.width || s.ext || s.cantLen || 1.2));
+      if (s.side === 'top') top = Math.max(top, ext);
+      if (s.side === 'bottom') bottom = Math.max(bottom, ext);
+      if (s.side === 'left') left = Math.max(left, ext);
+      if (s.side === 'right') right = Math.max(right, ext);
+    });
+    return { top, bottom, left, right };
+  }
+
+  function buildPlanSVG(m) {
+    const p = palette();
+    const cant = getCantileverExtents(m);
+    const W = 740, H = 560;
+    const padL = 95 + cant.left * 14, padR = 85 + cant.right * 14, padT = 95 + cant.top * 14, padB = 90 + cant.bottom * 14;
+    const sc = Math.min((W - padL - padR) / m.Lx, (H - padT - padB) / m.Ly);
+    const ox = padL + ((W - padL - padR) - m.Lx * sc) / 2;
+    const oy = padT + ((H - padT - padB) - m.Ly * sc) / 2;
+    const sx = x => ox + x * sc;
+    const sy = y => oy + y * sc;
+    const wt = Math.max(4, archState.wallT * sc);
+    const isWB = archState.system === 'wallbearing';
+    const uid = 'ap';
+
+    let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};font-family:system-ui,Segoe UI,Arial,sans-serif;direction:ltr;">`;
+    out += hatchDefs(p, uid);
+
+    // Title
+    out += `<text x="${W / 2}" y="24" fill="${p.titleText}" font-size="14" font-weight="800" text-anchor="middle">Architectural Plan — ${isWB ? 'WALL BEARING TYPE' : 'SKELETON TYPE'}</text>`;
+
+    // Grid lines & bubbles
+    m.xs.forEach((x, i) => {
+      const gx = sx(x);
+      out += `<line x1="${gx.toFixed(1)}" y1="${(oy - 44).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(oy + m.Ly * sc + 44).toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.7"/>`;
+      out += bubble(gx, oy - 56, colLabel(i), p);
+      out += bubble(gx, oy + m.Ly * sc + 56, colLabel(i), p);
+    });
+    m.ys.forEach((y, j) => {
+      const gy = sy(y);
+      out += `<line x1="${(ox - 44).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + m.Lx * sc + 44).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.7"/>`;
+      out += bubble(ox - 56, gy, String(j + 1), p);
+      out += bubble(ox + m.Lx * sc + 56, gy, String(j + 1), p);
+    });
+
+    // Cantilever / Terrace from specialSlabs
+    if (cant.top > 0) {
+      out += `<rect x="${sx(0).toFixed(1)}" y="${(sy(0) - cant.top * sc).toFixed(1)}" width="${(m.Lx * sc).toFixed(1)}" height="${(cant.top * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.cantStroke}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+      out += `<text x="${sx(m.Lx / 2).toFixed(1)}" y="${(sy(0) - cant.top * sc / 2 + 4).toFixed(1)}" fill="${p.cantStroke}" font-size="10" font-weight="700" text-anchor="middle">Terrace (${cant.top.toFixed(2)} m)</text>`;
+    }
+    if (cant.bottom > 0) {
+      out += `<rect x="${sx(0).toFixed(1)}" y="${sy(m.Ly).toFixed(1)}" width="${(m.Lx * sc).toFixed(1)}" height="${(cant.bottom * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.cantStroke}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+      out += `<text x="${sx(m.Lx / 2).toFixed(1)}" y="${(sy(m.Ly) + cant.bottom * sc / 2 + 4).toFixed(1)}" fill="${p.cantStroke}" font-size="10" font-weight="700" text-anchor="middle">Terrace (${cant.bottom.toFixed(2)} m)</text>`;
+    }
+    if (cant.left > 0) {
+      out += `<rect x="${(sx(0) - cant.left * sc).toFixed(1)}" y="${sy(0).toFixed(1)}" width="${(cant.left * sc).toFixed(1)}" height="${(m.Ly * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.cantStroke}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+    }
+    if (cant.right > 0) {
+      out += `<rect x="${sx(m.Lx).toFixed(1)}" y="${sy(0).toFixed(1)}" width="${(cant.right * sc).toFixed(1)}" height="${(m.Ly * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.cantStroke}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+    }
+
+    // Walls (horizontal & vertical along gridlines)
+    m.ys.forEach(y => {
+      const gy = sy(y) - wt / 2;
+      out += `<rect x="${(sx(0) - wt / 2).toFixed(1)}" y="${gy.toFixed(1)}" width="${(m.Lx * sc + wt).toFixed(1)}" height="${wt.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="${isWB ? 1.8 : 1.2}"/>`;
+    });
+    m.xs.forEach(x => {
+      const gx = sx(x) - wt / 2;
+      out += `<rect x="${gx.toFixed(1)}" y="${(sy(0) - wt / 2).toFixed(1)}" width="${wt.toFixed(1)}" height="${(m.Ly * sc + wt).toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="${isWB ? 1.8 : 1.2}"/>`;
+    });
+
+    // Columns (only for Skeleton Type)
+    if (!isWB) {
+      const cw = Math.max(9, 0.34 * sc);
+      m.xs.forEach(x => {
+        m.ys.forEach(y => {
+          out += `<rect x="${(sx(x) - cw / 2).toFixed(1)}" y="${(sy(y) - cw / 2).toFixed(1)}" width="${cw.toFixed(1)}" height="${cw.toFixed(1)}" fill="${p.colFill}" stroke="${p.colStroke}" stroke-width="1"/>`;
+        });
+      });
+    }
+
+    // Windows on outer walls & Doors inside bays
+    m.spX.forEach((dx, i) => {
+      const cx = sx(m.xs[i] + dx / 2);
+      const wLen = Math.min(dx * sc * 0.48, 42);
+      // Top window
+      out += `<rect x="${(cx - wLen / 2).toFixed(1)}" y="${(sy(0) - wt / 2).toFixed(1)}" width="${wLen.toFixed(1)}" height="${wt.toFixed(1)}" fill="${p.bg}" stroke="${p.win}" stroke-width="1.4"/>`;
+      out += `<line x1="${(cx - wLen / 2).toFixed(1)}" y1="${sy(0).toFixed(1)}" x2="${(cx + wLen / 2).toFixed(1)}" y2="${sy(0).toFixed(1)}" stroke="${p.win}" stroke-width="1.2"/>`;
+      // Bottom window
+      out += `<rect x="${(cx - wLen / 2).toFixed(1)}" y="${(sy(m.Ly) - wt / 2).toFixed(1)}" width="${wLen.toFixed(1)}" height="${wt.toFixed(1)}" fill="${p.bg}" stroke="${p.win}" stroke-width="1.4"/>`;
+      out += `<line x1="${(cx - wLen / 2).toFixed(1)}" y1="${sy(m.Ly).toFixed(1)}" x2="${(cx + wLen / 2).toFixed(1)}" y2="${sy(m.Ly).toFixed(1)}" stroke="${p.win}" stroke-width="1.2"/>`;
+    });
+
+    // Room labels & Door arcs
+    const rooms = getRoomsList();
+    let rIdx = 0;
+    m.spY.forEach((dy, j) => {
+      m.spX.forEach((dx, i) => {
+        const cx = sx(m.xs[i] + dx / 2);
+        const cy = sy(m.ys[j] + dy / 2);
+        const roomName = rooms[rIdx % rooms.length];
+        rIdx++;
+        out += `<text x="${cx.toFixed(1)}" y="${(cy + 2).toFixed(1)}" fill="${p.roomText}" font-size="10.5" font-weight="700" text-anchor="middle">${escHtml(roomName)}</text>`;
+        out += `<text x="${cx.toFixed(1)}" y="${(cy + 14).toFixed(1)}" fill="${p.textMuted}" font-size="8.5" text-anchor="middle">${dx.toFixed(2)}×${dy.toFixed(2)}m</text>`;
+
+        // Door symbol at inner lower-left corner of bay
+        if (j > 0 && i < m.spX.length) {
+          const dr = Math.min(20, dx * sc * 0.28, dy * sc * 0.28);
+          const hx = sx(m.xs[i]) + wt * 1.4;
+          const hy = sy(m.ys[j]);
+          out += `<rect x="${hx.toFixed(1)}" y="${(hy - wt / 2 - 1).toFixed(1)}" width="${dr.toFixed(1)}" height="${(wt + 2).toFixed(1)}" fill="${p.bg}"/>`;
+          out += `<line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${hx.toFixed(1)}" y2="${(hy + dr).toFixed(1)}" stroke="${p.door}" stroke-width="1.5"/>`;
+          out += `<path d="M ${hx.toFixed(1)} ${(hy + dr).toFixed(1)} A ${dr.toFixed(1)} ${dr.toFixed(1)} 0 0 0 ${(hx + dr).toFixed(1)} ${hy.toFixed(1)}" fill="none" stroke="${p.door}" stroke-width="1" stroke-dasharray="3 2"/>`;
+        }
+      });
+    });
+
+    // Section Cut Lines A-A (vertical) & B-B (horizontal)
+    const secAX = sx(m.xs[Math.min(1, m.xs.length - 1)] + (m.spX[Math.min(1, m.spX.length - 1)] || 1) * 0.35);
+    out += `<line x1="${secAX.toFixed(1)}" y1="${(oy - 32).toFixed(1)}" x2="${secAX.toFixed(1)}" y2="${(oy + m.Ly * sc + 32).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.6" stroke-dasharray="10 4 3 4"/>`;
+    out += `<line x1="${secAX.toFixed(1)}" y1="${(oy - 32).toFixed(1)}" x2="${(secAX + 18).toFixed(1)}" y2="${(oy - 32).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.8" marker-end="url(#${uid}_arr)"/>`;
+    out += `<line x1="${secAX.toFixed(1)}" y1="${(oy + m.Ly * sc + 32).toFixed(1)}" x2="${(secAX + 18).toFixed(1)}" y2="${(oy + m.Ly * sc + 32).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.8" marker-end="url(#${uid}_arr)"/>`;
+    out += `<text x="${(secAX + 23).toFixed(1)}" y="${(oy - 28).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800">A</text>`;
+    out += `<text x="${(secAX + 23).toFixed(1)}" y="${(oy + m.Ly * sc + 36).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800">A</text>`;
+
+    const secBY = sy(m.ys[Math.min(1, m.ys.length - 1)] + (m.spY[Math.min(1, m.spY.length - 1)] || 1) * 0.45);
+    out += `<line x1="${(ox - 32).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox + m.Lx * sc + 32).toFixed(1)}" y2="${secBY.toFixed(1)}" stroke="${p.secLine}" stroke-width="1.6" stroke-dasharray="10 4 3 4"/>`;
+    out += `<line x1="${(ox - 32).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox - 32).toFixed(1)}" y2="${(secBY - 18).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.8" marker-end="url(#${uid}_arr)"/>`;
+    out += `<line x1="${(ox + m.Lx * sc + 32).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox + m.Lx * sc + 32).toFixed(1)}" y2="${(secBY - 18).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.8" marker-end="url(#${uid}_arr)"/>`;
+    out += `<text x="${(ox - 36).toFixed(1)}" y="${(secBY - 23).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800" text-anchor="middle">B</text>`;
+    out += `<text x="${(ox + m.Lx * sc + 32).toFixed(1)}" y="${(secBY - 23).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800" text-anchor="middle">B</text>`;
+
+    // Dimension chains (Top + Bottom + Left + Right)
+    m.spX.forEach((dx, i) => {
+      out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy - 24, dx.toFixed(2), p);
+      out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy + m.Ly * sc + 24, dx.toFixed(2), p);
+    });
+    out += renderDimH(sx(0), sx(m.Lx), oy - 39, m.Lx.toFixed(2) + ' m', p);
+    m.spY.forEach((dy, j) => {
+      out += renderDimV(ox - 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
+      out += renderDimV(ox + m.Lx * sc + 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
+    });
+    out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
+
+    out += `</svg>`;
+    return out;
+  }
+
+  function buildSectionSVG(m, axis) {
+    const p = palette();
+    const isAA = axis === 'A-A';
+    const coords = isAA ? m.ys : m.xs;
+    const sps = isAA ? m.spY : m.spX;
+    const L = isAA ? m.Ly : m.Lx;
+    const cant = getCantileverExtents(m);
+    const overL = isAA ? cant.top : cant.left;
+    const overR = isAA ? cant.bottom : cant.right;
+    const isWB = archState.system === 'wallbearing';
+    const uid = isAA ? 'sa' : 'sb';
+
+    const W = 740, H = 400;
+    const totalH = archState.ffl + m.nStories * m.storyH + 0.55;
+    const padL = 115, padR = 60, padT = 68, padB = 72;
+    const scX = (W - padL - padR) / (L + overL + overR);
+    const scY = (H - padT - padB) / (totalH + 0.5);
+    const ox = padL + overL * scX;
+    const baseY = H - padB - 18; // Ground ±0.00
+    const fflY = baseY - archState.ffl * scY;
+    const sy = elev => fflY - elev * scY;
+    const sx = x => ox + x * scX;
+    const wt = Math.max(7, archState.wallT * scX);
+    const slabPx = Math.max(6, m.slabH * scY);
+
+    let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};font-family:system-ui,Segoe UI,Arial,sans-serif;direction:ltr;">`;
+    out += hatchDefs(p, uid);
+
+    out += `<text x="${W / 2}" y="22" fill="${p.titleText}" font-size="13.5" font-weight="800" text-anchor="middle">Architectural Cross Section (${axis}) — ${isWB ? 'WALL BEARING TYPE' : 'SKELETON TYPE'}</text>`;
+
+    // Grid bubbles at top
+    coords.forEach((c, idx) => {
+      const gx = sx(c);
+      const lbl = isAA ? String(coords.length - idx) : colLabel(idx);
+      out += `<line x1="${gx.toFixed(1)}" y1="54" x2="${gx.toFixed(1)}" y2="${(baseY + 12).toFixed(1)}" stroke="${p.grid}" stroke-width="0.8" stroke-dasharray="7 4 2 4" opacity="0.55"/>`;
+      out += bubble(gx, 44, lbl, p);
+    });
+
+    // Ground ±0.00 line & earth hatching
+    out += `<line x1="25" y1="${baseY.toFixed(1)}" x2="${(W - 25).toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="${p.ground}" stroke-width="2"/>`;
+    for (let x = 35; x < W - 30; x += 22) {
+      out += `<line x1="${x}" y1="${baseY.toFixed(1)}" x2="${x - 8}" y2="${(baseY + 9).toFixed(1)}" stroke="${p.ground}" stroke-width="1.2"/>`;
+    }
+
+    // Foundation plinth under FFL
+    out += `<rect x="${(sx(0) - wt / 2).toFixed(1)}" y="${fflY.toFixed(1)}" width="${(L * scX + wt).toFixed(1)}" height="${(baseY - fflY).toFixed(1)}" fill="${p.pccFill}" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
+
+    // Stories
+    for (let st = 0; st < m.nStories; st++) {
+      const yBot = sy(st * m.storyH);
+      const yTop = sy((st + 1) * m.storyH);
+
+      // Floor slab & cantilever overhang
+      const slabX = sx(-overL) - wt / 2;
+      const slabW = (L + overL + overR) * scX + wt;
+      out += `<rect x="${slabX.toFixed(1)}" y="${yTop.toFixed(1)}" width="${slabW.toFixed(1)}" height="${slabPx.toFixed(1)}" fill="${p.slabFill}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
+
+      // Walls at each grid coordinate
+      coords.forEach((c, i) => {
+        const wx = sx(c) - wt / 2;
+        const hWall = Math.max(2, yBot - (yTop + slabPx));
+        out += `<rect x="${wx.toFixed(1)}" y="${(yTop + slabPx).toFixed(1)}" width="${wt.toFixed(1)}" height="${hWall.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
+        if (i === 0 || i === coords.length - 1) {
+          // Top beam/lintel edge tick
+          out += `<rect x="${wx.toFixed(1)}" y="${(yTop + slabPx).toFixed(1)}" width="${wt.toFixed(1)}" height="12" fill="${p.slabFill}" stroke="${p.wallStroke}" stroke-width="1"/>`;
+        }
+      });
+
+      // Doors & Windows in elevation inside bays
+      sps.forEach((d, bi) => {
+        const cx = sx(coords[bi] + d / 2);
+        const clearH = yBot - (yTop + slabPx);
+        if (bi === 0) {
+          // Door elevation
+          const dh = Math.min(clearH * 0.72, 2.15 * scY);
+          const dw = Math.min(d * scX * 0.32, 28);
+          out += `<rect x="${(cx - dw / 2).toFixed(1)}" y="${(yBot - dh).toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" fill="${p.bg}" stroke="${p.door}" stroke-width="1.6"/>`;
+          out += `<rect x="${(cx - dw / 2 + 4).toFixed(1)}" y="${(yBot - dh + 5).toFixed(1)}" width="${(dw - 8).toFixed(1)}" height="${(dh * 0.42).toFixed(1)}" fill="none" stroke="${p.door}" stroke-width="1"/>`;
+          out += `<circle cx="${(cx + dw / 2 - 5).toFixed(1)}" cy="${(yBot - dh * 0.45).toFixed(1)}" r="1.6" fill="${p.door}"/>`;
+        } else {
+          // Window elevation
+          const wh = Math.min(clearH * 0.46, 1.30 * scY);
+          const ww = Math.min(d * scX * 0.46, 52);
+          const sill = yBot - Math.min(clearH * 0.30, 0.90 * scY) - wh;
+          out += `<rect x="${(cx - ww / 2).toFixed(1)}" y="${sill.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" fill="${p.bg}" stroke="${p.win}" stroke-width="1.5"/>`;
+          out += `<line x1="${(cx - ww / 6).toFixed(1)}" y1="${sill.toFixed(1)}" x2="${(cx - ww / 6).toFixed(1)}" y2="${(sill + wh).toFixed(1)}" stroke="${p.win}" stroke-width="1.1"/>`;
+          out += `<line x1="${(cx + ww / 6).toFixed(1)}" y1="${sill.toFixed(1)}" x2="${(cx + ww / 6).toFixed(1)}" y2="${(sill + wh).toFixed(1)}" stroke="${p.win}" stroke-width="1.1"/>`;
+        }
+      });
+
+      // Roof / Story Level Marker on Left
+      const topElev = archState.ffl + (st + 1) * m.storyH;
+      out += `<path d="M 86 ${yTop.toFixed(1)} L 93 ${(yTop - 7).toFixed(1)} L 79 ${(yTop - 7).toFixed(1)} z" fill="none" stroke="${p.ground}" stroke-width="1.2"/>`;
+      out += `<text x="75" y="${(yTop - 2).toFixed(1)}" fill="${p.dimText}" font-size="9.5" font-weight="800" text-anchor="end">+${topElev.toFixed(2)} m</text>`;
+    }
+
+    // Parapet on roof
+    const roofY = sy(m.nStories * m.storyH);
+    const parH = Math.min(20, 0.50 * scY);
+    out += `<rect x="${(sx(-overL) - wt / 2).toFixed(1)}" y="${(roofY - parH).toFixed(1)}" width="${wt.toFixed(1)}" height="${parH.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
+    out += `<rect x="${(sx(L + overR) - wt / 2).toFixed(1)}" y="${(roofY - parH).toFixed(1)}" width="${wt.toFixed(1)}" height="${parH.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
+
+    // Ground & FFL level markers
+    out += `<text x="75" y="${(fflY - 2).toFixed(1)}" fill="${p.titleText}" font-size="9.5" font-weight="800" text-anchor="end">+${archState.ffl.toFixed(2)} m</text>`;
+    out += `<text x="75" y="${(baseY + 12).toFixed(1)}" fill="${p.ground}" font-size="9.5" font-weight="800" text-anchor="end">±0.00 m</text>`;
+
+    // Bottom Dimension Chain
+    sps.forEach((d, i) => {
+      out += renderDimH(sx(coords[i]), sx(coords[i + 1]), baseY + 36, d.toFixed(2), p);
+    });
+    out += renderDimH(sx(0), sx(L), baseY + 56, `Total = ${L.toFixed(2)} m`, p);
+
+    out += `</svg>`;
+    return out;
+  }
+
+  function buildFoundationsSVG(m) {
+    const p = palette();
+    const isWB = archState.system === 'wallbearing';
+    const uid = 'af';
+    const W = 740, H = 560;
+    const padL = 95, padR = 85, padT = 95, padB = 90;
+    const sc = Math.min((W - padL - padR) / m.Lx, (H - padT - padB) / m.Ly);
+    const ox = padL + ((W - padL - padR) - m.Lx * sc) / 2;
+    const oy = padT + ((H - padT - padB) - m.Ly * sc) / 2;
+    const sx = x => ox + x * sc;
+    const sy = y => oy + y * sc;
+
+    let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};font-family:system-ui,Segoe UI,Arial,sans-serif;direction:ltr;">`;
+    out += hatchDefs(p, uid);
+    out += `<text x="${W / 2}" y="24" fill="${p.titleText}" font-size="14" font-weight="800" text-anchor="middle">Plan of Foundations — ${isWB ? 'WALL BEARING (STRIP FOOTING)' : 'SKELETON TYPE (ISOLATED + TIE BEAMS)'}</text>`;
+
+    // Grid lines & bubbles
+    m.xs.forEach((x, i) => {
+      const gx = sx(x);
+      out += `<line x1="${gx.toFixed(1)}" y1="${(oy - 44).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(oy + m.Ly * sc + 44).toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+      out += bubble(gx, oy - 56, colLabel(i), p, '#2563eb');
+      out += bubble(gx, oy + m.Ly * sc + 56, colLabel(i), p, '#2563eb');
+    });
+    m.ys.forEach((y, j) => {
+      const gy = sy(y);
+      out += `<line x1="${(ox - 44).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + m.Lx * sc + 44).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+      out += bubble(ox - 56, gy, String(j + 1), p, '#2563eb');
+      out += bubble(ox + m.Lx * sc + 56, gy, String(j + 1), p, '#2563eb');
+    });
+
+    if (isWB) {
+      // Continuous Strip Footing + PCC
+      const stripW = Math.max(22, 0.70 * sc);
+      const pccW = stripW + 10;
+      m.ys.forEach(y => {
+        out += `<rect x="${(sx(0) - pccW / 2).toFixed(1)}" y="${(sy(y) - pccW / 2).toFixed(1)}" width="${(m.Lx * sc + pccW).toFixed(1)}" height="${pccW.toFixed(1)}" fill="${p.pccFill}" stroke="${p.footStroke}" stroke-width="0.9" stroke-dasharray="4 2"/>`;
+      });
+      m.xs.forEach(x => {
+        out += `<rect x="${(sx(x) - pccW / 2).toFixed(1)}" y="${(sy(0) - pccW / 2).toFixed(1)}" width="${pccW.toFixed(1)}" height="${(m.Ly * sc + pccW).toFixed(1)}" fill="${p.pccFill}" stroke="${p.footStroke}" stroke-width="0.9" stroke-dasharray="4 2"/>`;
+      });
+      m.ys.forEach(y => {
+        out += `<rect x="${(sx(0) - stripW / 2).toFixed(1)}" y="${(sy(y) - stripW / 2).toFixed(1)}" width="${(m.Lx * sc + stripW).toFixed(1)}" height="${stripW.toFixed(1)}" fill="${p.footFill}" stroke="${p.footStroke}" stroke-width="1.5"/>`;
+      });
+      m.xs.forEach(x => {
+        out += `<rect x="${(sx(x) - stripW / 2).toFixed(1)}" y="${(sy(0) - stripW / 2).toFixed(1)}" width="${stripW.toFixed(1)}" height="${(m.Ly * sc + stripW).toFixed(1)}" fill="${p.footFill}" stroke="${p.footStroke}" stroke-width="1.5"/>`;
+      });
+      const wt = Math.max(6, archState.wallT * sc);
+      m.ys.forEach(y => {
+        out += `<rect x="${(sx(0) - wt / 2).toFixed(1)}" y="${(sy(y) - wt / 2).toFixed(1)}" width="${(m.Lx * sc + wt).toFixed(1)}" height="${wt.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
+      });
+      m.xs.forEach(x => {
+        out += `<rect x="${(sx(x) - wt / 2).toFixed(1)}" y="${(sy(0) - wt / 2).toFixed(1)}" width="${wt.toFixed(1)}" height="${(m.Ly * sc + wt).toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
+      });
+    } else {
+      // Isolated RC Footings + PCC + Tie Beams (الميدا)
+      const pccS = Math.max(36, 1.55 * sc);
+      const rcS = Math.max(26, 1.15 * sc);
+      const colS = Math.max(9, 0.32 * sc);
+      const tbW = Math.max(6, 0.25 * sc);
+
+      // PCC boxes
+      m.xs.forEach(x => m.ys.forEach(y => {
+        out += `<rect x="${(sx(x) - pccS / 2).toFixed(1)}" y="${(sy(y) - pccS / 2).toFixed(1)}" width="${pccS.toFixed(1)}" height="${pccS.toFixed(1)}" fill="${p.pccFill}" stroke="${p.footStroke}" stroke-width="1"/>`;
+      }));
+      // RC footings
+      m.xs.forEach(x => m.ys.forEach(y => {
+        out += `<rect x="${(sx(x) - rcS / 2).toFixed(1)}" y="${(sy(y) - rcS / 2).toFixed(1)}" width="${rcS.toFixed(1)}" height="${rcS.toFixed(1)}" fill="${p.footFill}" stroke="${p.footStroke}" stroke-width="1.6"/>`;
+      }));
+      // Tie beams (الميدا)
+      m.ys.forEach(y => {
+        out += `<rect x="${sx(0).toFixed(1)}" y="${(sy(y) - tbW / 2).toFixed(1)}" width="${(m.Lx * sc).toFixed(1)}" height="${tbW.toFixed(1)}" fill="${p.tieBeam}" stroke="${p.footStroke}" stroke-width="1.1"/>`;
+      });
+      m.xs.forEach(x => {
+        out += `<rect x="${(sx(x) - tbW / 2).toFixed(1)}" y="${sy(0).toFixed(1)}" width="${tbW.toFixed(1)}" height="${(m.Ly * sc).toFixed(1)}" fill="${p.tieBeam}" stroke="${p.footStroke}" stroke-width="1.1"/>`;
+      });
+      // Columns
+      m.xs.forEach(x => m.ys.forEach(y => {
+        out += `<rect x="${(sx(x) - colS / 2).toFixed(1)}" y="${(sy(y) - colS / 2).toFixed(1)}" width="${colS.toFixed(1)}" height="${colS.toFixed(1)}" fill="${p.colFill}" stroke="${p.colStroke}" stroke-width="1"/>`;
+      }));
+    }
+
+    // Dimension chains
+    m.spX.forEach((dx, i) => {
+      out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy - 24, dx.toFixed(2), p);
+      out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy + m.Ly * sc + 24, dx.toFixed(2), p);
+    });
+    out += renderDimH(sx(0), sx(m.Lx), oy - 39, m.Lx.toFixed(2) + ' m', p);
+    m.spY.forEach((dy, j) => {
+      out += renderDimV(ox - 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
+      out += renderDimV(ox + m.Lx * sc + 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
+    });
+    out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
+
+    out += `<text x="${W / 2}" y="${H - 12}" fill="${p.textMuted}" font-size="10" font-weight="700" text-anchor="middle">Foundation Depth = -${archState.foundDepth.toFixed(2)} m | ${isWB ? 'Strip Footing + PCC Blinding' : 'Isolated RC Footings + PCC + Tie Beams (الميدا)'}</text>`;
+    out += `</svg>`;
+    return out;
+  }
+
+  function diamondTag(cx, cy, label, p) {
+    const r = 13;
+    return `<polygon points="${cx.toFixed(1)},${(cy - r).toFixed(1)} ${(cx + r * 1.15).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + r).toFixed(1)} ${(cx - r * 1.15).toFixed(1)},${cy.toFixed(1)}" fill="${p.bg}" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="${cx.toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" fill="#dc2626" font-size="9" font-weight="800" text-anchor="middle">${label}</text>`;
+  }
+
+  function buildStructuralPlanSVG(m) {
+    const p = palette();
+    const isWB = archState.system === 'wallbearing';
+    const cant = getCantileverExtents(m);
+    const uid = 'asp';
+    const W = 780, H = 560;
+    const padL = 95 + cant.left * 14, padR = 85 + cant.right * 14, padT = 95 + cant.top * 14, padB = 90 + cant.bottom * 14;
+    const sc = Math.min((W - padL - padR) / m.Lx, (H - padT - padB) / m.Ly);
+    const ox = padL + ((W - padL - padR) - m.Lx * sc) / 2;
+    const oy = padT + ((H - padT - padB) - m.Ly * sc) / 2;
+    const sx = x => ox + x * sc;
+    const sy = y => oy + y * sc;
+    const wt = Math.max(5, archState.wallT * sc);
+    const slabMm = Math.round(m.slabH * 1000);
+    const beamLbl = isWB ? '' : `(250×${Math.round(Math.max(400, m.storyH * 120))})`;
+
+    let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};font-family:system-ui,Segoe UI,Arial,sans-serif;direction:ltr;">`;
+    out += hatchDefs(p, uid);
+    out += `<text x="${W / 2}" y="24" fill="${p.titleText}" font-size="14" font-weight="800" text-anchor="middle">Structural Plan — ${isWB ? 'WALL BEARING TYPE (BEARING WALLS + SLAB)' : 'SKELETON TYPE (BEAMS + COLUMNS + SLAB)'}</text>`;
+
+    // Gridlines & Blue Bubbles
+    m.xs.forEach((x, i) => {
+      const gx = sx(x);
+      out += `<line x1="${gx.toFixed(1)}" y1="${(oy - 44).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(oy + m.Ly * sc + 44).toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+      out += bubble(gx, oy - 56, colLabel(i), p, '#2563eb');
+      out += bubble(gx, oy + m.Ly * sc + 56, colLabel(i), p, '#2563eb');
+    });
+    m.ys.forEach((y, j) => {
+      const gy = sy(y);
+      out += `<line x1="${(ox - 44).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + m.Lx * sc + 44).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+      out += bubble(ox - 56, gy, String(j + 1), p, '#2563eb');
+      out += bubble(ox + m.Lx * sc + 56, gy, String(j + 1), p, '#2563eb');
+    });
+
+    // Cantilever Terrace Slabs
+    if (cant.top > 0) {
+      out += `<rect x="${sx(0).toFixed(1)}" y="${(sy(0) - cant.top * sc).toFixed(1)}" width="${(m.Lx * sc).toFixed(1)}" height="${(cant.top * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
+      out += diamondTag(sx(m.Lx / 2), sy(0) - cant.top * sc / 2, slabMm, p);
+    }
+    if (cant.bottom > 0) {
+      out += `<rect x="${sx(0).toFixed(1)}" y="${sy(m.Ly).toFixed(1)}" width="${(m.Lx * sc).toFixed(1)}" height="${(cant.bottom * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
+      out += diamondTag(sx(m.Lx / 2), sy(m.Ly) + cant.bottom * sc / 2, slabMm, p);
+    }
+    if (cant.left > 0) {
+      out += `<rect x="${(sx(0) - cant.left * sc).toFixed(1)}" y="${sy(0).toFixed(1)}" width="${(cant.left * sc).toFixed(1)}" height="${(m.Ly * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
+      out += diamondTag(sx(0) - cant.left * sc / 2, sy(m.Ly / 2), slabMm, p);
+    }
+    if (cant.right > 0) {
+      out += `<rect x="${sx(m.Lx).toFixed(1)}" y="${sy(0).toFixed(1)}" width="${(cant.right * sc).toFixed(1)}" height="${(m.Ly * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
+      out += diamondTag(sx(m.Lx) + cant.right * sc / 2, sy(m.Ly / 2), slabMm, p);
+    }
+
+    if (isWB) {
+      // Hatched load-bearing masonry walls directly supporting slab
+      m.ys.forEach(y => {
+        out += `<rect x="${(sx(0) - wt / 2).toFixed(1)}" y="${(sy(y) - wt / 2).toFixed(1)}" width="${(m.Lx * sc + wt).toFixed(1)}" height="${wt.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.6"/>`;
+      });
+      m.xs.forEach(x => {
+        out += `<rect x="${(sx(x) - wt / 2).toFixed(1)}" y="${(sy(0) - wt / 2).toFixed(1)}" width="${wt.toFixed(1)}" height="${(m.Ly * sc + wt).toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.6"/>`;
+      });
+    } else {
+      // Skeleton Type: RC Beams along gridlines + beam size labels + RC Columns
+      const bw = Math.max(6, 0.25 * sc);
+      m.ys.forEach(y => {
+        out += `<rect x="${(sx(0) - bw / 2).toFixed(1)}" y="${(sy(y) - bw / 2).toFixed(1)}" width="${(m.Lx * sc + bw).toFixed(1)}" height="${bw.toFixed(1)}" fill="${p.tieBeam}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
+      });
+      m.xs.forEach(x => {
+        out += `<rect x="${(sx(x) - bw / 2).toFixed(1)}" y="${(sy(0) - bw / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${(m.Ly * sc + bw).toFixed(1)}" fill="${p.tieBeam}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
+      });
+      // Beam Labels (compact, horizontal on top/bottom/mid bays)
+      m.spX.forEach((dx, i) => {
+        const cx = sx(m.xs[i] + dx / 2);
+        out += `<text x="${cx.toFixed(1)}" y="${(sy(0) - bw - 3).toFixed(1)}" fill="#1d4ed8" font-size="8" font-weight="700" text-anchor="middle">${beamLbl}</text>`;
+      });
+      // Columns
+      const cw = Math.max(9, 0.34 * sc);
+      m.xs.forEach(x => m.ys.forEach(y => {
+        out += `<rect x="${(sx(x) - cw / 2).toFixed(1)}" y="${(sy(y) - cw / 2).toFixed(1)}" width="${cw.toFixed(1)}" height="${cw.toFixed(1)}" fill="${p.colFill}" stroke="${p.colStroke}" stroke-width="1"/>`;
+      }));
+    }
+
+    // Red Diamond Slab Thickness Tags in each bay
+    m.spY.forEach((dy, j) => {
+      m.spX.forEach((dx, i) => {
+        const cx = sx(m.xs[i] + dx / 2);
+        const cy = sy(m.ys[j] + dy / 2);
+        const baySlab = (dx * dy < 10) ? Math.max(100, slabMm - 20) : slabMm;
+        out += diamondTag(cx, cy, baySlab, p);
+      });
+    });
+
+    // Section Cut Lines A-A & B-B
+    const secAX = sx(m.xs[Math.min(1, m.xs.length - 1)] + (m.spX[Math.min(1, m.spX.length - 1)] || 1) * 0.35);
+    out += `<line x1="${secAX.toFixed(1)}" y1="${(oy - 32).toFixed(1)}" x2="${secAX.toFixed(1)}" y2="${(oy + m.Ly * sc + 32).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>`;
+    out += `<text x="${(secAX + 14).toFixed(1)}" y="${(oy - 28).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800">A</text>`;
+    out += `<text x="${(secAX + 14).toFixed(1)}" y="${(oy + m.Ly * sc + 36).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800">A</text>`;
+
+    const secBY = sy(m.ys[Math.min(1, m.ys.length - 1)] + (m.spY[Math.min(1, m.spY.length - 1)] || 1) * 0.45);
+    out += `<line x1="${(ox - 32).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox + m.Lx * sc + 32).toFixed(1)}" y2="${secBY.toFixed(1)}" stroke="${p.secLine}" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>`;
+    out += `<text x="${(ox - 36).toFixed(1)}" y="${(secBY - 10).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800" text-anchor="middle">B</text>`;
+    out += `<text x="${(ox + m.Lx * sc + 32).toFixed(1)}" y="${(secBY - 10).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800" text-anchor="middle">B</text>`;
+
+    // Dimension chains
+    m.spX.forEach((dx, i) => {
+      out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy - 24, dx.toFixed(2), p);
+      out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy + m.Ly * sc + 24, dx.toFixed(2), p);
+    });
+    out += renderDimH(sx(0), sx(m.Lx), oy - 39, m.Lx.toFixed(2) + ' m', p);
+    m.spY.forEach((dy, j) => {
+      out += renderDimV(ox - 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
+      out += renderDimV(ox + m.Lx * sc + 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
+    });
+    out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
+
+    out += `<text x="${W / 2}" y="${H - 10}" fill="${p.textMuted}" font-size="9.5" font-weight="700" text-anchor="middle">Red Diamond = Slab Thickness (mm) | ${isWB ? 'Continuous Bearing Walls (No Beams/Columns)' : 'RC Beams + Columns + Solid Slab'}</text>`;
+    out += `</svg>`;
+    return out;
+  }
+
+  function buildStructuralSectionSVG(m, axis) {
+    const p = palette();
+    const isAA = axis === 'A-A';
+    const isWB = archState.system === 'wallbearing';
+    const coords = isAA ? m.ys : m.xs;
+    const sps = isAA ? m.spY : m.spX;
+    const L = isAA ? m.Ly : m.Lx;
+    const cant = getCantileverExtents(m);
+    const overL = isAA ? cant.top : cant.left;
+    const overR = isAA ? cant.bottom : cant.right;
+    const uid = isAA ? 'ssa' : 'ssb';
+
+    const W = 740, H = 440;
+    const fd = Math.max(1.2, archState.foundDepth);
+    const pccH = 0.30, rcH = 0.60, tieH = 0.60;
+    const topWorld = archState.ffl + m.nStories * m.storyH + 0.35;
+    const botWorld = -fd - pccH;
+    const worldH = topWorld - botWorld;
+
+    const padL = 105, padR = 72, padT = 62, padB = 64;
+    const scX = (W - padL - padR) / (L + overL + overR);
+    const scY = (H - padT - padB) / worldH;
+    const ox = padL + overL * scX;
+    const sy = z => padT + (topWorld - z) * scY;
+    const sx = x => ox + x * scX;
+    const wt = Math.max(7, archState.wallT * scX);
+    const slabPx = Math.max(5, m.slabH * scY);
+
+    let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};font-family:system-ui,Segoe UI,Arial,sans-serif;direction:ltr;">`;
+    out += hatchDefs(p, uid);
+    out += `<text x="${W / 2}" y="22" fill="${p.titleText}" font-size="13.5" font-weight="800" text-anchor="middle">Structural Cross Section (${axis}) — ${isWB ? 'WALL BEARING TYPE' : 'SKELETON TYPE'}</text>`;
+
+    // Grid bubbles
+    coords.forEach((c, idx) => {
+      const gx = sx(c);
+      const lbl = isAA ? String(coords.length - idx) : colLabel(idx);
+      out += `<line x1="${gx.toFixed(1)}" y1="50" x2="${gx.toFixed(1)}" y2="${(sy(botWorld) + 12).toFixed(1)}" stroke="${p.grid}" stroke-width="0.8" stroke-dasharray="7 4 2 4" opacity="0.5"/>`;
+      out += bubble(gx, 41, lbl, p);
+    });
+
+    // Ground ±0.00 line & earth hatching
+    const gY = sy(0);
+    out += `<line x1="28" y1="${gY.toFixed(1)}" x2="${(W - 28).toFixed(1)}" y2="${gY.toFixed(1)}" stroke="${p.ground}" stroke-width="2"/>`;
+    for (let x = 36; x < W - 36; x += 22) {
+      out += `<line x1="${x}" y1="${gY.toFixed(1)}" x2="${x - 8}" y2="${(gY + 8).toFixed(1)}" stroke="${p.ground}" stroke-width="1.2"/>`;
+    }
+
+    // Foundation substructure at each gridline
+    const pccW = Math.max(38, (isWB ? 1.10 : 2.00) * scX);
+    const rcW = Math.max(26, (isWB ? 0.70 : 1.40) * scX);
+    const pccTop = sy(-fd + pccH);
+    const pccBot = sy(-fd);
+    const rcTop = sy(-fd + pccH + rcH);
+
+    // Ground Tie Beam (الميدا) at ±0.00 for Skeleton Type
+    if (!isWB) {
+      const tbTop = sy(0.0);
+      const tbH = Math.max(10, tieH * scY);
+      out += `<rect x="${(sx(0) - wt / 2).toFixed(1)}" y="${tbTop.toFixed(1)}" width="${(L * scX + wt).toFixed(1)}" height="${tbH.toFixed(1)}" fill="${p.tieBeam}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
+    }
+
+    coords.forEach(c => {
+      const gx = sx(c);
+      // PCC Blinding
+      out += `<rect x="${(gx - pccW / 2).toFixed(1)}" y="${pccTop.toFixed(1)}" width="${pccW.toFixed(1)}" height="${(pccBot - pccTop).toFixed(1)}" fill="${p.pccFill}" stroke="${p.footStroke}" stroke-width="1.1"/>`;
+      // RC Footing / Strip Footing
+      out += `<rect x="${(gx - rcW / 2).toFixed(1)}" y="${rcTop.toFixed(1)}" width="${rcW.toFixed(1)}" height="${(pccTop - rcTop).toFixed(1)}" fill="${p.footFill}" stroke="${p.footStroke}" stroke-width="1.5"/>`;
+      // Column neck / Plinth wall up to ±0.00
+      out += `<rect x="${(gx - wt / 2).toFixed(1)}" y="${gY.toFixed(1)}" width="${wt.toFixed(1)}" height="${(rcTop - gY).toFixed(1)}" fill="${isWB ? `url(#${uid}_hatch)` : p.tieBeam}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
+    });
+
+    // Superstructure Stories (RC Columns + Drop Beams OR Bearing Walls + Ring Beam)
+    for (let st = 0; st < m.nStories; st++) {
+      const zBot = st === 0 ? 0 : (archState.ffl + st * m.storyH);
+      const zTop = archState.ffl + (st + 1) * m.storyH;
+      const yBot = sy(zBot);
+      const yTop = sy(zTop);
+
+      // Slab & overhang
+      const slabX = sx(-overL) - wt / 2;
+      const slabW = (L + overL + overR) * scX + wt;
+      out += `<rect x="${slabX.toFixed(1)}" y="${yTop.toFixed(1)}" width="${slabW.toFixed(1)}" height="${slabPx.toFixed(1)}" fill="${p.slabFill}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
+
+      // Vertical supports + drop beam / ring beam
+      coords.forEach(c => {
+        const gx = sx(c) - wt / 2;
+        out += `<rect x="${gx.toFixed(1)}" y="${(yTop + slabPx).toFixed(1)}" width="${wt.toFixed(1)}" height="${Math.max(4, yBot - (yTop + slabPx)).toFixed(1)}" fill="${isWB ? `url(#${uid}_hatch)` : p.footFill}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
+        // Drop Beam or Lintel/Ring Beam
+        const bmH = Math.max(9, (isWB ? 0.25 : 0.45) * scY);
+        out += `<rect x="${(gx - 2).toFixed(1)}" y="${(yTop + slabPx).toFixed(1)}" width="${(wt + 4).toFixed(1)}" height="${bmH.toFixed(1)}" fill="${p.slabFill}" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
+      });
+
+      // Roof/Story Level Marker + slab thickness callout
+      out += `<text x="68" y="${(yTop + 4).toFixed(1)}" fill="${p.dimText}" font-size="9.5" font-weight="800" text-anchor="end">(+${zTop.toFixed(2)})</text>`;
+      out += `<text x="${(sx(L + overR) + wt / 2 + 8).toFixed(1)}" y="${(yTop + slabPx + 2).toFixed(1)}" fill="#1d4ed8" font-size="8.5" font-weight="700">${m.slabH.toFixed(2)}</text>`;
+    }
+
+    // Left Elevation Markers (±0.00 and -fd)
+    out += `<text x="68" y="${(gY + 4).toFixed(1)}" fill="${p.ground}" font-size="9.5" font-weight="800" text-anchor="end">(±0.00)</text>`;
+    out += `<text x="68" y="${(pccBot + 3).toFixed(1)}" fill="#1d4ed8" font-size="9.5" font-weight="800" text-anchor="end">(-${fd.toFixed(2)})</text>`;
+
+    // Right Footing Vertical Dimension ticks (0.6 / 0.6 / 0.3)
+    const rx = W - 46;
+    out += renderDimV(rx, rcTop, pccTop, rcH.toFixed(1), p);
+    out += renderDimV(rx, pccTop, pccBot, pccH.toFixed(1), p);
+    out += renderDimV(rx, gY, rcTop, tieH.toFixed(1), p);
+
+    // Bottom Dimension Chain
+    const dimY = pccBot + 24;
+    sps.forEach((d, i) => {
+      out += renderDimH(sx(coords[i]), sx(coords[i + 1]), dimY, d.toFixed(2), p);
+    });
+    out += renderDimH(sx(0), sx(L), dimY + 20, `Total = ${L.toFixed(2)} m | ${isWB ? 'Strip B=0.70 / PCC=1.10 m' : 'RC=1.40 / PCC=2.00 m'}`, p);
+
+    out += `</svg>`;
+    return out;
+  }
+
+    function updateSystemButtons() {
+    const sk = document.getElementById('btnArchSysSkeleton');
+    const wb = document.getElementById('btnArchSysWB');
+    if (!sk || !wb) return;
+    if (archState.system === 'skeleton') {
+      sk.className = 'px-2 py-2 rounded-lg text-[11px] font-bold border bg-emerald-600/25 border-emerald-400 text-emerald-200';
+      wb.className = 'px-2 py-2 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-600 text-slate-300';
+    } else {
+      wb.className = 'px-2 py-2 rounded-lg text-[11px] font-bold border bg-orange-600/25 border-orange-400 text-orange-200';
+      sk.className = 'px-2 py-2 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-600 text-slate-300';
+    }
+    const b1 = document.getElementById('badgeArchPlanSys');
+    const b2 = document.getElementById('badgeArchFoundSys');
+    if (b1) b1.textContent = archState.system === 'skeleton' ? 'SKELETON TYPE' : 'WALL BEARING TYPE';
+    if (b2) b2.textContent = archState.system === 'skeleton' ? 'ISOLATED + TIE BEAMS' : 'STRIP FOOTING + PCC';
+    const b3 = document.getElementById('badgeArchStructPlanSys');
+    if (b3) b3.textContent = archState.system === 'skeleton' ? 'SKELETON TYPE (BEAMS + COLS)' : 'WALL BEARING TYPE (WALLS + SLAB)';
+  }
+
+  function renderArchSuite() {
+    const view = document.getElementById('view-arch');
+    if (!view) return;
+    const m = getModel();
+    updateSystemButtons();
+
+    const sum = document.getElementById('archSummaryStrip');
+    if (sum) {
+      const area = m.Lx * m.Ly;
+      const totH = archState.ffl + m.nStories * m.storyH;
+      sum.innerHTML = [
+        ['أبعاد المبنى', `${m.Lx.toFixed(2)} × ${m.Ly.toFixed(2)} m`],
+        ['المساحة الأرضية', `${area.toFixed(1)} m²`],
+        ['الطوابق', `${m.nStories} × ${m.storyH.toFixed(2)} m`],
+        ['منسوب السطح', `+${totH.toFixed(2)} m`],
+        ['عمق التأسيس', `-${archState.foundDepth.toFixed(2)} m`]
+      ].map(([k, v]) =>
+        `<div class="bg-slate-900 border border-slate-700 rounded-lg p-2"><div class="text-slate-400 text-[10px]">${k}</div><div class="text-emerald-300 font-extrabold font-mono mt-0.5">${v}</div></div>`
+      ).join('');
+    }
+
+    const bgCls = archState.theme === 'cad' ? 'bg-slate-950' : 'bg-white';
+    const wraps = [
+      ['svgArchPlanWrap', buildPlanSVG(m)],
+      ['svgArchFoundWrap', buildFoundationsSVG(m)],
+      ['svgArchSecAAWrap', buildSectionSVG(m, 'A-A')],
+      ['svgArchSecBBWrap', buildSectionSVG(m, 'B-B')],
+      ['svgArchStructPlanWrap', buildStructuralPlanSVG(m)],
+      ['svgArchStructSecAAWrap', buildStructuralSectionSVG(m, 'A-A')],
+      ['svgArchStructSecBBWrap', buildStructuralSectionSVG(m, 'B-B')]
+    ];
+    wraps.forEach(([id, svg]) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.className = `w-full overflow-x-auto rounded-lg border border-slate-600 p-1 ${bgCls}`;
+        el.innerHTML = svg;
+      }
+    });
+  }
+
+  function printArchPlates() {
+    const grid = document.getElementById('archPlatesGrid');
+    if (!grid) return;
+    const htmlDoc = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>اللوحات المعمارية والأساسات — SAAD structLab pro</title><style>body{font-family:system-ui,Arial,sans-serif;background:#fff;color:#0f172a;padding:12px;}h3{margin:8px 0 4px;font-size:14px;color:#991b1b;}div.arch-plate{page-break-inside:avoid;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin-bottom:14px;background:#fff;}</style></head><body>${grid.innerHTML}</body></html>`;
+    const w = window.open('', '_blank');
+    if (w) {
+      w.document.open();
+      w.document.write(htmlDoc);
+      w.document.close();
+      setTimeout(() => { try { w.print(); } catch (e) {} }, 250);
+    } else {
+      window.print();
+    }
+  }
+
+  function bindArchControls() {
+    const byId = id => document.getElementById(id);
+    if (byId('btnArchSysSkeleton')) byId('btnArchSysSkeleton').onclick = () => { archState.system = 'skeleton'; renderArchSuite(); };
+    if (byId('btnArchSysWB')) byId('btnArchSysWB').onclick = () => { archState.system = 'wallbearing'; renderArchSuite(); };
+    if (byId('btnArchRefresh')) byId('btnArchRefresh').onclick = () => renderArchSuite();
+    if (byId('btnArchPrint')) byId('btnArchPrint').onclick = () => printArchPlates();
+    if (byId('inpArchFFL')) byId('inpArchFFL').oninput = e => { archState.ffl = Math.max(0, Number(e.target.value) || 0.45); renderArchSuite(); };
+    if (byId('inpArchFoundDepth')) byId('inpArchFoundDepth').oninput = e => { archState.foundDepth = Math.max(0.5, Number(e.target.value) || 1.8); renderArchSuite(); };
+    if (byId('selArchWallT')) byId('selArchWallT').onchange = e => { archState.wallT = Number(e.target.value) || 0.25; renderArchSuite(); };
+    if (byId('selArchTheme')) byId('selArchTheme').onchange = e => { archState.theme = e.target.value === 'cad' ? 'cad' : 'paper'; renderArchSuite(); };
+    if (byId('inpArchRooms')) byId('inpArchRooms').oninput = e => { archState.roomsText = e.target.value; renderArchSuite(); };
+  }
+
+  window.renderArchSuite = renderArchSuite;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { bindArchControls(); renderArchSuite(); });
+  } else {
+    bindArchControls();
+    renderArchSuite();
+  }
 })();
 </script>
 
