@@ -6063,19 +6063,18 @@
         <text x="310" y="1" fill="#94a3b8" font-size="11">القيم فوق الأعمدة: الحمل المصعد <tspan font-family="Inter">Pu (kN)</tspan></text>
       </g>`;
 
-      // Render Free CAD custom columns / beams / slabs (v12.27 sync from Architectural tab)
+      // Render Free CAD custom columns / beams / slabs (v12.28 sync from Architectural tab)
       try {
         const fcRaw = localStorage.getItem('saad_arch_freecad_v1');
         if (fcRaw) {
           const fc = JSON.parse(fcRaw);
-          const totLy = model.totalLy || 9.68;
-          // Custom Slabs / Terraces / Porches
+          // Custom Slabs / Terraces / Porches (ty(y) already maps y=0 to bottom axis 1)
           if (Array.isArray(fc.slabs)) {
             fc.slabs.forEach(sl => {
               const xA = tx(Math.min(sl.x1, sl.x2));
               const xB = tx(Math.max(sl.x1, sl.x2));
-              const yA = ty(totLy - Math.min(sl.y1, sl.y2));
-              const yB = ty(totLy - Math.max(sl.y1, sl.y2));
+              const yA = ty(Math.min(sl.y1, sl.y2));
+              const yB = ty(Math.max(sl.y1, sl.y2));
               const rx = Math.min(xA, xB), ry = Math.min(yA, yB);
               const rw = Math.max(6, Math.abs(xB - xA)), rh = Math.max(6, Math.abs(yB - yA));
               out += `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 3"/>`;
@@ -6086,8 +6085,8 @@
           // Custom / Offset Beams (with blue section label)
           if (Array.isArray(fc.beams)) {
             fc.beams.forEach(bm => {
-              const x1p = tx(bm.x1), y1p = ty(totLy - bm.y1);
-              const x2p = tx(bm.x2), y2p = ty(totLy - bm.y2);
+              const x1p = tx(bm.x1), y1p = ty(bm.y1);
+              const x2p = tx(bm.x2), y2p = ty(bm.y2);
               const bwPx = Math.max(5, ((bm.b || 250) / 1000) * scale);
               out += `<line x1="${x1p.toFixed(1)}" y1="${y1p.toFixed(1)}" x2="${x2p.toFixed(1)}" y2="${y2p.toFixed(1)}" stroke="#38bdf8" stroke-width="${bwPx.toFixed(1)}" stroke-linecap="square" opacity="0.92"/>`;
               const mx = (x1p + x2p) / 2, my = (y1p + y2p) / 2;
@@ -6098,7 +6097,7 @@
           if (Array.isArray(fc.cols)) {
             const cSz = Math.max(11, 0.34 * scale);
             fc.cols.forEach(c => {
-              const cx = tx(c.x), cy = ty(totLy - c.y);
+              const cx = tx(c.x), cy = ty(c.y);
               out += `<rect x="${(cx - cSz / 2).toFixed(1)}" y="${(cy - cSz / 2).toFixed(1)}" width="${cSz.toFixed(1)}" height="${cSz.toFixed(1)}" fill="#10b981" stroke="#ffffff" stroke-width="2"/>`;
               out += `<text x="${cx.toFixed(1)}" y="${(cy - cSz / 2 - 4).toFixed(1)}" fill="#6ee7b7" font-size="8.5" font-weight="800" text-anchor="middle">C(${Number(c.x).toFixed(2)},${Number(c.y).toFixed(2)})</text>`;
             });
@@ -16570,7 +16569,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     document.querySelectorAll('.arch-brush-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         archState.selectedBrush = btn.dataset.room;
-        function refreshColModeBtn() {
+        refreshBrushButtons();
+      });
+    });
+    function refreshColModeBtn() {
       const btn = byId('btnArchColMode');
       if (!btn) return;
       btn.className = archState.colMode
@@ -16581,69 +16583,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (byId('btnArchColMode')) {
       byId('btnArchColMode').onclick = () => {
         archState.colMode = !archState.colMode;
-        if (byId('btnCadAddCol')) {
-      byId('btnCadAddCol').onclick = () => {
-        const x = parseFloat(byId('cadColX')?.value);
-        const y = parseFloat(byId('cadColY')?.value);
-        if (isNaN(x) || isNaN(y)) return;
-        archState.freeCad.cols.push({ x, y });
-        archState.freeCad.hist.push('cols');
-        saveFreeCad();
-        renderArchSuite();
-        if (typeof showToast === 'function') showToast(`تمت إضافة عمود عند (${x.toFixed(2)}, ${y.toFixed(2)}) m — ظهر في المعماري والأفقي`);
-      };
-    }
-    if (byId('btnCadAddBeam')) {
-      byId('btnCadAddBeam').onclick = () => {
-        const x1 = parseFloat(byId('cadBmX1')?.value);
-        const y1 = parseFloat(byId('cadBmY1')?.value);
-        const x2 = parseFloat(byId('cadBmX2')?.value);
-        const y2 = parseFloat(byId('cadBmY2')?.value);
-        const b = Math.max(100, parseInt(byId('cadBmB')?.value, 10) || 250);
-        const h = Math.max(200, parseInt(byId('cadBmH')?.value, 10) || 400);
-        if ([x1, y1, x2, y2].some(isNaN)) return;
-        archState.freeCad.beams.push({ x1, y1, x2, y2, b, h });
-        archState.freeCad.hist.push('beams');
-        saveFreeCad();
-        renderArchSuite();
-        if (typeof showToast === 'function') showToast(`تمت إضافة بيم (${b}×${h} mm) — ظهر في المعماري والأفقي`);
-      };
-    }
-    if (byId('btnCadAddSlab')) {
-      byId('btnCadAddSlab').onclick = () => {
-        const x1 = parseFloat(byId('cadSlX1')?.value);
-        const y1 = parseFloat(byId('cadSlY1')?.value);
-        const x2 = parseFloat(byId('cadSlX2')?.value);
-        const y2 = parseFloat(byId('cadSlY2')?.value);
-        const t = Math.max(80, parseInt(byId('cadSlT')?.value, 10) || 120);
-        const lbl = (byId('cadSlLbl')?.value || '').trim();
-        if ([x1, y1, x2, y2].some(isNaN)) return;
-        archState.freeCad.slabs.push({ x1, y1, x2, y2, t, lbl });
-        archState.freeCad.hist.push('slabs');
-        saveFreeCad();
-        renderArchSuite();
-        if (typeof showToast === 'function') showToast(`تمت إضافة بلاطة/تراس (${t} mm) — ظهرت في المعماري والأفقي`);
-      };
-    }
-    if (byId('btnCadUndo')) {
-      byId('btnCadUndo').onclick = () => {
-        const last = archState.freeCad.hist.pop();
-        if (last && archState.freeCad[last]?.length) {
-          archState.freeCad[last].pop();
-          saveFreeCad();
-          renderArchSuite();
-        }
-      };
-    }
-    if (byId('btnCadClear')) {
-      byId('btnCadClear').onclick = () => {
-        archState.freeCad = { cols: [], beams: [], slabs: [], hist: [] };
-        saveFreeCad();
-        renderArchSuite();
-        if (typeof showToast === 'function') showToast('تم مسح جميع العناصر المرسومة يدوياً.');
-      };
-    }
-    refreshColModeBtn();
+        refreshColModeBtn();
         renderArchSuite();
       };
     }
@@ -16655,10 +16595,83 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         if (typeof showToast === 'function') showToast('تم مسح جميع الأعمدة من المخطط.');
       };
     }
+    if (byId('btnCadAddCol')) {
+      byId('btnCadAddCol').onclick = () => {
+        const x = parseFloat(byId('cadColX')?.value);
+        const y = parseFloat(byId('cadColY')?.value);
+        if (!Number.isFinite(x) || !Number.isFinite(y)) {
+          if (typeof showToast === 'function') showToast('أدخل إحداثيات X و Y صحيحة للعمود.', 'warn');
+          return;
+        }
+        archState.freeCad.cols.push({ x, y });
+        archState.freeCad.hist.push('cols');
+        saveFreeCad();
+        renderArchSuite();
+        if (typeof renderPlan === 'function') renderPlan();
+        if (typeof showToast === 'function') showToast(`تمت إضافة عمود عند (${x.toFixed(2)}, ${y.toFixed(2)}) m — ظهر في المعماري والأفقي`);
+      };
+    }
+    if (byId('btnCadAddBeam')) {
+      byId('btnCadAddBeam').onclick = () => {
+        const x1 = parseFloat(byId('cadBmX1')?.value);
+        const y1 = parseFloat(byId('cadBmY1')?.value);
+        const x2 = parseFloat(byId('cadBmX2')?.value);
+        const y2 = parseFloat(byId('cadBmY2')?.value);
+        const b = Math.max(100, parseInt(byId('cadBmB')?.value, 10) || 250);
+        const h = Math.max(200, parseInt(byId('cadBmH')?.value, 10) || 400);
+        if ([x1, y1, x2, y2].some(v => !Number.isFinite(v))) {
+          if (typeof showToast === 'function') showToast('أدخل إحداثيات X1, Y1, X2, Y2 صحيحة للبيم.', 'warn');
+          return;
+        }
+        archState.freeCad.beams.push({ x1, y1, x2, y2, b, h });
+        archState.freeCad.hist.push('beams');
+        saveFreeCad();
+        renderArchSuite();
+        if (typeof renderPlan === 'function') renderPlan();
+        if (typeof showToast === 'function') showToast(`تمت إضافة بيم (${b}×${h} mm) — ظهر في المعماري والأفقي`);
+      };
+    }
+    if (byId('btnCadAddSlab')) {
+      byId('btnCadAddSlab').onclick = () => {
+        const x1 = parseFloat(byId('cadSlX1')?.value);
+        const y1 = parseFloat(byId('cadSlY1')?.value);
+        const x2 = parseFloat(byId('cadSlX2')?.value);
+        const y2 = parseFloat(byId('cadSlY2')?.value);
+        const t = Math.max(80, parseInt(byId('cadSlT')?.value, 10) || 120);
+        const lbl = (byId('cadSlLbl')?.value || '').trim();
+        if ([x1, y1, x2, y2].some(v => !Number.isFinite(v))) {
+          if (typeof showToast === 'function') showToast('أدخل إحداثيات X1, Y1, X2, Y2 صحيحة للبلاطة.', 'warn');
+          return;
+        }
+        archState.freeCad.slabs.push({ x1, y1, x2, y2, t, lbl });
+        archState.freeCad.hist.push('slabs');
+        saveFreeCad();
+        renderArchSuite();
+        if (typeof renderPlan === 'function') renderPlan();
+        if (typeof showToast === 'function') showToast(`تمت إضافة بلاطة/تراس (${t} mm) — ظهرت في المعماري والأفقي`);
+      };
+    }
+    if (byId('btnCadUndo')) {
+      byId('btnCadUndo').onclick = () => {
+        const last = archState.freeCad.hist.pop();
+        if (last && archState.freeCad[last]?.length) {
+          archState.freeCad[last].pop();
+          saveFreeCad();
+          renderArchSuite();
+          if (typeof renderPlan === 'function') renderPlan();
+        }
+      };
+    }
+    if (byId('btnCadClear')) {
+      byId('btnCadClear').onclick = () => {
+        archState.freeCad = { cols: [], beams: [], slabs: [], hist: [] };
+        saveFreeCad();
+        renderArchSuite();
+        if (typeof renderPlan === 'function') renderPlan();
+        if (typeof showToast === 'function') showToast('تم مسح جميع العناصر المرسومة يدوياً.');
+      };
+    }
     refreshColModeBtn();
-    refreshBrushButtons();
-      });
-    });
     if (byId('btnArchClearRooms')) {
       byId('btnArchClearRooms').onclick = () => {
         archState.bayRooms = {};
