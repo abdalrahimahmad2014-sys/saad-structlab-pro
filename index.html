@@ -839,7 +839,7 @@
 
 
   <style id="cadStudioV114Theme">
-    /* === SAAD structLab pro v12.25 — CAD / BIM Dark Amber Studio Theme === */
+    /* === SAAD structLab pro v12.26 — CAD / BIM Dark Amber Studio Theme === */
     :root {
       --cad-bg: #1c212b;
       --cad-ribbon: #252b36;
@@ -1043,7 +1043,7 @@
 
 
   <style id="v122-dedicated-inputs-view">
-    /* === SAAD structLab pro v12.25 — Dedicated Full-Width Inputs View (#view-inputs) === */
+    /* === SAAD structLab pro v12.26 — Dedicated Full-Width Inputs View (#view-inputs) === */
     #view-inputs {
       -webkit-overflow-scrolling: touch;
     }
@@ -1191,7 +1191,7 @@
     <button type="button" class="etabs-menu-btn" data-etabs-act="design">الجداول والتصميم <span class="ltr text-[10px] text-slate-400">Design</span></button>
     <button type="button" class="etabs-menu-btn text-emerald-300" data-etabs-act="print">طباعة التقرير <span class="ltr text-[10px] text-emerald-400/70">Print</span></button>
     <button type="button" id="btnLoadYasserEx" class="etabs-menu-btn bg-amber-600/25 border border-amber-500/50 text-amber-200 hover:bg-amber-600 hover:text-white mr-2">مثال توزيع الأحمال (3+4 | 3+3 + كابولي 1.5م)</button>
-    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.25 · Units: kN, m, mm, MPa</div>
+    <div class="mr-auto text-[10px] text-slate-400 px-2 hidden md:block ltr">SAAD structLab pro v12.26 · Units: kN, m, mm, MPa</div>
   </nav>
 
   <!-- 4-STAGE ETABS PROJECT WORKFLOW BAR -->
@@ -2464,7 +2464,7 @@
         </div>
 
         <div class="mt-3 p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[10.5px] text-amber-200">
-            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.25 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
+            <strong>ملاحظة مهنية مهمة:</strong> تم إنشاء هذه المذكرة والمخططات آلياً بواسطة SAAD structLab pro v12.26 (محرك مصفوفي مرن 2D DSM + معادلات الكود المختار) لأغراض التصميم الهندسي والمراجعة. قبل التنفيذ الفعلي لأي مبنى، يجب مراجعتها والتحقق من تقارير فحص التربة وتوقيعها من مهندس إنشائي مرخّص.
           </div>
         </div>
       </div>
@@ -3891,7 +3891,7 @@
               <h3 class="text-xs sm:text-sm font-bold text-rose-300">1. Architectural Plan — المسقط المعماري الأفقي</h3>
               <span id="badgeArchPlanSys" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">SKELETON TYPE</span>
             </div>
-            <div id="svgArchPlanWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+            <div id="svgArchPlanWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-2"></div>
             <div id="archColReport" class="rounded-lg border border-slate-700 bg-slate-950/80 p-2.5 text-[11px] space-y-1"></div>
           </div>
 
@@ -4431,7 +4431,7 @@
     <div class="flex items-center gap-2 ltr shrink-0">
       <span id="sbCursor" class="text-cyan-300 font-mono">X:— , Y:—</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.25</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
+      <span id="cadStudioBadge" class="ltr">SAAD structLab pro v12.26</span><span class="text-slate-600 hidden sm:inline">|</span><span class="text-slate-400 hidden sm:inline">kN, m, mm, MPa</span><span class="text-slate-600">|</span><a href="./privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline decoration-sky-500/40 font-semibold" title="سياسة الخصوصية / Privacy Policy">الخصوصية</a>
     </div>
   </footer>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 border border-blue-500/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl hidden z-50 toast-enter"></div>
@@ -6062,6 +6062,49 @@
         <rect x="189" y="-9" width="12" height="12" rx="${state.colIntShape === 'circle' ? 6 : 2}" fill="#ef4444"/><text x="207" y="1" fill="#cbd5e1" font-size="11" font-family="Inter">${state.colIntShape === 'circle' ? 'Cc ' + state.colIntD : 'C ' + state.colIntB + '×' + state.colIntH}</text>
         <text x="310" y="1" fill="#94a3b8" font-size="11">القيم فوق الأعمدة: الحمل المصعد <tspan font-family="Inter">Pu (kN)</tspan></text>
       </g>`;
+
+      // Render Free CAD custom columns / beams / slabs (v12.26 sync from Architectural tab)
+      try {
+        const fcRaw = localStorage.getItem('saad_arch_freecad_v1');
+        if (fcRaw) {
+          const fc = JSON.parse(fcRaw);
+          const totLy = model.totalLy || 9.68;
+          // Custom Slabs / Terraces / Porches
+          if (Array.isArray(fc.slabs)) {
+            fc.slabs.forEach(sl => {
+              const xA = tx(Math.min(sl.x1, sl.x2));
+              const xB = tx(Math.max(sl.x1, sl.x2));
+              const yA = ty(totLy - Math.min(sl.y1, sl.y2));
+              const yB = ty(totLy - Math.max(sl.y1, sl.y2));
+              const rx = Math.min(xA, xB), ry = Math.min(yA, yB);
+              const rw = Math.max(6, Math.abs(xB - xA)), rh = Math.max(6, Math.abs(yB - yA));
+              out += `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+              const labelTxt = `${sl.lbl || 'Slab'} (${sl.t || 120}mm)`;
+              out += `<text x="${(rx + rw / 2).toFixed(1)}" y="${(ry + rh / 2 + 4).toFixed(1)}" fill="#fde68a" font-size="10" font-weight="800" text-anchor="middle">${labelTxt}</text>`;
+            });
+          }
+          // Custom / Offset Beams (with blue section label)
+          if (Array.isArray(fc.beams)) {
+            fc.beams.forEach(bm => {
+              const x1p = tx(bm.x1), y1p = ty(totLy - bm.y1);
+              const x2p = tx(bm.x2), y2p = ty(totLy - bm.y2);
+              const bwPx = Math.max(5, ((bm.b || 250) / 1000) * scale);
+              out += `<line x1="${x1p.toFixed(1)}" y1="${y1p.toFixed(1)}" x2="${x2p.toFixed(1)}" y2="${y2p.toFixed(1)}" stroke="#38bdf8" stroke-width="${bwPx.toFixed(1)}" stroke-linecap="square" opacity="0.92"/>`;
+              const mx = (x1p + x2p) / 2, my = (y1p + y2p) / 2;
+              out += `<text x="${mx.toFixed(1)}" y="${(my - bwPx / 2 - 4).toFixed(1)}" fill="#7dd3fc" font-size="9" font-weight="800" text-anchor="middle">(${bm.b || 250}×${bm.h || 400})</text>`;
+            });
+          }
+          // Custom / Setback Columns
+          if (Array.isArray(fc.cols)) {
+            const cSz = Math.max(11, 0.34 * scale);
+            fc.cols.forEach(c => {
+              const cx = tx(c.x), cy = ty(totLy - c.y);
+              out += `<rect x="${(cx - cSz / 2).toFixed(1)}" y="${(cy - cSz / 2).toFixed(1)}" width="${cSz.toFixed(1)}" height="${cSz.toFixed(1)}" fill="#10b981" stroke="#ffffff" stroke-width="2"/>`;
+              out += `<text x="${cx.toFixed(1)}" y="${(cy - cSz / 2 - 4).toFixed(1)}" fill="#6ee7b7" font-size="8.5" font-weight="800" text-anchor="middle">C(${Number(c.x).toFixed(2)},${Number(c.y).toFixed(2)})</text>`;
+            });
+          }
+        }
+      } catch (e) {}
 
       svg.innerHTML = out;
 
@@ -9117,7 +9160,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   <!-- MOBILE COMPACT ETABS DRAWER -->
   <div id="etabsCompactDrawer" class="hidden no-print">
     <div class="flex items-center justify-between mb-2 border-b border-slate-700 pb-1.5">
-      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.25</span>
+      <span class="text-xs font-extrabold text-sky-300">قائمة SAAD structLab pro v12.26</span>
       <button type="button" id="btnCloseCompactDrawer" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -15637,6 +15680,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         slabs: archState.freeCad.slabs
       }));
     } catch (e) {}
+    if (typeof renderPlan === 'function') {
+      try { renderPlan(); } catch (e) {}
+    }
   }
 
   function renderFreeCadOverlay(sx, sy, sc, p, mode) {
@@ -15662,14 +15708,14 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       if (isHoriz) {
         const x1 = sx(Math.min(bm.x1, bm.x2)), w = Math.max(6, Math.abs(bm.x2 - bm.x1) * sc);
         const ym = sy((bm.y1 + bm.y2) / 2);
-        out += `<rect x="${x1.toFixed(1)}" y="${(ym - bw / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${bw.toFixed(1)}" fill="${mode === 'found' ? p.tieBeam : '#e2e8f0'}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
+        out += `<rect x="${x1.toFixed(1)}" y="${(ym - bw / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${bw.toFixed(1)}" fill="${mode === 'found' ? p.tieBeam : '#38bdf8'}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
         if (mode === 'struct') {
           out += `<text x="${(x1 + w / 2).toFixed(1)}" y="${(ym - bw / 2 - 3).toFixed(1)}" fill="#1d4ed8" font-size="8.2" font-weight="800" text-anchor="middle">(${bm.b || 250}×${bm.h || 400})</text>`;
         }
       } else {
         const y1 = sy(Math.min(bm.y1, bm.y2)), h = Math.max(6, Math.abs(bm.y2 - bm.y1) * sc);
         const xm = sx((bm.x1 + bm.x2) / 2);
-        out += `<rect x="${(xm - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${mode === 'found' ? p.tieBeam : '#e2e8f0'}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
+        out += `<rect x="${(xm - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${mode === 'found' ? p.tieBeam : '#38bdf8'}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
         if (mode === 'struct') {
           out += `<text x="${(xm - bw / 2 - 4).toFixed(1)}" y="${(y1 + h / 2).toFixed(1)}" fill="#1d4ed8" font-size="8.2" font-weight="800" text-anchor="middle" transform="rotate(-90 ${(xm - bw / 2 - 4).toFixed(1)} ${(y1 + h / 2).toFixed(1)})">(${bm.b || 250}×${bm.h || 400})</text>`;
         }
@@ -16496,7 +16542,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         archState.freeCad.hist.push('cols');
         saveFreeCad();
         renderArchSuite();
-        if (typeof showToast === 'function') showToast(`تمت إضافة عمود عند (${x.toFixed(2)}, ${y.toFixed(2)}) m`);
+        if (typeof showToast === 'function') showToast(`تمت إضافة عمود عند (${x.toFixed(2)}, ${y.toFixed(2)}) m — ظهر في المعماري والأفقي`);
       };
     }
     if (byId('btnCadAddBeam')) {
@@ -16512,7 +16558,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         archState.freeCad.hist.push('beams');
         saveFreeCad();
         renderArchSuite();
-        if (typeof showToast === 'function') showToast(`تمت إضافة بيم (${b}×${h} mm)`);
+        if (typeof showToast === 'function') showToast(`تمت إضافة بيم (${b}×${h} mm) — ظهر في المعماري والأفقي`);
       };
     }
     if (byId('btnCadAddSlab')) {
@@ -16528,7 +16574,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         archState.freeCad.hist.push('slabs');
         saveFreeCad();
         renderArchSuite();
-        if (typeof showToast === 'function') showToast(`تمت إضافة بلاطة/تراس (${t} mm)`);
+        if (typeof showToast === 'function') showToast(`تمت إضافة بلاطة/تراس (${t} mm) — ظهرت في المعماري والأفقي`);
       };
     }
     if (byId('btnCadUndo')) {
