@@ -697,6 +697,26 @@
         min-height: 34px;
       }
     }
+
+    /* === v12.33 ETABS CAD Plan Pro === */
+    .cad-toggle-btn {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .cad-toggle-btn:hover { border-color: #38bdf8; color: #e2e8f0; }
+    .cad-toggle-btn.on { background: rgba(14,165,233,0.22); border-color: #38bdf8; color: #7dd3fc; }
+    .cad-toggle-btn.on-amber { background: rgba(245,158,11,0.22); border-color: #f59e0b; color: #fcd34d; }
+    .cad-toggle-btn.on-emerald { background: rgba(16,185,129,0.22); border-color: #10b981; color: #6ee7b7; }
+    #btnDrawUndo, #btnDrawRedo { min-width: 34px; font-variant-numeric: tabular-nums; }
+    #svgPlan.cad-crosshair { cursor: crosshair; }
   </style>
 
   <style id="etabsV11Theme">
@@ -1775,6 +1795,7 @@
             <button type="button" class="draw-tool-btn" data-drawmode="beam" title="Draw Beam — من تقاطع إلى تقاطع">╱ جائز نقطتين</button>
             <button type="button" class="draw-tool-btn" data-drawmode="col" title="Quick Draw Column — انقر على تقاطع المحاور">■ عمود</button>
             <button type="button" class="draw-tool-btn" data-drawmode="void" title="Quick Draw Floor / Void — انقر داخل الباكية">▤ بلاطة/فراغ</button>
+            <button type="button" class="draw-tool-btn text-cyan-300" data-drawmode="dim" title="أداة الأبعاد الاحترافية — انقر نقطتين لقياس المسافة وتثبيت البعد">📏 أبعاد</button>
             <button type="button" class="draw-tool-btn text-rose-300" data-drawmode="erase" title="حذف عنصر من الشبكة">✕ مسح</button>
             <button id="btnToggleLoadDist" type="button" class="draw-tool-btn text-pink-300" title="إظهار/إخفاء خطوط توزيع الأحمال 45°">◬ توزيع</button>
             <button id="btnOpenFrameLoad" type="button" class="draw-tool-btn text-orange-300" title="إسناد حمل مخصص أو مركّز لجائز (ETABS Assign Load)">↓ حمل جائز</button>
@@ -1813,7 +1834,14 @@
               <option value="all">All Stories</option>
               <option value="one">One Story</option>
             </select>
-            <span class="text-slate-500 text-[10px] mr-auto whitespace-nowrap hidden sm:inline">Esc = تحديد · Snap: Grid Intersections</span>
+            <span class="text-slate-600">|</span>
+            <button id="btnSnapToggle" type="button" class="cad-toggle-btn on" title="تفعيل/إيقاف الالتقاط المغناطيسي Snap (F3)">🧲 Snap: ON</button>
+            <button id="btnSnapInt" type="button" class="cad-toggle-btn on-amber" title="التقاط تقاطعات المحاور (Intersection)">INT □</button>
+            <button id="btnSnapMid" type="button" class="cad-toggle-btn on" title="التقاط منتصف الجوائز/المحاور (Midpoint)">MID △</button>
+            <button id="btnSnapGrid" type="button" class="cad-toggle-btn" title="التقاط الشبكة الفرعية 0.25m (Modular Grid)">GRID ◇</button>
+            <button id="btnOrthoToggle" type="button" class="cad-toggle-btn on-emerald" title="قفل التعامد الأفقي/الرأسي Ortho (F8)">⟂ Ortho</button>
+            <button id="btnClearPlanDims" type="button" class="cad-toggle-btn text-rose-300 hover:border-rose-400 hidden" title="مسح جميع الأبعاد اليدوية">🗑 مسح الأبعاد</button>
+            <span class="text-slate-500 text-[10px] mr-auto whitespace-nowrap hidden md:inline">F3=Snap · F8=Ortho · Esc=إلغاء</span>
           </div>
           <div id="drawHintBar" class="mb-1.5 text-[10.5px] text-cyan-300 bg-slate-900/70 border border-slate-800 rounded px-2.5 py-1 hidden"></div>
           <div id="bpControlsRow" class="mb-1.5 flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[10.5px]">
@@ -4531,7 +4559,7 @@
       show3DFootings: true,
       show3DRebar: false,
       rebar3DMode: 'all', // 'all' | 'col' | 'beam' | 'slab' | 'footing' | 'selected'
-      show3DRebarLabels: true,
+      show3DRebarLabels: false,
       priceConcrete: 120,  // $/m³ (editable currency)
       priceSteel: 950,     // $/ton
       // v7.4 Irregular Plans: Void/Cutout Bays & Cantilevers
@@ -6278,7 +6306,7 @@
             } else txt += 'اختر بيماً من المخطط';
           } else {
             const modeLbl = { all:'المبنى كاملاً مع الربط', col:'الأعمدة + الكانات + الأشاير', beam:'الأبيام + الكانات + التثبيت', slab:`البلاطات S${state.slabH} (شبكة X&Y)`, footing:'القواعد + الأشاير', stair:'السلم + حديد القلبتين والبسطة', selected:'العنصر المحدد' }[rMode] || '';
-            txt += `${modeLbl}<br>استخدم <b>+</b> للتقريب و<b>🏷️ الأقطار</b> لإظهار/إخفاء الملصقات.`;
+            txt += `${modeLbl}<br>تم إخفاء الملصقات لتنظيف العرض — اضغط <b>🏷️ الأقطار</b> عند الحاجة لإظهارها.`;
           }
           rInfo.innerHTML = txt;
         }
@@ -6319,29 +6347,76 @@
     // =========================================================================
     // 2D PLAN VIEW (SVG — MATCHES ETABS TUTORIAL SCREENSHOT)
     // =========================================================================
+    // =========================================================================
+    // CAD SNAP, ORTHO & DIMENSION STATE (v12.33 ETABS CAD Plan Pro)
+    // =========================================================================
+    window.__cadSnapCfg = window.__cadSnapCfg || (function() {
+      try {
+        const s = JSON.parse(localStorage.getItem('saad_cad_snap_v1') || '{}');
+        return {
+          on: s.on !== undefined ? !!s.on : true,
+          int: s.int !== undefined ? !!s.int : true,
+          mid: s.mid !== undefined ? !!s.mid : true,
+          grid: s.grid !== undefined ? !!s.grid : false,
+          ortho: s.ortho !== undefined ? !!s.ortho : true,
+          step: 0.25
+        };
+      } catch (e) {
+        return { on: true, int: true, mid: true, grid: false, ortho: true, step: 0.25 };
+      }
+    })();
+
+    function loadPlanDims() {
+      try {
+        const arr = JSON.parse(localStorage.getItem('saad_plan_dims_v1') || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function savePlanDims() {
+      try {
+        localStorage.setItem('saad_plan_dims_v1', JSON.stringify(Array.isArray(state.planDims) ? state.planDims : []));
+      } catch (e) {}
+    }
+    function getDrawColSpec() {
+      const t = state.drawColSec || 'edge';
+      if (t === 'corner') return { shape: 'rect', bCm: state.colCB, hCm: state.colCH, label: `C1 ${state.colCB}×${state.colCH}`, color: '#3b82f6' };
+      if (t === 'int') return { shape: state.colIntShape || 'rect', bCm: state.colIntB, hCm: state.colIntH, dCm: state.colIntD, label: (state.colIntShape === 'circle' ? `Cc Ø${state.colIntD}` : `C3 ${state.colIntB}×${state.colIntH}`), color: '#ef4444' };
+      return { shape: 'rect', bCm: state.colEB, hCm: state.colEH, label: `C2 ${state.colEB}×${state.colEH}`, color: '#10b981' };
+    }
+
     function renderPlan() {
       if (!model) return;
+      if (!Array.isArray(state.planDims)) state.planDims = loadPlanDims();
       const svg = $('svgPlan');
       const k = Math.min(state.activeStoryPlan, state.stories - 1);
       const W = 820, H = 680;
-      const padL = 78, padR = 110, padT = 92, padB = 78;
+      const padL = 82, padR = 122, padT = 92, padB = 96;
       const scale = Math.min((W - padL - padR) / model.totalLx, (H - padT - padB) / model.totalLy);
       const offX = padL + ((W - padL - padR) - model.totalLx * scale) / 2;
-      const offY = padT + ((H - padT - padB) - model.totalLy * scale) / 2;
+      const baseBottomY = H - padB - ((H - padT - padB) - model.totalLy * scale) / 2;
 
       const tx = x => offX + x * scale;
-      const ty = y => H - padB - ((H - padT - padB) - model.totalLy * scale) / 2 - y * scale;
+      const ty = y => baseBottomY - y * scale;
       const mode = state.drawMode || 'select';
+      const isCadMode = (mode === 'col' || mode === 'beam' || mode === 'qbeam' || mode === 'dim');
+      svg.classList.toggle('cad-crosshair', isCadMode);
+
+      const clrDimBtn = $('btnClearPlanDims');
+      if (clrDimBtn) clrDimBtn.classList.toggle('hidden', !state.planDims.length);
+
       const hintBar = $('drawHintBar');
       if (hintBar) {
         const hints = {
-          qbeam: 'Quick Draw Beam (مثل ETABS): اضغط مباشرةً على أي جزء من خط الشبكة لإضافة الجائز فوراً بنقرة واحدة.',
-          col: 'Quick Draw Column: مرّر المؤشر على أي تقاطع شبكة لظهور المعاينة ثم انقر لوضع العمود بالمقطع المختار.',
+          qbeam: 'Quick Draw Beam (مثل ETABS): مرّر المؤشر على أي خط شبكة للمعاينة ثم انقر لإضافة/إزالة الجائز فوراً.',
+          col: 'Quick Draw Column: مرّر المؤشر قرب أي تقاطع شبكة (معاينة دقيقة للمقطع المختار) ثم انقر لوضع العمود.',
           beam: window.__beamStartNode
-            ? `نقطة البداية (${model.xl[window.__beamStartNode.i]}-${model.yl[window.__beamStartNode.j]}) — انقر التقاطع التالي على نفس المحور (Esc للإلغاء).`
-            : 'Draw Beam (نقطة لنقطة): انقر التقاطع الأول ثم الثاني على نفس المحور X أو Y مع معاينة الطول.',
+            ? `نقطة البداية (${model.xl[window.__beamStartNode.i]}-${model.yl[window.__beamStartNode.j]}) — انقر التقاطع التالي على نفس المحور (Ortho: ${window.__cadSnapCfg.ortho ? 'ON' : 'OFF'} · Esc للإلغاء).`
+            : 'Draw Beam (نقطة لنقطة): انقر قرب التقاطع الأول ثم الثاني على نفس المحور X أو Y مع معاينة الطول والمقطع.',
+          dim: window.__dimStartPt
+            ? `نقطة القياس الأولى (${window.__dimStartPt.label || `${window.__dimStartPt.x.toFixed(2)}, ${window.__dimStartPt.y.toFixed(2)}`}) — انقر النقطة الثانية لتثبيت البعد (Esc للإلغاء).`
+            : 'أداة الأبعاد الاحترافية (CAD Dimension): انقر نقطتين (تقاطع محاور / منتصف / شبكة) لرسم خط بُعد معماري قابل للتراجع والحذف.',
           void: 'Quick Draw Floor / Void: انقر داخل أي باكية لتحويلها إلى فراغ (Void) أو استعادة البلاطة.',
-          erase: 'Delete: انقر مباشرةً على أي عمود أو جائز لحذفه من الشبكة.'
+          erase: 'Delete: انقر مباشرةً على أي عمود أو جائز أو خط بُعد لحذفه.'
         };
         if (hints[mode]) { hintBar.textContent = hints[mode]; hintBar.classList.remove('hidden'); }
         else hintBar.classList.add('hidden');
@@ -6352,6 +6427,24 @@
           <path d="M 0 12 L 12 0" stroke="#1e293b" stroke-width="0.7" />
         </pattern>
       </defs>`;
+
+      // Subtle CAD drafting sub-grid (0.5m steps inside footprint)
+      const subStep = 0.5;
+      const gx0 = -0.5, gx1 = model.totalLx + 0.5, gy0 = -0.5, gy1 = model.totalLy + 0.5;
+      let subGridSvg = '<g opacity="0.28" pointer-events="none">';
+      for (let gx = Math.ceil(gx0 / subStep) * subStep; gx <= gx1 + 1e-6; gx += subStep) {
+        const px = tx(gx);
+        if (px < 10 || px > W - 10) continue;
+        subGridSvg += `<line x1="${px.toFixed(1)}" y1="${(ty(gy0)).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(ty(gy1)).toFixed(1)}" stroke="#1e3a5f" stroke-width="${Math.abs(gx - Math.round(gx)) < 1e-4 ? '0.7' : '0.4'}" stroke-dasharray="2,4"/>`;
+      }
+      for (let gy = Math.ceil(gy0 / subStep) * subStep; gy <= gy1 + 1e-6; gy += subStep) {
+        const py = ty(gy);
+        if (py < 30 || py > H - 25) continue;
+        subGridSvg += `<line x1="${(tx(gx0)).toFixed(1)}" y1="${py.toFixed(1)}" x2="${(tx(gx1)).toFixed(1)}" y2="${py.toFixed(1)}" stroke="#1e3a5f" stroke-width="${Math.abs(gy - Math.round(gy)) < 1e-4 ? '0.7' : '0.4'}" stroke-dasharray="2,4"/>`;
+      }
+      subGridSvg += '</g>';
+      out += subGridSvg;
+
       if (window.__blueprintDataUrl) {
         const bpOp = window.__blueprintOpacity ?? 0.35;
         const bpSc = window.__blueprintScale ?? 1.0;
@@ -6386,13 +6479,13 @@
             out += `<line x1="${rx + rw}" y1="${ry}" x2="${rx}" y2="${ry + rh}" stroke="#f87171" stroke-width="1.1" opacity="0.55" pointer-events="none"/>`;
             out += `<text x="${rx + rw / 2}" y="${ry + rh / 2 + 4}" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700" font-family="Inter" pointer-events="none">VOID / فراغ</text>`;
           } else {
-            out += `<rect data-void-bay="${ix},${iy}" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#0f172a" stroke="#1e293b" stroke-width="0.9" style="cursor:${mode==='void'?'pointer':'default'}"/>`;
+            out += `<rect data-void-bay="${ix},${iy}" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#0f172a" stroke="#1e293b" stroke-width="0.9" style="cursor:${mode==='void'?'pointer':(isCadMode?'crosshair':'default')}"/>`;
             out += `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="url(#slabHatch)" opacity="0.65" pointer-events="none"/>`;
           }
         }
       }
 
-      // Load Distribution 45° Lines (v9.0) — Triangles, Trapezoids, One-Way & Cantilever Arrows
+      // Load Distribution 45° Lines (v9.0)
       if (state.showLoadDist) {
         for (let ix = 0; ix < model.sx.length; ix++) {
           for (let iy = 0; iy < model.sy.length; iy++) {
@@ -6402,7 +6495,6 @@
             const ls = Math.min(bw, bh), ll = Math.max(bw, bh), ratio = ll / ls;
             const lLine = (x1, y1, x2, y2, c='#ec4899') => `<line x1="${tx(x1).toFixed(1)}" y1="${ty(y1).toFixed(1)}" x2="${tx(x2).toFixed(1)}" y2="${ty(y2).toFixed(1)}" stroke="${c}" stroke-width="1.2" stroke-dasharray="5,3" pointer-events="none"/>`;
             if (ratio > 2.0) {
-              // One-way slab arrows across short direction
               if (bw < bh) {
                 for (let f of [0.25, 0.5, 0.75]) {
                   const yy = by + bh * f;
@@ -6415,7 +6507,6 @@
                 }
               }
             } else {
-              // Two-way 45° yield/load distribution lines
               const h = ls / 2;
               if (bw >= bh) {
                 out += lLine(bx, by, bx + h, by + h) + lLine(bx, by + bh, bx + h, by + h);
@@ -6445,54 +6536,97 @@
       const midY = model.ys[Math.min(model.ny - 2, 1)] + model.sy[Math.min(model.ny - 2, 1)] / 2;
       out += `<text x="${tx(midX)}" y="${ty(midY)}" text-anchor="middle" fill="#64748b" font-size="14" font-weight="700" font-family="Inter" pointer-events="none">S ${state.slabH}</text>`;
 
-      // Grid lines & bubbles
+      // Grid lines & ETABS-style bubbles (Top + Left, crisp double ring)
       for (let i = 0; i < model.nx; i++) {
         const px = tx(model.xs[i]);
-        out += `<line x1="${px}" y1="${ty(0) + 18}" x2="${px}" y2="${ty(model.totalLy) - 24}" stroke="#334155" stroke-dasharray="5,5" stroke-width="1"/>`;
-        out += `<circle cx="${px}" cy="${ty(model.totalLy) - 38}" r="13" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>`;
-        out += `<text x="${px}" y="${ty(model.totalLy) - 33}" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700" font-family="Inter">${model.xl[i]}</text>`;
+        out += `<line x1="${px}" y1="${ty(0) + 16}" x2="${px}" y2="${ty(model.totalLy) - 24}" stroke="#475569" stroke-dasharray="7,4,1.5,4" stroke-width="0.95" opacity="0.85" pointer-events="none"/>`;
+        out += `<circle cx="${px}" cy="${ty(model.totalLy) - 38}" r="13.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>`;
+        out += `<circle cx="${px}" cy="${ty(model.totalLy) - 38}" r="10.5" fill="none" stroke="#1e293b" stroke-width="0.8"/>`;
+        out += `<text x="${px}" y="${ty(model.totalLy) - 33.5}" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="800" font-family="Inter">${model.xl[i]}</text>`;
       }
       for (let j = 0; j < model.ny; j++) {
         const py = ty(model.ys[j]);
-        out += `<line x1="${tx(0) - 20}" y1="${py}" x2="${tx(model.totalLx) + 22}" y2="${py}" stroke="#334155" stroke-dasharray="5,5" stroke-width="1"/>`;
-        out += `<circle cx="${tx(0) - 36}" cy="${py}" r="13" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>`;
-        out += `<text x="${tx(0) - 36}" y="${py + 4}" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700" font-family="Inter">${model.yl[j]}</text>`;
+        out += `<line x1="${tx(0) - 20}" y1="${py}" x2="${tx(model.totalLx) + 18}" y2="${py}" stroke="#475569" stroke-dasharray="7,4,1.5,4" stroke-width="0.95" opacity="0.85" pointer-events="none"/>`;
+        out += `<circle cx="${tx(0) - 36}" cy="${py}" r="13.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>`;
+        out += `<circle cx="${tx(0) - 36}" cy="${py}" r="10.5" fill="none" stroke="#1e293b" stroke-width="0.8"/>`;
+        out += `<text x="${tx(0) - 36}" y="${py + 4}" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="800" font-family="Inter">${model.yl[j]}</text>`;
       }
 
-      // Dimension lines
-      const dimY = ty(0) + 36;
-      out += `<line x1="${tx(0)}" y1="${dimY}" x2="${tx(model.totalLx)}" y2="${dimY}" stroke="#38bdf8" stroke-width="1.2"/>`;
+      // CAD Architectural 45° Tick Helper
+      const tickSlash = (px, py, col = '#38bdf8') =>
+        `<line x1="${(px - 4.5).toFixed(1)}" y1="${(py + 4.5).toFixed(1)}" x2="${(px + 4.5).toFixed(1)}" y2="${(py - 4.5).toFixed(1)}" stroke="${col}" stroke-width="1.8" stroke-linecap="round"/>`;
+
+      // Bay Dimension Chain (Bottom X) + Overall Total Dimension
+      const dimY = ty(0) + 32;
+      const totDimY = dimY + 28;
+      out += `<g pointer-events="none">`;
+      // Extension lines bottom
+      for (let i = 0; i < model.nx; i++) {
+        const px = tx(model.xs[i]);
+        out += `<line x1="${px}" y1="${ty(0) + 6}" x2="${px}" y2="${dimY + 7}" stroke="#1e3a5f" stroke-width="0.9"/>`;
+      }
+      out += `<line x1="${tx(0)}" y1="${dimY}" x2="${tx(model.totalLx)}" y2="${dimY}" stroke="#38bdf8" stroke-width="1.25"/>`;
       for (let i = 0; i < model.sx.length; i++) {
         const x1 = tx(model.xs[i]), x2 = tx(model.xs[i + 1]);
-        out += `<line x1="${x1}" y1="${dimY - 6}" x2="${x1}" y2="${dimY + 6}" stroke="#38bdf8" stroke-width="1.2"/>`;
-        out += `<text x="${(x1 + x2) / 2}" y="${dimY + 18}" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="600" font-family="Inter">${fmt(model.sx[i], 1)}m</text>`;
+        out += tickSlash(x1, dimY, '#38bdf8');
+        const mx = (x1 + x2) / 2;
+        out += `<rect x="${mx - 19}" y="${dimY - 8}" width="38" height="14" rx="3" fill="#090f1d" opacity="0.92"/>`;
+        out += `<text x="${mx}" y="${dimY + 2.5}" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="Inter">${fmt(model.sx[i], 2)}m</text>`;
       }
-      out += `<line x1="${tx(model.totalLx)}" y1="${dimY - 6}" x2="${tx(model.totalLx)}" y2="${dimY + 6}" stroke="#38bdf8" stroke-width="1.2"/>`;
-      const dimX = tx(model.totalLx) + 38;
-      out += `<line x1="${dimX}" y1="${ty(0)}" x2="${dimX}" y2="${ty(model.totalLy)}" stroke="#38bdf8" stroke-width="1.2"/>`;
+      out += tickSlash(tx(model.totalLx), dimY, '#38bdf8');
+      // Overall Total X
+      out += `<line x1="${tx(0)}" y1="${dimY + 7}" x2="${tx(0)}" y2="${totDimY + 5}" stroke="#0f766e" stroke-width="0.9"/>`;
+      out += `<line x1="${tx(model.totalLx)}" y1="${dimY + 7}" x2="${tx(model.totalLx)}" y2="${totDimY + 5}" stroke="#0f766e" stroke-width="0.9"/>`;
+      out += `<line x1="${tx(0)}" y1="${totDimY}" x2="${tx(model.totalLx)}" y2="${totDimY}" stroke="#10b981" stroke-width="1.2"/>`;
+      out += tickSlash(tx(0), totDimY, '#10b981') + tickSlash(tx(model.totalLx), totDimY, '#10b981');
+      const totMx = (tx(0) + tx(model.totalLx)) / 2;
+      out += `<rect x="${totMx - 34}" y="${totDimY - 8}" width="68" height="15" rx="3" fill="#06221b" stroke="#10b981" stroke-width="0.7"/>`;
+      out += `<text x="${totMx}" y="${totDimY + 3}" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800" font-family="Inter">ΣX = ${fmt(model.totalLx, 2)}m</text>`;
+
+      // Bay Dimension Chain (Right Y) + Overall Total Dimension
+      const dimX = tx(model.totalLx) + 34;
+      const totDimX = dimX + 46;
+      for (let j = 0; j < model.ny; j++) {
+        const py = ty(model.ys[j]);
+        out += `<line x1="${tx(model.totalLx) + 6}" y1="${py}" x2="${dimX + 7}" y2="${py}" stroke="#1e3a5f" stroke-width="0.9"/>`;
+      }
+      out += `<line x1="${dimX}" y1="${ty(0)}" x2="${dimX}" y2="${ty(model.totalLy)}" stroke="#38bdf8" stroke-width="1.25"/>`;
       for (let j = 0; j < model.sy.length; j++) {
         const y1 = ty(model.ys[j]), y2 = ty(model.ys[j + 1]);
-        out += `<line x1="${dimX - 6}" y1="${y1}" x2="${dimX + 6}" y2="${y1}" stroke="#38bdf8" stroke-width="1.2"/>`;
-        out += `<text x="${dimX + 12}" y="${(y1 + y2) / 2 + 4}" text-anchor="start" fill="#7dd3fc" font-size="11.5" font-weight="600" font-family="Inter">${fmt(model.sy[j], 1)}m</text>`;
+        out += tickSlash(dimX, y1, '#38bdf8');
+        const my = (y1 + y2) / 2;
+        out += `<rect x="${dimX - 18}" y="${my - 7.5}" width="36" height="14" rx="3" fill="#090f1d" opacity="0.92"/>`;
+        out += `<text x="${dimX}" y="${my + 3}" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="Inter">${fmt(model.sy[j], 2)}m</text>`;
       }
-      out += `<line x1="${dimX - 6}" y1="${ty(model.totalLy)}" x2="${dimX + 6}" y2="${ty(model.totalLy)}" stroke="#38bdf8" stroke-width="1.2"/>`;
+      out += tickSlash(dimX, ty(model.totalLy), '#38bdf8');
+      // Overall Total Y
+      out += `<line x1="${dimX + 7}" y1="${ty(0)}" x2="${totDimX + 5}" y2="${ty(0)}" stroke="#0f766e" stroke-width="0.9"/>`;
+      out += `<line x1="${dimX + 7}" y1="${ty(model.totalLy)}" x2="${totDimX + 5}" y2="${ty(model.totalLy)}" stroke="#0f766e" stroke-width="0.9"/>`;
+      out += `<line x1="${totDimX}" y1="${ty(0)}" x2="${totDimX}" y2="${ty(model.totalLy)}" stroke="#10b981" stroke-width="1.2"/>`;
+      out += tickSlash(totDimX, ty(0), '#10b981') + tickSlash(totDimX, ty(model.totalLy), '#10b981');
+      const totMy = (ty(0) + ty(model.totalLy)) / 2;
+      out += `<g transform="translate(${totDimX}, ${totMy}) rotate(-90)">`;
+      out += `<rect x="-34" y="-8" width="68" height="15" rx="3" fill="#06221b" stroke="#10b981" stroke-width="0.7"/>`;
+      out += `<text x="0" y="3" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800" font-family="Inter">ΣY = ${fmt(model.totalLy, 2)}m</text>`;
+      out += `</g></g>`;
 
+      // Header title
       out += `<text x="${W / 2}" y="22" text-anchor="middle" fill="#cbd5e1" font-size="13.5" font-weight="700">المسقط الأفقي — الطابق ${k + 1} (منسوب ${fmt(model.elevations[k + 1], 1)} m) | B ${state.beamB}×${state.beamH} · S ${state.slabH}</text>`;
 
-      // ETABS Quick Draw Beam: show every grid segment as a clickable target
+      // ETABS Quick Draw Beam segments
       if (mode === 'qbeam') {
         for (let j = 0; j < model.ny; j++) {
           for (let i = 0; i < model.nx - 1; i++) {
             const bk = `X,${i},${j}`;
             const isDis = Array.isArray(state.disabledBeams) && state.disabledBeams.includes(bk);
-            out += `<line class="cursor-pointer" data-qbeam="${bk}" x1="${tx(model.xs[i])}" y1="${ty(model.ys[j])}" x2="${tx(model.xs[i+1])}" y2="${ty(model.ys[j])}" stroke="${isDis ? '#38bdf8' : 'transparent'}" stroke-width="${isDis ? 3.5 : 16}" stroke-dasharray="${isDis ? '6,4' : ''}" opacity="${isDis ? 0.75 : 1}"/>`;
+            out += `<line class="cursor-pointer" data-qbeam="${bk}" x1="${tx(model.xs[i])}" y1="${ty(model.ys[j])}" x2="${tx(model.xs[i+1])}" y2="${ty(model.ys[j])}" stroke="${isDis ? '#38bdf8' : 'transparent'}" stroke-width="${isDis ? 3.5 : 16}" stroke-dasharray="${isDis ? '6,4' : ''}" opacity="${isDis ? 0.78 : 1}"/>`;
           }
         }
         for (let i = 0; i < model.nx; i++) {
           for (let j = 0; j < model.ny - 1; j++) {
             const bk = `Y,${i},${j}`;
             const isDis = Array.isArray(state.disabledBeams) && state.disabledBeams.includes(bk);
-            out += `<line class="cursor-pointer" data-qbeam="${bk}" x1="${tx(model.xs[i])}" y1="${ty(model.ys[j])}" x2="${tx(model.xs[i])}" y2="${ty(model.ys[j+1])}" stroke="${isDis ? '#38bdf8' : 'transparent'}" stroke-width="${isDis ? 3.5 : 16}" stroke-dasharray="${isDis ? '6,4' : ''}" opacity="${isDis ? 0.75 : 1}"/>`;
+            out += `<line class="cursor-pointer" data-qbeam="${bk}" x1="${tx(model.xs[i])}" y1="${ty(model.ys[j])}" x2="${tx(model.xs[i])}" y2="${ty(model.ys[j+1])}" stroke="${isDis ? '#38bdf8' : 'transparent'}" stroke-width="${isDis ? 3.5 : 16}" stroke-dasharray="${isDis ? '6,4' : ''}" opacity="${isDis ? 0.78 : 1}"/>`;
           }
         }
       }
@@ -6540,32 +6674,92 @@
         out += `<text x="${tx(c.x)}" y="${ty(c.y) - 16}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="Inter" pointer-events="none">${fmt(c.pU, 0)}kN</text>`;
       }
 
-      // Interactive Snap Nodes for ETABS Draw Column / Beam modes
-      if (mode === 'col' || mode === 'beam') {
-        for (let i = 0; i < model.nx; i++) {
-          for (let j = 0; j < model.ny; j++) {
-            const nxP = tx(model.xs[i]), nyP = ty(model.ys[j]);
-            const isStart = window.__beamStartNode && window.__beamStartNode.i === i && window.__beamStartNode.j === j;
-            const isDis = Array.isArray(state.disabledCols) && state.disabledCols.includes(`${i},${j}`);
-            out += `<circle class="cursor-pointer" data-snap-node="${i},${j}" cx="${nxP}" cy="${nyP}" r="${isStart ? 10 : 7}" fill="${isStart ? '#facc15' : (isDis ? 'rgba(56,189,248,0.22)' : 'rgba(56,189,248,0.38)')}" stroke="${isStart ? '#ffffff' : '#38bdf8'}" stroke-width="1.8"/>`;
-          }
-        }
-        out += `<rect id="etabsSnapBox" x="0" y="0" width="12" height="12" fill="none" stroke="#facc15" stroke-width="2" visibility="hidden" pointer-events="none"/>`;
-        if (mode === 'col') {
-          out += `<rect id="etabsGhostCol" x="0" y="0" width="18" height="18" fill="rgba(250,204,21,0.35)" stroke="#facc15" stroke-width="1.8" stroke-dasharray="3,2" visibility="hidden" pointer-events="none"/>`;
-        }
-        if (mode === 'beam') {
-          out += `<line id="planRubberLine" x1="0" y1="0" x2="0" y2="0" stroke="#facc15" stroke-width="3" stroke-dasharray="6,4" visibility="hidden" pointer-events="none"/>`;
-          out += `<text id="planRubberLbl" x="0" y="0" fill="#fde047" font-size="11" font-weight="700" font-family="Inter" visibility="hidden" pointer-events="none"></text>`;
+      // User-Drawn Professional CAD Dimensions (v12.33)
+      if (state.planDims.length) {
+        for (let idx = 0; idx < state.planDims.length; idx++) {
+          const d = state.planDims[idx];
+          const p1x = tx(d.x1), p1y = ty(d.y1);
+          const p2x = tx(d.x2), p2y = ty(d.y2);
+          const dxM = d.x2 - d.x1, dyM = d.y2 - d.y1;
+          const lenM = Math.hypot(dxM, dyM);
+          if (lenM < 0.01) continue;
+          const vx = p2x - p1x, vy = p2y - p1y;
+          const vLen = Math.max(1e-3, Math.hypot(vx, vy));
+          // Normal offset perpendicular to the segment (in screen px)
+          const nxU = -vy / vLen, nyU = vx / vLen;
+          const offPx = Number.isFinite(d.off) ? d.off : -24;
+          const q1x = p1x + nxU * offPx, q1y = p1y + nyU * offPx;
+          const q2x = p2x + nxU * offPx, q2y = p2y + nyU * offPx;
+          const dimCol = mode === 'erase' ? '#f87171' : '#facc15';
+          const bgCol = mode === 'erase' ? '#450a0a' : '#1c1917';
+          const txtCol = mode === 'erase' ? '#fca5a5' : '#fef08a';
+          const mx = (q1x + q2x) / 2, my = (q1y + q2y) / 2;
+          const isDiag = Math.abs(dxM) > 0.05 && Math.abs(dyM) > 0.05;
+          const lblTxt = isDiag ? `${fmt(lenM, 2)}m (Δ${fmt(Math.abs(dxM), 1)},${fmt(Math.abs(dyM), 1)})` : `${fmt(lenM, 2)} m`;
+          const pw = isDiag ? Math.max(82, lblTxt.length * 5.8) : 50;
+
+          out += `<g data-pick-dim="${idx}" style="cursor:${mode === 'erase' ? 'pointer' : 'default'}">`;
+          // Extension lines
+          out += `<line x1="${p1x.toFixed(1)}" y1="${p1y.toFixed(1)}" x2="${(q1x + nxU * (offPx >= 0 ? 5 : -5)).toFixed(1)}" y2="${(q1y + nyU * (offPx >= 0 ? 5 : -5)).toFixed(1)}" stroke="${dimCol}" stroke-width="0.9" stroke-dasharray="3,2" opacity="0.8"/>`;
+          out += `<line x1="${p2x.toFixed(1)}" y1="${p2y.toFixed(1)}" x2="${(q2x + nxU * (offPx >= 0 ? 5 : -5)).toFixed(1)}" y2="${(q2y + nyU * (offPx >= 0 ? 5 : -5)).toFixed(1)}" stroke="${dimCol}" stroke-width="0.9" stroke-dasharray="3,2" opacity="0.8"/>`;
+          // Invisible thick hit line for easy erase clicking
+          out += `<line x1="${q1x.toFixed(1)}" y1="${q1y.toFixed(1)}" x2="${q2x.toFixed(1)}" y2="${q2y.toFixed(1)}" stroke="transparent" stroke-width="14"/>`;
+          // Dimension line + 45° architectural ticks
+          out += `<line x1="${q1x.toFixed(1)}" y1="${q1y.toFixed(1)}" x2="${q2x.toFixed(1)}" y2="${q2y.toFixed(1)}" stroke="${dimCol}" stroke-width="1.5"/>`;
+          out += tickSlash(q1x, q1y, dimCol) + tickSlash(q2x, q2y, dimCol);
+          // End dots
+          out += `<circle cx="${p1x.toFixed(1)}" cy="${p1y.toFixed(1)}" r="2.2" fill="${dimCol}"/>`;
+          out += `<circle cx="${p2x.toFixed(1)}" cy="${p2y.toFixed(1)}" r="2.2" fill="${dimCol}"/>`;
+          // Label pill
+          out += `<rect x="${(mx - pw / 2).toFixed(1)}" y="${(my - 8.5).toFixed(1)}" width="${pw}" height="17" rx="4" fill="${bgCol}" stroke="${dimCol}" stroke-width="1.1"/>`;
+          out += `<text x="${mx.toFixed(1)}" y="${(my + 3.5).toFixed(1)}" text-anchor="middle" fill="${txtCol}" font-size="9.5" font-weight="800" font-family="Inter">${lblTxt}</text>`;
+          out += `</g>`;
         }
       }
 
+      // Interactive Snap Nodes for ETABS Draw Column / Beam / Dim modes
+      if (mode === 'col' || mode === 'beam' || mode === 'dim') {
+        for (let i = 0; i < model.nx; i++) {
+          for (let j = 0; j < model.ny; j++) {
+            const nxP = tx(model.xs[i]), nyP = ty(model.ys[j]);
+            const isStart = (mode === 'beam' && window.__beamStartNode && window.__beamStartNode.i === i && window.__beamStartNode.j === j);
+            const isDis = Array.isArray(state.disabledCols) && state.disabledCols.includes(`${i},${j}`);
+            out += `<circle cx="${nxP}" cy="${nyP}" r="${isStart ? 9 : 4.5}" fill="${isStart ? '#facc15' : (isDis ? 'rgba(56,189,248,0.18)' : 'rgba(56,189,248,0.32)')}" stroke="${isStart ? '#ffffff' : '#38bdf8'}" stroke-width="${isStart ? 2 : 1.2}" pointer-events="none"/>`;
+          }
+        }
+      }
+
+      // Dynamic CAD Overlay Elements (crosshairs, hover qbeam, ghost column, rubber-band beam/dim, snap markers)
+      if (isCadMode) {
+        out += `<line id="cadCrossH" x1="0" y1="0" x2="${W}" y2="0" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="4,4" opacity="0.45" visibility="hidden" pointer-events="none"/>`;
+        out += `<line id="cadCrossV" x1="0" y1="0" x2="0" y2="${H}" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="4,4" opacity="0.45" visibility="hidden" pointer-events="none"/>`;
+        out += `<line id="qbeamHoverLine" x1="0" y1="0" x2="0" y2="0" stroke="#facc15" stroke-width="5" stroke-linecap="round" opacity="0.85" visibility="hidden" pointer-events="none"/>`;
+        out += `<rect id="etabsGhostColRect" x="0" y="0" width="18" height="18" rx="2" fill="rgba(250,204,21,0.32)" stroke="#facc15" stroke-width="2" stroke-dasharray="4,2" visibility="hidden" pointer-events="none"/>`;
+        out += `<circle id="etabsGhostColCirc" cx="0" cy="0" r="10" fill="rgba(250,204,21,0.32)" stroke="#facc15" stroke-width="2" stroke-dasharray="4,2" visibility="hidden" pointer-events="none"/>`;
+        out += `<line id="planRubberLine" x1="0" y1="0" x2="0" y2="0" stroke="#facc15" stroke-width="3" stroke-dasharray="6,4" visibility="hidden" pointer-events="none"/>`;
+        out += `<rect id="planRubberLblBg" x="0" y="0" width="76" height="16" rx="3" fill="#090f1d" stroke="#facc15" stroke-width="1" visibility="hidden" pointer-events="none"/>`;
+        out += `<text id="planRubberLbl" x="0" y="0" text-anchor="middle" fill="#fde047" font-size="10" font-weight="800" font-family="Inter" visibility="hidden" pointer-events="none"></text>`;
+        // Multi-mode Snap marker (square INT, triangle MID, diamond GRID)
+        out += `<rect id="etabsSnapBox" x="0" y="0" width="12" height="12" fill="none" stroke="#facc15" stroke-width="2" visibility="hidden" pointer-events="none"/>`;
+        out += `<polygon id="etabsSnapTri" points="0,0 0,0 0,0" fill="none" stroke="#22d3ee" stroke-width="2" visibility="hidden" pointer-events="none"/>`;
+        out += `<polygon id="etabsSnapDia" points="0,0 0,0 0,0 0,0" fill="none" stroke="#34d399" stroke-width="1.8" visibility="hidden" pointer-events="none"/>`;
+        // Floating cursor badge
+        out += `<rect id="cadTooltipBg" x="0" y="0" width="110" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1" opacity="0.95" visibility="hidden" pointer-events="none"/>`;
+        out += `<text id="cadTooltipTxt" x="0" y="0" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700" font-family="Inter" visibility="hidden" pointer-events="none"></text>`;
+      }
+
+      // Start-point pin for active dim tool
+      if (mode === 'dim' && window.__dimStartPt) {
+        const spx = tx(window.__dimStartPt.x), spy = ty(window.__dimStartPt.y);
+        out += `<circle cx="${spx.toFixed(1)}" cy="${spy.toFixed(1)}" r="5.5" fill="#facc15" stroke="#ffffff" stroke-width="1.8" pointer-events="none"/>`;
+      }
+
       // Legend bottom
-      out += `<g transform="translate(24, ${H - 18})">
+      out += `<g transform="translate(24, ${H - 14})">
         <rect x="0" y="-9" width="12" height="12" fill="#3b82f6" rx="2"/><text x="18" y="1" fill="#cbd5e1" font-size="11" font-family="Inter">C ${state.colCB}×${state.colCH}</text>
         <rect x="95" y="-9" width="12" height="12" fill="#10b981" rx="2"/><text x="113" y="1" fill="#cbd5e1" font-size="11" font-family="Inter">C ${state.colEB}×${state.colEH}</text>
         <rect x="189" y="-9" width="12" height="12" rx="${state.colIntShape === 'circle' ? 6 : 2}" fill="#ef4444"/><text x="207" y="1" fill="#cbd5e1" font-size="11" font-family="Inter">${state.colIntShape === 'circle' ? 'Cc ' + state.colIntD : 'C ' + state.colIntB + '×' + state.colIntH}</text>
-        <text x="310" y="1" fill="#94a3b8" font-size="11">القيم فوق الأعمدة: الحمل المصعد <tspan font-family="Inter">Pu (kN)</tspan></text>
+        <text x="310" y="1" fill="#94a3b8" font-size="11">القيم فوق الأعمدة: الحمل المصعد <tspan font-family="Inter">Pu (kN)</tspan>${state.planDims.length ? ` · الأبعاد: ${state.planDims.length}` : ''}</text>
       </g>`;
 
       // Render Free CAD custom columns / beams / slabs (v12.28 sync from Architectural tab)
@@ -6573,7 +6767,6 @@
         const fcRaw = localStorage.getItem('saad_arch_freecad_v1');
         if (fcRaw) {
           const fc = JSON.parse(fcRaw);
-          // Custom Slabs / Terraces / Porches (ty(y) already maps y=0 to bottom axis 1)
           if (Array.isArray(fc.slabs)) {
             fc.slabs.forEach(sl => {
               const xA = tx(Math.min(sl.x1, sl.x2));
@@ -6587,7 +6780,6 @@
               out += `<text x="${(rx + rw / 2).toFixed(1)}" y="${(ry + rh / 2 + 4).toFixed(1)}" fill="#fde68a" font-size="10" font-weight="800" text-anchor="middle">${labelTxt}</text>`;
             });
           }
-          // Custom / Offset Beams (with blue section label)
           if (Array.isArray(fc.beams)) {
             fc.beams.forEach(bm => {
               const x1p = tx(bm.x1), y1p = ty(bm.y1);
@@ -6598,7 +6790,6 @@
               out += `<text x="${mx.toFixed(1)}" y="${(my - bwPx / 2 - 4).toFixed(1)}" fill="#7dd3fc" font-size="9" font-weight="800" text-anchor="middle">(${bm.b || 250}×${bm.h || 400})</text>`;
             });
           }
-          // Custom / Setback Columns
           if (Array.isArray(fc.cols)) {
             const cSz = Math.max(11, 0.34 * scale);
             fc.cols.forEach(c => {
@@ -6612,128 +6803,344 @@
 
       svg.innerHTML = out;
 
-      // Live cursor coordinate tracker for ETABS Status Bar + rubber band beam preview
-      svg.onmousemove = (ev) => {
+      // Helper: convert mouse event to model coordinates (xm, ym) & SVG coordinates (loc)
+      function getSvgCoords(ev) {
         const pt = svg.createSVGPoint();
         pt.x = ev.clientX; pt.y = ev.clientY;
         const ctm = svg.getScreenCTM();
-        if (!ctm) return;
+        if (!ctm) return null;
         const loc = pt.matrixTransform(ctm.inverse());
-        const xm = (loc.x - offX) / scale;
-        const ym = ((H - padB - ((H - padT - padB) - model.totalLy * scale) / 2) - loc.y) / scale;
-        const sbCur = $('sbCursor');
-        if (sbCur) sbCur.textContent = `X: ${xm.toFixed(2)} m , Y: ${ym.toFixed(2)} m`;
-        // Magnetic snap to nearest grid intersection (like ETABS Grid Point Snap)
-        let bestI = 0, bestJ = 0, bestDist = 1e9;
-        for (let ii = 0; ii < model.nx; ii++) {
+        return {
+          loc,
+          xm: (loc.x - offX) / scale,
+          ym: (baseBottomY - loc.y) / scale
+        };
+      }
+
+      // Helper: multi-mode Snap solver (INT → MID → GRID → FREE)
+      function resolveSnap(xm, ym, forceIntOnly = false) {
+        const cfg = window.__cadSnapCfg || { on: true, int: true, mid: true, grid: false, step: 0.25 };
+        const tol = Math.max(0.45, Math.min(1.15, 28 / scale));
+        let best = { x: xm, y: ym, kind: 'FREE', label: `${xm.toFixed(2)}, ${ym.toFixed(2)}`, i: -1, j: -1, dist: 1e9 };
+
+        if (!cfg.on && !forceIntOnly) return best;
+
+        // 1) Grid Intersections (INT)
+        if (cfg.int || forceIntOnly) {
+          let bi = -1, bj = -1, bd = 1e9;
+          for (let ii = 0; ii < model.nx; ii++) {
+            for (let jj = 0; jj < model.ny; jj++) {
+              const d = Math.hypot(xm - model.xs[ii], ym - model.ys[jj]);
+              if (d < bd) { bd = d; bi = ii; bj = jj; }
+            }
+          }
+          if (bd <= tol) {
+            return { x: model.xs[bi], y: model.ys[bj], kind: 'INT', label: `${model.xl[bi]}-${model.yl[bj]}`, i: bi, j: bj, dist: bd };
+          }
+          if (forceIntOnly) return best;
+        }
+
+        // 2) Segment Midpoints (MID)
+        if (cfg.mid) {
+          let bestMid = null, bd = 1e9;
           for (let jj = 0; jj < model.ny; jj++) {
-            const d = Math.hypot(xm - model.xs[ii], ym - model.ys[jj]);
-            if (d < bestDist) { bestDist = d; bestI = ii; bestJ = jj; }
+            for (let ii = 0; ii < model.nx - 1; ii++) {
+              const mx = (model.xs[ii] + model.xs[ii + 1]) / 2, my = model.ys[jj];
+              const d = Math.hypot(xm - mx, ym - my);
+              if (d < bd) { bd = d; bestMid = { x: mx, y: my, label: `MID ${model.yl[jj]}` }; }
+            }
+          }
+          for (let ii = 0; ii < model.nx; ii++) {
+            for (let jj = 0; jj < model.ny - 1; jj++) {
+              const mx = model.xs[ii], my = (model.ys[jj] + model.ys[jj + 1]) / 2;
+              const d = Math.hypot(xm - mx, ym - my);
+              if (d < bd) { bd = d; bestMid = { x: mx, y: my, label: `MID ${model.xl[ii]}` }; }
+            }
+          }
+          if (bestMid && bd <= tol * 0.85) {
+            return { x: bestMid.x, y: bestMid.y, kind: 'MID', label: bestMid.label, i: -1, j: -1, dist: bd };
           }
         }
-        const snapBox = $('etabsSnapBox');
-        const ghostCol = $('etabsGhostCol');
-        const snapped = bestDist < 1.1;
-        if (snapBox) {
-          if (snapped) {
-            snapBox.setAttribute('x', tx(model.xs[bestI]) - 6);
-            snapBox.setAttribute('y', ty(model.ys[bestJ]) - 6);
-            snapBox.setAttribute('visibility', 'visible');
-            if (sbCur) sbCur.textContent = `Grid ${model.xl[bestI]}-${model.yl[bestJ]} (${model.xs[bestI].toFixed(1)}, ${model.ys[bestJ].toFixed(1)} m)`;
+
+        // 3) Fine Modular Grid (GRID 0.25m)
+        if (cfg.grid) {
+          const st = cfg.step || 0.25;
+          const sx = Math.round(xm / st) * st;
+          const sy = Math.round(ym / st) * st;
+          return { x: sx, y: sy, kind: 'GRID', label: `${sx.toFixed(2)}, ${sy.toFixed(2)}`, i: -1, j: -1, dist: Math.hypot(xm - sx, ym - sy) };
+        }
+        return best;
+      }
+
+      // Helper: find closest grid beam segment for Quick Draw Beam hover
+      function findNearestSeg(xm, ym) {
+        const tol = Math.max(0.35, 16 / scale);
+        let best = null, bd = tol;
+        for (let j = 0; j < model.ny; j++) {
+          for (let i = 0; i < model.nx - 1; i++) {
+            if (xm >= model.xs[i] - 0.15 && xm <= model.xs[i + 1] + 0.15) {
+              const d = Math.abs(ym - model.ys[j]);
+              if (d < bd) { bd = d; best = { key: `X,${i},${j}`, x1: model.xs[i], y1: model.ys[j], x2: model.xs[i + 1], y2: model.ys[j] }; }
+            }
+          }
+        }
+        for (let i = 0; i < model.nx; i++) {
+          for (let j = 0; j < model.ny - 1; j++) {
+            if (ym >= model.ys[j] - 0.15 && ym <= model.ys[j + 1] + 0.15) {
+              const d = Math.abs(xm - model.xs[i]);
+              if (d < bd) { bd = d; best = { key: `Y,${i},${j}`, x1: model.xs[i], y1: model.ys[j], x2: model.xs[i], y2: model.ys[j + 1] }; }
+            }
+          }
+        }
+        return best;
+      }
+
+      // Live cursor tracker + multi-mode snap + crosshairs + ghost preview + rubber-band
+      svg.onmousemove = (ev) => {
+        const c = getSvgCoords(ev);
+        if (!c) return;
+        const { loc, xm, ym } = c;
+        const sn = resolveSnap(xm, ym, mode === 'col' || mode === 'beam');
+        let exm = sn.x, eym = sn.y;
+
+        // Ortho lock (F8) for Dimension tool
+        if (mode === 'dim' && window.__dimStartPt && window.__cadSnapCfg.ortho && sn.kind !== 'INT' && sn.kind !== 'MID') {
+          if (Math.abs(exm - window.__dimStartPt.x) >= Math.abs(eym - window.__dimStartPt.y)) eym = window.__dimStartPt.y;
+          else exm = window.__dimStartPt.x;
+        }
+        const ex = tx(exm), ey = ty(eym);
+
+        const sbCur = $('sbCursor');
+        if (sbCur) {
+          if (sn.kind === 'INT') sbCur.textContent = `[INT] Grid ${sn.label} (${sn.x.toFixed(2)}, ${sn.y.toFixed(2)} m)`;
+          else if (sn.kind === 'MID') sbCur.textContent = `[MID] ${sn.label} (${sn.x.toFixed(2)}, ${sn.y.toFixed(2)} m)`;
+          else if (sn.kind === 'GRID') sbCur.textContent = `[GRID] (${exm.toFixed(2)}, ${eym.toFixed(2)} m)`;
+          else sbCur.textContent = `X: ${xm.toFixed(2)} m , Y: ${ym.toFixed(2)} m`;
+        }
+
+        if (!isCadMode) return;
+
+        // Crosshairs
+        const ch = $('cadCrossH'), cv = $('cadCrossV');
+        if (ch && cv) {
+          ch.setAttribute('y1', ey); ch.setAttribute('y2', ey); ch.setAttribute('visibility', 'visible');
+          cv.setAttribute('x1', ex); cv.setAttribute('x2', ex); cv.setAttribute('visibility', 'visible');
+        }
+
+        // Snap markers
+        const sBox = $('etabsSnapBox'), sTri = $('etabsSnapTri'), sDia = $('etabsSnapDia');
+        if (sBox) sBox.setAttribute('visibility', sn.kind === 'INT' ? 'visible' : 'hidden');
+        if (sTri) sTri.setAttribute('visibility', sn.kind === 'MID' ? 'visible' : 'hidden');
+        if (sDia) sDia.setAttribute('visibility', sn.kind === 'GRID' ? 'visible' : 'hidden');
+        if (sBox && sn.kind === 'INT') { sBox.setAttribute('x', ex - 6); sBox.setAttribute('y', ey - 6); }
+        if (sTri && sn.kind === 'MID') { sTri.setAttribute('points', `${ex},${ey - 7} ${ex - 7},${ey + 5} ${ex + 7},${ey + 5}`); }
+        if (sDia && sn.kind === 'GRID') { sDia.setAttribute('points', `${ex},${ey - 6} ${ex + 6},${ey} ${ex},${ey + 6} ${ex - 6},${ey}`); }
+
+        // Floating tooltip
+        const ttBg = $('cadTooltipBg'), ttTxt = $('cadTooltipTxt');
+        if (ttBg && ttTxt) {
+          const tip = sn.kind === 'FREE' ? `(${exm.toFixed(2)}, ${eym.toFixed(2)})` : `${sn.kind} ${sn.label}`;
+          const tw = Math.max(70, tip.length * 6.0);
+          const txp = Math.min(W - tw - 8, Math.max(8, ex + 14));
+          const typ = Math.max(30, ey - 24);
+          ttBg.setAttribute('x', txp); ttBg.setAttribute('y', typ); ttBg.setAttribute('width', tw); ttBg.setAttribute('visibility', 'visible');
+          ttTxt.setAttribute('x', txp + tw / 2); ttTxt.setAttribute('y', typ + 12.5); ttTxt.textContent = tip; ttTxt.setAttribute('visibility', 'visible');
+        }
+
+        // Quick draw beam hover segment highlight
+        const qbHov = $('qbeamHoverLine');
+        if (qbHov) {
+          if (mode === 'qbeam') {
+            const seg = findNearestSeg(xm, ym);
+            if (seg) {
+              qbHov.setAttribute('x1', tx(seg.x1)); qbHov.setAttribute('y1', ty(seg.y1));
+              qbHov.setAttribute('x2', tx(seg.x2)); qbHov.setAttribute('y2', ty(seg.y2));
+              const isDis = Array.isArray(state.disabledBeams) && state.disabledBeams.includes(seg.key);
+              qbHov.setAttribute('stroke', isDis ? '#22c55e' : '#f87171');
+              qbHov.setAttribute('visibility', 'visible');
+            } else qbHov.setAttribute('visibility', 'hidden');
+          } else qbHov.setAttribute('visibility', 'hidden');
+        }
+
+        // Accurate section Ghost Column preview
+        const gRect = $('etabsGhostColRect'), gCirc = $('etabsGhostColCirc');
+        if (gRect && gCirc) {
+          if (mode === 'col' && sn.kind === 'INT') {
+            const spec = getDrawColSpec();
+            if (spec.shape === 'circle') {
+              const r = Math.max(9, (spec.dCm / 200) * scale * 1.45);
+              gCirc.setAttribute('cx', ex); gCirc.setAttribute('cy', ey); gCirc.setAttribute('r', r);
+              gCirc.setAttribute('visibility', 'visible');
+              gRect.setAttribute('visibility', 'hidden');
+            } else {
+              const rw = Math.max(12, (spec.bCm / 100) * scale * 1.45);
+              const rh = Math.max(12, (spec.hCm / 100) * scale * 1.45);
+              gRect.setAttribute('x', ex - rw / 2); gRect.setAttribute('y', ey - rh / 2);
+              gRect.setAttribute('width', rw); gRect.setAttribute('height', rh);
+              gRect.setAttribute('visibility', 'visible');
+              gCirc.setAttribute('visibility', 'hidden');
+            }
           } else {
-            snapBox.setAttribute('visibility', 'hidden');
+            gRect.setAttribute('visibility', 'hidden');
+            gCirc.setAttribute('visibility', 'hidden');
           }
         }
-        if (ghostCol) {
-          if (snapped) {
-            ghostCol.setAttribute('x', tx(model.xs[bestI]) - 9);
-            ghostCol.setAttribute('y', ty(model.ys[bestJ]) - 9);
-            ghostCol.setAttribute('visibility', 'visible');
+
+        // Rubber-band line (Beam or Dimension)
+        const rl = $('planRubberLine'), rbg = $('planRubberLblBg'), rlbl = $('planRubberLbl');
+        if (rl && rbg && rlbl) {
+          if (mode === 'beam' && window.__beamStartNode) {
+            const st = window.__beamStartNode;
+            const sx1 = tx(model.xs[st.i]), sy1 = ty(model.ys[st.j]);
+            const aligned = (sn.kind === 'INT' && (sn.i === st.i || sn.j === st.j) && !(sn.i === st.i && sn.j === st.j));
+            rl.setAttribute('x1', sx1); rl.setAttribute('y1', sy1);
+            rl.setAttribute('x2', ex); rl.setAttribute('y2', ey);
+            rl.setAttribute('stroke', aligned ? '#34d399' : '#f87171');
+            rl.setAttribute('visibility', 'visible');
+            const dLen = Math.hypot(exm - model.xs[st.i], eym - model.ys[st.j]);
+            const mx = (sx1 + ex) / 2, my = (sy1 + ey) / 2 - 12;
+            const txt = `L = ${dLen.toFixed(2)} m${aligned ? '' : ' (غير محاذي)'}`;
+            const rw = Math.max(76, txt.length * 6.0);
+            rbg.setAttribute('x', mx - rw / 2); rbg.setAttribute('y', my - 11); rbg.setAttribute('width', rw);
+            rbg.setAttribute('stroke', aligned ? '#34d399' : '#f87171'); rbg.setAttribute('visibility', 'visible');
+            rlbl.setAttribute('x', mx); rlbl.setAttribute('y', my + 1); rlbl.textContent = txt;
+            rlbl.setAttribute('fill', aligned ? '#6ee7b7' : '#fca5a5'); rlbl.setAttribute('visibility', 'visible');
+          } else if (mode === 'dim' && window.__dimStartPt) {
+            const st = window.__dimStartPt;
+            const sx1 = tx(st.x), sy1 = ty(st.y);
+            rl.setAttribute('x1', sx1); rl.setAttribute('y1', sy1);
+            rl.setAttribute('x2', ex); rl.setAttribute('y2', ey);
+            rl.setAttribute('stroke', '#facc15');
+            rl.setAttribute('visibility', 'visible');
+            const dLen = Math.hypot(exm - st.x, eym - st.y);
+            const mx = (sx1 + ex) / 2, my = (sy1 + ey) / 2 - 12;
+            const txt = `Δ = ${dLen.toFixed(2)} m`;
+            rbg.setAttribute('x', mx - 40); rbg.setAttribute('y', my - 11); rbg.setAttribute('width', 80);
+            rbg.setAttribute('stroke', '#facc15'); rbg.setAttribute('visibility', 'visible');
+            rlbl.setAttribute('x', mx); rlbl.setAttribute('y', my + 1); rlbl.textContent = txt;
+            rlbl.setAttribute('fill', '#fde047'); rlbl.setAttribute('visibility', 'visible');
           } else {
-            ghostCol.setAttribute('visibility', 'hidden');
+            rl.setAttribute('visibility', 'hidden');
+            rbg.setAttribute('visibility', 'hidden');
+            rlbl.setAttribute('visibility', 'hidden');
           }
-        }
-        const rl = $('planRubberLine'), rlbl = $('planRubberLbl');
-        if (mode === 'beam' && window.__beamStartNode && rl && rlbl) {
-          const sx1 = tx(model.xs[window.__beamStartNode.i]), sy1 = ty(model.ys[window.__beamStartNode.j]);
-          const ex = snapped ? tx(model.xs[bestI]) : loc.x;
-          const ey = snapped ? ty(model.ys[bestJ]) : loc.y;
-          const exm = snapped ? model.xs[bestI] : xm;
-          const eym = snapped ? model.ys[bestJ] : ym;
-          rl.setAttribute('x1', sx1); rl.setAttribute('y1', sy1);
-          rl.setAttribute('x2', ex); rl.setAttribute('y2', ey);
-          rl.setAttribute('visibility', 'visible');
-          const dLen = Math.hypot(exm - model.xs[window.__beamStartNode.i], eym - model.ys[window.__beamStartNode.j]);
-          rlbl.setAttribute('x', (sx1 + ex) / 2); rlbl.setAttribute('y', (sy1 + ey) / 2 - 6);
-          rlbl.textContent = `L = ${dLen.toFixed(2)} m`;
-          rlbl.setAttribute('visibility', 'visible');
         }
       };
 
-      // ETABS Quick Draw Beam handler (1 click on any grid line segment!)
-      svg.querySelectorAll('[data-qbeam]').forEach(el => {
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const bk = el.getAttribute('data-qbeam');
+      svg.onmouseleave = () => {
+        ['cadCrossH','cadCrossV','qbeamHoverLine','etabsGhostColRect','etabsGhostColCirc','etabsSnapBox','etabsSnapTri','etabsSnapDia','cadTooltipBg','cadTooltipTxt'].forEach(id => {
+          const el = $(id); if (el) el.setAttribute('visibility', 'hidden');
+        });
+      };
+
+      // Direct full-SVG click handler for snapped drawing (col / beam / qbeam / dim)
+      svg.onclick = (ev) => {
+        if (!isCadMode) return;
+        const c = getSvgCoords(ev);
+        if (!c) return;
+        const { xm, ym } = c;
+
+        if (mode === 'qbeam') {
+          const seg = findNearestSeg(xm, ym);
+          if (!seg) return;
           if (!Array.isArray(state.disabledBeams)) state.disabledBeams = [];
-          const idx = state.disabledBeams.indexOf(bk);
+          const idx = state.disabledBeams.indexOf(seg.key);
           if (idx !== -1) {
             state.disabledBeams.splice(idx, 1);
             analyzeModel();
             if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
-            showToast(`تم رسم الجائز على خط الشبكة (${bk})`);
+            showToast(`تم رسم الجائز على خط الشبكة (${seg.key})`);
           } else {
-            state.disabledBeams.push(bk);
+            state.disabledBeams.push(seg.key);
             analyzeModel();
             if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
-            showToast(`تم إزالة الجائز من خط الشبكة (${bk})`);
+            showToast(`تم إزالة الجائز من خط الشبكة (${seg.key})`);
           }
-        });
-      });
+          return;
+        }
 
-      // Snap-node handlers (ETABS Draw Column / Beam)
-      svg.querySelectorAll('[data-snap-node]').forEach(el => {
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const [ii, jj] = el.getAttribute('data-snap-node').split(',').map(Number);
-          const key = `${ii},${jj}`;
-          if (mode === 'col') {
-            state.disabledCols = (state.disabledCols || []).filter(v => v !== key);
-            if (!state.customColType) state.customColType = {};
-            state.customColType[key] = state.drawColSec || 'edge';
-            analyzeModel();
-            if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
-            showToast(`تم وضع/تعديل العمود عند (${model.xl[ii]}-${model.yl[jj]})`);
-          } else if (mode === 'beam') {
-            if (!window.__beamStartNode) {
-              window.__beamStartNode = { i: ii, j: jj };
-              renderPlan();
-            } else {
-              const st = window.__beamStartNode;
-              window.__beamStartNode = null;
-              if (st.j === jj && st.i !== ii) {
-                const a = Math.min(st.i, ii), b = Math.max(st.i, ii);
-                for (let idx = a; idx < b; idx++) {
-                  const bk = `X,${idx},${jj}`;
-                  state.disabledBeams = (state.disabledBeams || []).filter(v => v !== bk);
-                }
-                analyzeModel();
-                if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
-                showToast(`تم رسم الجائز على المحور ${model.yl[jj]} (${model.xl[a]}→${model.xl[b]})`);
-              } else if (st.i === ii && st.j !== jj) {
-                const a = Math.min(st.j, jj), b = Math.max(st.j, jj);
-                for (let idx = a; idx < b; idx++) {
-                  const bk = `Y,${ii},${idx}`;
-                  state.disabledBeams = (state.disabledBeams || []).filter(v => v !== bk);
-                }
-                analyzeModel();
-                if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
-                showToast(`تم رسم الجائز على المحور ${model.xl[ii]} (${model.yl[a]}→${model.yl[b]})`);
-              } else {
-                showToast('اختر نقطتين على نفس المحور الأفقي (X) أو الرأسي (Y)', 'warn');
-                renderPlan();
+        if (mode === 'col') {
+          const sn = resolveSnap(xm, ym, true);
+          if (sn.kind !== 'INT') { showToast('قرّب المؤشر من تقاطع محاور لوضع العمود', 'warn'); return; }
+          const key = `${sn.i},${sn.j}`;
+          state.disabledCols = (state.disabledCols || []).filter(v => v !== key);
+          if (!state.customColType) state.customColType = {};
+          state.customColType[key] = state.drawColSec || 'edge';
+          analyzeModel();
+          if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+          showToast(`تم وضع/تعديل العمود (${getDrawColSpec().label}) عند (${sn.label})`);
+          return;
+        }
+
+        if (mode === 'beam') {
+          const sn = resolveSnap(xm, ym, true);
+          if (sn.kind !== 'INT') { showToast('اختر تقاطع محاور لبداية/نهاية الجائز', 'warn'); return; }
+          if (!window.__beamStartNode) {
+            window.__beamStartNode = { i: sn.i, j: sn.j };
+            renderPlan();
+          } else {
+            const st = window.__beamStartNode;
+            window.__beamStartNode = null;
+            if (st.j === sn.j && st.i !== sn.i) {
+              const a = Math.min(st.i, sn.i), b = Math.max(st.i, sn.i);
+              for (let idx = a; idx < b; idx++) {
+                const bk = `X,${idx},${sn.j}`;
+                state.disabledBeams = (state.disabledBeams || []).filter(v => v !== bk);
               }
+              analyzeModel();
+              if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+              showToast(`تم رسم الجائز على المحور ${model.yl[sn.j]} (${model.xl[a]}→${model.xl[b]})`);
+            } else if (st.i === sn.i && st.j !== sn.j) {
+              const a = Math.min(st.j, sn.j), b = Math.max(st.j, sn.j);
+              for (let idx = a; idx < b; idx++) {
+                const bk = `Y,${sn.i},${idx}`;
+                state.disabledBeams = (state.disabledBeams || []).filter(v => v !== bk);
+              }
+              analyzeModel();
+              if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
+              showToast(`تم رسم الجائز على المحور ${model.xl[sn.i]} (${model.yl[a]}→${model.yl[b]})`);
+            } else {
+              showToast('اختر نقطتين على نفس المحور الأفقي (X) أو الرأسي (Y)', 'warn');
+              renderPlan();
             }
+          }
+          return;
+        }
+
+        if (mode === 'dim') {
+          const sn = resolveSnap(xm, ym, false);
+          let px = sn.x, py = sn.y;
+          if (!window.__dimStartPt) {
+            window.__dimStartPt = { x: px, y: py, label: sn.kind === 'FREE' ? '' : sn.label };
+            renderPlan();
+          } else {
+            const st = window.__dimStartPt;
+            if (window.__cadSnapCfg.ortho && sn.kind !== 'INT' && sn.kind !== 'MID') {
+              if (Math.abs(px - st.x) >= Math.abs(py - st.y)) py = st.y;
+              else px = st.x;
+            }
+            window.__dimStartPt = null;
+            const len = Math.hypot(px - st.x, py - st.y);
+            if (len < 0.05) { showToast('المسافة قصيرة جداً لرسم بُعد', 'warn'); renderPlan(); return; }
+            state.planDims.push({ id: 'd' + Date.now(), x1: st.x, y1: st.y, x2: px, y2: py, off: -22 });
+            savePlanDims();
+            renderPlan();
+            showToast(`تم إضافة خط بُعد (${fmt(len, 2)} m)`);
+          }
+        }
+      };
+
+      // Erase user-drawn dimension handler
+      svg.querySelectorAll('[data-pick-dim]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (mode !== 'erase') return;
+          e.stopPropagation();
+          const idx = Number(el.getAttribute('data-pick-dim'));
+          if (Number.isInteger(idx) && idx >= 0 && idx < state.planDims.length) {
+            state.planDims.splice(idx, 1);
+            savePlanDims();
+            renderPlan();
+            showToast('تم مسح خط البُعد');
           }
         });
       });
@@ -9652,12 +10059,13 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         });
       });
 
-      // Plan Draw Tool Buttons
-      document.querySelectorAll('.draw-tool-btn').forEach(btn => {
+      // Plan Draw Tool Buttons (only [data-drawmode] switches active mode!)
+      document.querySelectorAll('.draw-tool-btn[data-drawmode]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.drawMode = btn.dataset.drawmode;
           window.__beamStartNode = null;
-          document.querySelectorAll('.draw-tool-btn').forEach(b => b.classList.toggle('active', b === btn));
+          window.__dimStartPt = null;
+          document.querySelectorAll('.draw-tool-btn[data-drawmode]').forEach(b => b.classList.toggle('active', b === btn));
           renderPlan();
         });
       });
@@ -9811,11 +10219,25 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   <script>
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && typeof state !== 'undefined' && state.activeView === 'plan') {
-        window.__beamStartNode = null;
-        state.drawMode = 'select';
-        document.querySelectorAll('.draw-tool-btn').forEach(b => b.classList.toggle('active', b.dataset.drawmode === 'select'));
-        if (typeof renderPlan === 'function') renderPlan();
+      if (typeof state === 'undefined' || state.activeView !== 'plan') return;
+      if (e.key === 'Escape') {
+        if (window.__beamStartNode || window.__dimStartPt) {
+          window.__beamStartNode = null;
+          window.__dimStartPt = null;
+          if (typeof renderPlan === 'function') renderPlan();
+        } else {
+          state.drawMode = 'select';
+          document.querySelectorAll('.draw-tool-btn[data-drawmode]').forEach(b => b.classList.toggle('active', b.dataset.drawmode === 'select'));
+          if (typeof renderPlan === 'function') renderPlan();
+        }
+      } else if (e.key === 'F3') {
+        e.preventDefault();
+        const b = document.getElementById('btnSnapToggle');
+        if (b) b.click();
+      } else if (e.key === 'F8') {
+        e.preventDefault();
+        const b = document.getElementById('btnOrthoToggle');
+        if (b) b.click();
       }
     });
   </script>
@@ -10006,6 +10428,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           'beam': ['╱ جائز نقطتين', '╱ 2-Pt Beam'],
           'col': ['■ عمود', '■ Column'],
           'void': ['▤ بلاطة/فراغ', '▤ Slab/Void'],
+          'dim': ['📏 أبعاد', '📏 Dim'],
           'erase': ['✕ مسح', '✕ Delete']
         },
         elevModes: {
@@ -10167,27 +10590,73 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         dc: state.disabledCols || [],
         db: state.disabledBeams || [],
         ct: state.customColType || {},
-        vb: state.voidBays || []
+        vb: state.voidBays || [],
+        pd: Array.isArray(state.planDims) ? state.planDims : []
       });
       let lastSnap = snapDrawState();
 
       function syncUndoBtns() {
         const u = document.getElementById('btnDrawUndo');
         const r = document.getElementById('btnDrawRedo');
-        if (u) { u.disabled = undoStack.length === 0; u.style.opacity = undoStack.length ? '1' : '0.45'; }
-        if (r) { r.disabled = redoStack.length === 0; r.style.opacity = redoStack.length ? '1' : '0.45'; }
+        if (u) {
+          u.disabled = undoStack.length === 0;
+          u.style.opacity = undoStack.length ? '1' : '0.45';
+          u.textContent = undoStack.length ? `↩ ${undoStack.length}` : '↩';
+        }
+        if (r) {
+          r.disabled = redoStack.length === 0;
+          r.style.opacity = redoStack.length ? '1' : '0.45';
+          r.textContent = redoStack.length ? `↪ ${redoStack.length}` : '↪';
+        }
       }
       function restoreDrawSnap(json) {
+        const prev = JSON.parse(lastSnap);
         const s = JSON.parse(json);
+        const structChanged = JSON.stringify({ dc: prev.dc, db: prev.db, ct: prev.ct, vb: prev.vb }) !== JSON.stringify({ dc: s.dc, db: s.db, ct: s.ct, vb: s.vb });
         state.disabledCols = s.dc;
         state.disabledBeams = s.db;
         state.customColType = s.ct;
         state.voidBays = s.vb;
+        state.planDims = Array.isArray(s.pd) ? s.pd : [];
+        if (typeof savePlanDims === 'function') savePlanDims();
         lastSnap = json;
-        analyzeModel();
+        if (structChanged) analyzeModel();
+        else if (typeof renderPlan === 'function') renderPlan();
         if (typeof autoSaveWorkspace === 'function') autoSaveWorkspace();
         syncUndoBtns();
       }
+      // Wire Snap / INT / MID / GRID / Ortho / Clear Dims controls (v12.33)
+      (function wireCadToolbar(){
+        const saveCfg = () => { try { localStorage.setItem('saad_cad_snap_v1', JSON.stringify(window.__cadSnapCfg)); } catch(e) {} };
+        const syncCfgUI = () => {
+          const c = window.__cadSnapCfg;
+          const bt = document.getElementById('btnSnapToggle');
+          const bi = document.getElementById('btnSnapInt');
+          const bm = document.getElementById('btnSnapMid');
+          const bg = document.getElementById('btnSnapGrid');
+          const bo = document.getElementById('btnOrthoToggle');
+          if (bt) { bt.classList.toggle('on', !!c.on); bt.textContent = c.on ? '🧲 Snap: ON' : '🧲 Snap: OFF'; }
+          if (bi) bi.classList.toggle('on-amber', !!c.int);
+          if (bm) bm.classList.toggle('on', !!c.mid);
+          if (bg) bg.classList.toggle('on-emerald', !!c.grid);
+          if (bo) bo.classList.toggle('on-emerald', !!c.ortho);
+        };
+        const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', () => { fn(); saveCfg(); syncCfgUI(); }); };
+        bind('btnSnapToggle', () => { window.__cadSnapCfg.on = !window.__cadSnapCfg.on; showToast(window.__cadSnapCfg.on ? 'Snap ON' : 'Snap OFF'); });
+        bind('btnSnapInt', () => { window.__cadSnapCfg.int = !window.__cadSnapCfg.int; });
+        bind('btnSnapMid', () => { window.__cadSnapCfg.mid = !window.__cadSnapCfg.mid; });
+        bind('btnSnapGrid', () => { window.__cadSnapCfg.grid = !window.__cadSnapCfg.grid; });
+        bind('btnOrthoToggle', () => { window.__cadSnapCfg.ortho = !window.__cadSnapCfg.ortho; showToast(window.__cadSnapCfg.ortho ? 'Ortho (F8): ON' : 'Ortho (F8): OFF'); });
+        const clr = document.getElementById('btnClearPlanDims');
+        if (clr) clr.addEventListener('click', () => {
+          if (!Array.isArray(state.planDims) || !state.planDims.length) return;
+          state.planDims = [];
+          if (typeof savePlanDims === 'function') savePlanDims();
+          renderPlan();
+          showToast('تم مسح جميع الأبعاد اليدوية (يمكن التراجع بـ Ctrl+Z)');
+        });
+        syncCfgUI();
+      })();
       function doUndo() {
         if (!undoStack.length) return;
         redoStack.push(snapDrawState());
@@ -13849,7 +14318,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const grp = new THREE.Group();
         grp.name = 'v103Stair3DGroup';
         const stairRebarOn = !!(typeof state !== 'undefined' && state.show3DRebar);
-        const stairLabelsOn = stairRebarOn && !!(state.show3DRebarLabels !== false);
+        const stairLabelsOn = stairRebarOn && !!state.show3DRebarLabels;
         const matStep = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.45, metalness: 0.1, transparent: stairRebarOn, opacity: stairRebarOn ? 0.18 : 1.0, depthWrite: !stairRebarOn });
         const matLand = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.5, transparent: stairRebarOn, opacity: stairRebarOn ? 0.20 : 1.0, depthWrite: !stairRebarOn });
 
