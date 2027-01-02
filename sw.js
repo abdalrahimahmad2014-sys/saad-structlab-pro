@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saad-structlab-pro-v12-34-cad-clean3d';
+const CACHE_NAME = 'saad-structlab-pro-v12-36-rebar3d-studio';
 const ASSETS = [
   './',
   './index.html',

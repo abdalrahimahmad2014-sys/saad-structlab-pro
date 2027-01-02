@@ -1754,6 +1754,9 @@
             <option value="stair">السلم + الحديد</option>
             <option value="selected">العنصر المحدد فقط</option>
           </select>
+          <button id="btnToggle3DConcrete" type="button" class="hidden bg-sky-500/20 hover:bg-sky-500/35 text-sky-100 text-[10.5px] font-bold px-2 py-1 rounded-md border border-sky-400/60 backdrop-blur" title="إظهار أو إخفاء الخرسانة في العرض ثلاثي الأبعاد">🧊 الخرسانة: ✓</button>
+          <button id="btn3DRebarOnly" type="button" class="hidden bg-slate-900/90 hover:bg-emerald-700 text-emerald-300 text-[10.5px] font-bold px-2 py-1 rounded-md border border-emerald-500/50 backdrop-blur" title="عرض حديد التسليح فقط بدون خرسانة">🦴 الحديد فقط</button>
+          <button id="btnToggle3DSlabTop" type="button" class="hidden bg-slate-900/90 hover:bg-rose-700 text-rose-200 text-[10.5px] font-bold px-2 py-1 rounded-md border border-rose-500/50 backdrop-blur" title="تفعيل/إيقاف الشبكة العلوية الكاملة للبلاطة">📐 شبكة علوية</button>
           <button id="btnToggle3DRebarLabels" type="button" class="hidden bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 text-[10.5px] font-bold px-2 py-1 rounded-md border border-amber-400/60 backdrop-blur" title="إظهار أو إخفاء ملصقات الأقطار والتوزيع ثلاثية الأبعاد">🏷️ الأقطار</button>
         </div>
         <!-- 3D Zoom Toolbar (Mobile & Desktop) -->
@@ -4560,6 +4563,8 @@
       show3DRebar: false,
       rebar3DMode: 'all', // 'all' | 'col' | 'beam' | 'slab' | 'footing' | 'selected'
       show3DRebarLabels: false,
+      hide3DConcrete: false,
+      showFullSlabTopMesh: false,
       priceConcrete: 120,  // $/m³ (editable currency)
       priceSteel: 950,     // $/ton
       // v7.4 Irregular Plans: Void/Cutout Bays & Cantilevers
@@ -5766,7 +5771,7 @@
         for (let j = 0; j < model.ny; j++) {
           const m = new THREE.Mesh(supGeo, supMat);
           m.position.set(ox + model.xs[i], 0.08, oz + model.ys[j]);
-          structGroup.add(m);
+          if (!state.hide3DConcrete) structGroup.add(m);
         }
       }
 
@@ -5793,7 +5798,7 @@
         }
         const mesh = new THREE.Mesh(geo, mat);
         mesh.position.set(ox + c.x, c.zBot + c.h / 2, oz + c.y);
-        structGroup.add(mesh);
+        if (!state.hide3DConcrete) structGroup.add(mesh);
       }
 
       // Beams
@@ -5822,7 +5827,7 @@
             : new THREE.BoxGeometry(bW, bH, b.L);
           const mesh = new THREE.Mesh(geo, mat);
           mesh.position.set(midX, b.z - bH / 2, midZ);
-          structGroup.add(mesh);
+          if (!state.hide3DConcrete) structGroup.add(mesh);
         } else {
           // Segmented deflected beam
           const segs = 10;
@@ -5837,13 +5842,13 @@
             const sxPos = ox + b.x1 + (b.x2 - b.x1) * tm;
             const szPos = oz + b.y1 + (b.y2 - b.y1) * tm;
             mesh.position.set(sxPos, b.z - bH / 2 - d1, szPos);
-            structGroup.add(mesh);
+            if (!state.hide3DConcrete) structGroup.add(mesh);
           }
         }
       }
 
       // 3D Isolated Pad Footings under base columns
-      if (state.show3DFootings && model.footings) {
+      if (state.show3DFootings && !state.hide3DConcrete && model.footings) {
         const ftgMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: isRebarOn ? 0.18 : 0.72, depthWrite: !isRebarOn, roughness: 0.65 });
         const combMat = new THREE.MeshStandardMaterial({ color: 0xef4444, transparent: true, opacity: isRebarOn ? 0.22 : 0.78, depthWrite: !isRebarOn, roughness: 0.65 });
         for (const f of model.footings) {
@@ -5885,13 +5890,14 @@
       const cantMat = new THREE.MeshStandardMaterial({
         color: 0xdc2626,
         transparent: true,
-        opacity: state.showDeformed ? 0.40 : 0.80,
+        opacity: isRebarOn ? 0.14 : (state.showDeformed ? 0.40 : 0.80),
+        depthWrite: !isRebarOn,
         roughness: 0.35,
         metalness: 0.05,
         side: THREE.DoubleSide
       });
       const cx0 = model.totalLx / 2, cy0 = model.totalLy / 2;
-      for (let k = 0; k < state.stories; k++) {
+      for (let k = 0; k < (state.hide3DConcrete ? 0 : state.stories); k++) {
         const yPos = model.elevations[k + 1] - sH / 2;
         for (let ix = 0; ix < model.sx.length; ix++) {
           for (let iy = 0; iy < model.sy.length; iy++) {
@@ -5899,33 +5905,34 @@
             const bw = model.sx[ix], bh = model.sy[iy];
             const bGeo = new THREE.BoxGeometry(bw, sH, bh);
             const bMesh = new THREE.Mesh(bGeo, slabMat);
-            bMesh.position.set(model.xs[ix] + bw / 2 - cx0, yPos, -(model.ys[iy] + bh / 2 - cy0));
+            // Match exact column/beam/footing coordinate system: x = ox + X, z = oz + Y
+            bMesh.position.set(ox + model.xs[ix] + bw / 2, yPos, oz + model.ys[iy] + bh / 2);
             structGroup.add(bMesh);
           }
         }
-        // Cantilever overhangs
+        // Cantilever overhangs (aligned with ox/oz)
         if (cants3D.right > 0) {
           const g = new THREE.BoxGeometry(cants3D.right, sH, model.totalLy);
           const m = new THREE.Mesh(g, cantMat);
-          m.position.set(cx0 + cants3D.right / 2, yPos, 0);
+          m.position.set(ox + model.totalLx + cants3D.right / 2, yPos, 0);
           structGroup.add(m);
         }
         if (cants3D.left > 0) {
           const g = new THREE.BoxGeometry(cants3D.left, sH, model.totalLy);
           const m = new THREE.Mesh(g, cantMat);
-          m.position.set(-cx0 - cants3D.left / 2, yPos, 0);
+          m.position.set(ox - cants3D.left / 2, yPos, 0);
           structGroup.add(m);
         }
         if (cants3D.top > 0) {
           const g = new THREE.BoxGeometry(model.totalLx, sH, cants3D.top);
           const m = new THREE.Mesh(g, cantMat);
-          m.position.set(0, yPos, -cy0 - cants3D.top / 2);
+          m.position.set(0, yPos, oz + model.totalLy + cants3D.top / 2);
           structGroup.add(m);
         }
         if (cants3D.bottom > 0) {
           const g = new THREE.BoxGeometry(model.totalLx, sH, cants3D.bottom);
           const m = new THREE.Mesh(g, cantMat);
-          m.position.set(0, yPos, cy0 + cants3D.bottom / 2);
+          m.position.set(0, yPos, oz - cants3D.bottom / 2);
           structGroup.add(m);
         }
       }
@@ -6134,11 +6141,21 @@
                 addLocal(oOff, yBot, -halfL - anch, oOff, yBot, halfL + anch, rBMain, matMain);
               }
             }
+            // Extra top negative support bars (حديد إضافي فوق المساند — يمتد ~0.30L)
+            const extraNegLen = Math.min(b.L * 0.34, Math.max(0.55, b.L * 0.28));
+            const matExtraNeg = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.22, metalness: 0.72, emissive: 0x4c0519, emissiveIntensity: 0.35 });
+            if (isX) {
+              addLocal(-halfL - anch * 0.7, yTop - 0.028, 0, -halfL + extraNegLen, yTop - 0.028, 0, rBMain * 1.02, matExtraNeg);
+              addLocal(halfL - extraNegLen, yTop - 0.028, 0, halfL + anch * 0.7, yTop - 0.028, 0, rBMain * 1.02, matExtraNeg);
+            } else {
+              addLocal(0, yTop - 0.028, -halfL - anch * 0.7, 0, yTop - 0.028, -halfL + extraNegLen, rBMain * 1.02, matExtraNeg);
+              addLocal(0, yTop - 0.028, halfL - extraNegLen, 0, yTop - 0.028, halfL + anch * 0.7, rBMain * 1.02, matExtraNeg);
+            }
             // Closed stirrups (denser near supports L/4)
-            for (let s = -halfL + 0.14; s < halfL - 0.10; ) {
-              const nearSup = Math.abs(s) > halfL * 0.52;
+            for (let s = -halfL + 0.12; s < halfL - 0.08; ) {
+              const nearSup = Math.abs(s) > halfL * 0.50;
               addLocalStirrup(s);
-              s += nearSup ? 0.18 : 0.34;
+              s += nearSup ? 0.16 : 0.32;
             }
             rebarGroup.add(gB);
           }
@@ -6178,29 +6195,206 @@
               const sgnX = dx >= 0 ? 1 : -1;
               addBar(fx + dx, yMesh + 0.05, fz + dz, fx + dx + sgnX * 0.25, yMesh + 0.05, fz + dz, 0.014, matLink);
             }
-            addRectTieH(fx, -f.H * 0.45, fz, dowW + 0.02, dowL + 0.02, 0.009, matTie);
-            addRectTieH(fx, -0.10, fz, dowW + 0.02, dowL + 0.02, 0.009, matTie);
+            // Column Neck / Pedestal closed ties (رقاب الأعمدة)
+            for (let yn = yMesh + 0.16; yn <= 0.12; yn += 0.16) {
+              addRectTieH(fx, yn, fz, dowW + 0.02, dowL + 0.02, 0.009, matTie);
+            }
+          }
+          // Grade Beams / Tie Beams (الميدات / السملات) connecting adjacent base columns along X and Y
+          const baseCols = model.columns.filter(col => col.story === 0);
+          const colMap = new Map(baseCols.map(c => [`${c.i},${c.j}`, c]));
+          const yGbTop = -0.18, yGbBot = -0.52, gbHalf = 0.095;
+          const addTieBeam = (c1, c2, isXDir) => {
+            const x1 = ox + c1.x, z1 = oz + c1.y;
+            const x2 = ox + c2.x, z2 = oz + c2.y;
+            const len = Math.hypot(x2 - x1, z2 - z1);
+            if (len < 0.4) return;
+            for (const o of [-gbHalf, gbHalf]) {
+              if (isXDir) {
+                addBar(x1, yGbTop, z1 + o, x2, yGbTop, z2 + o, 0.011, matTop);
+                addBar(x1, yGbBot, z1 + o, x2, yGbBot, z2 + o, 0.011, matMain);
+              } else {
+                addBar(x1 + o, yGbTop, z1, x2 + o, yGbTop, z2, 0.011, matTop);
+                addBar(x1 + o, yGbBot, z1, x2 + o, yGbBot, z2, 0.011, matMain);
+              }
+            }
+            const steps = Math.max(4, Math.floor(len / 0.34));
+            for (let s = 1; s < steps; s++) {
+              const t = s / steps;
+              const px = x1 + (x2 - x1) * t, pz = z1 + (z2 - z1) * t;
+              if (isXDir) {
+                addBar(px, yGbBot, pz - gbHalf, px, yGbBot, pz + gbHalf, 0.007, matTie);
+                addBar(px, yGbTop, pz - gbHalf, px, yGbTop, pz + gbHalf, 0.007, matTie);
+                addBar(px, yGbBot, pz - gbHalf, px, yGbTop, pz - gbHalf, 0.007, matTie);
+                addBar(px, yGbBot, pz + gbHalf, px, yGbTop, pz + gbHalf, 0.007, matTie);
+              } else {
+                addBar(px - gbHalf, yGbBot, pz, px + gbHalf, yGbBot, pz, 0.007, matTie);
+                addBar(px - gbHalf, yGbTop, pz, px + gbHalf, yGbTop, pz, 0.007, matTie);
+                addBar(px - gbHalf, yGbBot, pz, px - gbHalf, yGbTop, pz, 0.007, matTie);
+                addBar(px + gbHalf, yGbBot, pz, px + gbHalf, yGbTop, pz, 0.007, matTie);
+              }
+            }
+          };
+          for (const c of baseCols) {
+            const cR = colMap.get(`${c.i + 1},${c.j}`);
+            const cU = colMap.get(`${c.i},${c.j + 1}`);
+            if (cR) addTieBeam(c, cR, true);
+            if (cU) addTieBeam(c, cU, false);
           }
         }
 
-        // 4. Slabs: orthogonal bottom rebar mesh respecting voids
+        // 4. Slabs: accurate 3D bottom mesh (X/Y layered) + top negative steel over supports + cantilever U-hooks (v12.35)
         if (showSlabR) {
           const rS = 0.0075;
-          const spS = 0.48; // Visual clean mesh spacing for crisp mobile performance
+          const rSTop = 0.0085;
+          const spS = rMode === 'slab' ? 0.36 : 0.46; // Finer mesh when focused on Slab mode
+          const spTop = rMode === 'slab' ? 0.44 : 0.62;
+          const coverSlab = Math.min(0.03, Math.max(0.02, sH * 0.2));
+          const hookDrop = Math.max(0.055, sH - 2 * coverSlab - 0.015);
+          const inset = Math.min(0.05, Math.max(0.03, bW * 0.16));
+
           for (let k = 0; k < state.stories; k++) {
-            const yMesh = model.elevations[k + 1] - sH + 0.035;
+            const yBot1 = model.elevations[k + 1] - sH + coverSlab;
+            const yBot2 = yBot1 + 0.016;
+            const yTop1 = model.elevations[k + 1] - coverSlab;
+            const yTop2 = yTop1 - 0.016;
+
             for (let ix = 0; ix < model.sx.length; ix++) {
               for (let iy = 0; iy < model.sy.length; iy++) {
                 if (voidSet3D.has(`${ix},${iy}`)) continue;
-                const x1 = model.xs[ix] - cx0 + 0.08, x2 = model.xs[ix] + model.sx[ix] - cx0 - 0.08;
-                const z1 = -(model.ys[iy] - cy0 + 0.08), z2 = -(model.ys[iy] + model.sy[iy] - cy0 - 0.08);
-                const zMin = Math.min(z1, z2), zMax = Math.max(z1, z2);
-                for (let z = zMin; z <= zMax + 0.001; z += spS) {
-                  addBar(x1, yMesh, z, x2, yMesh, z, rS, matSlab);
+                const bayW = model.sx[ix], bayH = model.sy[iy];
+                // Exact ox/oz coordinates aligned with columns, beams & concrete slab!
+                const x1 = ox + model.xs[ix] + inset;
+                const x2 = ox + model.xs[ix] + bayW - inset;
+                const z1 = oz + model.ys[iy] + inset;
+                const z2 = oz + model.ys[iy] + bayH - inset;
+                const spanX = x2 - x1, spanZ = z2 - z1;
+                if (spanX < 0.2 || spanZ < 0.2) continue;
+
+                // Symmetrically spaced bottom X & Z mesh (short direction sits on bottom layer)
+                const shortX = bayW <= bayH;
+                const yX = shortX ? yBot1 : yBot2;
+                const yZ = shortX ? yBot2 : yBot1;
+                const nZ = Math.max(3, Math.round(spanZ / spS));
+                const nX = Math.max(3, Math.round(spanX / spS));
+
+                for (let j = 0; j <= nZ; j++) {
+                  const z = z1 + (spanZ * j) / nZ;
+                  addBar(x1, yX, z, x2, yX, z, rS, matSlab);
                 }
-                for (let x = x1; x <= x2 + 0.001; x += spS) {
-                  addBar(x, yMesh + 0.016, zMin, x, yMesh + 0.016, zMax, rS, matSlab);
+                for (let i = 0; i <= nX; i++) {
+                  const x = x1 + (spanX * i) / nX;
+                  addBar(x, yZ, z1, x, yZ, z2, rS, matSlab);
                 }
+
+                // Optional Full Top X/Y Mesh (شبكة علوية كاملة في الاتجاهين)
+                if (state.showFullSlabTopMesh || rMode === 'slab') {
+                  const matTopMesh = new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.34, metalness: 0.55, opacity: 0.92, transparent: true });
+                  const nTZ = Math.max(3, Math.round(spanZ / (spS * 1.18)));
+                  const nTX = Math.max(3, Math.round(spanX / (spS * 1.18)));
+                  for (let j = 0; j <= nTZ; j++) {
+                    const z = z1 + (spanZ * j) / nTZ;
+                    addBar(x1, yTop1 - 0.004, z, x2, yTop1 - 0.004, z, rS * 0.88, matTopMesh);
+                  }
+                  for (let i = 0; i <= nTX; i++) {
+                    const x = x1 + (spanX * i) / nTX;
+                    addBar(x, yTop2 + 0.004, z1, x, yTop2 + 0.004, z2, rS * 0.88, matTopMesh);
+                  }
+                }
+
+                // Top negative moment steel (red) extending 0.25*span from each beam edge
+                const negX = Math.min(bayW * 0.28, Math.max(0.45, bayW * 0.24));
+                const negZ = Math.min(bayH * 0.28, Math.max(0.45, bayH * 0.24));
+                const nTopZ = Math.max(2, Math.round(spanZ / spTop));
+                const nTopX = Math.max(2, Math.round(spanX / spTop));
+                for (let j = 1; j < nTopZ; j++) {
+                  const z = z1 + (spanZ * j) / nTopZ;
+                  // Left & Right support top bars
+                  addBar(x1, yTop1, z, x1 + negX, yTop1, z, rSTop, matTop);
+                  addBar(x2 - negX, yTop1, z, x2, yTop1, z, rSTop, matTop);
+                  if (ix === 0) addBar(x1, yTop1, z, x1, yTop1 - hookDrop, z, rSTop * 0.9, matTop);
+                  if (ix === model.sx.length - 1) addBar(x2, yTop1, z, x2, yTop1 - hookDrop, z, rSTop * 0.9, matTop);
+                }
+                for (let i = 1; i < nTopX; i++) {
+                  const x = x1 + (spanX * i) / nTopX;
+                  // Bottom & Top support top bars
+                  addBar(x, yTop2, z1, x, yTop2, z1 + negZ, rSTop, matTop);
+                  addBar(x, yTop2, z2 - negZ, x, yTop2, z2, rSTop, matTop);
+                  if (iy === 0) addBar(x, yTop2, z1, x, yTop2 - hookDrop, z1, rSTop * 0.9, matTop);
+                  if (iy === model.sy.length - 1) addBar(x, yTop2, z2, x, yTop2 - hookDrop, z2, rSTop * 0.9, matTop);
+                }
+              }
+            }
+
+            // Cantilever Slab Rebar: Top tension main bars + back-span anchorage + 90° free-edge hooks + distribution steel
+            const zAll1 = oz + inset, zAll2 = oz + model.totalLy - inset;
+            const xAll1 = ox + inset, xAll2 = ox + model.totalLx - inset;
+            if (cants3D.right > 0) {
+              const lc = cants3D.right;
+              const back = Math.min(model.sx[model.sx.length - 1] * 0.9, lc * 1.4);
+              const xEdge = ox + model.totalLx + lc - 0.04;
+              const xAnchor = ox + model.totalLx - back;
+              const nC = Math.max(3, Math.round((zAll2 - zAll1) / spTop));
+              for (let j = 0; j <= nC; j++) {
+                const z = zAll1 + ((zAll2 - zAll1) * j) / nC;
+                addBar(xAnchor, yTop1, z, xEdge, yTop1, z, rSTop, matTop);
+                addBar(xEdge, yTop1, z, xEdge, yTop1 - hookDrop, z, rSTop * 0.9, matTop);
+              }
+              const nD = Math.max(2, Math.round(lc / spS));
+              for (let i = 1; i <= nD; i++) {
+                const x = ox + model.totalLx + (lc * i) / nD - 0.04;
+                addBar(x, yTop2, zAll1, x, yTop2, zAll2, rS, matSlab);
+              }
+            }
+            if (cants3D.left > 0) {
+              const lc = cants3D.left;
+              const back = Math.min(model.sx[0] * 0.9, lc * 1.4);
+              const xEdge = ox - lc + 0.04;
+              const xAnchor = ox + back;
+              const nC = Math.max(3, Math.round((zAll2 - zAll1) / spTop));
+              for (let j = 0; j <= nC; j++) {
+                const z = zAll1 + ((zAll2 - zAll1) * j) / nC;
+                addBar(xEdge, yTop1, z, xAnchor, yTop1, z, rSTop, matTop);
+                addBar(xEdge, yTop1, z, xEdge, yTop1 - hookDrop, z, rSTop * 0.9, matTop);
+              }
+              const nD = Math.max(2, Math.round(lc / spS));
+              for (let i = 1; i <= nD; i++) {
+                const x = ox - (lc * i) / nD + 0.04;
+                addBar(x, yTop2, zAll1, x, yTop2, zAll2, rS, matSlab);
+              }
+            }
+            if (cants3D.top > 0) {
+              const lc = cants3D.top;
+              const back = Math.min(model.sy[model.sy.length - 1] * 0.9, lc * 1.4);
+              const zEdge = oz + model.totalLy + lc - 0.04;
+              const zAnchor = oz + model.totalLy - back;
+              const nC = Math.max(3, Math.round((xAll2 - xAll1) / spTop));
+              for (let i = 0; i <= nC; i++) {
+                const x = xAll1 + ((xAll2 - xAll1) * i) / nC;
+                addBar(x, yTop1, zAnchor, x, yTop1, zEdge, rSTop, matTop);
+                addBar(x, yTop1, zEdge, x, yTop1 - hookDrop, zEdge, rSTop * 0.9, matTop);
+              }
+              const nD = Math.max(2, Math.round(lc / spS));
+              for (let j = 1; j <= nD; j++) {
+                const z = oz + model.totalLy + (lc * j) / nD - 0.04;
+                addBar(xAll1, yTop2, z, xAll2, yTop2, z, rS, matSlab);
+              }
+            }
+            if (cants3D.bottom > 0) {
+              const lc = cants3D.bottom;
+              const back = Math.min(model.sy[0] * 0.9, lc * 1.4);
+              const zEdge = oz - lc + 0.04;
+              const zAnchor = oz + back;
+              const nC = Math.max(3, Math.round((xAll2 - xAll1) / spTop));
+              for (let i = 0; i <= nC; i++) {
+                const x = xAll1 + ((xAll2 - xAll1) * i) / nC;
+                addBar(x, yTop1, zEdge, x, yTop1, zAnchor, rSTop, matTop);
+                addBar(x, yTop1, zEdge, x, yTop1 - hookDrop, zEdge, rSTop * 0.9, matTop);
+              }
+              const nD = Math.max(2, Math.round(lc / spS));
+              for (let j = 1; j <= nD; j++) {
+                const z = oz - (lc * j) / nD + 0.04;
+                addBar(xAll1, yTop2, z, xAll2, yTop2, z, rS, matSlab);
               }
             }
           }
@@ -6271,8 +6465,8 @@
             for (let ix = 0; ix < model.sx.length && slabLabelsCount < maxSlabLabels; ix++) {
               for (let iy = 0; iy < model.sy.length && slabLabelsCount < maxSlabLabels; iy++) {
                 if (voidSet3D.has(`${ix},${iy}`)) continue;
-                const mx = model.xs[ix] + model.sx[ix] / 2 - cx0;
-                const mz = -(model.ys[iy] + model.sy[iy] / 2 - cy0);
+                const mx = ox + model.xs[ix] + model.sx[ix] / 2;
+                const mz = oz + model.ys[iy] + model.sy[iy] / 2;
                 const my = model.elevations[state.stories] + 0.35;
                 const sp = makeRebarLabel([
                   `Slab S${state.slabH} (${sysLbl})`,
@@ -6287,28 +6481,56 @@
 
         structGroup.add(rebarGroup);
 
-        // Update concise rebar details badge with REAL calculated values
+        // Update rebar details panel with REAL calculated bar diameter, count, spacing, cover, Ld & Lap Splice
         if (rInfo) {
           rInfo.classList.remove('hidden');
+          const fcV = Math.max(15, Number(state.fc) || 25);
+          const fyV = Math.max(240, Number(state.fy) || 400);
+          const calcLd = db => Math.round(Math.max(30 * db, (0.043 * fyV * db) / Math.sqrt(fcV)) * 10) / 10; // cm approx ACI/EC2
           const sel = state.selectedElement;
-          let txt = `<b>وضع حديد التسليح 3D</b><br>`;
+          const parseDb = (str, def) => { const m = String(str || '').match(/[ΦφØø](\d{1,2})/); return m ? Number(m[1]) : def; };
+
+          let htmlCard = `<div class="flex items-center justify-between gap-3 border-b border-amber-500/30 pb-1 mb-1"><b>تفاصيل التسليح 3D</b><span class="text-[9.5px] text-amber-300">${state.hide3DConcrete ? 'الحديد فقط' : 'خرسانة شفافة'}</span></div>`;
           if (rMode === 'selected' && sel?.kind === 'col') {
             const col = model.columns.find(c => c.id === sel.id);
             if (col) {
               const bTxt = barTxt(col.bars, col.shape === 'circle' ? '8Φ16' : '6Φ16');
               const tTxt = barTxt(col.tie, 'Φ8@150');
-              txt += `عمود <b>${col.id}</b> (${col.shape==='circle'?'Ø'+col.dCm:col.bCm+'×'+col.hCm} cm)<br>الرئيسي: <b class="ltr">${bTxt}</b> · الكانات: <b class="ltr">${tTxt}</b>`;
-            } else txt += 'اختر عموداً من المخطط';
+              const db = parseDb(bTxt, 16);
+              const ld = calcLd(db / 10), lap = Math.round(ld * 1.3);
+              htmlCard += `عمود <b>${col.id}</b> (${col.shape==='circle'?'Ø'+col.dCm:col.bCm+'×'+col.hCm} cm)<br>`;
+              htmlCard += `الرئيسي: <b class="ltr">${bTxt}</b> · الكانات: <b class="ltr">${tTxt}</b><br>`;
+              htmlCard += `الغطاء: <b>40mm</b> · تثبيت <b class="ltr">Ld=${ld}cm</b> · تراكب <b class="ltr">Lap=${lap}cm</b>`;
+            } else htmlCard += 'اختر عموداً من المخطط';
           } else if (rMode === 'selected' && sel?.kind === 'beam') {
             const bm = model.beams.find(b => b.id === sel.id);
             if (bm) {
-              txt += `بيم <b>${bm.id}</b> (${state.beamB}×${state.beamH} cm · L=${bm.L.toFixed(2)}m)<br>علوي: <b class="ltr">${barTxt(bm.top,'3Φ16')}</b> · سفلي: <b class="ltr">${barTxt(bm.bot,'3Φ16')}</b><br>الكانات: <b class="ltr">${barTxt(bm.stir,'Φ8@150')}</b>`;
-            } else txt += 'اختر بيماً من المخطط';
+              const topT = barTxt(bm.top,'3Φ16'), botT = barTxt(bm.bot,'3Φ16'), stT = barTxt(bm.stir,'Φ8@150');
+              const db = parseDb(topT, 16);
+              const ld = calcLd(db / 10), lap = Math.round(ld * 1.3);
+              htmlCard += `كمرة <b>${bm.id}</b> (${state.beamB}×${state.beamH} cm · L=${bm.L.toFixed(2)}m)<br>`;
+              htmlCard += `علوي: <b class="ltr">${topT}</b> · سفلي: <b class="ltr">${botT}</b> · كانات: <b class="ltr">${stT}</b><br>`;
+              htmlCard += `إضافي مساند: <b>0.28L</b> · غطاء <b>40mm</b> · <b class="ltr">Ld=${ld}cm</b> · <b class="ltr">Lap=${lap}cm</b>`;
+            } else htmlCard += 'اختر كمرة من المخطط';
+          } else if (rMode === 'slab') {
+            const db = state.slabH >= 16 ? 12 : 10, sp = state.slabH >= 16 ? 150 : 200;
+            const ld = calcLd(db / 10), lap = Math.round(ld * 1.3);
+            htmlCard += `بلاطة <b>S${state.slabH}</b> — شبكة سفلية وعلوية X/Y + حديد سالب إضافي<br>`;
+            htmlCard += `القطر/المسافة: <b class="ltr">Φ${db}@${sp}mm</b> · الغطاء: <b>20mm</b><br>`;
+            htmlCard += `التثبيت <b class="ltr">Ld=${ld}cm</b> · التراكب <b class="ltr">Lap=${lap}cm</b>`;
+          } else if (rMode === 'footing') {
+            const ld = calcLd(1.4), lap = Math.round(ld * 1.3);
+            htmlCard += `<b>القواعد + الرقاب + الميدات (Tie Beams)</b><br>`;
+            htmlCard += `فرش/غطاء قواعد: <b class="ltr">Φ14@150mm</b> · غطاء <b>50–75mm</b><br>`;
+            htmlCard += `أشاير/رقاب: <b class="ltr">Ld=${ld}cm</b> · تراكب <b class="ltr">Lap=${lap}cm</b>`;
           } else {
-            const modeLbl = { all:'المبنى كاملاً مع الربط', col:'الأعمدة + الكانات + الأشاير', beam:'الأبيام + الكانات + التثبيت', slab:`البلاطات S${state.slabH} (شبكة X&Y)`, footing:'القواعد + الأشاير', stair:'السلم + حديد القلبتين والبسطة', selected:'العنصر المحدد' }[rMode] || '';
-            txt += `${modeLbl}<br>تم إخفاء الملصقات لتنظيف العرض — اضغط <b>🏷️ الأقطار</b> عند الحاجة لإظهارها.`;
+            const db = 16, ld = calcLd(db / 10), lap = Math.round(ld * 1.3);
+            const modeLbl = { all:'الهيكل كاملاً (أعمدة+كمرات+بلاطات+قواعد+ميدات)', col:'الأعمدة (تكثيف كانات + أشاير)', beam:'الكمرات (إضافي مساند + كانات)', stair:'السلم + حديد القلبتين والبسطة', selected:'العنصر المحدد' }[rMode] || '';
+            htmlCard += `${modeLbl}<br>`;
+            htmlCard += `مرجع <b class="ltr">Φ${db}</b>: غطاء أعمدة/كمرات <b>40mm</b> · بلاطات <b>20mm</b> · قواعد <b>50mm</b><br>`;
+            htmlCard += `تثبيت <b class="ltr">Ld≈${ld}cm</b> · تراكب <b class="ltr">Lap≈${lap}cm</b>`;
           }
-          rInfo.innerHTML = txt;
+          rInfo.innerHTML = htmlCard;
         }
       } else if (rInfo) {
         rInfo.classList.add('hidden');
@@ -8814,6 +9036,27 @@
           sel.classList.toggle('hidden', !state.show3DRebar);
           sel.value = state.rebar3DMode || 'all';
         }
+        const bc = $('btnToggle3DConcrete');
+        if (bc) {
+          bc.classList.toggle('hidden', !state.show3DRebar);
+          bc.className = !state.show3DRebar ? 'hidden' : (!state.hide3DConcrete
+            ? 'bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 text-[10.5px] font-bold px-2 py-1 rounded-md border border-sky-400/70 backdrop-blur'
+            : 'bg-slate-900/90 hover:bg-slate-800 text-slate-400 text-[10.5px] font-bold px-2 py-1 rounded-md border border-slate-600 backdrop-blur');
+          bc.textContent = state.hide3DConcrete ? '🧊 الخرسانة: OFF' : '🧊 الخرسانة: ✓';
+        }
+        const bro = $('btn3DRebarOnly');
+        if (bro) {
+          bro.className = !state.show3DRebar ? 'hidden' : (state.hide3DConcrete
+            ? 'bg-emerald-600 text-white text-[10.5px] font-extrabold px-2 py-1 rounded-md border border-emerald-300 shadow'
+            : 'bg-slate-900/90 hover:bg-emerald-700 text-emerald-300 text-[10.5px] font-bold px-2 py-1 rounded-md border border-emerald-500/50 backdrop-blur');
+        }
+        const bst = $('btnToggle3DSlabTop');
+        if (bst) {
+          bst.className = !state.show3DRebar ? 'hidden' : (state.showFullSlabTopMesh
+            ? 'bg-rose-600/80 text-white text-[10.5px] font-bold px-2 py-1 rounded-md border border-rose-300 backdrop-blur'
+            : 'bg-slate-900/90 hover:bg-rose-700 text-rose-200 text-[10.5px] font-bold px-2 py-1 rounded-md border border-rose-500/50 backdrop-blur');
+          bst.textContent = state.showFullSlabTopMesh ? '📐 شبكة علوية: ✓' : '📐 شبكة علوية';
+        }
         const lb = $('btnToggle3DRebarLabels');
         if (lb) {
           lb.classList.toggle('hidden', !state.show3DRebar);
@@ -8823,6 +9066,28 @@
           lb.textContent = state.show3DRebarLabels ? '🏷️ الأقطار: ✓' : '🏷️ الأقطار';
         }
       };
+      if ($('btnToggle3DConcrete')) {
+        $('btnToggle3DConcrete').addEventListener('click', () => {
+          state.hide3DConcrete = !state.hide3DConcrete;
+          syncRebarBtnUI();
+          render3D();
+        });
+      }
+      if ($('btn3DRebarOnly')) {
+        $('btn3DRebarOnly').addEventListener('click', () => {
+          state.show3DRebar = true;
+          state.hide3DConcrete = !state.hide3DConcrete;
+          syncRebarBtnUI();
+          render3D();
+        });
+      }
+      if ($('btnToggle3DSlabTop')) {
+        $('btnToggle3DSlabTop').addEventListener('click', () => {
+          state.showFullSlabTopMesh = !state.showFullSlabTopMesh;
+          syncRebarBtnUI();
+          render3D();
+        });
+      }
       if ($('btnToggle3DRebarLabels')) {
         $('btnToggle3DRebarLabels').addEventListener('click', () => {
           state.show3DRebarLabels = !state.show3DRebarLabels;
