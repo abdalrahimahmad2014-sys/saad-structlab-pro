@@ -3815,212 +3815,303 @@
 
       <!-- VIEW 12: ARCHITECTURAL SUITE (v12.18) -->
       <div id="view-arch" class="flex-1 hidden overflow-y-auto p-3 sm:p-4 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-emerald-500/40 rounded-xl p-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-emerald-500/35 rounded-xl p-2.5 sm:p-3">
           <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-emerald-300 flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-extrabold text-emerald-300 flex flex-wrap items-center gap-1.5">
               <span>اللوحات المعمارية والأساسات</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">Architectural + Foundations Suite</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">Arch Studio Pro · v12.38</span>
             </h2>
-            <p class="text-[11px] text-slate-400 mt-0.5">
-              حزمة اللوحات الكاملة (7 لوحات) للنظامين Skeleton Type وWall Bearing Type: المسقط المعماري، القطاعات المعمارية A-A/B-B، المسقط الإنشائي للأسقف، القطاعات الإنشائية A-A/B-B شاملة الأساسات تحت الأرض، ولوحة الأساسات.
+            <p class="text-[10.5px] sm:text-[11px] text-slate-400 mt-0.5">
+              حزمة 8 لوحات متكاملة (معماري، أساسات، قطاعات A-A/B-B، إنشائي، جدول المساحات والفتحات) مع طبقات تفاعلية وتصدير SVG.
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btnArchRefresh" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600">
-              🔄 تحديث من الموديل
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnArchRefresh" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600">
+              🔄 تحديث
             </button>
-            <button id="btnArchPrint" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">
-              🖨️ طباعة اللوحات المعمارية
+            <button id="btnArchPrint" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white">
+              🖨️ طباعة الكل
             </button>
           </div>
         </div>
 
-        <!-- Controls Panel -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-slate-900 border border-slate-700 rounded-xl p-3">
-          <div class="md:col-span-4 space-y-1.5">
-            <label class="block text-[11px] font-bold text-slate-300">النظام الإنشائي للمبنى (Structural System)</label>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button id="btnArchSysSkeleton" type="button" class="px-2 py-2 rounded-lg text-[11px] font-bold border bg-emerald-600/25 border-emerald-400 text-emerald-200">
-                Skeleton Type<br><span class="text-[10px] font-normal text-slate-200">هيكل خرساني وأعمدة</span>
-              </button>
-              <button id="btnArchSysWB" type="button" class="px-2 py-2 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-600 text-slate-300">
-                Wall Bearing Type<br><span class="text-[10px] font-normal text-slate-300">حوائط حاملة (وال بيرينق)</span>
-              </button>
+        <!-- Compact Mobile-First Controls Panel -->
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-2.5 sm:p-3 space-y-2.5">
+          <div class="grid grid-cols-2 md:grid-cols-12 gap-2 sm:gap-3 items-end">
+            <div class="col-span-2 md:col-span-4 space-y-1">
+              <label class="block text-[10.5px] font-bold text-slate-300">النظام الإنشائي للمبنى</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btnArchSysSkeleton" type="button" class="px-2 py-1.5 rounded-lg text-[11px] font-bold border bg-emerald-600/25 border-emerald-400 text-emerald-200 leading-tight">
+                  Skeleton Type<br><span class="text-[9.5px] font-normal text-slate-200">هيكل خرساني وأعمدة</span>
+                </button>
+                <button id="btnArchSysWB" type="button" class="px-2 py-1.5 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-600 text-slate-300 leading-tight">
+                  Wall Bearing Type<br><span class="text-[9.5px] font-normal text-slate-300">حوائط حاملة</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="col-span-1 md:col-span-2 space-y-1">
+              <label for="inpArchFFL" class="block text-[10.5px] font-bold text-slate-300">منسوب الأرضية (+m)</label>
+              <input id="inpArchFFL" type="number" step="0.05" min="0" max="2.5" value="0.45" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-600 text-xs text-white font-mono">
+            </div>
+
+            <div class="col-span-1 md:col-span-2 space-y-1">
+              <label for="inpArchFoundDepth" class="block text-[10.5px] font-bold text-slate-300">عمق التأسيس (m)</label>
+              <input id="inpArchFoundDepth" type="number" step="0.1" min="0.6" max="5" value="1.80" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-600 text-xs text-white font-mono">
+            </div>
+
+            <div class="col-span-1 md:col-span-2 space-y-1">
+              <label for="selArchWallT" class="block text-[10.5px] font-bold text-slate-300">سُمك الحائط</label>
+              <select id="selArchWallT" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-600 text-xs text-white">
+                <option value="0.25" selected>25 cm (طوب كامل)</option>
+                <option value="0.20">20 cm (بلوك)</option>
+                <option value="0.12">12 cm (نصف طوبة)</option>
+              </select>
+            </div>
+
+            <div class="col-span-1 md:col-span-2 space-y-1">
+              <label for="selArchTheme" class="block text-[10.5px] font-bold text-slate-300">نمط اللوحة</label>
+              <select id="selArchTheme" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-600 text-xs text-white">
+                <option value="paper" selected>ورقي هندسي (أبيض)</option>
+                <option value="cad">شاشة CAD (داكن)</option>
+              </select>
             </div>
           </div>
 
-          <div class="md:col-span-2 space-y-1">
-            <label for="inpArchFFL" class="block text-[11px] font-bold text-slate-300">منسوب الأرضية (+m)</label>
-            <input id="inpArchFFL" type="number" step="0.05" min="0" max="2.5" value="0.45" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-600 text-xs text-white font-mono">
-          </div>
-
-          <div class="md:col-span-2 space-y-1">
-            <label for="inpArchFoundDepth" class="block text-[11px] font-bold text-slate-300">عمق التأسيس (m)</label>
-            <input id="inpArchFoundDepth" type="number" step="0.1" min="0.6" max="5" value="1.80" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-600 text-xs text-white font-mono">
-          </div>
-
-          <div class="md:col-span-2 space-y-1">
-            <label for="selArchWallT" class="block text-[11px] font-bold text-slate-300">سُمك الحائط</label>
-            <select id="selArchWallT" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-600 text-xs text-white">
-              <option value="0.25" selected>25 cm (طوب كامل)</option>
-              <option value="0.20">20 cm (بلوك)</option>
-              <option value="0.12">12 cm (نصف طوبة)</option>
-            </select>
-          </div>
-
-          <div class="md:col-span-2 space-y-1">
-            <label for="selArchTheme" class="block text-[11px] font-bold text-slate-300">نمط اللوحة</label>
-            <select id="selArchTheme" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-600 text-xs text-white">
-              <option value="paper" selected>ورقي هندسي (أبيض)</option>
-              <option value="cad">شاشة CAD (داكن)</option>
-            </select>
-          </div>
-
-          <div class="md:col-span-12 space-y-2 border-t border-slate-700 pt-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-[11px] font-bold text-emerald-300">تخصيص مكونات المنزل يدوياً (اختر النوع ثم اضغط على أي باكية في المسقط المعماري — لا تُرسم تلقائياً):</label>
-              <div class="flex flex-wrap gap-1.5"><button id="btnArchColMode" type="button" class="px-2.5 py-1 rounded bg-sky-700/40 hover:bg-sky-600/50 text-sky-100 border border-sky-400/60 text-[10.5px] font-bold">وضع/إزالة الأعمدة يدوياً</button><button id="btnArchClearCols" type="button" class="px-2.5 py-1 rounded bg-amber-900/50 hover:bg-amber-800/60 text-amber-200 border border-amber-500/40 text-[10.5px] font-bold">مسح الأعمدة</button><button id="btnArchClearRooms" type="button" class="px-2.5 py-1 rounded bg-rose-900/50 hover:bg-rose-800/60 text-rose-200 border border-rose-500/40 text-[10.5px] font-bold">مسح جميع الغرف</button></div>
+          <!-- Room Brush & Quick Actions -->
+          <div class="space-y-2 border-t border-slate-800 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <label class="text-[10.5px] font-bold text-emerald-300">تخصيص الفراغات والأعمدة على المسقط:</label>
+              <div class="flex flex-wrap gap-1">
+                <button id="btnArchAutoLayout" type="button" class="px-2 py-1 rounded-lg bg-emerald-700/40 hover:bg-emerald-600/50 text-emerald-100 border border-emerald-400/50 text-[10px] font-bold">✨ توزيع غرف مقترح</button>
+                <button id="btnArchAutoCols" type="button" class="px-2 py-1 rounded-lg bg-indigo-700/40 hover:bg-indigo-600/50 text-indigo-100 border border-indigo-400/50 text-[10px] font-bold">⚡ توزيع أعمدة</button>
+                <button id="btnArchColMode" type="button" class="px-2 py-1 rounded-lg bg-sky-700/40 hover:bg-sky-600/50 text-sky-100 border border-sky-400/60 text-[10px] font-bold">وضع/إزالة الأعمدة يدوياً</button>
+                <button id="btnArchClearCols" type="button" class="px-2 py-1 rounded-lg bg-amber-900/50 hover:bg-amber-800/60 text-amber-200 border border-amber-500/40 text-[10px] font-bold">مسح الأعمدة</button>
+                <button id="btnArchClearRooms" type="button" class="px-2 py-1 rounded-lg bg-rose-900/50 hover:bg-rose-800/60 text-rose-200 border border-rose-500/40 text-[10px] font-bold">مسح الغرف</button>
+              </div>
             </div>
-            <div id="archRoomPalette" class="flex flex-wrap gap-1.5 text-[11px]">
-              <button type="button" data-room="Reception" class="arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-emerald-600/30 border-emerald-400 text-emerald-100">استقبال (Reception)</button>
-              <button type="button" data-room="Living Room" class="arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">معيشة (Living Room)</button>
-              <button type="button" data-room="Bed Room" class="arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">غرفة نوم (Bed Room)</button>
-              <button type="button" data-room="Kitchen" class="arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">مطبخ (Kitchen)</button>
-              <button type="button" data-room="Bath Room" class="arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">حمام (Bath Room)</button>
-              <button type="button" data-room="Entrance" class="arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">مدخل (Entrance)</button>
-              <button type="button" data-room="Terrace" class="arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">تراس (Terrace)</button>
-              <button type="button" data-room="Hall" class="arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">ممر / صالة (Hall)</button>
-              <button type="button" data-room="" class="arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-rose-500/50 text-rose-300">مسح باكية (Empty)</button>
+            <div id="archRoomPalette" class="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 text-[10.5px] pb-1">
+              <button type="button" data-room="Reception" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-emerald-600/30 border-emerald-400 text-emerald-100">استقبال (Reception)</button>
+              <button type="button" data-room="Living Room" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">معيشة (Living Room)</button>
+              <button type="button" data-room="Bed Room" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">غرفة نوم (Bed Room)</button>
+              <button type="button" data-room="Kitchen" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">مطبخ (Kitchen)</button>
+              <button type="button" data-room="Bath Room" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">حمام (Bath Room)</button>
+              <button type="button" data-room="Entrance" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">مدخل (Entrance)</button>
+              <button type="button" data-room="Terrace" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">تراس (Terrace)</button>
+              <button type="button" data-room="Hall" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200">ممر / صالة (Hall)</button>
+              <button type="button" data-room="" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-rose-500/50 text-rose-300">مسح باكية (Empty)</button>
             </div>
           </div>
         </div>
 
         <!-- Live Model Summary Strip -->
-        <div id="archSummaryStrip" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-[11px]"></div>
+        <div id="archSummaryStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center text-[11px]"></div>
 
-        <!-- 4 Architectural & Foundation Drawing Plates -->
-        <!-- FREE CAD DRAWING TOOLS PANEL (v12.25): Draw offset beams, setback columns, and custom slabs/terraces step-by-step -->
-        <div id="archFreeCadPanel" class="bg-slate-900 border border-sky-500/40 rounded-xl p-3 space-y-2.5 text-[11px]">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-extrabold text-sky-300 flex items-center gap-2">
-              <span>أدوات الرسم الحر بالخطوات (أعمدة مزاحة · بيمات خارج المحاور · تراسات وبلاطات)</span>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
+        <!-- Plate Filter Navigation & Layer Toggles -->
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-2 space-y-2">
+          <div id="archPlateFilterBar" class="flex flex-nowrap overflow-x-auto gap-1.5 text-[10.5px] pb-0.5">
+            <button type="button" data-plate="all" class="arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-emerald-600 text-white border-emerald-400">الكل (8)</button>
+            <button type="button" data-plate="plan" class="arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 text-slate-300 border-slate-600">1. المعماري</button>
+            <button type="button" data-plate="found" class="arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 text-slate-300 border-slate-600">2. الأساسات</button>
+            <button type="button" data-plate="seca" class="arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 text-slate-300 border-slate-600">3. قطاع A-A</button>
+            <button type="button" data-plate="secb" class="arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 text-slate-300 border-slate-600">4. قطاع B-B</button>
+            <button type="button" data-plate="structplan" class="arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 text-slate-300 border-slate-600">5. الإنشائي</button>
+            <button type="button" data-plate="structseca" class="arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 text-slate-300 border-slate-600">6. إنشائي A-A</button>
+            <button type="button" data-plate="structsecb" class="arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 text-slate-300 border-slate-600">7. إنشائي B-B</button>
+            <button type="button" data-plate="schedules" class="arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 text-slate-300 border-slate-600">8. الجداول</button>
+          </div>
+          <div id="archLayerBar" class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-800 pt-1.5 text-[10.5px] text-slate-300">
+            <span class="font-bold text-slate-400">الطبقات:</span>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkArchLyrFurn" type="checkbox" checked class="accent-emerald-500"><span>الأثاث والمفروشات</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkArchLyrOpen" type="checkbox" checked class="accent-emerald-500"><span>الأبواب والشبابيك</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkArchLyrDims" type="checkbox" checked class="accent-emerald-500"><span>الأبعاد</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkArchLyrGrid" type="checkbox" checked class="accent-emerald-500"><span>المحاور</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkArchLyrAreas" type="checkbox" checked class="accent-emerald-500"><span>مساحات الغرف</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkArchLyrSec" type="checkbox" checked class="accent-emerald-500"><span>خطوط القطع A-A / B-B</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkArchLyrTitle" type="checkbox" checked class="accent-emerald-500"><span>الخرطوشة وسهم الشمال</span></label>
+          </div>
+        </div>
+
+        <!-- Collapsible Free CAD Tools Panel -->
+        <details id="archFreeCadPanel" class="bg-slate-900 border border-sky-500/40 rounded-xl text-[11px] group">
+          <summary class="cursor-pointer list-none px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 font-extrabold text-sky-300 select-none">
+            <span class="flex items-center gap-2">
+              <span>📐 أدوات الرسم الحر بالخطوات (أعمدة مزاحة · بيمات خارج المحاور · تراسات)</span>
+              <span id="cadCountBadge" class="text-[9.5px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-500/30 font-mono">0</span>
+            </span>
+            <span class="text-[10px] text-slate-400 group-open:hidden">اضغط للفتح ▾</span>
+            <span class="text-[10px] text-slate-400 hidden group-open:inline">إغلاق ▴</span>
+          </summary>
+          <div class="px-3 pb-3 pt-1 border-t border-slate-800 space-y-2.5">
+            <div class="flex flex-wrap justify-end gap-1.5">
               <button id="btnCadUndo" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold">تراجع عن آخر عنصر</button>
               <button id="btnCadClear" type="button" class="px-2.5 py-1 rounded bg-rose-900/50 hover:bg-rose-800/60 text-rose-200 border border-rose-500/40 font-bold">مسح العناصر الحرة</button>
             </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+              <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
+                <div class="font-bold text-emerald-300">+ إضافة عمود بإحداثيات (m)</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <label class="text-slate-400">X (m)<input id="cadColX" type="number" step="0.01" value="1.03" class="w-full mt-0.5 px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <label class="text-slate-400">Y (m)<input id="cadColY" type="number" step="0.01" value="0.00" class="w-full mt-0.5 px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                </div>
+                <button id="btnCadAddCol" type="button" class="w-full py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold">إضافة العمود</button>
+              </div>
+              <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
+                <div class="font-bold text-sky-300">+ إضافة بيم مخصص / مزاح (m, mm)</div>
+                <div class="grid grid-cols-4 gap-1">
+                  <label class="text-slate-400">X1<input id="cadBmX1" type="number" step="0.01" value="3.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <label class="text-slate-400">Y1<input id="cadBmY1" type="number" step="0.01" value="7.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <label class="text-slate-400">X2<input id="cadBmX2" type="number" step="0.01" value="6.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <label class="text-slate-400">Y2<input id="cadBmY2" type="number" step="0.01" value="7.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 items-end">
+                  <label class="text-slate-400">عرض b (mm)<input id="cadBmB" type="number" step="10" value="120" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <label class="text-slate-400">عمق h (mm)<input id="cadBmH" type="number" step="10" value="400" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <button id="btnCadAddBeam" type="button" class="py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold">إضافة البيم</button>
+                </div>
+              </div>
+              <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
+                <div class="font-bold text-amber-300">+ إضافة بلاطة / تراس / مدخل (m, mm)</div>
+                <div class="grid grid-cols-4 gap-1">
+                  <label class="text-slate-400">X1<input id="cadSlX1" type="number" step="0.01" value="-0.60" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <label class="text-slate-400">Y1<input id="cadSlY1" type="number" step="0.01" value="0.00" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <label class="text-slate-400">X2<input id="cadSlX2" type="number" step="0.01" value="1.03" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <label class="text-slate-400">Y2<input id="cadSlY2" type="number" step="0.01" value="6.62" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 items-end">
+                  <label class="text-slate-400">السُمك (mm)<input id="cadSlT" type="number" step="10" value="120" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+                  <label class="text-slate-400">التسمية<input id="cadSlLbl" type="text" value="Terrace" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white"></label>
+                  <button id="btnCadAddSlab" type="button" class="py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold">إضافة البلاطة</button>
+                </div>
+              </div>
+            </div>
+            <div id="cadElementsSummary" class="text-[10.5px] text-slate-300 border-t border-slate-800 pt-1.5"></div>
           </div>
+        </details>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
-            <!-- 1. Add Custom Column (x, y) -->
-            <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
-              <div class="font-bold text-emerald-300">+ إضافة عمود بإحداثيات (m)</div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <label class="text-slate-400">X (m)<input id="cadColX" type="number" step="0.01" value="1.03" class="w-full mt-0.5 px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <label class="text-slate-400">Y (m)<input id="cadColY" type="number" step="0.01" value="0.00" class="w-full mt-0.5 px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-              </div>
-              <button id="btnCadAddCol" type="button" class="w-full py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold">إضافة العمود</button>
-            </div>
-
-            <!-- 2. Add Custom Beam (x1, y1 -> x2, y2, b x h mm) -->
-            <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
-              <div class="font-bold text-sky-300">+ إضافة بيم مخصص / مزاح (m, mm)</div>
-              <div class="grid grid-cols-4 gap-1">
-                <label class="text-slate-400">X1<input id="cadBmX1" type="number" step="0.01" value="3.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <label class="text-slate-400">Y1<input id="cadBmY1" type="number" step="0.01" value="7.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <label class="text-slate-400">X2<input id="cadBmX2" type="number" step="0.01" value="6.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <label class="text-slate-400">Y2<input id="cadBmY2" type="number" step="0.01" value="7.82" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5 items-end">
-                <label class="text-slate-400">عرض b (mm)<input id="cadBmB" type="number" step="10" value="120" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <label class="text-slate-400">عمق h (mm)<input id="cadBmH" type="number" step="10" value="400" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <button id="btnCadAddBeam" type="button" class="py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold">إضافة البيم</button>
-              </div>
-            </div>
-
-            <!-- 3. Add Custom Slab / Terrace / Porch (x1, y1 -> x2, y2, t mm) -->
-            <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
-              <div class="font-bold text-amber-300">+ إضافة بلاطة / تراس / مدخل (m, mm)</div>
-              <div class="grid grid-cols-4 gap-1">
-                <label class="text-slate-400">X1<input id="cadSlX1" type="number" step="0.01" value="-0.60" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <label class="text-slate-400">Y1<input id="cadSlY1" type="number" step="0.01" value="0.00" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <label class="text-slate-400">X2<input id="cadSlX2" type="number" step="0.01" value="1.03" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <label class="text-slate-400">Y2<input id="cadSlY2" type="number" step="0.01" value="6.62" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5 items-end">
-                <label class="text-slate-400">السُمك (mm)<input id="cadSlT" type="number" step="10" value="120" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
-                <label class="text-slate-400">التسمية<input id="cadSlLbl" type="text" value="Terrace" class="w-full mt-0.5 px-1.5 py-1 rounded bg-slate-900 border border-slate-600 text-white"></label>
-                <button id="btnCadAddSlab" type="button" class="py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold">إضافة البلاطة</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="cadElementsSummary" class="text-[10.5px] text-slate-300 border-t border-slate-800 pt-1.5"></div>
-        </div>
-
-        <div id="archPlatesGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <div id="archPlatesGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
           <!-- Plate 1: Architectural Plan -->
-          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-bold text-rose-300">1. Architectural Plan — المسقط المعماري الأفقي</h3>
-              <span id="badgeArchPlanSys" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">SKELETON TYPE</span>
+          <div data-arch-plate="plan" class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-2.5 sm:p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h3 class="text-xs sm:text-sm font-bold text-rose-300">1. المسقط المعماري الأفقي</h3>
+                <span id="badgeArchPlanSys" class="text-[9.5px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">SKELETON TYPE</span>
+                <span id="badgeArchToolMode" class="text-[9.5px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-500/30">فرشاة: استقبال</span>
+              </div>
+              <div class="flex items-center gap-1 no-print">
+                <button type="button" data-zoom-svg="svgArchPlanWrap" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[10px] font-bold">⛶ تكبير</button>
+                <button type="button" data-dl-svg="svgArchPlanWrap" data-dl-name="Architectural_Plan" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 text-[10px] font-bold">⬇ SVG</button>
+              </div>
             </div>
-            <div id="svgArchPlanWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-2"></div>
-            <div id="archColReport" class="rounded-lg border border-slate-700 bg-slate-950/80 p-2.5 text-[11px] space-y-1"></div>
+            <div id="svgArchPlanWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+            <div id="archColReport" class="rounded-lg border border-slate-700 bg-slate-950/80 p-2 text-[10.5px] space-y-1"></div>
           </div>
 
           <!-- Plate 2: Plan of Foundations -->
-          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-bold text-rose-300">2. Plan of Foundations — لوحة الأساسات والميدات</h3>
-              <span id="badgeArchFoundSys" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ISOLATED + TIE BEAMS</span>
+          <div data-arch-plate="found" class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-2.5 sm:p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h3 class="text-xs sm:text-sm font-bold text-rose-300">2. لوحة الأساسات والميدات</h3>
+                <span id="badgeArchFoundSys" class="text-[9.5px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ISOLATED + TIE BEAMS</span>
+              </div>
+              <div class="flex items-center gap-1 no-print">
+                <button type="button" data-zoom-svg="svgArchFoundWrap" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[10px] font-bold">⛶ تكبير</button>
+                <button type="button" data-dl-svg="svgArchFoundWrap" data-dl-name="Foundations_Plan" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 text-[10px] font-bold">⬇ SVG</button>
+              </div>
             </div>
             <div id="svgArchFoundWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
           </div>
 
           <!-- Plate 3: Cross Section A-A -->
-          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-bold text-rose-300">3. Architectural Cross Section (A-A) — قطاع معماري رأسي</h3>
-              <span class="text-[10px] font-mono text-slate-400">Axes 1 → N</span>
+          <div data-arch-plate="seca" class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-2.5 sm:p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">3. قطاع معماري رأسي (A-A)</h3>
+              <div class="flex items-center gap-1.5 no-print">
+                <span class="text-[10px] font-mono text-slate-400">Axes 1 → N</span>
+                <button type="button" data-zoom-svg="svgArchSecAAWrap" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[10px] font-bold">⛶ تكبير</button>
+                <button type="button" data-dl-svg="svgArchSecAAWrap" data-dl-name="Arch_Section_AA" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 text-[10px] font-bold">⬇ SVG</button>
+              </div>
             </div>
             <div id="svgArchSecAAWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
           </div>
 
           <!-- Plate 4: Cross Section B-B -->
-          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-bold text-rose-300">4. Architectural Cross Section (B-B) — قطاع معماري رأسي</h3>
-              <span class="text-[10px] font-mono text-slate-400">Axes A → Z</span>
+          <div data-arch-plate="secb" class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-2.5 sm:p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">4. قطاع معماري رأسي (B-B)</h3>
+              <div class="flex items-center gap-1.5 no-print">
+                <span class="text-[10px] font-mono text-slate-400">Axes A → Z</span>
+                <button type="button" data-zoom-svg="svgArchSecBBWrap" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[10px] font-bold">⛶ تكبير</button>
+                <button type="button" data-dl-svg="svgArchSecBBWrap" data-dl-name="Arch_Section_BB" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 text-[10px] font-bold">⬇ SVG</button>
+              </div>
             </div>
             <div id="svgArchSecBBWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
           </div>
-        
-          <!-- Plate 5: Structural Plan (Slab + Beams/Walls + Thickness Diamonds) -->
-          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2 xl:col-span-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-bold text-rose-300">5. Structural Plan — المسقط الإنشائي للأسقف</h3>
-              <span id="badgeArchStructPlanSys" class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">SKELETON TYPE (BEAMS + COLS)</span>
+
+          <!-- Plate 5: Structural Plan -->
+          <div data-arch-plate="structplan" class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-2.5 sm:p-3 space-y-2 xl:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h3 class="text-xs sm:text-sm font-bold text-rose-300">5. المسقط الإنشائي للأسقف (Structural Plan)</h3>
+                <span id="badgeArchStructPlanSys" class="text-[9.5px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">SKELETON TYPE (BEAMS + COLS)</span>
+              </div>
+              <div class="flex items-center gap-1 no-print">
+                <button type="button" data-zoom-svg="svgArchStructPlanWrap" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[10px] font-bold">⛶ تكبير</button>
+                <button type="button" data-dl-svg="svgArchStructPlanWrap" data-dl-name="Structural_Plan" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 text-[10px] font-bold">⬇ SVG</button>
+              </div>
             </div>
             <div id="svgArchStructPlanWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
           </div>
 
           <!-- Plate 6: Structural Cross Section A-A -->
-          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-bold text-rose-300">6. Structural Cross Section (A-A) — قطاع إنشائي رأسي بالأساسات</h3>
-              <span class="text-[10px] font-mono text-slate-400">±0.00 / -Found</span>
+          <div data-arch-plate="structseca" class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-2.5 sm:p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">6. قطاع إنشائي رأسي بالأساسات (A-A)</h3>
+              <div class="flex items-center gap-1.5 no-print">
+                <span class="text-[10px] font-mono text-slate-400">±0.00 / -Found</span>
+                <button type="button" data-zoom-svg="svgArchStructSecAAWrap" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[10px] font-bold">⛶ تكبير</button>
+                <button type="button" data-dl-svg="svgArchStructSecAAWrap" data-dl-name="Struct_Section_AA" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 text-[10px] font-bold">⬇ SVG</button>
+              </div>
             </div>
             <div id="svgArchStructSecAAWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
           </div>
 
           <!-- Plate 7: Structural Cross Section B-B -->
-          <div class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-bold text-rose-300">7. Structural Cross Section (B-B) — قطاع إنشائي رأسي بالأساسات</h3>
-              <span class="text-[10px] font-mono text-slate-400">±0.00 / -Found</span>
+          <div data-arch-plate="structsecb" class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-2.5 sm:p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-300">7. قطاع إنشائي رأسي بالأساسات (B-B)</h3>
+              <div class="flex items-center gap-1.5 no-print">
+                <span class="text-[10px] font-mono text-slate-400">±0.00 / -Found</span>
+                <button type="button" data-zoom-svg="svgArchStructSecBBWrap" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[10px] font-bold">⛶ تكبير</button>
+                <button type="button" data-dl-svg="svgArchStructSecBBWrap" data-dl-name="Struct_Section_BB" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 text-[10px] font-bold">⬇ SVG</button>
+              </div>
             </div>
             <div id="svgArchStructSecBBWrap" class="w-full overflow-x-auto rounded-lg border border-slate-600 bg-white p-1"></div>
+          </div>
+
+          <!-- Plate 8: Room Areas + Door/Window Schedules -->
+          <div data-arch-plate="schedules" class="arch-plate bg-slate-900 border border-slate-700 rounded-xl p-2.5 sm:p-3 space-y-3 xl:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <h3 class="text-xs sm:text-sm font-bold text-emerald-300">8. جدول المساحات والفراغات وجدول الأبواب والشبابيك</h3>
+              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-200 border border-emerald-500/30">حساب تلقائي من المسقط</span>
+            </div>
+            <div id="archSchedulesWrap" class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[11px]"></div>
+          </div>
+        </div>
+
+        <!-- Fullscreen SVG Zoom Modal -->
+        <div id="archSvgModal" class="hidden fixed inset-0 z-[9997] bg-slate-950/90 backdrop-blur-sm flex flex-col p-2 sm:p-4">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-700">
+            <div id="archSvgModalTitle" class="text-xs sm:text-sm font-bold text-emerald-300 truncate">معاينة اللوحة</div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnArchModalZoomOut" type="button" class="px-2.5 py-1 rounded bg-slate-800 text-white border border-slate-600 text-xs font-bold">−</button>
+              <span id="archSvgModalScale" class="text-[11px] font-mono text-slate-300 min-w-[40px] text-center">100%</span>
+              <button id="btnArchModalZoomIn" type="button" class="px-2.5 py-1 rounded bg-slate-800 text-white border border-slate-600 text-xs font-bold">+</button>
+              <button id="btnArchModalClose" type="button" class="px-2.5 py-1 rounded bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold">✕ إغلاق</button>
+            </div>
+          </div>
+          <div class="flex-1 overflow-auto mt-2 rounded-lg border border-slate-700 bg-white p-2 flex items-start justify-center">
+            <div id="archSvgModalBody" class="w-full origin-top-left transition-transform duration-150"></div>
           </div>
         </div>
       </div>
@@ -16967,9 +17058,40 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     theme: 'paper', // 'paper' | 'cad'
     selectedBrush: 'Reception',
     colMode: false,
+    plateFilter: 'all',
+    layers: (function(){
+      try {
+        const d = JSON.parse(localStorage.getItem('saad_arch_layers_v1') || '{}');
+        return Object.assign({ furn: true, open: true, dims: true, grid: true, areas: true, sec: true, title: true }, d);
+      } catch(e) {
+        return { furn: true, open: true, dims: true, grid: true, areas: true, sec: true, title: true };
+      }
+    })(),
     freeCad: (function(){ try { const d = JSON.parse(localStorage.getItem('saad_arch_freecad_v1') || '{}'); return { cols: Array.isArray(d.cols)?d.cols:[], beams: Array.isArray(d.beams)?d.beams:[], slabs: Array.isArray(d.slabs)?d.slabs:[], hist: [] }; } catch(e){ return { cols: [], beams: [], slabs: [], hist: [] }; } })(),
     manualCols: (function(){ try { return JSON.parse(localStorage.getItem('saad_arch_manual_cols_v1') || '{}') || {}; } catch(e){ return {}; } })(),
     bayRooms: (function(){ try { return JSON.parse(localStorage.getItem('saad_arch_bay_rooms_v1') || '{}') || {}; } catch(e){ return {}; } })()
+  };
+
+  const ROOM_AR = {
+    'Reception': 'استقبال',
+    'Living Room': 'معيشة',
+    'Bed Room': 'نوم',
+    'Kitchen': 'مطبخ',
+    'Bath Room': 'حمام',
+    'Entrance': 'مدخل',
+    'Terrace': 'تراس',
+    'Hall': 'ممر / صالة'
+  };
+
+  const OPENING_SPEC = {
+    'Entrance':    { d: 'D1', dw: '1.20 × 2.20 m', dType: 'باب رئيسي مزدوج', w: '—',  ww: '—' },
+    'Reception':   { d: 'D2', dw: '0.90 × 2.10 m', dType: 'باب خشبي داخلي',  w: 'W1', ww: '1.60 × 1.30 m' },
+    'Living Room': { d: 'D2', dw: '0.90 × 2.10 m', dType: 'باب خشبي داخلي',  w: 'W1', ww: '1.60 × 1.30 m' },
+    'Bed Room':    { d: 'D2', dw: '0.90 × 2.10 m', dType: 'باب خشبي داخلي',  w: 'W2', ww: '1.20 × 1.20 m' },
+    'Kitchen':     { d: 'D3', dw: '0.80 × 2.10 m', dType: 'باب مطبخ',        w: 'W3', ww: '1.00 × 1.00 m' },
+    'Bath Room':   { d: 'D4', dw: '0.70 × 2.10 m', dType: 'باب مقاوم للرطوبة', w: 'W4', ww: '0.60 × 0.60 m' },
+    'Hall':        { d: '—',  dw: 'مفتوح',         dType: '—',               w: '—',  ww: '—' },
+    'Terrace':     { d: 'D5', dw: '1.40 × 2.10 m', dType: 'باب سحاب زجاجي',  w: '—',  ww: '—' }
   };
 
   function colLabel(i) {
@@ -16978,6 +17100,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   function escHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function saveLayers() {
+    try { localStorage.setItem('saad_arch_layers_v1', JSON.stringify(archState.layers)); } catch (e) {}
   }
 
   function getModel() {
@@ -16995,11 +17121,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const rawSlabH = Number(st.slabH) || 14;
     const slabH = Math.min(0.45, Math.max(0.10, rawSlabH > 1 ? rawSlabH / 100 : rawSlabH));
     const specialSlabs = Array.isArray(st.specialSlabs) ? st.specialSlabs : [];
+    const projName = (st.projectName || 'SAAD Project').toString();
     return {
       spX, spY, xs, ys,
       Lx: xs[xs.length - 1],
       Ly: ys[ys.length - 1],
-      nStories, storyH, slabH, specialSlabs
+      nStories, storyH, slabH, specialSlabs, projName
     };
   }
 
@@ -17030,7 +17157,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         cantStroke: '#34d399',
         secLine: '#c084fc',
         ground: '#4ade80',
-        textMuted: '#cbd5e1'
+        textMuted: '#cbd5e1',
+        furn: '#94a3b8',
+        tbBorder: '#475569',
+        tbBg: '#111827'
       };
     }
     return {
@@ -17058,7 +17188,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       cantStroke: '#059669',
       secLine: '#7e22ce',
       ground: '#15803d',
-      textMuted: '#334155'
+      textMuted: '#334155',
+      furn: '#64748b',
+      tbBorder: '#94a3b8',
+      tbBg: '#f8fafc'
     };
   }
 
@@ -17078,18 +17211,104 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     </defs>`;
   }
 
+  function renderNorthArrow(cx, cy, p) {
+    return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})">
+      <circle cx="0" cy="0" r="14" fill="${p.tbBg}" stroke="${p.tbBorder}" stroke-width="1"/>
+      <polygon points="0,-10 4,6 0,2 -4,6" fill="${p.titleText}"/>
+      <polygon points="0,-10 0,2 -4,6" fill="${p.wallStroke}"/>
+      <text x="0" y="-16" fill="${p.titleText}" font-size="8.5" font-weight="800" text-anchor="middle">N</text>
+    </g>`;
+  }
+
+  function renderScaleBar(x, y, sc, p) {
+    const barM = sc > 45 ? 2 : 3;
+    const bw = Math.min(110, Math.max(40, barM * sc));
+    const half = bw / 2;
+    return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
+      <rect x="0" y="0" width="${half.toFixed(1)}" height="4" fill="${p.wallStroke}" stroke="${p.wallStroke}" stroke-width="0.6"/>
+      <rect x="${half.toFixed(1)}" y="0" width="${half.toFixed(1)}" height="4" fill="${p.bg}" stroke="${p.wallStroke}" stroke-width="0.6"/>
+      <text x="0" y="12" fill="${p.textMuted}" font-size="7.5" text-anchor="middle">0</text>
+      <text x="${half.toFixed(1)}" y="12" fill="${p.textMuted}" font-size="7.5" text-anchor="middle">${(barM / 2).toFixed(barM % 2 === 0 ? 0 : 1)}m</text>
+      <text x="${bw.toFixed(1)}" y="12" fill="${p.textMuted}" font-size="7.5" text-anchor="middle">${barM}m</text>
+    </g>`;
+  }
+
+  function renderTitleBlock(W, H, title, sub, m, p) {
+    if (!archState.layers.title) return '';
+    const bh = 28;
+    const y0 = H - bh - 4;
+    const dt = new Date().toLocaleDateString('en-GB');
+    const shortProj = escHtml((m.projName || 'SAAD Project').slice(0, 26));
+    return `<g>
+      <rect x="8" y="${y0}" width="${W - 16}" height="${bh}" rx="3" fill="${p.tbBg}" stroke="${p.tbBorder}" stroke-width="1"/>
+      <line x1="${W * 0.42}" y1="${y0}" x2="${W * 0.42}" y2="${y0 + bh}" stroke="${p.tbBorder}" stroke-width="0.8"/>
+      <line x1="${W * 0.72}" y1="${y0}" x2="${W * 0.72}" y2="${y0 + bh}" stroke="${p.tbBorder}" stroke-width="0.8"/>
+      <text x="16" y="${y0 + 12}" fill="${p.titleText}" font-size="9" font-weight="800">${escHtml(title)}</text>
+      <text x="16" y="${y0 + 22}" fill="${p.textMuted}" font-size="7.5">SAAD structLab pro · ${shortProj}</text>
+      <text x="${W * 0.44}" y="${y0 + 12}" fill="${p.roomText}" font-size="8" font-weight="700">${escHtml(sub)}</text>
+      <text x="${W * 0.44}" y="${y0 + 22}" fill="${p.textMuted}" font-size="7.5">Wall t=${Math.round(archState.wallT * 100)}cm · FFL +${archState.ffl.toFixed(2)}m · Found -${archState.foundDepth.toFixed(2)}m</text>
+      <text x="${W * 0.74}" y="${y0 + 12}" fill="${p.roomText}" font-size="8" font-weight="700">Stories: ${m.nStories} × ${m.storyH.toFixed(2)}m</text>
+      <text x="${W * 0.74}" y="${y0 + 22}" fill="${p.textMuted}" font-size="7.5">Date: ${dt} · Units: m</text>
+    </g>`;
+  }
+
+  function renderFurnitureSVG(roomType, bx, by, bw, bh, p) {
+    if (!archState.layers.furn || bw < 28 || bh < 24) return '';
+    const f = p.furn;
+    const op = 0.55;
+    if (roomType === 'Bed Room') {
+      const w = Math.min(bw * 0.42, 34), h = Math.min(bh * 0.46, 38);
+      const x = bx + bw - w - 5, y = by + 5;
+      return `<g opacity="${op}" fill="none" stroke="${f}" stroke-width="0.9">
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2"/>
+        <rect x="${(x + 2).toFixed(1)}" y="${(y + 2).toFixed(1)}" width="${(w * 0.42).toFixed(1)}" height="${(h * 0.2).toFixed(1)}" rx="1"/>
+        <rect x="${(x + w * 0.54).toFixed(1)}" y="${(y + 2).toFixed(1)}" width="${(w * 0.42).toFixed(1)}" height="${(h * 0.2).toFixed(1)}" rx="1"/>
+        <line x1="${x.toFixed(1)}" y1="${(y + h * 0.35).toFixed(1)}" x2="${(x + w).toFixed(1)}" y2="${(y + h * 0.35).toFixed(1)}"/>
+      </g>`;
+    }
+    if (roomType === 'Bath Room') {
+      const sx = bx + 5, sy = by + 5;
+      return `<g opacity="${op}" fill="none" stroke="${f}" stroke-width="0.9">
+        <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="12" height="8" rx="1"/>
+        <ellipse cx="${(sx + 6).toFixed(1)}" cy="${(sy + 14).toFixed(1)}" rx="4.5" ry="6"/>
+        <rect x="${(bx + bw - 18).toFixed(1)}" y="${(by + 4).toFixed(1)}" width="14" height="10" rx="4"/>
+      </g>`;
+    }
+    if (roomType === 'Kitchen') {
+      const kw = Math.min(bw * 0.55, 42);
+      const x = bx + 4, y = by + 4;
+      return `<g opacity="${op}" fill="none" stroke="${f}" stroke-width="0.9">
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${kw.toFixed(1)}" height="9"/>
+        <circle cx="${(x + kw * 0.25).toFixed(1)}" cy="${(y + 4.5).toFixed(1)}" r="2.2"/>
+        <circle cx="${(x + kw * 0.45).toFixed(1)}" cy="${(y + 4.5).toFixed(1)}" r="2.2"/>
+        <rect x="${(x + kw * 0.65).toFixed(1)}" y="${(y + 1.8).toFixed(1)}" width="${(kw * 0.26).toFixed(1)}" height="5.4"/>
+      </g>`;
+    }
+    if (roomType === 'Reception' || roomType === 'Living Room') {
+      const sw = Math.min(bw * 0.48, 40), sh = 9;
+      const x = bx + 5, y = by + bh - sh - 5;
+      return `<g opacity="${op}" fill="none" stroke="${f}" stroke-width="0.9">
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sw.toFixed(1)}" height="${sh}" rx="1.5"/>
+        <rect x="${(x + sw * 0.2).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="${(sw * 0.6).toFixed(1)}" height="6" rx="1"/>
+      </g>`;
+    }
+    return '';
+  }
+
   function renderDimH(x1, x2, y, label, p) {
+    if (!archState.layers.dims) return '';
     return `
       <line x1="${x1.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
       <line x1="${x1.toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${x1.toFixed(1)}" y2="${(y + 5).toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
       <line x1="${x2.toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${x2.toFixed(1)}" y2="${(y + 5).toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
       <line x1="${(x1 - 3).toFixed(1)}" y1="${(y + 3).toFixed(1)}" x2="${(x1 + 3).toFixed(1)}" y2="${(y - 3).toFixed(1)}" stroke="${p.dim}" stroke-width="1.3"/>
       <line x1="${(x2 - 3).toFixed(1)}" y1="${(y + 3).toFixed(1)}" x2="${(x2 + 3).toFixed(1)}" y2="${(y - 3).toFixed(1)}" stroke="${p.dim}" stroke-width="1.3"/>
-      <text x="${((x1 + x2) / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" fill="${p.dimText}" font-size="10" font-weight="700" text-anchor="middle">${label}</text>
+      <text x="${((x1 + x2) / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" fill="${p.dimText}" font-size="9.5" font-weight="700" text-anchor="middle">${label}</text>
     `;
   }
 
   function renderDimV(x, y1, y2, label, p) {
+    if (!archState.layers.dims) return '';
     const ym = (y1 + y2) / 2;
     return `
       <line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
@@ -17097,19 +17316,14 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <line x1="${(x - 5).toFixed(1)}" y1="${y2.toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${p.dim}" stroke-width="1"/>
       <line x1="${(x - 3).toFixed(1)}" y1="${(y1 + 3).toFixed(1)}" x2="${(x + 3).toFixed(1)}" y2="${(y1 - 3).toFixed(1)}" stroke="${p.dim}" stroke-width="1.3"/>
       <line x1="${(x - 3).toFixed(1)}" y1="${(y2 + 3).toFixed(1)}" x2="${(x + 3).toFixed(1)}" y2="${(y2 - 3).toFixed(1)}" stroke="${p.dim}" stroke-width="1.3"/>
-      <text x="${(x - 7).toFixed(1)}" y="${ym.toFixed(1)}" fill="${p.dimText}" font-size="10" font-weight="700" text-anchor="middle" transform="rotate(-90 ${(x - 7).toFixed(1)} ${ym.toFixed(1)})">${label}</text>
+      <text x="${(x - 7).toFixed(1)}" y="${ym.toFixed(1)}" fill="${p.dimText}" font-size="9.5" font-weight="700" text-anchor="middle" transform="rotate(-90 ${(x - 7).toFixed(1)} ${ym.toFixed(1)})">${label}</text>
     `;
   }
 
   function bubble(cx, cy, txt, p, strokeColor) {
     const sc = strokeColor || p.bubbleStroke;
-    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="${p.bubbleFill}" stroke="${sc}" stroke-width="1.6"/>
-      <text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" fill="${sc}" font-size="11" font-weight="800" text-anchor="middle">${txt}</text>`;
-  }
-
-  function getRoomsList() {
-    const raw = (archState.roomsText || '').split(',').map(s => s.trim()).filter(Boolean);
-    return raw.length ? raw : ['Reception', 'Living Room', 'Bed Room', 'Kitchen', 'Bath Room', 'Entrance'];
+    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11.5" fill="${p.bubbleFill}" stroke="${sc}" stroke-width="1.6"/>
+      <text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" fill="${sc}" font-size="10.5" font-weight="800" text-anchor="middle">${txt}</text>`;
   }
 
   function getCantileverExtents(m) {
@@ -17127,7 +17341,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   function evaluateArchColumn(i, j, m) {
     const nx = m.xs.length, ny = m.ys.length;
     const issues = [];
-    // Check nearest placed column distance along X and Y
     let minDX = Infinity, minDY = Infinity;
     let hasNeighborX = false, hasNeighborY = false;
     Object.keys(archState.manualCols).forEach(k => {
@@ -17145,13 +17358,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         if (d < minDY) minDY = d;
       }
     });
-
     if (hasNeighborX && minDX < 1.8) issues.push(`قريب جداً أفقياً (${minDX.toFixed(2)}m < 1.8m)`);
     if (hasNeighborY && minDY < 1.8) issues.push(`قريب جداً رأسياً (${minDY.toFixed(2)}m < 1.8m)`);
     if (hasNeighborX && minDX > 6.5) issues.push(`بحر أفقي كبير (${minDX.toFixed(2)}m > 6.5m)`);
     if (hasNeighborY && minDY > 6.5) issues.push(`بحر رأسي كبير (${minDY.toFixed(2)}m > 6.5m)`);
-
-    // Check architectural obstruction: interior column between same open room
     const isInterior = i > 0 && i < nx - 1 && j > 0 && j < ny - 1;
     if (isInterior) {
       const rTL = archState.bayRooms[`${i - 1},${j - 1}`] || '';
@@ -17164,7 +17374,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         issues.push('يعيق فراغاً معمارياً مفتوحاً');
       }
     }
-
     const isCorner = (i === 0 || i === nx - 1) && (j === 0 || j === ny - 1);
     return {
       ok: issues.length === 0,
@@ -17189,7 +17398,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   function renderFreeCadOverlay(sx, sy, sc, p, mode) {
     const fc = archState.freeCad;
     let out = '';
-    // Custom Slabs / Terraces / Porches
     fc.slabs.forEach(sl => {
       const x1 = sx(Math.min(sl.x1, sl.x2)), y1 = sy(Math.min(sl.y1, sl.y2));
       const w = Math.max(4, Math.abs(sl.x2 - sl.x1) * sc), h = Math.max(4, Math.abs(sl.y2 - sl.y1) * sc);
@@ -17202,7 +17410,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         }
       }
     });
-    // Custom / Offset Beams (drawn from x1,y1 to x2,y2 with exact b×h label!)
     fc.beams.forEach(bm => {
       const bw = Math.max(4, ((bm.b || 250) / 1000) * sc);
       const isHoriz = Math.abs(bm.y2 - bm.y1) <= Math.abs(bm.x2 - bm.x1);
@@ -17222,7 +17429,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         }
       }
     });
-    // Custom / Setback Columns (x, y)
     const cw = Math.max(9, 0.34 * sc);
     const pccS = Math.max(32, 1.45 * sc);
     const rcS = Math.max(24, 1.05 * sc);
@@ -17240,8 +17446,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   function buildPlanSVG(m) {
     const p = palette();
     const cant = getCantileverExtents(m);
-    const W = 740, H = 560;
-    const padL = 95 + cant.left * 14, padR = 85 + cant.right * 14, padT = 95 + cant.top * 14, padB = 90 + cant.bottom * 14;
+    const W = 740, H = 590;
+    const padL = 95 + cant.left * 14, padR = 85 + cant.right * 14, padT = 92 + cant.top * 14, padB = 112 + cant.bottom * 14;
     const sc = Math.min((W - padL - padR) / m.Lx, (H - padT - padB) / m.Ly);
     const ox = padL + ((W - padL - padR) - m.Lx * sc) / 2;
     const oy = padT + ((H - padT - padB) - m.Ly * sc) / 2;
@@ -17253,23 +17459,23 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};font-family:system-ui,Segoe UI,Arial,sans-serif;direction:ltr;">`;
     out += hatchDefs(p, uid);
-
-    // Title
-    out += `<text x="${W / 2}" y="24" fill="${p.titleText}" font-size="14" font-weight="800" text-anchor="middle">Architectural Plan — ${isWB ? 'WALL BEARING TYPE' : 'SKELETON TYPE'}</text>`;
+    out += `<text x="${W / 2}" y="22" fill="${p.titleText}" font-size="13.5" font-weight="800" text-anchor="middle">Architectural Plan — ${isWB ? 'WALL BEARING TYPE' : 'SKELETON TYPE'}</text>`;
 
     // Grid lines & bubbles
-    m.xs.forEach((x, i) => {
-      const gx = sx(x);
-      out += `<line x1="${gx.toFixed(1)}" y1="${(oy - 44).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(oy + m.Ly * sc + 44).toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.7"/>`;
-      out += bubble(gx, oy - 56, colLabel(i), p);
-      out += bubble(gx, oy + m.Ly * sc + 56, colLabel(i), p);
-    });
-    m.ys.forEach((y, j) => {
-      const gy = sy(y);
-      out += `<line x1="${(ox - 44).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + m.Lx * sc + 44).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.7"/>`;
-      out += bubble(ox - 56, gy, String(j + 1), p);
-      out += bubble(ox + m.Lx * sc + 56, gy, String(j + 1), p);
-    });
+    if (archState.layers.grid) {
+      m.xs.forEach((x, i) => {
+        const gx = sx(x);
+        out += `<line x1="${gx.toFixed(1)}" y1="${(oy - 44).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(oy + m.Ly * sc + 44).toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+        out += bubble(gx, oy - 56, colLabel(i), p);
+        out += bubble(gx, oy + m.Ly * sc + 56, colLabel(i), p);
+      });
+      m.ys.forEach((y, j) => {
+        const gy = sy(y);
+        out += `<line x1="${(ox - 44).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + m.Lx * sc + 44).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+        out += bubble(ox - 56, gy, String(j + 1), p);
+        out += bubble(ox + m.Lx * sc + 56, gy, String(j + 1), p);
+      });
+    }
 
     // Cantilever / Terrace from specialSlabs
     if (cant.top > 0) {
@@ -17287,7 +17493,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       out += `<rect x="${sx(m.Lx).toFixed(1)}" y="${sy(0).toFixed(1)}" width="${(cant.right * sc).toFixed(1)}" height="${(m.Ly * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.cantStroke}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
     }
 
-    // Walls (horizontal & vertical along gridlines)
+    // Walls
     m.ys.forEach(y => {
       const gy = sy(y) - wt / 2;
       out += `<rect x="${(sx(0) - wt / 2).toFixed(1)}" y="${gy.toFixed(1)}" width="${(m.Lx * sc + wt).toFixed(1)}" height="${wt.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="${isWB ? 1.8 : 1.2}"/>`;
@@ -17297,7 +17503,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       out += `<rect x="${gx.toFixed(1)}" y="${(sy(0) - wt / 2).toFixed(1)}" width="${wt.toFixed(1)}" height="${(m.Ly * sc + wt).toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="${isWB ? 1.8 : 1.2}"/>`;
     });
 
-    // Manual Columns (NO auto-distribution!) + Suitability Check indicators (only for Skeleton Type)
+    // Manual Columns (Skeleton Type)
     if (!isWB) {
       const cw = Math.max(10, 0.36 * sc);
       m.xs.forEach((x, i) => {
@@ -17309,52 +17515,41 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             const ev = evaluateArchColumn(i, j, m);
             const ringCol = ev.ok ? '#16a34a' : '#dc2626';
             out += `<rect data-arch-col="${ck}" x="${(cx - cw / 2).toFixed(1)}" y="${(cy - cw / 2).toFixed(1)}" width="${cw.toFixed(1)}" height="${cw.toFixed(1)}" fill="${p.colFill}" stroke="${ringCol}" stroke-width="2.4" style="cursor:pointer;"/>`;
-            out += `<circle data-arch-col="${ck}" cx="${(cx + cw * 0.65).toFixed(1)}" cy="${(cy - cw * 0.65).toFixed(1)}" r="6.5" fill="${ringCol}" style="cursor:pointer;"/>`;
-            out += `<text data-arch-col="${ck}" x="${(cx + cw * 0.65).toFixed(1)}" y="${(cy - cw * 0.65 + 3).toFixed(1)}" fill="#ffffff" font-size="8.5" font-weight="800" text-anchor="middle" style="cursor:pointer;">${ev.ok ? '✓' : '!'}</text>`;
+            out += `<circle data-arch-col="${ck}" cx="${(cx + cw * 0.65).toFixed(1)}" cy="${(cy - cw * 0.65).toFixed(1)}" r="6" fill="${ringCol}" style="cursor:pointer;"/>`;
+            out += `<text data-arch-col="${ck}" x="${(cx + cw * 0.65).toFixed(1)}" y="${(cy - cw * 0.65 + 3).toFixed(1)}" fill="#ffffff" font-size="8" font-weight="800" text-anchor="middle" style="cursor:pointer;">${ev.ok ? '✓' : '!'}</text>`;
           } else if (archState.colMode) {
-            // Subtle clickable target dot when in manual Column Placement Mode
-            out += `<circle data-arch-col="${ck}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="2 2" style="cursor:pointer;"/>`;
+            out += `<circle data-arch-col="${ck}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="rgba(56,189,248,0.22)" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="2 2" style="cursor:pointer;"/>`;
           }
         });
       });
     }
 
-    // Windows on outer walls ONLY when the adjacent bay has an assigned room
-    m.spX.forEach((dx, i) => {
-      const cx = sx(m.xs[i] + dx / 2);
-      const wLen = Math.min(dx * sc * 0.48, 42);
-      const topAssigned = !!archState.bayRooms[`${i},0`];
-      const botAssigned = !!archState.bayRooms[`${i},${m.spY.length - 1}`];
-      if (topAssigned) {
-        out += `<rect x="${(cx - wLen / 2).toFixed(1)}" y="${(sy(0) - wt / 2).toFixed(1)}" width="${wLen.toFixed(1)}" height="${wt.toFixed(1)}" fill="${p.bg}" stroke="${p.win}" stroke-width="1.4"/>`;
-        out += `<line x1="${(cx - wLen / 2).toFixed(1)}" y1="${sy(0).toFixed(1)}" x2="${(cx + wLen / 2).toFixed(1)}" y2="${sy(0).toFixed(1)}" stroke="${p.win}" stroke-width="1.2"/>`;
-      }
-      if (botAssigned) {
-        out += `<rect x="${(cx - wLen / 2).toFixed(1)}" y="${(sy(m.Ly) - wt / 2).toFixed(1)}" width="${wLen.toFixed(1)}" height="${wt.toFixed(1)}" fill="${p.bg}" stroke="${p.win}" stroke-width="1.4"/>`;
-        out += `<line x1="${(cx - wLen / 2).toFixed(1)}" y1="${sy(m.Ly).toFixed(1)}" x2="${(cx + wLen / 2).toFixed(1)}" y2="${sy(m.Ly).toFixed(1)}" stroke="${p.win}" stroke-width="1.2"/>`;
-      }
-    });
+    // Windows on outer walls when bay has assigned room
+    if (archState.layers.open) {
+      m.spX.forEach((dx, i) => {
+        const cx = sx(m.xs[i] + dx / 2);
+        const wLen = Math.min(dx * sc * 0.48, 42);
+        if (archState.bayRooms[`${i},0`]) {
+          out += `<rect x="${(cx - wLen / 2).toFixed(1)}" y="${(sy(0) - wt / 2).toFixed(1)}" width="${wLen.toFixed(1)}" height="${wt.toFixed(1)}" fill="${p.bg}" stroke="${p.win}" stroke-width="1.4"/>`;
+          out += `<line x1="${(cx - wLen / 2).toFixed(1)}" y1="${sy(0).toFixed(1)}" x2="${(cx + wLen / 2).toFixed(1)}" y2="${sy(0).toFixed(1)}" stroke="${p.win}" stroke-width="1.2"/>`;
+        }
+        if (archState.bayRooms[`${i},${m.spY.length - 1}`]) {
+          out += `<rect x="${(cx - wLen / 2).toFixed(1)}" y="${(sy(m.Ly) - wt / 2).toFixed(1)}" width="${wLen.toFixed(1)}" height="${wt.toFixed(1)}" fill="${p.bg}" stroke="${p.win}" stroke-width="1.4"/>`;
+          out += `<line x1="${(cx - wLen / 2).toFixed(1)}" y1="${sy(m.Ly).toFixed(1)}" x2="${(cx + wLen / 2).toFixed(1)}" y2="${sy(m.Ly).toFixed(1)}" stroke="${p.win}" stroke-width="1.2"/>`;
+        }
+      });
+    }
 
-    // Manual Click-to-Assign Bays (NO automatic rooms/kitchen/bath drawn!)
+    // Rooms + Furniture + Area Badges + Door Swings
     const roomColors = {
-      'Reception': 'rgba(16,185,129,0.12)',
-      'Living Room': 'rgba(59,130,246,0.11)',
-      'Bed Room': 'rgba(139,92,246,0.11)',
+      'Reception': 'rgba(16,185,129,0.13)',
+      'Living Room': 'rgba(59,130,246,0.12)',
+      'Bed Room': 'rgba(139,92,246,0.12)',
       'Kitchen': 'rgba(245,158,11,0.16)',
       'Bath Room': 'rgba(6,182,212,0.17)',
-      'Entrance': 'rgba(100,116,139,0.12)',
+      'Entrance': 'rgba(100,116,139,0.13)',
       'Terrace': 'rgba(16,185,129,0.22)',
       'Hall': 'rgba(148,163,184,0.10)'
-    };
-    const roomAr = {
-      'Reception': 'استقبال',
-      'Living Room': 'معيشة',
-      'Bed Room': 'نوم',
-      'Kitchen': 'مطبخ',
-      'Bath Room': 'حمام',
-      'Entrance': 'مدخل',
-      'Terrace': 'تراس',
-      'Hall': 'ممر'
     };
     m.spY.forEach((dy, j) => {
       m.spX.forEach((dx, i) => {
@@ -17366,13 +17561,17 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const cx = sx(m.xs[i] + dx / 2);
         const cy = sy(m.ys[j] + dy / 2);
         const assigned = archState.bayRooms[key] || '';
+        const bayArea = dx * dy;
 
         if (assigned) {
           out += `<rect data-arch-bay="${key}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${roomColors[assigned] || 'rgba(148,163,184,0.12)'}" stroke="none" style="cursor:pointer;"/>`;
-          out += `<text data-arch-bay="${key}" x="${cx.toFixed(1)}" y="${(cy - 1).toFixed(1)}" fill="${p.roomText}" font-size="10.5" font-weight="800" text-anchor="middle" style="cursor:pointer;">${escHtml(assigned)}</text>`;
-          out += `<text data-arch-bay="${key}" x="${cx.toFixed(1)}" y="${(cy + 11).toFixed(1)}" fill="${p.textMuted}" font-size="8.5" text-anchor="middle" style="cursor:pointer;">${escHtml(roomAr[assigned] || '')} · ${dx.toFixed(2)}×${dy.toFixed(2)}m</text>`;
-          // Draw door swing arc ONLY for assigned enclosed rooms (not Terrace)
-          if (assigned !== 'Terrace' && j > 0) {
+          out += renderFurnitureSVG(assigned, bx, by, bw, bh, p);
+          out += `<text data-arch-bay="${key}" x="${cx.toFixed(1)}" y="${(cy - 3).toFixed(1)}" fill="${p.roomText}" font-size="10" font-weight="800" text-anchor="middle" style="cursor:pointer;">${escHtml(assigned)}</text>`;
+          if (archState.layers.areas) {
+            out += `<text data-arch-bay="${key}" x="${cx.toFixed(1)}" y="${(cy + 9).toFixed(1)}" fill="${p.textMuted}" font-size="8.2" text-anchor="middle" style="cursor:pointer;">${escHtml(ROOM_AR[assigned] || '')} · ${bayArea.toFixed(1)} m²</text>`;
+            out += `<text data-arch-bay="${key}" x="${cx.toFixed(1)}" y="${(cy + 19).toFixed(1)}" fill="${p.textMuted}" font-size="7.4" opacity="0.85" text-anchor="middle" style="cursor:pointer;">${dx.toFixed(2)}×${dy.toFixed(2)}m</text>`;
+          }
+          if (archState.layers.open && assigned !== 'Terrace' && j > 0) {
             const dr = Math.min(20, dx * sc * 0.28, dy * sc * 0.28);
             const hx = sx(m.xs[i]) + wt * 1.4;
             const hy = sy(m.ys[j]);
@@ -17381,29 +17580,32 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             out += `<path d="M ${hx.toFixed(1)} ${(hy + dr).toFixed(1)} A ${dr.toFixed(1)} ${dr.toFixed(1)} 0 0 0 ${(hx + dr).toFixed(1)} ${hy.toFixed(1)}" fill="none" stroke="${p.door}" stroke-width="1" stroke-dasharray="3 2"/>`;
           }
         } else {
-          // Empty bay — clickable hint only, no auto-room
           out += `<rect data-arch-bay="${key}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="transparent" stroke="none" style="cursor:pointer;"/>`;
-          out += `<text data-arch-bay="${key}" x="${cx.toFixed(1)}" y="${(cy + 2).toFixed(1)}" fill="${p.textMuted}" font-size="8.5" opacity="0.6" text-anchor="middle" style="cursor:pointer;">${dx.toFixed(2)}×${dy.toFixed(2)}m</text>`;
+          if (archState.layers.areas) {
+            out += `<text data-arch-bay="${key}" x="${cx.toFixed(1)}" y="${(cy + 2).toFixed(1)}" fill="${p.textMuted}" font-size="8.2" opacity="0.55" text-anchor="middle" style="cursor:pointer;">${dx.toFixed(2)}×${dy.toFixed(2)}m (${bayArea.toFixed(1)}m²)</text>`;
+          }
         }
       });
     });
 
-    // Section Cut Lines A-A (vertical) & B-B (horizontal)
-    const secAX = sx(m.xs[Math.min(1, m.xs.length - 1)] + (m.spX[Math.min(1, m.spX.length - 1)] || 1) * 0.35);
-    out += `<line x1="${secAX.toFixed(1)}" y1="${(oy - 32).toFixed(1)}" x2="${secAX.toFixed(1)}" y2="${(oy + m.Ly * sc + 32).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.6" stroke-dasharray="10 4 3 4"/>`;
-    out += `<line x1="${secAX.toFixed(1)}" y1="${(oy - 32).toFixed(1)}" x2="${(secAX + 18).toFixed(1)}" y2="${(oy - 32).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.8" marker-end="url(#${uid}_arr)"/>`;
-    out += `<line x1="${secAX.toFixed(1)}" y1="${(oy + m.Ly * sc + 32).toFixed(1)}" x2="${(secAX + 18).toFixed(1)}" y2="${(oy + m.Ly * sc + 32).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.8" marker-end="url(#${uid}_arr)"/>`;
-    out += `<text x="${(secAX + 23).toFixed(1)}" y="${(oy - 28).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800">A</text>`;
-    out += `<text x="${(secAX + 23).toFixed(1)}" y="${(oy + m.Ly * sc + 36).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800">A</text>`;
+    // Section Cut Lines
+    if (archState.layers.sec) {
+      const secAX = sx(m.xs[Math.min(1, m.xs.length - 1)] + (m.spX[Math.min(1, m.spX.length - 1)] || 1) * 0.35);
+      out += `<line x1="${secAX.toFixed(1)}" y1="${(oy - 30).toFixed(1)}" x2="${secAX.toFixed(1)}" y2="${(oy + m.Ly * sc + 30).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>`;
+      out += `<line x1="${secAX.toFixed(1)}" y1="${(oy - 30).toFixed(1)}" x2="${(secAX + 16).toFixed(1)}" y2="${(oy - 30).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.7" marker-end="url(#${uid}_arr)"/>`;
+      out += `<line x1="${secAX.toFixed(1)}" y1="${(oy + m.Ly * sc + 30).toFixed(1)}" x2="${(secAX + 16).toFixed(1)}" y2="${(oy + m.Ly * sc + 30).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.7" marker-end="url(#${uid}_arr)"/>`;
+      out += `<text x="${(secAX + 22).toFixed(1)}" y="${(oy - 26).toFixed(1)}" fill="${p.secLine}" font-size="10.5" font-weight="800">A</text>`;
+      out += `<text x="${(secAX + 22).toFixed(1)}" y="${(oy + m.Ly * sc + 34).toFixed(1)}" fill="${p.secLine}" font-size="10.5" font-weight="800">A</text>`;
 
-    const secBY = sy(m.ys[Math.min(1, m.ys.length - 1)] + (m.spY[Math.min(1, m.spY.length - 1)] || 1) * 0.45);
-    out += `<line x1="${(ox - 32).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox + m.Lx * sc + 32).toFixed(1)}" y2="${secBY.toFixed(1)}" stroke="${p.secLine}" stroke-width="1.6" stroke-dasharray="10 4 3 4"/>`;
-    out += `<line x1="${(ox - 32).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox - 32).toFixed(1)}" y2="${(secBY - 18).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.8" marker-end="url(#${uid}_arr)"/>`;
-    out += `<line x1="${(ox + m.Lx * sc + 32).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox + m.Lx * sc + 32).toFixed(1)}" y2="${(secBY - 18).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.8" marker-end="url(#${uid}_arr)"/>`;
-    out += `<text x="${(ox - 36).toFixed(1)}" y="${(secBY - 23).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800" text-anchor="middle">B</text>`;
-    out += `<text x="${(ox + m.Lx * sc + 32).toFixed(1)}" y="${(secBY - 23).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800" text-anchor="middle">B</text>`;
+      const secBY = sy(m.ys[Math.min(1, m.ys.length - 1)] + (m.spY[Math.min(1, m.spY.length - 1)] || 1) * 0.45);
+      out += `<line x1="${(ox - 30).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox + m.Lx * sc + 30).toFixed(1)}" y2="${secBY.toFixed(1)}" stroke="${p.secLine}" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>`;
+      out += `<line x1="${(ox - 30).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox - 30).toFixed(1)}" y2="${(secBY - 16).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.7" marker-end="url(#${uid}_arr)"/>`;
+      out += `<line x1="${(ox + m.Lx * sc + 30).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox + m.Lx * sc + 30).toFixed(1)}" y2="${(secBY - 16).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.7" marker-end="url(#${uid}_arr)"/>`;
+      out += `<text x="${(ox - 35).toFixed(1)}" y="${(secBY - 21).toFixed(1)}" fill="${p.secLine}" font-size="10.5" font-weight="800" text-anchor="middle">B</text>`;
+      out += `<text x="${(ox + m.Lx * sc + 30).toFixed(1)}" y="${(secBY - 21).toFixed(1)}" fill="${p.secLine}" font-size="10.5" font-weight="800" text-anchor="middle">B</text>`;
+    }
 
-    // Dimension chains (Top + Bottom + Left + Right)
+    // Dimensions
     m.spX.forEach((dx, i) => {
       out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy - 24, dx.toFixed(2), p);
       out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy + m.Ly * sc + 24, dx.toFixed(2), p);
@@ -17413,9 +17615,14 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       out += renderDimV(ox - 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
       out += renderDimV(ox + m.Lx * sc + 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
     });
-    out += renderFreeCadOverlay(sx, sy, sc, p, 'arch');
     out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
 
+    out += renderFreeCadOverlay(sx, sy, sc, p, 'arch');
+    if (archState.layers.title) {
+      out += renderNorthArrow(W - 34, 34, p);
+      out += renderScaleBar(18, 22, sc, p);
+    }
+    out += renderTitleBlock(W, H, '1. ARCHITECTURAL PLAN', isWB ? 'Wall Bearing System' : 'Skeleton RC Frame', m, p);
     out += `</svg>`;
     return out;
   }
@@ -17432,13 +17639,13 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const isWB = archState.system === 'wallbearing';
     const uid = isAA ? 'sa' : 'sb';
 
-    const W = 740, H = 400;
+    const W = 740, H = 430;
     const totalH = archState.ffl + m.nStories * m.storyH + 0.55;
-    const padL = 115, padR = 60, padT = 68, padB = 72;
+    const padL = 115, padR = 60, padT = 68, padB = 102;
     const scX = (W - padL - padR) / (L + overL + overR);
     const scY = (H - padT - padB) / (totalH + 0.5);
     const ox = padL + overL * scX;
-    const baseY = H - padB - 18; // Ground ±0.00
+    const baseY = H - padB - 18;
     const fflY = baseY - archState.ffl * scY;
     const sy = elev => fflY - elev * scY;
     const sx = x => ox + x * scX;
@@ -17447,91 +17654,79 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};font-family:system-ui,Segoe UI,Arial,sans-serif;direction:ltr;">`;
     out += hatchDefs(p, uid);
-
     out += `<text x="${W / 2}" y="22" fill="${p.titleText}" font-size="13.5" font-weight="800" text-anchor="middle">Architectural Cross Section (${axis}) — ${isWB ? 'WALL BEARING TYPE' : 'SKELETON TYPE'}</text>`;
 
-    // Grid bubbles at top
-    coords.forEach((c, idx) => {
-      const gx = sx(c);
-      const lbl = isAA ? String(coords.length - idx) : colLabel(idx);
-      out += `<line x1="${gx.toFixed(1)}" y1="54" x2="${gx.toFixed(1)}" y2="${(baseY + 12).toFixed(1)}" stroke="${p.grid}" stroke-width="0.8" stroke-dasharray="7 4 2 4" opacity="0.55"/>`;
-      out += bubble(gx, 44, lbl, p);
-    });
+    if (archState.layers.grid) {
+      coords.forEach((c, idx) => {
+        const gx = sx(c);
+        const lbl = isAA ? String(coords.length - idx) : colLabel(idx);
+        out += `<line x1="${gx.toFixed(1)}" y1="54" x2="${gx.toFixed(1)}" y2="${(baseY + 12).toFixed(1)}" stroke="${p.grid}" stroke-width="0.8" stroke-dasharray="7 4 2 4" opacity="0.55"/>`;
+        out += bubble(gx, 44, lbl, p);
+      });
+    }
 
-    // Ground ±0.00 line & earth hatching
     out += `<line x1="25" y1="${baseY.toFixed(1)}" x2="${(W - 25).toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="${p.ground}" stroke-width="2"/>`;
     for (let x = 35; x < W - 30; x += 22) {
       out += `<line x1="${x}" y1="${baseY.toFixed(1)}" x2="${x - 8}" y2="${(baseY + 9).toFixed(1)}" stroke="${p.ground}" stroke-width="1.2"/>`;
     }
 
-    // Foundation plinth under FFL
     out += `<rect x="${(sx(0) - wt / 2).toFixed(1)}" y="${fflY.toFixed(1)}" width="${(L * scX + wt).toFixed(1)}" height="${(baseY - fflY).toFixed(1)}" fill="${p.pccFill}" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
 
-    // Stories
     for (let st = 0; st < m.nStories; st++) {
       const yBot = sy(st * m.storyH);
       const yTop = sy((st + 1) * m.storyH);
-
-      // Floor slab & cantilever overhang
       const slabX = sx(-overL) - wt / 2;
       const slabW = (L + overL + overR) * scX + wt;
       out += `<rect x="${slabX.toFixed(1)}" y="${yTop.toFixed(1)}" width="${slabW.toFixed(1)}" height="${slabPx.toFixed(1)}" fill="${p.slabFill}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
 
-      // Walls at each grid coordinate
       coords.forEach((c, i) => {
         const wx = sx(c) - wt / 2;
         const hWall = Math.max(2, yBot - (yTop + slabPx));
         out += `<rect x="${wx.toFixed(1)}" y="${(yTop + slabPx).toFixed(1)}" width="${wt.toFixed(1)}" height="${hWall.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
         if (i === 0 || i === coords.length - 1) {
-          // Top beam/lintel edge tick
           out += `<rect x="${wx.toFixed(1)}" y="${(yTop + slabPx).toFixed(1)}" width="${wt.toFixed(1)}" height="12" fill="${p.slabFill}" stroke="${p.wallStroke}" stroke-width="1"/>`;
         }
       });
 
-      // Doors & Windows in elevation inside bays
-      sps.forEach((d, bi) => {
-        const cx = sx(coords[bi] + d / 2);
-        const clearH = yBot - (yTop + slabPx);
-        if (bi === 0) {
-          // Door elevation
-          const dh = Math.min(clearH * 0.72, 2.15 * scY);
-          const dw = Math.min(d * scX * 0.32, 28);
-          out += `<rect x="${(cx - dw / 2).toFixed(1)}" y="${(yBot - dh).toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" fill="${p.bg}" stroke="${p.door}" stroke-width="1.6"/>`;
-          out += `<rect x="${(cx - dw / 2 + 4).toFixed(1)}" y="${(yBot - dh + 5).toFixed(1)}" width="${(dw - 8).toFixed(1)}" height="${(dh * 0.42).toFixed(1)}" fill="none" stroke="${p.door}" stroke-width="1"/>`;
-          out += `<circle cx="${(cx + dw / 2 - 5).toFixed(1)}" cy="${(yBot - dh * 0.45).toFixed(1)}" r="1.6" fill="${p.door}"/>`;
-        } else {
-          // Window elevation
-          const wh = Math.min(clearH * 0.46, 1.30 * scY);
-          const ww = Math.min(d * scX * 0.46, 52);
-          const sill = yBot - Math.min(clearH * 0.30, 0.90 * scY) - wh;
-          out += `<rect x="${(cx - ww / 2).toFixed(1)}" y="${sill.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" fill="${p.bg}" stroke="${p.win}" stroke-width="1.5"/>`;
-          out += `<line x1="${(cx - ww / 6).toFixed(1)}" y1="${sill.toFixed(1)}" x2="${(cx - ww / 6).toFixed(1)}" y2="${(sill + wh).toFixed(1)}" stroke="${p.win}" stroke-width="1.1"/>`;
-          out += `<line x1="${(cx + ww / 6).toFixed(1)}" y1="${sill.toFixed(1)}" x2="${(cx + ww / 6).toFixed(1)}" y2="${(sill + wh).toFixed(1)}" stroke="${p.win}" stroke-width="1.1"/>`;
-        }
-      });
+      if (archState.layers.open) {
+        sps.forEach((d, bi) => {
+          const cx = sx(coords[bi] + d / 2);
+          const clearH = yBot - (yTop + slabPx);
+          if (bi === 0) {
+            const dh = Math.min(clearH * 0.72, 2.15 * scY);
+            const dw = Math.min(d * scX * 0.32, 28);
+            out += `<rect x="${(cx - dw / 2).toFixed(1)}" y="${(yBot - dh).toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" fill="${p.bg}" stroke="${p.door}" stroke-width="1.6"/>`;
+            out += `<rect x="${(cx - dw / 2 + 4).toFixed(1)}" y="${(yBot - dh + 5).toFixed(1)}" width="${(dw - 8).toFixed(1)}" height="${(dh * 0.42).toFixed(1)}" fill="none" stroke="${p.door}" stroke-width="1"/>`;
+            out += `<circle cx="${(cx + dw / 2 - 5).toFixed(1)}" cy="${(yBot - dh * 0.45).toFixed(1)}" r="1.6" fill="${p.door}"/>`;
+          } else {
+            const wh = Math.min(clearH * 0.46, 1.30 * scY);
+            const ww = Math.min(d * scX * 0.46, 52);
+            const sill = yBot - Math.min(clearH * 0.30, 0.90 * scY) - wh;
+            out += `<rect x="${(cx - ww / 2).toFixed(1)}" y="${sill.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" fill="${p.bg}" stroke="${p.win}" stroke-width="1.5"/>`;
+            out += `<line x1="${(cx - ww / 6).toFixed(1)}" y1="${sill.toFixed(1)}" x2="${(cx - ww / 6).toFixed(1)}" y2="${(sill + wh).toFixed(1)}" stroke="${p.win}" stroke-width="1.1"/>`;
+            out += `<line x1="${(cx + ww / 6).toFixed(1)}" y1="${sill.toFixed(1)}" x2="${(cx + ww / 6).toFixed(1)}" y2="${(sill + wh).toFixed(1)}" stroke="${p.win}" stroke-width="1.1"/>`;
+          }
+        });
+      }
 
-      // Roof / Story Level Marker on Left
       const topElev = archState.ffl + (st + 1) * m.storyH;
       out += `<path d="M 86 ${yTop.toFixed(1)} L 93 ${(yTop - 7).toFixed(1)} L 79 ${(yTop - 7).toFixed(1)} z" fill="none" stroke="${p.ground}" stroke-width="1.2"/>`;
       out += `<text x="75" y="${(yTop - 2).toFixed(1)}" fill="${p.dimText}" font-size="9.5" font-weight="800" text-anchor="end">+${topElev.toFixed(2)} m</text>`;
     }
 
-    // Parapet on roof
     const roofY = sy(m.nStories * m.storyH);
     const parH = Math.min(20, 0.50 * scY);
     out += `<rect x="${(sx(-overL) - wt / 2).toFixed(1)}" y="${(roofY - parH).toFixed(1)}" width="${wt.toFixed(1)}" height="${parH.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
     out += `<rect x="${(sx(L + overR) - wt / 2).toFixed(1)}" y="${(roofY - parH).toFixed(1)}" width="${wt.toFixed(1)}" height="${parH.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
 
-    // Ground & FFL level markers
     out += `<text x="75" y="${(fflY - 2).toFixed(1)}" fill="${p.titleText}" font-size="9.5" font-weight="800" text-anchor="end">+${archState.ffl.toFixed(2)} m</text>`;
     out += `<text x="75" y="${(baseY + 12).toFixed(1)}" fill="${p.ground}" font-size="9.5" font-weight="800" text-anchor="end">±0.00 m</text>`;
 
-    // Bottom Dimension Chain
     sps.forEach((d, i) => {
-      out += renderDimH(sx(coords[i]), sx(coords[i + 1]), baseY + 36, d.toFixed(2), p);
+      out += renderDimH(sx(coords[i]), sx(coords[i + 1]), baseY + 34, d.toFixed(2), p);
     });
-    out += renderDimH(sx(0), sx(L), baseY + 56, `Total = ${L.toFixed(2)} m`, p);
-
+    out += renderDimH(sx(0), sx(L), baseY + 52, `Total = ${L.toFixed(2)} m`, p);
+    out += renderTitleBlock(W, H, `ARCHITECTURAL SECTION (${axis})`, isWB ? 'Wall Bearing Type' : 'Skeleton Type', m, p);
     out += `</svg>`;
     return out;
   }
@@ -17540,8 +17735,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const p = palette();
     const isWB = archState.system === 'wallbearing';
     const uid = 'af';
-    const W = 740, H = 560;
-    const padL = 95, padR = 85, padT = 95, padB = 90;
+    const W = 740, H = 590;
+    const padL = 95, padR = 85, padT = 92, padB = 112;
     const sc = Math.min((W - padL - padR) / m.Lx, (H - padT - padB) / m.Ly);
     const ox = padL + ((W - padL - padR) - m.Lx * sc) / 2;
     const oy = padT + ((H - padT - padB) - m.Ly * sc) / 2;
@@ -17550,24 +17745,24 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};font-family:system-ui,Segoe UI,Arial,sans-serif;direction:ltr;">`;
     out += hatchDefs(p, uid);
-    out += `<text x="${W / 2}" y="24" fill="${p.titleText}" font-size="14" font-weight="800" text-anchor="middle">Plan of Foundations — ${isWB ? 'WALL BEARING (STRIP FOOTING)' : 'SKELETON TYPE (ISOLATED + TIE BEAMS)'}</text>`;
+    out += `<text x="${W / 2}" y="22" fill="${p.titleText}" font-size="13.5" font-weight="800" text-anchor="middle">Plan of Foundations — ${isWB ? 'WALL BEARING (STRIP FOOTING)' : 'SKELETON TYPE (ISOLATED + TIE BEAMS)'}</text>`;
 
-    // Grid lines & bubbles
-    m.xs.forEach((x, i) => {
-      const gx = sx(x);
-      out += `<line x1="${gx.toFixed(1)}" y1="${(oy - 44).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(oy + m.Ly * sc + 44).toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
-      out += bubble(gx, oy - 56, colLabel(i), p, '#2563eb');
-      out += bubble(gx, oy + m.Ly * sc + 56, colLabel(i), p, '#2563eb');
-    });
-    m.ys.forEach((y, j) => {
-      const gy = sy(y);
-      out += `<line x1="${(ox - 44).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + m.Lx * sc + 44).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
-      out += bubble(ox - 56, gy, String(j + 1), p, '#2563eb');
-      out += bubble(ox + m.Lx * sc + 56, gy, String(j + 1), p, '#2563eb');
-    });
+    if (archState.layers.grid) {
+      m.xs.forEach((x, i) => {
+        const gx = sx(x);
+        out += `<line x1="${gx.toFixed(1)}" y1="${(oy - 44).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(oy + m.Ly * sc + 44).toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+        out += bubble(gx, oy - 56, colLabel(i), p, '#2563eb');
+        out += bubble(gx, oy + m.Ly * sc + 56, colLabel(i), p, '#2563eb');
+      });
+      m.ys.forEach((y, j) => {
+        const gy = sy(y);
+        out += `<line x1="${(ox - 44).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + m.Lx * sc + 44).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+        out += bubble(ox - 56, gy, String(j + 1), p, '#2563eb');
+        out += bubble(ox + m.Lx * sc + 56, gy, String(j + 1), p, '#2563eb');
+      });
+    }
 
     if (isWB) {
-      // Continuous Strip Footing + PCC
       const stripW = Math.max(22, 0.70 * sc);
       const pccW = stripW + 10;
       m.ys.forEach(y => {
@@ -17590,37 +17785,30 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         out += `<rect x="${(sx(x) - wt / 2).toFixed(1)}" y="${(sy(0) - wt / 2).toFixed(1)}" width="${wt.toFixed(1)}" height="${(m.Ly * sc + wt).toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
       });
     } else {
-      // Isolated RC Footings + PCC + Tie Beams (الميدا)
       const pccS = Math.max(36, 1.55 * sc);
       const rcS = Math.max(26, 1.15 * sc);
       const colS = Math.max(9, 0.32 * sc);
       const tbW = Math.max(6, 0.25 * sc);
-
-      // PCC boxes (only under manually placed columns!)
       m.xs.forEach((x, i) => m.ys.forEach((y, j) => {
         if (!archState.manualCols[`${i},${j}`]) return;
         out += `<rect x="${(sx(x) - pccS / 2).toFixed(1)}" y="${(sy(y) - pccS / 2).toFixed(1)}" width="${pccS.toFixed(1)}" height="${pccS.toFixed(1)}" fill="${p.pccFill}" stroke="${p.footStroke}" stroke-width="1"/>`;
       }));
-      // RC footings (only under manually placed columns!)
       m.xs.forEach((x, i) => m.ys.forEach((y, j) => {
         if (!archState.manualCols[`${i},${j}`]) return;
         out += `<rect x="${(sx(x) - rcS / 2).toFixed(1)}" y="${(sy(y) - rcS / 2).toFixed(1)}" width="${rcS.toFixed(1)}" height="${rcS.toFixed(1)}" fill="${p.footFill}" stroke="${p.footStroke}" stroke-width="1.6"/>`;
       }));
-      // Tie beams (الميدا)
       m.ys.forEach(y => {
         out += `<rect x="${sx(0).toFixed(1)}" y="${(sy(y) - tbW / 2).toFixed(1)}" width="${(m.Lx * sc).toFixed(1)}" height="${tbW.toFixed(1)}" fill="${p.tieBeam}" stroke="${p.footStroke}" stroke-width="1.1"/>`;
       });
       m.xs.forEach(x => {
         out += `<rect x="${(sx(x) - tbW / 2).toFixed(1)}" y="${sy(0).toFixed(1)}" width="${tbW.toFixed(1)}" height="${(m.Ly * sc).toFixed(1)}" fill="${p.tieBeam}" stroke="${p.footStroke}" stroke-width="1.1"/>`;
       });
-      // Columns (only manually placed)
       m.xs.forEach((x, i) => m.ys.forEach((y, j) => {
         if (!archState.manualCols[`${i},${j}`]) return;
         out += `<rect x="${(sx(x) - colS / 2).toFixed(1)}" y="${(sy(y) - colS / 2).toFixed(1)}" width="${colS.toFixed(1)}" height="${colS.toFixed(1)}" fill="${p.colFill}" stroke="${p.colStroke}" stroke-width="1"/>`;
       }));
     }
 
-    // Dimension chains
     m.spX.forEach((dx, i) => {
       out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy - 24, dx.toFixed(2), p);
       out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy + m.Ly * sc + 24, dx.toFixed(2), p);
@@ -17631,9 +17819,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       out += renderDimV(ox + m.Lx * sc + 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
     });
     out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
-
     out += renderFreeCadOverlay(sx, sy, sc, p, 'found');
-    out += `<text x="${W / 2}" y="${H - 12}" fill="${p.textMuted}" font-size="10" font-weight="700" text-anchor="middle">Foundation Depth = -${archState.foundDepth.toFixed(2)} m | ${isWB ? 'Strip Footing + PCC Blinding' : 'Isolated RC Footings + PCC + Tie Beams (الميدا)'}</text>`;
+    if (archState.layers.title) {
+      out += renderNorthArrow(W - 34, 34, p);
+      out += renderScaleBar(18, 22, sc, p);
+    }
+    out += renderTitleBlock(W, H, '2. PLAN OF FOUNDATIONS', isWB ? 'Strip Footing + PCC' : 'Isolated Footings + Tie Beams', m, p);
     out += `</svg>`;
     return out;
   }
@@ -17649,8 +17840,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const isWB = archState.system === 'wallbearing';
     const cant = getCantileverExtents(m);
     const uid = 'asp';
-    const W = 780, H = 560;
-    const padL = 95 + cant.left * 14, padR = 85 + cant.right * 14, padT = 95 + cant.top * 14, padB = 90 + cant.bottom * 14;
+    const W = 780, H = 590;
+    const padL = 95 + cant.left * 14, padR = 85 + cant.right * 14, padT = 92 + cant.top * 14, padB = 112 + cant.bottom * 14;
     const sc = Math.min((W - padL - padR) / m.Lx, (H - padT - padB) / m.Ly);
     const ox = padL + ((W - padL - padR) - m.Lx * sc) / 2;
     const oy = padT + ((H - padT - padB) - m.Ly * sc) / 2;
@@ -17662,23 +17853,23 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};font-family:system-ui,Segoe UI,Arial,sans-serif;direction:ltr;">`;
     out += hatchDefs(p, uid);
-    out += `<text x="${W / 2}" y="24" fill="${p.titleText}" font-size="14" font-weight="800" text-anchor="middle">Structural Plan — ${isWB ? 'WALL BEARING TYPE (BEARING WALLS + SLAB)' : 'SKELETON TYPE (BEAMS + COLUMNS + SLAB)'}</text>`;
+    out += `<text x="${W / 2}" y="22" fill="${p.titleText}" font-size="13.5" font-weight="800" text-anchor="middle">Structural Plan — ${isWB ? 'WALL BEARING TYPE (BEARING WALLS + SLAB)' : 'SKELETON TYPE (BEAMS + COLUMNS + SLAB)'}</text>`;
 
-    // Gridlines & Blue Bubbles
-    m.xs.forEach((x, i) => {
-      const gx = sx(x);
-      out += `<line x1="${gx.toFixed(1)}" y1="${(oy - 44).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(oy + m.Ly * sc + 44).toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
-      out += bubble(gx, oy - 56, colLabel(i), p, '#2563eb');
-      out += bubble(gx, oy + m.Ly * sc + 56, colLabel(i), p, '#2563eb');
-    });
-    m.ys.forEach((y, j) => {
-      const gy = sy(y);
-      out += `<line x1="${(ox - 44).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + m.Lx * sc + 44).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
-      out += bubble(ox - 56, gy, String(j + 1), p, '#2563eb');
-      out += bubble(ox + m.Lx * sc + 56, gy, String(j + 1), p, '#2563eb');
-    });
+    if (archState.layers.grid) {
+      m.xs.forEach((x, i) => {
+        const gx = sx(x);
+        out += `<line x1="${gx.toFixed(1)}" y1="${(oy - 44).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(oy + m.Ly * sc + 44).toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+        out += bubble(gx, oy - 56, colLabel(i), p, '#2563eb');
+        out += bubble(gx, oy + m.Ly * sc + 56, colLabel(i), p, '#2563eb');
+      });
+      m.ys.forEach((y, j) => {
+        const gy = sy(y);
+        out += `<line x1="${(ox - 44).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + m.Lx * sc + 44).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="${p.grid}" stroke-width="0.9" stroke-dasharray="8 4 2 4" opacity="0.65"/>`;
+        out += bubble(ox - 56, gy, String(j + 1), p, '#2563eb');
+        out += bubble(ox + m.Lx * sc + 56, gy, String(j + 1), p, '#2563eb');
+      });
+    }
 
-    // Cantilever Terrace Slabs
     if (cant.top > 0) {
       out += `<rect x="${sx(0).toFixed(1)}" y="${(sy(0) - cant.top * sc).toFixed(1)}" width="${(m.Lx * sc).toFixed(1)}" height="${(cant.top * sc).toFixed(1)}" fill="${p.cantFill}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
       out += diamondTag(sx(m.Lx / 2), sy(0) - cant.top * sc / 2, slabMm, p);
@@ -17697,7 +17888,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     }
 
     if (isWB) {
-      // Hatched load-bearing masonry walls directly supporting slab
       m.ys.forEach(y => {
         out += `<rect x="${(sx(0) - wt / 2).toFixed(1)}" y="${(sy(y) - wt / 2).toFixed(1)}" width="${(m.Lx * sc + wt).toFixed(1)}" height="${wt.toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.6"/>`;
       });
@@ -17705,7 +17895,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         out += `<rect x="${(sx(x) - wt / 2).toFixed(1)}" y="${(sy(0) - wt / 2).toFixed(1)}" width="${wt.toFixed(1)}" height="${(m.Ly * sc + wt).toFixed(1)}" fill="url(#${uid}_hatch)" stroke="${p.wallStroke}" stroke-width="1.6"/>`;
       });
     } else {
-      // Skeleton Type: RC Beams along gridlines + beam size labels + RC Columns
       const bw = Math.max(6, 0.25 * sc);
       m.ys.forEach(y => {
         out += `<rect x="${(sx(0) - bw / 2).toFixed(1)}" y="${(sy(y) - bw / 2).toFixed(1)}" width="${(m.Lx * sc + bw).toFixed(1)}" height="${bw.toFixed(1)}" fill="${p.tieBeam}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
@@ -17713,12 +17902,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       m.xs.forEach(x => {
         out += `<rect x="${(sx(x) - bw / 2).toFixed(1)}" y="${(sy(0) - bw / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${(m.Ly * sc + bw).toFixed(1)}" fill="${p.tieBeam}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
       });
-      // Beam Labels (compact, horizontal on top/bottom/mid bays)
       m.spX.forEach((dx, i) => {
         const cx = sx(m.xs[i] + dx / 2);
         out += `<text x="${cx.toFixed(1)}" y="${(sy(0) - bw - 3).toFixed(1)}" fill="#1d4ed8" font-size="8" font-weight="700" text-anchor="middle">${beamLbl}</text>`;
       });
-      // Columns (only manually placed)
       const cw = Math.max(9, 0.34 * sc);
       m.xs.forEach((x, i) => m.ys.forEach((y, j) => {
         if (!archState.manualCols[`${i},${j}`]) return;
@@ -17727,7 +17914,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       }));
     }
 
-    // Red Diamond Slab Thickness Tags in each bay
     m.spY.forEach((dy, j) => {
       m.spX.forEach((dx, i) => {
         const cx = sx(m.xs[i] + dx / 2);
@@ -17737,18 +17923,17 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       });
     });
 
-    // Section Cut Lines A-A & B-B
-    const secAX = sx(m.xs[Math.min(1, m.xs.length - 1)] + (m.spX[Math.min(1, m.spX.length - 1)] || 1) * 0.35);
-    out += `<line x1="${secAX.toFixed(1)}" y1="${(oy - 32).toFixed(1)}" x2="${secAX.toFixed(1)}" y2="${(oy + m.Ly * sc + 32).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>`;
-    out += `<text x="${(secAX + 14).toFixed(1)}" y="${(oy - 28).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800">A</text>`;
-    out += `<text x="${(secAX + 14).toFixed(1)}" y="${(oy + m.Ly * sc + 36).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800">A</text>`;
+    if (archState.layers.sec) {
+      const secAX = sx(m.xs[Math.min(1, m.xs.length - 1)] + (m.spX[Math.min(1, m.spX.length - 1)] || 1) * 0.35);
+      out += `<line x1="${secAX.toFixed(1)}" y1="${(oy - 32).toFixed(1)}" x2="${secAX.toFixed(1)}" y2="${(oy + m.Ly * sc + 32).toFixed(1)}" stroke="${p.secLine}" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>`;
+      out += `<text x="${(secAX + 14).toFixed(1)}" y="${(oy - 28).toFixed(1)}" fill="${p.secLine}" font-size="10.5" font-weight="800">A</text>`;
+      out += `<text x="${(secAX + 14).toFixed(1)}" y="${(oy + m.Ly * sc + 36).toFixed(1)}" fill="${p.secLine}" font-size="10.5" font-weight="800">A</text>`;
+      const secBY = sy(m.ys[Math.min(1, m.ys.length - 1)] + (m.spY[Math.min(1, m.spY.length - 1)] || 1) * 0.45);
+      out += `<line x1="${(ox - 32).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox + m.Lx * sc + 32).toFixed(1)}" y2="${secBY.toFixed(1)}" stroke="${p.secLine}" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>`;
+      out += `<text x="${(ox - 36).toFixed(1)}" y="${(secBY - 10).toFixed(1)}" fill="${p.secLine}" font-size="10.5" font-weight="800" text-anchor="middle">B</text>`;
+      out += `<text x="${(ox + m.Lx * sc + 32).toFixed(1)}" y="${(secBY - 10).toFixed(1)}" fill="${p.secLine}" font-size="10.5" font-weight="800" text-anchor="middle">B</text>`;
+    }
 
-    const secBY = sy(m.ys[Math.min(1, m.ys.length - 1)] + (m.spY[Math.min(1, m.spY.length - 1)] || 1) * 0.45);
-    out += `<line x1="${(ox - 32).toFixed(1)}" y1="${secBY.toFixed(1)}" x2="${(ox + m.Lx * sc + 32).toFixed(1)}" y2="${secBY.toFixed(1)}" stroke="${p.secLine}" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>`;
-    out += `<text x="${(ox - 36).toFixed(1)}" y="${(secBY - 10).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800" text-anchor="middle">B</text>`;
-    out += `<text x="${(ox + m.Lx * sc + 32).toFixed(1)}" y="${(secBY - 10).toFixed(1)}" fill="${p.secLine}" font-size="11" font-weight="800" text-anchor="middle">B</text>`;
-
-    // Dimension chains
     m.spX.forEach((dx, i) => {
       out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy - 24, dx.toFixed(2), p);
       out += renderDimH(sx(m.xs[i]), sx(m.xs[i + 1]), oy + m.Ly * sc + 24, dx.toFixed(2), p);
@@ -17759,9 +17944,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       out += renderDimV(ox + m.Lx * sc + 24, sy(m.ys[j]), sy(m.ys[j + 1]), dy.toFixed(2), p);
     });
     out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
-
     out += renderFreeCadOverlay(sx, sy, sc, p, 'struct');
-    out += `<text x="${W / 2}" y="${H - 10}" fill="${p.textMuted}" font-size="9.5" font-weight="700" text-anchor="middle">Red Diamond = Slab Thickness (mm) | ${isWB ? 'Continuous Bearing Walls (No Beams/Columns)' : 'RC Beams + Columns + Solid Slab'}</text>`;
+    if (archState.layers.title) {
+      out += renderNorthArrow(W - 34, 34, p);
+      out += renderScaleBar(18, 22, sc, p);
+    }
+    out += renderTitleBlock(W, H, '5. STRUCTURAL SLAB PLAN', 'Red Diamond = Slab Thickness (mm)', m, p);
     out += `</svg>`;
     return out;
   }
@@ -17778,14 +17966,14 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const overR = isAA ? cant.bottom : cant.right;
     const uid = isAA ? 'ssa' : 'ssb';
 
-    const W = 740, H = 440;
+    const W = 740, H = 470;
     const fd = Math.max(1.2, archState.foundDepth);
     const pccH = 0.30, rcH = 0.60, tieH = 0.60;
     const topWorld = archState.ffl + m.nStories * m.storyH + 0.35;
     const botWorld = -fd - pccH;
     const worldH = topWorld - botWorld;
 
-    const padL = 105, padR = 72, padT = 62, padB = 78;
+    const padL = 105, padR = 72, padT = 62, padB = 108;
     const scX = (W - padL - padR) / (L + overL + overR);
     const scY = (H - padT - padB) / worldH;
     const ox = padL + overL * scX;
@@ -17798,29 +17986,27 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     out += hatchDefs(p, uid);
     out += `<text x="${W / 2}" y="22" fill="${p.titleText}" font-size="13.5" font-weight="800" text-anchor="middle">Structural Cross Section (${axis}) — ${isWB ? 'WALL BEARING TYPE' : 'SKELETON TYPE'}</text>`;
 
-    // Grid bubbles
-    coords.forEach((c, idx) => {
-      const gx = sx(c);
-      const lbl = isAA ? String(coords.length - idx) : colLabel(idx);
-      out += `<line x1="${gx.toFixed(1)}" y1="50" x2="${gx.toFixed(1)}" y2="${(sy(botWorld) + 12).toFixed(1)}" stroke="${p.grid}" stroke-width="0.8" stroke-dasharray="7 4 2 4" opacity="0.5"/>`;
-      out += bubble(gx, 41, lbl, p);
-    });
+    if (archState.layers.grid) {
+      coords.forEach((c, idx) => {
+        const gx = sx(c);
+        const lbl = isAA ? String(coords.length - idx) : colLabel(idx);
+        out += `<line x1="${gx.toFixed(1)}" y1="50" x2="${gx.toFixed(1)}" y2="${(sy(botWorld) + 12).toFixed(1)}" stroke="${p.grid}" stroke-width="0.8" stroke-dasharray="7 4 2 4" opacity="0.5"/>`;
+        out += bubble(gx, 41, lbl, p);
+      });
+    }
 
-    // Ground ±0.00 line & earth hatching
     const gY = sy(0);
     out += `<line x1="28" y1="${gY.toFixed(1)}" x2="${(W - 28).toFixed(1)}" y2="${gY.toFixed(1)}" stroke="${p.ground}" stroke-width="2"/>`;
     for (let x = 36; x < W - 36; x += 22) {
       out += `<line x1="${x}" y1="${gY.toFixed(1)}" x2="${x - 8}" y2="${(gY + 8).toFixed(1)}" stroke="${p.ground}" stroke-width="1.2"/>`;
     }
 
-    // Foundation substructure at each gridline
     const pccW = Math.max(38, (isWB ? 1.10 : 2.00) * scX);
     const rcW = Math.max(26, (isWB ? 0.70 : 1.40) * scX);
     const pccTop = sy(-fd + pccH);
     const pccBot = sy(-fd);
     const rcTop = sy(-fd + pccH + rcH);
 
-    // Ground Tie Beam (الميدا) at ±0.00 for Skeleton Type
     if (!isWB) {
       const tbTop = sy(0.0);
       const tbH = Math.max(10, tieH * scY);
@@ -17829,78 +18015,173 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     coords.forEach(c => {
       const gx = sx(c);
-      // PCC Blinding
       out += `<rect x="${(gx - pccW / 2).toFixed(1)}" y="${pccTop.toFixed(1)}" width="${pccW.toFixed(1)}" height="${(pccBot - pccTop).toFixed(1)}" fill="${p.pccFill}" stroke="${p.footStroke}" stroke-width="1.1"/>`;
-      // RC Footing / Strip Footing
       out += `<rect x="${(gx - rcW / 2).toFixed(1)}" y="${rcTop.toFixed(1)}" width="${rcW.toFixed(1)}" height="${(pccTop - rcTop).toFixed(1)}" fill="${p.footFill}" stroke="${p.footStroke}" stroke-width="1.5"/>`;
-      // Column neck / Plinth wall up to ±0.00
       out += `<rect x="${(gx - wt / 2).toFixed(1)}" y="${gY.toFixed(1)}" width="${wt.toFixed(1)}" height="${(rcTop - gY).toFixed(1)}" fill="${isWB ? `url(#${uid}_hatch)` : p.tieBeam}" stroke="${p.wallStroke}" stroke-width="1.3"/>`;
     });
 
-    // Superstructure Stories (RC Columns + Drop Beams OR Bearing Walls + Ring Beam)
     for (let st = 0; st < m.nStories; st++) {
       const zBot = st === 0 ? 0 : (archState.ffl + st * m.storyH);
       const zTop = archState.ffl + (st + 1) * m.storyH;
       const yBot = sy(zBot);
       const yTop = sy(zTop);
-
-      // Slab & overhang
       const slabX = sx(-overL) - wt / 2;
       const slabW = (L + overL + overR) * scX + wt;
       out += `<rect x="${slabX.toFixed(1)}" y="${yTop.toFixed(1)}" width="${slabW.toFixed(1)}" height="${slabPx.toFixed(1)}" fill="${p.slabFill}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
 
-      // Vertical supports + drop beam / ring beam
       coords.forEach(c => {
         const gx = sx(c) - wt / 2;
         out += `<rect x="${gx.toFixed(1)}" y="${(yTop + slabPx).toFixed(1)}" width="${wt.toFixed(1)}" height="${Math.max(4, yBot - (yTop + slabPx)).toFixed(1)}" fill="${isWB ? `url(#${uid}_hatch)` : p.footFill}" stroke="${p.wallStroke}" stroke-width="1.4"/>`;
-        // Drop Beam or Lintel/Ring Beam
         const bmH = Math.max(9, (isWB ? 0.25 : 0.45) * scY);
         out += `<rect x="${(gx - 2).toFixed(1)}" y="${(yTop + slabPx).toFixed(1)}" width="${(wt + 4).toFixed(1)}" height="${bmH.toFixed(1)}" fill="${p.slabFill}" stroke="${p.wallStroke}" stroke-width="1.2"/>`;
       });
 
-      // Roof/Story Level Marker + slab thickness callout
       out += `<text x="68" y="${(yTop + 4).toFixed(1)}" fill="${p.dimText}" font-size="9.5" font-weight="800" text-anchor="end">(+${zTop.toFixed(2)})</text>`;
       out += `<text x="${(sx(L + overR) + wt / 2 + 8).toFixed(1)}" y="${(yTop + slabPx + 2).toFixed(1)}" fill="#1d4ed8" font-size="8.5" font-weight="700">${m.slabH.toFixed(2)}</text>`;
     }
 
-    // Left Elevation Markers (±0.00 and -fd)
     out += `<text x="68" y="${(gY + 4).toFixed(1)}" fill="${p.ground}" font-size="9.5" font-weight="800" text-anchor="end">(±0.00)</text>`;
     out += `<text x="68" y="${(pccBot + 3).toFixed(1)}" fill="#1d4ed8" font-size="9.5" font-weight="800" text-anchor="end">(-${fd.toFixed(2)})</text>`;
 
-    // Right Footing Vertical Dimension ticks (0.6 / 0.6 / 0.3)
     const rx = W - 46;
     out += renderDimV(rx, rcTop, pccTop, rcH.toFixed(1), p);
     out += renderDimV(rx, pccTop, pccBot, pccH.toFixed(1), p);
     out += renderDimV(rx, gY, rcTop, tieH.toFixed(1), p);
 
-    // Bottom Dimension Chain
     const dimY = pccBot + 24;
     sps.forEach((d, i) => {
       out += renderDimH(sx(coords[i]), sx(coords[i + 1]), dimY, d.toFixed(2), p);
     });
     out += renderDimH(sx(0), sx(L), dimY + 20, `Total = ${L.toFixed(2)} m | ${isWB ? 'Strip B=0.70 / PCC=1.10 m' : 'RC=1.40 / PCC=2.00 m'}`, p);
-
+    out += renderTitleBlock(W, H, `STRUCTURAL SECTION (${axis})`, isWB ? 'Strip Footing + PCC' : 'Isolated RC + Tie Beam', m, p);
     out += `</svg>`;
     return out;
   }
 
-    function updateSystemButtons() {
+  function renderSchedules(m) {
+    const wrap = document.getElementById('archSchedulesWrap');
+    if (!wrap) return;
+    const rows = [];
+    const doorCounts = {};
+    const winCounts = {};
+    let assignedArea = 0;
+
+    m.spY.forEach((dy, j) => {
+      m.spX.forEach((dx, i) => {
+        const room = archState.bayRooms[`${i},${j}`];
+        if (!room) return;
+        const area = dx * dy;
+        assignedArea += area;
+        const sp = OPENING_SPEC[room] || { d: 'D2', dw: '0.90 × 2.10 m', dType: 'باب داخلي', w: 'W2', ww: '1.20 × 1.20 m' };
+        if (sp.d && sp.d !== '—') doorCounts[sp.d] = (doorCounts[sp.d] || { qty: 0, size: sp.dw, type: sp.dType }), doorCounts[sp.d].qty++;
+        if (sp.w && sp.w !== '—') winCounts[sp.w] = (winCounts[sp.w] || { qty: 0, size: sp.ww }), winCounts[sp.w].qty++;
+        rows.push({ bay: `${colLabel(i)}-${colLabel(i + 1)} / ${j + 1}-${j + 2}`, room, ar: ROOM_AR[room] || room, dim: `${dx.toFixed(2)}×${dy.toFixed(2)}`, area, d: sp.d, w: sp.w });
+      });
+    });
+
+    const totalArea = m.Lx * m.Ly;
+    const unassigned = Math.max(0, totalArea - assignedArea);
+
+    let roomHtml = `<div class="rounded-lg border border-slate-700 bg-slate-950/70 overflow-hidden">
+      <div class="px-2.5 py-1.5 bg-slate-800/80 font-bold text-emerald-300 flex items-center justify-between">
+        <span>جدول المساحات والفراغات (${rows.length})</span>
+        <span class="font-mono text-[10px] text-slate-300">${assignedArea.toFixed(1)} / ${totalArea.toFixed(1)} m²</span>
+      </div>`;
+    if (!rows.length) {
+      roomHtml += `<div class="p-3 text-slate-400 text-center">لم يتم تخصيص غرف بعد — اضغط «✨ توزيع غرف مقترح» أو انقر على الباكيات في المسقط المعماري.</div>`;
+    } else {
+      roomHtml += `<div class="overflow-x-auto"><table class="w-full text-right border-collapse text-[10.5px]">
+        <thead><tr class="bg-slate-900 text-slate-400 border-b border-slate-700">
+          <th class="p-1.5">الفراغ</th><th class="p-1.5">الباكية</th><th class="p-1.5">الأبعاد (m)</th><th class="p-1.5">المساحة (m²)</th><th class="p-1.5">الفتحات</th>
+        </tr></thead><tbody>` +
+        rows.map(r => `<tr class="border-b border-slate-800/70 text-slate-200">
+          <td class="p-1.5 font-bold">${escHtml(r.ar)} <span class="text-[9.5px] text-slate-400">(${escHtml(r.room)})</span></td>
+          <td class="p-1.5 font-mono text-[10px] text-slate-400">${r.bay}</td>
+          <td class="p-1.5 font-mono">${r.dim}</td>
+          <td class="p-1.5 font-mono font-bold text-emerald-300">${r.area.toFixed(2)}</td>
+          <td class="p-1.5 font-mono text-[10px] text-sky-300">${r.d}${r.w !== '—' ? ' / ' + r.w : ''}</td>
+        </tr>`).join('') +
+        `<tr class="bg-slate-900/90 font-bold text-emerald-200">
+          <td class="p-1.5" colspan="3">إجمالي المساحة المخصصة (غير مخصص: ${unassigned.toFixed(1)} m²)</td>
+          <td class="p-1.5 font-mono">${assignedArea.toFixed(2)} m²</td>
+          <td class="p-1.5 font-mono text-[10px]">${((assignedArea / Math.max(0.1, totalArea)) * 100).toFixed(0)}%</td>
+        </tr></tbody></table></div>`;
+    }
+    roomHtml += `</div>`;
+
+    const dKeys = Object.keys(doorCounts).sort();
+    const wKeys = Object.keys(winCounts).sort();
+    let opHtml = `<div class="rounded-lg border border-slate-700 bg-slate-950/70 overflow-hidden">
+      <div class="px-2.5 py-1.5 bg-slate-800/80 font-bold text-sky-300">جدول الأبواب والشبابيك المقترح</div>`;
+    if (!dKeys.length && !wKeys.length) {
+      opHtml += `<div class="p-3 text-slate-400 text-center">سيظهر حصر الأبواب والشبابيك تلقائياً بمجرد تخصيص الغرف.</div>`;
+    } else {
+      opHtml += `<div class="overflow-x-auto"><table class="w-full text-right border-collapse text-[10.5px]">
+        <thead><tr class="bg-slate-900 text-slate-400 border-b border-slate-700">
+          <th class="p-1.5">الرمز</th><th class="p-1.5">النوع</th><th class="p-1.5">المقاس (W×H)</th><th class="p-1.5">العدد</th>
+        </tr></thead><tbody>` +
+        dKeys.map(k => `<tr class="border-b border-slate-800/70 text-slate-200">
+          <td class="p-1.5 font-mono font-bold text-sky-300">${k}</td>
+          <td class="p-1.5">${doorCounts[k].type}</td>
+          <td class="p-1.5 font-mono">${doorCounts[k].size}</td>
+          <td class="p-1.5 font-mono font-bold">${doorCounts[k].qty}</td>
+        </tr>`).join('') +
+        wKeys.map(k => `<tr class="border-b border-slate-800/70 text-slate-200">
+          <td class="p-1.5 font-mono font-bold text-cyan-300">${k}</td>
+          <td class="p-1.5">شباك ألمنيوم / زجاج</td>
+          <td class="p-1.5 font-mono">${winCounts[k].size}</td>
+          <td class="p-1.5 font-mono font-bold">${winCounts[k].qty}</td>
+        </tr>`).join('') +
+        `</tbody></table></div>`;
+    }
+    opHtml += `</div>`;
+
+    wrap.innerHTML = roomHtml + opHtml;
+  }
+
+  function applyPlateFilter() {
+    document.querySelectorAll('[data-arch-plate]').forEach(el => {
+      const pName = el.getAttribute('data-arch-plate');
+      const show = archState.plateFilter === 'all' || archState.plateFilter === pName;
+      el.classList.toggle('hidden', !show);
+    });
+    document.querySelectorAll('.arch-filter-btn').forEach(btn => {
+      const active = btn.dataset.plate === archState.plateFilter;
+      btn.className = active
+        ? 'arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-emerald-600 text-white border-emerald-400'
+        : 'arch-filter-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 text-slate-300 border-slate-600';
+    });
+  }
+
+  function updateSystemButtons() {
     const sk = document.getElementById('btnArchSysSkeleton');
     const wb = document.getElementById('btnArchSysWB');
-    if (!sk || !wb) return;
-    if (archState.system === 'skeleton') {
-      sk.className = 'px-2 py-2 rounded-lg text-[11px] font-bold border bg-emerald-600/25 border-emerald-400 text-emerald-200';
-      wb.className = 'px-2 py-2 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-600 text-slate-300';
-    } else {
-      wb.className = 'px-2 py-2 rounded-lg text-[11px] font-bold border bg-orange-600/25 border-orange-400 text-orange-200';
-      sk.className = 'px-2 py-2 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-600 text-slate-300';
+    if (sk && wb) {
+      if (archState.system === 'skeleton') {
+        sk.className = 'px-2 py-1.5 rounded-lg text-[11px] font-bold border bg-emerald-600/25 border-emerald-400 text-emerald-200 leading-tight';
+        wb.className = 'px-2 py-1.5 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-600 text-slate-300 leading-tight';
+      } else {
+        wb.className = 'px-2 py-1.5 rounded-lg text-[11px] font-bold border bg-orange-600/25 border-orange-400 text-orange-200 leading-tight';
+        sk.className = 'px-2 py-1.5 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-600 text-slate-300 leading-tight';
+      }
     }
     const b1 = document.getElementById('badgeArchPlanSys');
     const b2 = document.getElementById('badgeArchFoundSys');
+    const b3 = document.getElementById('badgeArchStructPlanSys');
     if (b1) b1.textContent = archState.system === 'skeleton' ? 'SKELETON TYPE' : 'WALL BEARING TYPE';
     if (b2) b2.textContent = archState.system === 'skeleton' ? 'ISOLATED + TIE BEAMS' : 'STRIP FOOTING + PCC';
-    const b3 = document.getElementById('badgeArchStructPlanSys');
     if (b3) b3.textContent = archState.system === 'skeleton' ? 'SKELETON TYPE (BEAMS + COLS)' : 'WALL BEARING TYPE (WALLS + SLAB)';
+    const modeBadge = document.getElementById('badgeArchToolMode');
+    if (modeBadge) {
+      if (archState.colMode && archState.system === 'skeleton') {
+        modeBadge.textContent = 'وضع الأعمدة مفعّل';
+        modeBadge.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded bg-sky-500 text-white border border-sky-200';
+      } else {
+        const lbl = archState.selectedBrush ? (ROOM_AR[archState.selectedBrush] || archState.selectedBrush) : 'مسح باكية';
+        modeBadge.textContent = `فرشاة: ${lbl}`;
+        modeBadge.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-500/30';
+      }
+    }
   }
 
   function renderArchSuite() {
@@ -17913,14 +18194,17 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (sum) {
       const area = m.Lx * m.Ly;
       const totH = archState.ffl + m.nStories * m.storyH;
+      const roomCnt = Object.keys(archState.bayRooms).length;
+      const totBays = m.spX.length * m.spY.length;
       sum.innerHTML = [
         ['أبعاد المبنى', `${m.Lx.toFixed(2)} × ${m.Ly.toFixed(2)} m`],
         ['المساحة الأرضية', `${area.toFixed(1)} m²`],
         ['الطوابق', `${m.nStories} × ${m.storyH.toFixed(2)} m`],
         ['منسوب السطح', `+${totH.toFixed(2)} m`],
-        ['عمق التأسيس', `-${archState.foundDepth.toFixed(2)} m`]
+        ['عمق التأسيس', `-${archState.foundDepth.toFixed(2)} m`],
+        ['الغرف المخصصة', `${roomCnt} / ${totBays} باكية`]
       ].map(([k, v]) =>
-        `<div class="bg-slate-900 border border-slate-700 rounded-lg p-2"><div class="text-slate-400 text-[10px]">${k}</div><div class="text-emerald-300 font-extrabold font-mono mt-0.5">${v}</div></div>`
+        `<div class="bg-slate-900 border border-slate-700 rounded-lg p-1.5 sm:p-2"><div class="text-slate-400 text-[9.5px]">${k}</div><div class="text-emerald-300 font-extrabold font-mono text-[11px] mt-0.5">${v}</div></div>`
       ).join('');
     }
 
@@ -17934,11 +18218,16 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       ['svgArchStructSecAAWrap', buildStructuralSectionSVG(m, 'A-A')],
       ['svgArchStructSecBBWrap', buildStructuralSectionSVG(m, 'B-B')]
     ];
+
+    const fc = archState.freeCad;
+    const fcTotal = fc.cols.length + fc.beams.length + fc.slabs.length;
+    const cadBadge = document.getElementById('cadCountBadge');
+    if (cadBadge) cadBadge.textContent = String(fcTotal);
     const cadSum = document.getElementById('cadElementsSummary');
     if (cadSum) {
-      const fc = archState.freeCad;
-      cadSum.innerHTML = `العناصر المرسومة يدوياً: <b class="text-emerald-300">${fc.cols.length} عمود حر</b> · <b class="text-sky-300">${fc.beams.length} بيم مخصص</b> · <b class="text-amber-300">${fc.slabs.length} بلاطة/تراس</b> (تُحفَظ تلقائياً وتظهر في المعماري والإنشائي والأساسات).`;
+      cadSum.innerHTML = `العناصر المرسومة يدوياً: <b class="text-emerald-300">${fc.cols.length} عمود حر</b> · <b class="text-sky-300">${fc.beams.length} بيم مخصص</b> · <b class="text-amber-300">${fc.slabs.length} بلاطة/تراس</b>.`;
     }
+
     const colRep = document.getElementById('archColReport');
     if (colRep) {
       if (archState.system === 'wallbearing') {
@@ -17946,7 +18235,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       } else {
         const keys = Object.keys(archState.manualCols).filter(k => archState.manualCols[k]);
         if (!keys.length) {
-          colRep.innerHTML = '<div class="text-slate-300">لا توجد أعمدة موضوعة حالياً (التوزيع ليس تلقائياً). اضغط زر <b class="text-sky-300">«وضع/إزالة الأعمدة يدوياً»</b> ثم انقر على تقاطعات المحاور لوضع الأعمدة وفحص مدى ملاءمة مكان كل عمود.</div>';
+          colRep.innerHTML = '<div class="text-slate-300">لا توجد أعمدة موضوعة حالياً. استخدم <b class="text-indigo-300">«⚡ توزيع أعمدة»</b> أو فعّل <b class="text-sky-300">«وضع/إزالة الأعمدة يدوياً»</b> ثم انقر على تقاطعات المحاور.</div>';
         } else {
           const evals = keys.map(k => {
             const [ci, cj] = k.split(',').map(Number);
@@ -17961,15 +18250,15 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           </div>`;
           if (badList.length) {
             h += `<ul class="list-disc pr-5 text-rose-300 space-y-0.5 mt-1">` +
-              badList.map(b => `<li><b>عمود (${b.label}):</b> ${b.reason}</li>`).join('') +
-              `</ul>`;
+              badList.map(b => `<li><b>عمود (${b.label}):</b> ${b.reason}</li>`).join('') + `</ul>`;
           } else {
-            h += `<div class="text-emerald-300 text-[10.5px]">جميع الأعمدة الموضوعة في أماكن إنشائية ومعمارية مناسبة.</div>`;
+            h += `<div class="text-emerald-300 text-[10px]">جميع الأعمدة الموضوعة في أماكن إنشائية ومعمارية مناسبة.</div>`;
           }
           colRep.innerHTML = h;
         }
       }
     }
+
     wraps.forEach(([id, svg]) => {
       const el = document.getElementById(id);
       if (el) {
@@ -17977,6 +18266,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         el.innerHTML = svg;
       }
     });
+
+    renderSchedules(m);
+    applyPlateFilter();
   }
 
   function printArchPlates() {
@@ -17984,20 +18276,19 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (!grid) return;
     const projName = (typeof state !== 'undefined' && state.projectName ? state.projectName : 'project').replace(/[^a-zA-Z0-9؀-ۿ]/g, '_');
     const dt = new Date().toLocaleDateString('en-GB');
-    const htmlDoc = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>اللوحات المعمارية والإنشائية — ${projName}</title><style>@page{size:A4;margin:10mm;}body{font-family:system-ui,Arial,sans-serif;background:#fff;color:#0f172a;padding:10px;margin:0;}header{border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}header h2{margin:0;font-size:15px;}header span{font-size:11px;color:#475569;}h3{margin:8px 0 4px;font-size:13px;color:#991b1b;}div.arch-plate{page-break-inside:avoid;border:1px solid #cbd5e1;border-radius:6px;padding:8px;margin-bottom:12px;background:#fff;}svg{max-width:100%;height:auto;display:block;margin:0 auto;}@media print{.no-print{display:none!important;}}</style></head><body><header><h2>SAAD structLab pro — اللوحات المعمارية والإنشائية (${projName})</h2><span>نسخة بدون نت · ${dt}</span></header><div class="no-print" style="margin-bottom:10px;"><button onclick="window.print()" style="background:#0f172a;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-weight:700;cursor:pointer;">🖨️ طباعة / حفظ PDF بدون نت</button></div>${grid.innerHTML}</body></html>`;
+    const clone = grid.cloneNode(true);
+    clone.querySelectorAll('.hidden').forEach(el => el.classList.remove('hidden'));
+    clone.querySelectorAll('.no-print').forEach(el => el.remove());
+    const htmlDoc = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>اللوحات المعمارية والإنشائية — ${projName}</title><style>@page{size:A4;margin:10mm;}body{font-family:system-ui,Arial,sans-serif;background:#fff;color:#0f172a;padding:10px;margin:0;}header{border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}header h2{margin:0;font-size:15px;}header span{font-size:11px;color:#475569;}h3{margin:8px 0 4px;font-size:13px;color:#991b1b;}div.arch-plate{page-break-inside:avoid;border:1px solid #cbd5e1;border-radius:6px;padding:8px;margin-bottom:12px;background:#fff;}svg{max-width:100%;height:auto;display:block;margin:0 auto;}table{width:100%;border-collapse:collapse;font-size:10px;}th,td{border:1px solid #cbd5e1;padding:4px;text-align:right;}@media print{.no-print{display:none!important;}}</style></head><body><header><h2>SAAD structLab pro — اللوحات المعمارية والإنشائية (${projName})</h2><span>نسخة بدون نت · ${dt}</span></header><div class="no-print" style="margin-bottom:10px;"><button onclick="window.print()" style="background:#0f172a;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-weight:700;cursor:pointer;">🖨️ طباعة / حفظ PDF بدون نت</button></div>${clone.innerHTML}</body></html>`;
     const fname = `SAAD_Arch_Plates_${projName}.html`;
-    // Always offer offline downloadable HTML copy + snapshot
     if (typeof window.__saadSaveOfflineSnapshot === 'function') {
       try { window.__saadSaveOfflineSnapshot(fname, htmlDoc, 'text/html'); } catch(e) {}
     }
-    // Try hidden iframe print (works cleanly offline without pop-up blockers)
     let printed = false;
     try {
       const w = window.open('', '_blank');
       if (w && w.document) {
-        w.document.open();
-        w.document.write(htmlDoc);
-        w.document.close();
+        w.document.open(); w.document.write(htmlDoc); w.document.close();
         setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 250);
         printed = true;
       }
@@ -18020,6 +18311,23 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     }
   }
 
+  function downloadSvgFromWrap(wrapId, baseName) {
+    const wrap = document.getElementById(wrapId);
+    const svg = wrap ? wrap.querySelector('svg') : null;
+    if (!svg) return;
+    const raw = '<?xml version="1.0" encoding="UTF-8"?>\n' + svg.outerHTML;
+    const blob = new Blob([raw], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `SAAD_${baseName}.svg`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (typeof showToast === 'function') showToast(`تم تصدير ${baseName}.svg`);
+  }
+
   function bindArchControls() {
     const byId = id => document.getElementById(id);
     if (byId('btnArchSysSkeleton')) byId('btnArchSysSkeleton').onclick = () => { archState.system = 'skeleton'; renderArchSuite(); };
@@ -18030,6 +18338,107 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (byId('inpArchFoundDepth')) byId('inpArchFoundDepth').oninput = e => { archState.foundDepth = Math.max(0.5, Number(e.target.value) || 1.8); renderArchSuite(); };
     if (byId('selArchWallT')) byId('selArchWallT').onchange = e => { archState.wallT = Number(e.target.value) || 0.25; renderArchSuite(); };
     if (byId('selArchTheme')) byId('selArchTheme').onchange = e => { archState.theme = e.target.value === 'cad' ? 'cad' : 'paper'; renderArchSuite(); };
+
+    // Layer toggles
+    const layerMap = [
+      ['chkArchLyrFurn', 'furn'],
+      ['chkArchLyrOpen', 'open'],
+      ['chkArchLyrDims', 'dims'],
+      ['chkArchLyrGrid', 'grid'],
+      ['chkArchLyrAreas', 'areas'],
+      ['chkArchLyrSec', 'sec'],
+      ['chkArchLyrTitle', 'title']
+    ];
+    layerMap.forEach(([id, key]) => {
+      const el = byId(id);
+      if (!el) return;
+      el.checked = !!archState.layers[key];
+      el.addEventListener('change', () => {
+        archState.layers[key] = el.checked;
+        saveLayers();
+        renderArchSuite();
+      });
+    });
+
+    // Plate filter buttons
+    document.querySelectorAll('.arch-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        archState.plateFilter = btn.dataset.plate || 'all';
+        applyPlateFilter();
+      });
+    });
+
+    // Smart Auto-Layout for Rooms
+    if (byId('btnArchAutoLayout')) {
+      byId('btnArchAutoLayout').onclick = () => {
+        const m = getModel();
+        const nx = m.spX.length, ny = m.spY.length;
+        const rooms = {};
+        const order = ['Reception', 'Entrance', 'Living Room', 'Hall', 'Kitchen', 'Bath Room', 'Bed Room', 'Bed Room', 'Bed Room'];
+        let k = 0;
+        for (let j = 0; j < ny; j++) {
+          for (let i = 0; i < nx; i++) {
+            const area = m.spX[i] * m.spY[j];
+            if (j === 0 && i === 0) rooms[`${i},${j}`] = 'Entrance';
+            else if (area < 7.5) rooms[`${i},${j}`] = 'Bath Room';
+            else if (j === ny - 1) rooms[`${i},${j}`] = 'Bed Room';
+            else rooms[`${i},${j}`] = order[Math.min(order.length - 1, k++)] || 'Bed Room';
+          }
+        }
+        archState.bayRooms = rooms;
+        try { localStorage.setItem('saad_arch_bay_rooms_v1', JSON.stringify(archState.bayRooms)); } catch (e) {}
+        renderArchSuite();
+        if (typeof showToast === 'function') showToast('تم إنشاء توزيع غرف مقترح — يمكنك تعديل أي باكية بالنقر عليها.');
+      };
+    }
+
+    // Smart Auto-Place Columns on Grid Intersections
+    if (byId('btnArchAutoCols')) {
+      byId('btnArchAutoCols').onclick = () => {
+        const m = getModel();
+        archState.system = 'skeleton';
+        const cols = {};
+        m.xs.forEach((_, i) => m.ys.forEach((__, j) => {
+          cols[`${i},${j}`] = true;
+        }));
+        archState.manualCols = cols;
+        try { localStorage.setItem('saad_arch_manual_cols_v1', JSON.stringify(cols)); } catch (e) {}
+        renderArchSuite();
+        if (typeof showToast === 'function') showToast(`تم توزيع ${Object.keys(cols).length} عموداً على تقاطعات المحاور مع فحص الملاءمة.`);
+      };
+    }
+
+    // SVG Download & Modal Zoom
+    let modalZoom = 1;
+    const modal = byId('archSvgModal');
+    const modalBody = byId('archSvgModalBody');
+    const modalTitle = byId('archSvgModalTitle');
+    const modalScale = byId('archSvgModalScale');
+    function updateModalZoom() {
+      if (modalBody) modalBody.style.transform = `scale(${modalZoom.toFixed(2)})`;
+      if (modalScale) modalScale.textContent = `${Math.round(modalZoom * 100)}%`;
+    }
+    document.querySelectorAll('[data-dl-svg]').forEach(btn => {
+      btn.addEventListener('click', () => downloadSvgFromWrap(btn.dataset.dlSvg, btn.dataset.dlName || 'Arch_Plate'));
+    });
+    document.querySelectorAll('[data-zoom-svg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const w = byId(btn.dataset.zoomSvg);
+        const svg = w ? w.querySelector('svg') : null;
+        if (!svg || !modal || !modalBody) return;
+        modalBody.innerHTML = svg.outerHTML;
+        modalZoom = 1;
+        updateModalZoom();
+        const plate = btn.closest('[data-arch-plate]');
+        if (modalTitle) modalTitle.textContent = plate?.querySelector('h3')?.textContent || 'معاينة اللوحة';
+        modal.classList.remove('hidden');
+      });
+    });
+    if (byId('btnArchModalZoomIn')) byId('btnArchModalZoomIn').onclick = () => { modalZoom = Math.min(3, modalZoom + 0.25); updateModalZoom(); };
+    if (byId('btnArchModalZoomOut')) byId('btnArchModalZoomOut').onclick = () => { modalZoom = Math.max(0.6, modalZoom - 0.25); updateModalZoom(); };
+    if (byId('btnArchModalClose')) byId('btnArchModalClose').onclick = () => modal?.classList.add('hidden');
+    if (modal) modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+
     function saveBayRooms() {
       try { localStorage.setItem('saad_arch_bay_rooms_v1', JSON.stringify(archState.bayRooms)); } catch (e) {}
     }
@@ -18039,16 +18448,19 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const isClear = btn.dataset.room === '';
         btn.className = active
           ? (isClear
-              ? 'arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-rose-600/35 border-rose-400 text-white'
-              : 'arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-emerald-600/35 border-emerald-400 text-white')
+              ? 'arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-rose-600/35 border-rose-400 text-white'
+              : 'arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-emerald-600/35 border-emerald-400 text-white')
           : (isClear
-              ? 'arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-rose-500/50 text-rose-300'
-              : 'arch-brush-btn px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200');
+              ? 'arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-rose-500/50 text-rose-300'
+              : 'arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-slate-800 border-slate-600 text-slate-200');
       });
+      updateSystemButtons();
     }
     document.querySelectorAll('.arch-brush-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         archState.selectedBrush = btn.dataset.room;
+        archState.colMode = false;
+        refreshColModeBtn();
         refreshBrushButtons();
       });
     });
@@ -18056,9 +18468,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const btn = byId('btnArchColMode');
       if (!btn) return;
       btn.className = archState.colMode
-        ? 'px-2.5 py-1 rounded bg-sky-500 text-white border border-sky-200 text-[10.5px] font-extrabold ring-2 ring-sky-300'
-        : 'px-2.5 py-1 rounded bg-sky-700/40 hover:bg-sky-600/50 text-sky-100 border border-sky-400/60 text-[10.5px] font-bold';
-      btn.textContent = archState.colMode ? '✓ وضع الأعمدة مفعّل (اضغط على التقاطعات)' : 'وضع/إزالة الأعمدة يدوياً';
+        ? 'px-2 py-1 rounded-lg bg-sky-500 text-white border border-sky-200 text-[10px] font-extrabold ring-2 ring-sky-300'
+        : 'px-2 py-1 rounded-lg bg-sky-700/40 hover:bg-sky-600/50 text-sky-100 border border-sky-400/60 text-[10px] font-bold';
+      btn.textContent = archState.colMode ? '✓ وضع الأعمدة مفعّل' : 'وضع/إزالة الأعمدة يدوياً';
     }
     if (byId('btnArchColMode')) {
       byId('btnArchColMode').onclick = () => {
@@ -18087,8 +18499,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         archState.freeCad.hist.push('cols');
         saveFreeCad();
         renderArchSuite();
-        if (typeof renderPlan === 'function') renderPlan();
-        if (typeof showToast === 'function') showToast(`تمت إضافة عمود عند (${x.toFixed(2)}, ${y.toFixed(2)}) m — ظهر في المعماري والأفقي`);
+        if (typeof showToast === 'function') showToast(`تمت إضافة عمود عند (${x.toFixed(2)}, ${y.toFixed(2)}) m`);
       };
     }
     if (byId('btnCadAddBeam')) {
@@ -18107,8 +18518,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         archState.freeCad.hist.push('beams');
         saveFreeCad();
         renderArchSuite();
-        if (typeof renderPlan === 'function') renderPlan();
-        if (typeof showToast === 'function') showToast(`تمت إضافة بيم (${b}×${h} mm) — ظهر في المعماري والأفقي`);
+        if (typeof showToast === 'function') showToast(`تمت إضافة بيم (${b}×${h} mm)`);
       };
     }
     if (byId('btnCadAddSlab')) {
@@ -18127,8 +18537,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         archState.freeCad.hist.push('slabs');
         saveFreeCad();
         renderArchSuite();
-        if (typeof renderPlan === 'function') renderPlan();
-        if (typeof showToast === 'function') showToast(`تمت إضافة بلاطة/تراس (${t} mm) — ظهرت في المعماري والأفقي`);
+        if (typeof showToast === 'function') showToast(`تمت إضافة بلاطة/تراس (${t} mm)`);
       };
     }
     if (byId('btnCadUndo')) {
@@ -18138,7 +18547,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           archState.freeCad[last].pop();
           saveFreeCad();
           renderArchSuite();
-          if (typeof renderPlan === 'function') renderPlan();
         }
       };
     }
@@ -18147,7 +18555,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         archState.freeCad = { cols: [], beams: [], slabs: [], hist: [] };
         saveFreeCad();
         renderArchSuite();
-        if (typeof renderPlan === 'function') renderPlan();
         if (typeof showToast === 'function') showToast('تم مسح جميع العناصر المرسومة يدوياً.');
       };
     }
