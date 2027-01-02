@@ -1746,6 +1746,10 @@
             <button class="cam-btn shrink-0 bg-slate-900/85 hover:bg-blue-600 text-slate-200 text-[10.5px] font-semibold px-2 py-1 rounded-md border border-slate-700 backdrop-blur whitespace-nowrap" data-cam="top">أعلى</button>
             <button class="cam-btn shrink-0 bg-slate-900/85 hover:bg-blue-600 text-slate-200 text-[10.5px] font-semibold px-2 py-1 rounded-md border border-slate-700 backdrop-blur whitespace-nowrap" data-cam="front">أمامي</button>
             <button class="cam-btn shrink-0 bg-slate-900/85 hover:bg-blue-600 text-slate-200 text-[10.5px] font-semibold px-2 py-1 rounded-md border border-slate-700 backdrop-blur whitespace-nowrap" data-cam="side">جانبي</button>
+            <button id="btn3DAutoSpin" type="button" class="shrink-0 bg-slate-900/85 hover:bg-indigo-600 text-indigo-200 text-[10.5px] font-bold px-2 py-1 rounded-md border border-slate-700 backdrop-blur whitespace-nowrap" title="تدوير تلقائي للمجسم">▶ تدوير</button>
+            <button id="btn3DCutToggle" type="button" class="shrink-0 bg-slate-900/85 hover:bg-cyan-700 text-cyan-200 text-[10.5px] font-bold px-2 py-1 rounded-md border border-slate-700 backdrop-blur whitespace-nowrap" title="قص رأسي للطوابق (Section Cut)">✂ قص</button>
+            <button id="btn3DBgCycle" type="button" class="shrink-0 bg-slate-900/85 hover:bg-slate-700 text-slate-200 text-[10.5px] font-bold px-2 py-1 rounded-md border border-slate-700 backdrop-blur whitespace-nowrap" title="تبديل خلفية وإضاءة 3D">☀ خلفية</button>
+            <button id="btn3DScreenshot" type="button" class="shrink-0 bg-emerald-700/85 hover:bg-emerald-600 text-white text-[10.5px] font-bold px-2 py-1 rounded-md border border-emerald-400/50 backdrop-blur whitespace-nowrap" title="حفظ لقطة PNG عالية الدقة">📸 صورة</button>
           </div>
           <div id="rebar3dControlsRow" class="hidden flex-nowrap overflow-x-auto items-center gap-1 max-w-full pointer-events-auto pb-0.5">
             <select id="selRebar3DMode" class="hidden shrink-0 bg-slate-900/95 text-amber-200 text-[10px] font-bold px-1.5 py-1 rounded-md border border-amber-500/50 backdrop-blur">
@@ -1769,6 +1773,14 @@
           <button id="btn3DZoomIn" type="button" title="تكبير (Zoom In)" class="w-8 h-8 flex items-center justify-center rounded-md bg-slate-900/90 hover:bg-blue-600 active:scale-95 text-white text-base font-extrabold border border-slate-600 backdrop-blur shadow">+</button>
           <button id="btn3DZoomOut" type="button" title="تصغير (Zoom Out)" class="w-8 h-8 flex items-center justify-center rounded-md bg-slate-900/90 hover:bg-blue-600 active:scale-95 text-white text-base font-extrabold border border-slate-600 backdrop-blur shadow">−</button>
           <button id="btn3DZoomReset" type="button" title="إعادة الضبط (Reset View)" class="w-8 h-8 flex items-center justify-center rounded-md bg-slate-900/90 hover:bg-emerald-600 active:scale-95 text-emerald-300 hover:text-white text-xs font-extrabold border border-slate-600 backdrop-blur shadow">⟲</button>
+          <button id="btn3DFullscreen" type="button" title="ملء الشاشة (Fullscreen)" class="w-8 h-8 flex items-center justify-center rounded-md bg-slate-900/90 hover:bg-sky-600 active:scale-95 text-sky-300 hover:text-white text-xs font-extrabold border border-slate-600 backdrop-blur shadow">⛶</button>
+        </div>
+        <!-- v12.42 3D Section Cut (Horizontal Slice Plane) -->
+        <div id="panel3DSectionCut" class="hidden absolute top-14 left-12 z-20 bg-slate-950/92 border border-cyan-500/50 rounded-lg px-3 py-2 text-[10.5px] text-cyan-100 backdrop-blur shadow-xl flex items-center gap-2">
+          <span class="font-bold whitespace-nowrap">✂ قص الارتفاع:</span>
+          <input id="rng3DCutY" type="range" min="0.5" max="30" step="0.2" value="30" class="w-28 sm:w-36 accent-cyan-400">
+          <span id="lbl3DCutY" class="font-mono text-cyan-300 min-w-[42px] text-center">الكل</span>
+          <button id="btn3DCutClose" type="button" class="text-slate-400 hover:text-white font-bold px-1">✕</button>
         </div>
         <!-- Rebar Info Badge -->
         <div id="rebar3dInfoBadge" class="hidden absolute bottom-16 right-2.5 left-2.5 sm:left-auto bg-slate-950/95 border border-amber-500/60 rounded-lg px-2.5 py-2 text-[10px] text-amber-100 backdrop-blur z-20 sm:max-w-[300px] leading-relaxed shadow-2xl"></div>
@@ -20024,6 +20036,163 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHub);
   else initHub();
+})();
+</script>
+
+<script id="v1242ThreeStudioScript">
+(function () {
+  const byId = id => document.getElementById(id);
+  let spinRaf = null;
+  let spinning = false;
+  let bgIdx = 0;
+  const BG_THEMES = [
+    { name: 'داكن', hex: 0x2b3340, btn: '☀ داكن' },
+    { name: 'أبيض', hex: 0xf1f5f9, btn: '☀ أبيض' },
+    { name: 'ليلي', hex: 0x0b1220, btn: '🌙 ليلي' }
+  ];
+  let clipPlane = null;
+
+  function getCtx() {
+    return (typeof threeCtx !== 'undefined' && threeCtx) ? threeCtx : null;
+  }
+
+  function stopSpin() {
+    spinning = false;
+    if (spinRaf) { cancelAnimationFrame(spinRaf); spinRaf = null; }
+    const b = byId('btn3DAutoSpin');
+    if (b) {
+      b.textContent = '▶ تدوير';
+      b.className = 'shrink-0 bg-slate-900/85 hover:bg-indigo-600 text-indigo-200 text-[10.5px] font-bold px-2 py-1 rounded-md border border-slate-700 backdrop-blur whitespace-nowrap';
+    }
+  }
+
+  function spinTick() {
+    if (!spinning) return;
+    const ctx = getCtx();
+    if (ctx && ctx.orbit && ctx.updateCamera) {
+      ctx.orbit.theta += 0.008;
+      ctx.updateCamera();
+    }
+    spinRaf = requestAnimationFrame(spinTick);
+  }
+
+  function toggleSpin() {
+    if (spinning) { stopSpin(); return; }
+    const ctx = getCtx();
+    if (!ctx) return;
+    spinning = true;
+    const b = byId('btn3DAutoSpin');
+    if (b) {
+      b.textContent = '⏸ إيقاف';
+      b.className = 'shrink-0 bg-indigo-600 text-white text-[10.5px] font-bold px-2 py-1 rounded-md border border-indigo-300 backdrop-blur whitespace-nowrap';
+    }
+    spinTick();
+  }
+
+  function cycleBg() {
+    const ctx = getCtx();
+    if (!ctx || !ctx.scene || typeof THREE === 'undefined') return;
+    bgIdx = (bgIdx + 1) % BG_THEMES.length;
+    const t = BG_THEMES[bgIdx];
+    ctx.scene.background = new THREE.Color(t.hex);
+    ctx.updateCamera();
+    const b = byId('btn3DBgCycle');
+    if (b) b.textContent = t.btn;
+    if (typeof showToast === 'function') showToast(`تم تغيير خلفية العرض 3D إلى: ${t.name}`);
+  }
+
+  function takeScreenshot() {
+    const ctx = getCtx();
+    if (!ctx || !ctx.renderer || !ctx.renderer.domElement) return;
+    ctx.updateCamera();
+    try {
+      const dataUrl = ctx.renderer.domElement.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      const pname = (typeof state !== 'undefined' && state.projectName ? state.projectName : 'SAAD_Model').replace(/[^a-zA-Z0-9_-]/g, '_');
+      a.download = `${pname}_3D_HD.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      if (typeof showToast === 'function') showToast('تم حفظ لقطة 3D عالية الدقة (PNG)');
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('تعذر التقاط الصورة في هذا المتصفح.', 'warn');
+    }
+  }
+
+  function applyCutHeight(val, maxH) {
+    const ctx = getCtx();
+    if (!ctx || !ctx.renderer || typeof THREE === 'undefined') return;
+    const lbl = byId('lbl3DCutY');
+    if (val >= maxH - 0.1) {
+      ctx.renderer.clippingPlanes = [];
+      if (lbl) lbl.textContent = 'الكل';
+    } else {
+      if (!clipPlane) clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), val);
+      else clipPlane.constant = val;
+      ctx.renderer.localClippingEnabled = true;
+      ctx.renderer.clippingPlanes = [clipPlane];
+      if (lbl) lbl.textContent = `${val.toFixed(1)}m`;
+    }
+    ctx.updateCamera();
+  }
+
+  function getMaxBuildingH() {
+    if (typeof state !== 'undefined') {
+      const s = Math.max(1, Number(state.stories) || 1);
+      const h = Math.max(2.6, Number(state.storyH) || 3.2);
+      return Math.ceil((s * h + 2.5) * 2) / 2;
+    }
+    return 18;
+  }
+
+  function toggleFullscreen3D() {
+    const el = byId('view-3d');
+    if (!el) return;
+    try {
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    } catch (e) {}
+  }
+
+  function init3DStudio() {
+    byId('btn3DAutoSpin')?.addEventListener('click', toggleSpin);
+    byId('btn3DBgCycle')?.addEventListener('click', cycleBg);
+    byId('btn3DScreenshot')?.addEventListener('click', takeScreenshot);
+    byId('btn3DFullscreen')?.addEventListener('click', toggleFullscreen3D);
+
+    const cutBtn = byId('btn3DCutToggle');
+    const cutPanel = byId('panel3DSectionCut');
+    const cutRng = byId('rng3DCutY');
+    const cutClose = byId('btn3DCutClose');
+
+    cutBtn?.addEventListener('click', () => {
+      if (!cutPanel || !cutRng) return;
+      const opening = cutPanel.classList.contains('hidden');
+      if (opening) {
+        const mh = getMaxBuildingH();
+        cutRng.max = String(mh);
+        cutRng.value = String(mh);
+        applyCutHeight(mh, mh);
+        cutPanel.classList.remove('hidden');
+      } else {
+        cutPanel.classList.add('hidden');
+        applyCutHeight(999, 999);
+      }
+    });
+    cutRng?.addEventListener('input', () => {
+      const mh = parseFloat(cutRng.max) || getMaxBuildingH();
+      applyCutHeight(parseFloat(cutRng.value) || mh, mh);
+    });
+    cutClose?.addEventListener('click', () => {
+      cutPanel?.classList.add('hidden');
+      applyCutHeight(999, 999);
+    });
+
+    // Stop auto-spin when user manually drags on canvas
+    byId('canvas3d-wrap')?.addEventListener('pointerdown', () => { if (spinning) stopSpin(); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init3DStudio);
+  else init3DStudio();
 })();
 </script>
 </body>
