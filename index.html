@@ -1792,67 +1792,97 @@
         </div>
       </div>
 
-      <!-- VIEW 2: 2D PLAN VIEW -->
-      <div id="view-plan" class="flex-1 hidden relative overflow-auto p-3 flex items-center justify-center bg-[#0c1220]">
-        <div class="w-full max-w-4xl">
-          <!-- ETABS-Style Draw Elements Toolbar + Properties of Object -->
-          <div id="drawToolsRow" class="mb-1 flex items-center gap-1 overflow-x-auto bg-[#121d2e] border border-slate-700 rounded-lg px-2 py-1 text-[10.5px]">
+      <!-- VIEW 2: 2D PLAN VIEW (Plan Studio Pro · v12.39) -->
+      <div id="view-plan" class="flex-1 hidden relative overflow-auto p-2 sm:p-3 flex items-start justify-center bg-[#0c1220]">
+        <div class="w-full max-w-5xl space-y-1.5">
+          <!-- Primary Core CAD Draw Toolbar (clean & mobile-friendly) -->
+          <div id="drawToolsRow" class="flex items-center gap-1 overflow-x-auto bg-[#121d2e] border border-slate-700 rounded-lg px-2 py-1 text-[10.5px]">
             <span class="text-sky-300 font-bold shrink-0">Draw:</span>
-            <button type="button" class="draw-tool-btn active" data-drawmode="select" title="تحديد العنصر (Esc)">↖ تحديد</button>
-            <button type="button" class="draw-tool-btn" data-drawmode="qbeam" title="Quick Draw Beam — انقر مباشرةً على خط الشبكة">⚡ جائز سريع</button>
-            <button type="button" class="draw-tool-btn" data-drawmode="beam" title="Draw Beam — من تقاطع إلى تقاطع">╱ جائز نقطتين</button>
-            <button type="button" class="draw-tool-btn" data-drawmode="col" title="Quick Draw Column — انقر على تقاطع المحاور">■ عمود</button>
-            <button type="button" class="draw-tool-btn" data-drawmode="void" title="Quick Draw Floor / Void — انقر داخل الباكية">▤ بلاطة/فراغ</button>
-            <button type="button" class="draw-tool-btn text-cyan-300" data-drawmode="dim" title="أداة الأبعاد الاحترافية — انقر نقطتين لقياس المسافة وتثبيت البعد">📏 أبعاد</button>
-            <button type="button" class="draw-tool-btn text-rose-300" data-drawmode="erase" title="حذف عنصر من الشبكة">✕ مسح</button>
-            <button id="btnToggleLoadDist" type="button" class="draw-tool-btn text-pink-300" title="إظهار/إخفاء خطوط توزيع الأحمال 45°">◬ توزيع</button>
-            <button id="btnOpenFrameLoad" type="button" class="draw-tool-btn text-orange-300" title="إسناد حمل مخصص أو مركّز لجائز (ETABS Assign Load)">↓ حمل جائز</button>
-            <button id="btnOpenSecBeam" type="button" class="draw-tool-btn text-amber-300" title="رسم كمرة محمولة على كمرتين حاملة (Beam-to-Beam Secondary Beam)">═ كمرة محمولة</button>
-            <button id="btnOpenCantBeam" type="button" class="draw-tool-btn text-orange-300" title="إضافة بيم كانتليفر (كابولي) حر على أي عمود/محور في المسقط">↗ بيم كانتليفر</button>
-            <button id="btnToggleCritSlab" type="button" class="draw-tool-btn text-rose-300" title="كشف ورسم البلاطة الحرجة في المسقط (Critical Slab)">▲ بلاطة حرجة</button>
-            <button id="btnOpenSpecSlabs" type="button" class="draw-tool-btn text-sky-300" title="رسم بلاطات كابولي أو أقواس أو مثلثات على المسقط">◔ بلاطة خاصة</button>
-            <button id="btnPanPlan" type="button" class="draw-tool-btn text-teal-300" title="أداة تحريك المسقط الأفقي (Mouse/Touch Pan) — انقر مرتين لإعادة التوسيط">✋ تحريك</button>
-            <button id="btnToggleStairOnPlan" type="button" class="draw-tool-btn text-sky-300" title="إظهار / اختيار باكية السلم في المسقط 2D والمجسم 3D">🪜 سلم بالمخطط</button>
-            <button id="btnOpenExGallery" type="button" class="draw-tool-btn text-yellow-300" title="معرض الأمثلة الأربعة الجاهزة بنقرة واحدة (v10.0)">★ الأمثلة (4)</button>
-            <button id="btnSaveV10JSON" type="button" class="draw-tool-btn text-emerald-300" title="حفظ المشروع الكامل v10.0 (JSON Backup)">💾 حفظ JSON</button>
-            <button id="btnOpenRcDetail" type="button" class="draw-tool-btn text-emerald-300" title="حاسبة طول التماسك والتشريك ld / Lap Splice">ld تشريك</button>
-            <button id="btnOpenStairsSuite" type="button" class="draw-tool-btn text-sky-300" title="تحليل وتصميم جميع أنواع السلالم الخرسانية">🪜 السلالم</button>
-            <button id="btnOpenRcAdvSuite" type="button" class="draw-tool-btn text-violet-300" title="حقيبة الخرسانة المتقدمة v9.4 (Flat Slab / شداد / التواء / P-M / BBS)">◆ خرسانة v9.4</button>
-            <button id="btnOpenV95Suite" type="button" class="draw-tool-btn text-cyan-300" title="الأنظمة الخاصة والجانبية v9.5 (هولو بلوك / زلازل / جدار قص / خزان / DXF)">◈ أنظمة v9.5</button>
-            <button id="btnOpenWBFULL" type="button" class="draw-tool-btn text-orange-300" title="تحليل وتصميم مبنى كامل بنظام الحوائط الحاملة v9.6">🧱 مبنى حوائط</button>
-            <button id="btnOpenV97Suite" type="button" class="draw-tool-btn text-lime-300" title="التكلفة والخلطة والنماذج وQA/QC v9.7">◉ تنفيذ v9.7</button>
-            <button id="btnToggleBpRow" type="button" class="mr-auto shrink-0">خريطة/DXF</button>
-            <button id="btnOpenEtabsNewModel" type="button" class="px-2.5 py-1 rounded text-[11px] font-bold bg-blue-600/25 hover:bg-blue-600/40 text-blue-200 border border-blue-400/60 whitespace-nowrap" title="نموذج جديد على طريقة ETABS (توليد شبكة الغريد فقط بدون عناصر)">⊞ نموذج جديد (Grid Only)</button>
-          <button id="btnOpenCylLayers" type="button" class="draw-tool-btn text-emerald-300" title="شبكة أسطوانية/قطبية (ETABS Cylindrical Grid) والطبقات">◎ قطبي وطبقات</button>
-            <button id="btnDrawUndo" type="button" class="draw-tool-btn" title="تراجع (Ctrl+Z)" disabled style="opacity:0.45">↩</button>
-            <button id="btnDrawRedo" type="button" class="draw-tool-btn" title="إعادة (Ctrl+Y)" disabled style="opacity:0.45">↪</button>
-            <button id="btnResetCustomDraw" type="button" class="text-[10.5px] text-amber-300 hover:text-amber-200 underline whitespace-nowrap shrink-0">استعادة</button>
+            <button type="button" class="draw-tool-btn active shrink-0" data-drawmode="select" title="تحديد العنصر (Esc)">↖ تحديد</button>
+            <button type="button" class="draw-tool-btn shrink-0" data-drawmode="qbeam" title="Quick Draw Beam — انقر مباشرةً على خط الشبكة">⚡ جائز سريع</button>
+            <button type="button" class="draw-tool-btn shrink-0" data-drawmode="beam" title="Draw Beam — من تقاطع إلى تقاطع">╱ جائز نقطتين</button>
+            <button type="button" class="draw-tool-btn shrink-0" data-drawmode="col" title="Quick Draw Column — انقر على تقاطع المحاور">■ عمود</button>
+            <button type="button" class="draw-tool-btn shrink-0" data-drawmode="void" title="Quick Draw Floor / Void — انقر داخل الباكية">▤ بلاطة/فراغ</button>
+            <button type="button" class="draw-tool-btn text-cyan-300 shrink-0" data-drawmode="dim" title="أداة الأبعاد الاحترافية — انقر نقطتين لقياس المسافة وتثبيت البعد">📏 أبعاد</button>
+            <button type="button" class="draw-tool-btn text-rose-300 shrink-0" data-drawmode="erase" title="حذف عنصر من الشبكة">✕ مسح</button>
+            <button id="btnPanPlan" type="button" class="draw-tool-btn text-teal-300 shrink-0" title="أداة تحريك المسقط الأفقي (Mouse/Touch Pan) — انقر مرتين لإعادة التوسيط">✋ تحريك</button>
+            <span class="text-slate-600 shrink-0">|</span>
+            <button id="btnDrawUndo" type="button" class="draw-tool-btn shrink-0" title="تراجع (Ctrl+Z)" disabled style="opacity:0.45">↩</button>
+            <button id="btnDrawRedo" type="button" class="draw-tool-btn shrink-0" title="إعادة (Ctrl+Y)" disabled style="opacity:0.45">↪</button>
+            <button id="btnResetCustomDraw" type="button" class="text-[10.5px] text-amber-300 hover:text-amber-200 underline whitespace-nowrap shrink-0 mr-auto">استعادة</button>
           </div>
+
+          <!-- Collapsible Extra Tools & Engineering Suites Bar (keeps all IDs intact) -->
+          <details id="planExtrasDrawer" class="bg-[#0f172a] border border-slate-700/80 rounded-lg text-[10.5px] group">
+            <summary class="cursor-pointer list-none px-2.5 py-1 flex items-center justify-between text-slate-300 font-bold select-none">
+              <span>🧰 أدوات إضافية وحقائب (كمرات ثانوية · كابولي · أحمال · DXF · أمثلة)</span>
+              <span class="text-[10px] text-sky-400 group-open:hidden">فتح ▾</span>
+              <span class="text-[10px] text-sky-400 hidden group-open:inline">إغلاق ▴</span>
+            </summary>
+            <div class="flex flex-wrap items-center gap-1 px-2 pb-2 pt-1 border-t border-slate-800">
+              <button id="btnToggleLoadDist" type="button" class="draw-tool-btn text-pink-300" title="إظهار/إخفاء خطوط توزيع الأحمال 45°">◬ توزيع</button>
+              <button id="btnOpenFrameLoad" type="button" class="draw-tool-btn text-orange-300" title="إسناد حمل مخصص أو مركّز لجائز (ETABS Assign Load)">↓ حمل جائز</button>
+              <button id="btnOpenSecBeam" type="button" class="draw-tool-btn text-amber-300" title="رسم كمرة محمولة على كمرتين حاملة (Beam-to-Beam Secondary Beam)">═ كمرة محمولة</button>
+              <button id="btnOpenCantBeam" type="button" class="draw-tool-btn text-orange-300" title="إضافة بيم كانتليفر (كابولي) حر على أي عمود/محور في المسقط">↗ بيم كانتليفر</button>
+              <button id="btnToggleCritSlab" type="button" class="draw-tool-btn text-rose-300" title="كشف ورسم البلاطة الحرجة في المسقط (Critical Slab)">▲ بلاطة حرجة</button>
+              <button id="btnOpenSpecSlabs" type="button" class="draw-tool-btn text-sky-300" title="رسم بلاطات كابولي أو أقواس أو مثلثات على المسقط">◔ بلاطة خاصة</button>
+              <button id="btnToggleStairOnPlan" type="button" class="draw-tool-btn text-sky-300" title="إظهار / اختيار باكية السلم في المسقط 2D والمجسم 3D">🪜 سلم بالمخطط</button>
+              <button id="btnOpenExGallery" type="button" class="draw-tool-btn text-yellow-300" title="معرض الأمثلة الأربعة الجاهزة بنقرة واحدة (v10.0)">★ الأمثلة (4)</button>
+              <button id="btnSaveV10JSON" type="button" class="draw-tool-btn text-emerald-300" title="حفظ المشروع الكامل v10.0 (JSON Backup)">💾 حفظ JSON</button>
+              <button id="btnOpenRcDetail" type="button" class="draw-tool-btn text-emerald-300" title="حاسبة طول التماسك والتشريك ld / Lap Splice">ld تشريك</button>
+              <button id="btnOpenStairsSuite" type="button" class="draw-tool-btn text-sky-300" title="تحليل وتصميم جميع أنواع السلالم الخرسانية">🪜 السلالم</button>
+              <button id="btnOpenRcAdvSuite" type="button" class="draw-tool-btn text-violet-300" title="حقيبة الخرسانة المتقدمة v9.4 (Flat Slab / شداد / التواء / P-M / BBS)">◆ خرسانة v9.4</button>
+              <button id="btnOpenV95Suite" type="button" class="draw-tool-btn text-cyan-300" title="الأنظمة الخاصة والجانبية v9.5 (هولو بلوك / زلازل / جدار قص / خزان / DXF)">◈ أنظمة v9.5</button>
+              <button id="btnOpenWBFULL" type="button" class="draw-tool-btn text-orange-300" title="تحليل وتصميم مبنى كامل بنظام الحوائط الحاملة v9.6">🧱 مبنى حوائط</button>
+              <button id="btnOpenV97Suite" type="button" class="draw-tool-btn text-lime-300" title="التكلفة والخلطة والنماذج وQA/QC v9.7">◉ تنفيذ v9.7</button>
+              <button id="btnToggleBpRow" type="button" class="draw-tool-btn text-cyan-200">خريطة/DXF</button>
+              <button id="btnOpenEtabsNewModel" type="button" class="px-2 py-1 rounded text-[10.5px] font-bold bg-blue-600/25 hover:bg-blue-600/40 text-blue-200 border border-blue-400/60 whitespace-nowrap" title="نموذج جديد على طريقة ETABS (توليد شبكة الغريد فقط بدون عناصر)">⊞ نموذج جديد (Grid Only)</button>
+              <button id="btnOpenCylLayers" type="button" class="draw-tool-btn text-emerald-300" title="شبكة أسطوانية/قطبية (ETABS Cylindrical Grid) والطبقات">◎ قطبي وطبقات</button>
+            </div>
+          </details>
+
           <!-- ETABS Floating Properties of Object Strip -->
-          <div id="etabsPropStrip" class="mb-1.5 flex items-center gap-2 overflow-x-auto bg-[#0f172a] border border-slate-800 rounded px-2 py-1 text-[10.5px]">
+          <div id="etabsPropStrip" class="flex items-center gap-1.5 overflow-x-auto bg-[#0f172a] border border-slate-800 rounded-lg px-2 py-1 text-[10.5px]">
             <span class="text-slate-400 shrink-0 ltr font-semibold">Property:</span>
-            <select id="selDrawColSec" class="eng-input py-0.5 text-[10.5px] w-32 shrink-0" title="مقطع العمود النشط عند الرسم">
+            <select id="selDrawColSec" class="eng-input py-0.5 text-[10.5px] w-28 shrink-0" title="مقطع العمود النشط عند الرسم">
               <option value="corner">C1 (ركني)</option>
               <option value="edge">C2 (طرفي)</option>
               <option value="int">C3 (داخلي)</option>
             </select>
             <span class="text-slate-600">|</span>
             <span class="text-slate-400 shrink-0 ltr font-semibold">Story:</span>
-            <select id="selDrawStoryScope" class="eng-input py-0.5 text-[10.5px] w-28 shrink-0" title="نطاق التطبيق مثل ETABS">
+            <select id="selDrawStoryScope" class="eng-input py-0.5 text-[10.5px] w-24 shrink-0" title="نطاق التطبيق مثل ETABS">
               <option value="all">All Stories</option>
               <option value="one">One Story</option>
             </select>
             <span class="text-slate-600">|</span>
-            <button id="btnSnapToggle" type="button" class="cad-toggle-btn on" title="تفعيل/إيقاف الالتقاط المغناطيسي Snap (F3)">🧲 Snap: ON</button>
-            <button id="btnSnapInt" type="button" class="cad-toggle-btn on-amber" title="التقاط تقاطعات المحاور (Intersection)">INT □</button>
-            <button id="btnSnapMid" type="button" class="cad-toggle-btn on" title="التقاط منتصف الجوائز/المحاور (Midpoint)">MID △</button>
-            <button id="btnSnapGrid" type="button" class="cad-toggle-btn" title="التقاط الشبكة الفرعية 0.25m (Modular Grid)">GRID ◇</button>
-            <button id="btnOrthoToggle" type="button" class="cad-toggle-btn on-emerald" title="قفل التعامد الأفقي/الرأسي Ortho (F8)">⟂ Ortho</button>
-            <button id="btnClearPlanDims" type="button" class="cad-toggle-btn text-rose-300 hover:border-rose-400 hidden" title="مسح جميع الأبعاد اليدوية">🗑 مسح الأبعاد</button>
+            <button id="btnSnapToggle" type="button" class="cad-toggle-btn on shrink-0" title="تفعيل/إيقاف الالتقاط المغناطيسي Snap (F3)">🧲 Snap: ON</button>
+            <button id="btnSnapInt" type="button" class="cad-toggle-btn on-amber shrink-0" title="التقاط تقاطعات المحاور (Intersection)">INT □</button>
+            <button id="btnSnapMid" type="button" class="cad-toggle-btn on shrink-0" title="التقاط منتصف الجوائز/المحاور (Midpoint)">MID △</button>
+            <button id="btnSnapGrid" type="button" class="cad-toggle-btn shrink-0" title="التقاط الشبكة الفرعية 0.25m (Modular Grid)">GRID ◇</button>
+            <button id="btnOrthoToggle" type="button" class="cad-toggle-btn on-emerald shrink-0" title="قفل التعامد الأفقي/الرأسي Ortho (F8)">⟂ Ortho</button>
+            <button id="btnClearPlanDims" type="button" class="cad-toggle-btn text-rose-300 hover:border-rose-400 hidden shrink-0" title="مسح جميع الأبعاد اليدوية">🗑 مسح الأبعاد</button>
             <span class="text-slate-500 text-[10px] mr-auto whitespace-nowrap hidden md:inline">F3=Snap · F8=Ortho · Esc=إلغاء</span>
           </div>
-          <div id="drawHintBar" class="mb-1.5 text-[10.5px] text-cyan-300 bg-slate-900/70 border border-slate-800 rounded px-2.5 py-1 hidden"></div>
-          <div id="bpControlsRow" class="mb-1.5 flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[10.5px]">
+
+          <!-- New v12.39 Story Switcher, Display Toggles & Live Plan Stats Strip -->
+          <div id="planQuickBar" class="flex flex-wrap items-center justify-between gap-1.5 bg-slate-900/95 border border-emerald-500/30 rounded-lg px-2 py-1.5 text-[10.5px]">
+            <div class="flex items-center gap-1">
+              <button id="btnPlanStoryPrev" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold" title="الطابق السابق">◀</button>
+              <span id="planStoryBadge" class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-500/35 font-bold font-mono whitespace-nowrap">الطابق 1 / 1</span>
+              <button id="btnPlanStoryNext" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold" title="الطابق التالي">▶</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-slate-300">
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkPlanColorDC" type="checkbox" class="accent-amber-400"><span>تلوين D/C</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkPlanLabels" type="checkbox" checked class="accent-sky-400"><span>أحمال Pu</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkPlanLoad45" type="checkbox" class="accent-pink-400"><span>توزيع 45°</span></label>
+            </div>
+            <div id="planStatsPills" class="flex flex-wrap items-center gap-1 font-mono text-[10px]"></div>
+          </div>
+
+          <div id="drawHintBar" class="text-[10.5px] text-cyan-300 bg-slate-900/70 border border-slate-800 rounded px-2.5 py-1 hidden"></div>
+
+          <div id="bpControlsRow" class="flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[10.5px]">
             <label class="cursor-pointer bg-cyan-700/80 hover:bg-cyan-600 text-white font-bold px-2 py-1 rounded flex items-center gap-1">
               <span>رفع صورة خريطة (Blueprint)</span>
               <input id="inpBlueprintFile" type="file" accept="image/*" class="hidden">
@@ -1867,40 +1897,58 @@
             </label>
             <button id="btnClearBlueprint" type="button" class="text-rose-300 hover:text-rose-200 underline mr-auto">مسح الكل</button>
           </div>
-          <div class="flex items-center justify-end gap-1.5 mb-1">
-            <span class="text-[10px] text-slate-400 ml-auto">زوم المسقط الأفقي:</span>
+
+          <div class="flex flex-wrap items-center justify-end gap-1.5">
+            <span class="text-[10px] text-slate-400 ml-auto">المسقط الأفقي (Plan Studio Pro · v12.39)</span>
+            <button type="button" data-open-hub="projects" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-200 border border-slate-600 text-[10px] font-bold" title="مكتبة المشاريع المحفوظة">📁 المشاريع</button>
+            <button type="button" data-open-hub="footing" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-orange-200 border border-slate-600 text-[10px] font-bold" title="تحجيم القواعد تلقائياً">🧱 القواعد</button>
+            <button type="button" data-open-hub="drift" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-600 text-[10px] font-bold" title="فحص الزلازل والإزاحة الجانبية">🌊 زلازل</button>
+            <button type="button" data-export-dxf="1" class="px-2 py-0.5 rounded bg-indigo-700/85 hover:bg-indigo-600 text-white border border-indigo-400/50 text-[10px] font-bold" title="تصدير ملف AutoCAD DXF حقيقي">⬇ DXF</button>
+            <button type="button" data-open-boq="1" class="px-2 py-0.5 rounded bg-amber-600/80 hover:bg-amber-500 text-white border border-amber-400/50 text-[10px] font-bold" title="التقرير التنفيذي وحصر الكميات BOQ">📋 BOQ</button>
+            <button id="btnPlanExportSvg" type="button" class="px-2 py-0.5 rounded bg-emerald-700/80 hover:bg-emerald-600 text-white border border-emerald-500/50 text-[10px] font-bold" title="تصدير المسقط الأفقي بصيغة SVG">⬇ SVG</button>
             <button id="btnPlanZoomOut" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-extrabold">−</button>
             <span id="planZoomPct" class="text-[10.5px] font-mono text-sky-300 min-w-[38px] text-center">100%</span>
             <button id="btnPlanZoomIn" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-extrabold">+</button>
             <button id="btnPlanZoomReset" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-emerald-700 text-emerald-300 border border-slate-600 text-[10px] font-bold">100%</button>
           </div>
+
           <div id="svgPlanScrollWrap" class="w-full overflow-auto rounded-xl border border-slate-800 shadow-xl bg-slate-950">
             <svg id="svgPlan" viewBox="0 0 820 680" class="w-full h-auto bg-slate-950 origin-top-left transition-all duration-150"></svg>
           </div>
-          <p class="text-[11px] text-slate-400 text-center mt-2">استخدم أدوات الرسم بالأعلى لوضع أو مسح الأعمدة والجوائز والفراغات مباشرةً على الشبكة كما في برنامج ETABS</p>
+          <p class="text-[10.5px] text-slate-400 text-center mt-1">استخدم أدوات الرسم بالأعلى لوضع أو مسح الأعمدة والجوائز والفراغات مباشرةً على الشبكة كما في برنامج ETABS</p>
         </div>
       </div>
 
       <!-- VIEW 3: ELEVATION & ETABS-STYLE FORCE DIAGRAMS -->
-      <div id="view-elev" class="flex-1 hidden relative overflow-auto p-3 flex items-center justify-center bg-[#0c1220]">
-        <div class="w-full max-w-5xl">
-          <div class="mb-2 flex flex-wrap items-center gap-2 bg-[#121d2e] border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px]">
+      <div id="view-elev" class="flex-1 hidden relative overflow-auto p-2 sm:p-3 flex items-start justify-center bg-[#0c1220]">
+        <div class="w-full max-w-5xl space-y-1.5">
+          <div class="flex flex-wrap items-center gap-1.5 bg-[#121d2e] border border-slate-700 rounded-lg px-2.5 py-1.5 text-[10.5px] sm:text-[11px]">
             <span class="text-sky-300 font-bold">عرض القوى (ETABS):</span>
             <button type="button" class="elev-mode-btn active" data-elevdiag="bmd">العزم M3 (BMD)</button>
             <button type="button" class="elev-mode-btn" data-elevdiag="sfd">القص V2 (SFD)</button>
             <button type="button" class="elev-mode-btn" data-elevdiag="axial">المحوري P (Axial)</button>
             <button type="button" class="elev-mode-btn" data-elevdiag="none">الهيكل فقط</button>
-            <span class="text-slate-600">|</span>
+            <span class="text-slate-600 hidden sm:inline">|</span>
             <label class="flex items-center gap-1 text-slate-200 cursor-pointer"><input id="chkElevFill" type="checkbox" checked class="accent-pink-500"> تظليل ETABS</label>
             <label class="flex items-center gap-1 text-slate-200 cursor-pointer"><input id="chkElevVals" type="checkbox" checked class="accent-cyan-400"> القيم</label>
             <label class="flex items-center gap-1 text-slate-200 cursor-pointer"><input id="chkElevLight" type="checkbox" class="accent-amber-400"> خلفية بيضاء</label>
             <label class="flex items-center gap-1 text-slate-300 mr-auto">المقياس <input id="rngElevScale" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="w-20 accent-blue-400"></label>
           </div>
+          <!-- v12.40 Axis Switcher + Max Force KPIs + Export SVG -->
+          <div class="flex flex-wrap items-center justify-between gap-1.5 bg-slate-900 border border-sky-500/30 rounded-lg px-2.5 py-1.5 text-[10.5px]">
+            <div class="flex items-center gap-1">
+              <button id="btnElevAxisPrev" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold" title="المحور السابق">◀</button>
+              <span id="elevAxisBadge" class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-500/35 font-bold font-mono">محور Y-1</span>
+              <button id="btnElevAxisNext" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold" title="المحور التالي">▶</button>
+            </div>
+            <div id="elevMaxStrip" class="flex flex-wrap items-center gap-1 font-mono text-[10px]"></div>
+            <button id="btnElevExportSvg" type="button" class="px-2 py-0.5 rounded bg-emerald-700/80 hover:bg-emerald-600 text-white border border-emerald-500/50 text-[10px] font-bold">⬇ SVG</button>
+          </div>
           <div class="relative">
             <svg id="svgElev" viewBox="0 0 880 540" class="w-full h-auto bg-slate-950 rounded-xl border border-slate-800 shadow-xl"></svg>
             <div id="elevTooltip" class="hidden absolute pointer-events-none bg-slate-900/95 border border-sky-400/60 text-white text-[11px] rounded-md px-2.5 py-1.5 shadow-lg ltr z-20"></div>
           </div>
-          <p class="text-[11px] text-slate-400 text-center mt-2">مخططات العزوم (<span class="ltr">M3-3</span>) والقص (<span class="ltr">V2-2</span>) والقوى المحورية (<span class="ltr">P</span>) محسوبة بالاتزان المصفوفي (<span class="ltr">DSM</span>) ومطابقة لاتفاقية الإشارات والتظليل في <span class="ltr">ETABS</span></p>
+          <p class="text-[10.5px] text-slate-400 text-center mt-1">مخططات العزوم (<span class="ltr">M3-3</span>) والقص (<span class="ltr">V2-2</span>) والقوى المحورية (<span class="ltr">P</span>) محسوبة بالاتزان المصفوفي (<span class="ltr">DSM</span>) ومطابقة لاتفاقية الإشارات والتظليل في <span class="ltr">ETABS</span></p>
         </div>
       </div>
 
@@ -3828,6 +3876,14 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <button id="btnArchRefresh" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600">
               🔄 تحديث
+            </button>
+            <button id="btnArchSyncLoads" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600/80 hover:bg-indigo-500 text-white border border-indigo-400/50" title="حساب متوسط الأحمال الحية DL/LL من الغرف المخصصة وتحديث التحليل الإنشائي">
+              ⚡ مزامنة الأحمال
+            </button>
+            <button type="button" data-export-dxf="1" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-700/85 hover:bg-indigo-600 text-white border border-indigo-400/50" title="تصدير ملف AutoCAD DXF">⬇ DXF</button>
+            <button type="button" data-open-hub="projects" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-sky-200 border border-slate-600" title="مكتبة المشاريع المحفوظة">📁 المشاريع</button>
+            <button type="button" data-open-boq="1" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-600/85 hover:bg-amber-500 text-white border border-amber-400/50" title="التقرير التنفيذي وحصر الكميات BOQ">
+              📋 BOQ وتقرير
             </button>
             <button id="btnArchPrint" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white">
               🖨️ طباعة الكل
@@ -6992,7 +7048,7 @@
           const rh = Math.max(12, (c.hCm / 100) * scale * 1.45);
           out += `<rect class="cursor-pointer" data-pick="col" data-id="${c.id}" data-ckey="${c.i},${c.j}" x="${tx(c.x) - rw / 2}" y="${ty(c.y) - rh / 2}" width="${rw}" height="${rh}" rx="2" fill="${fillCol}" stroke="${stroke}" stroke-width="${sw}"/>`;
         }
-        out += `<text x="${tx(c.x)}" y="${ty(c.y) - 16}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="Inter" pointer-events="none">${fmt(c.pU, 0)}kN</text>`;
+        if (state.showPlanPu !== false) { out += `<text x="${tx(c.x)}" y="${ty(c.y) - 16}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="Inter" pointer-events="none">${fmt(c.pU, 0)}kN</text>`; }
       }
 
       // User-Drawn Professional CAD Dimensions (v12.33)
@@ -7075,6 +7131,32 @@
         out += `<circle cx="${spx.toFixed(1)}" cy="${spy.toFixed(1)}" r="5.5" fill="#facc15" stroke="#ffffff" stroke-width="1.8" pointer-events="none"/>`;
       }
 
+      // North Arrow & Mini Scale Bar (v12.39 Plan Studio Pro)
+      const pBarM = scale > 45 ? 2 : 3;
+      const pBarW = Math.min(100, Math.max(40, pBarM * scale));
+      out += `<g transform="translate(${W - 44}, 48)" pointer-events="none">
+        <circle cx="0" cy="0" r="14" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <polygon points="0,-10 4,6 0,2 -4,6" fill="#38bdf8"/>
+        <text x="0" y="-16" fill="#7dd3fc" font-size="8.5" font-weight="800" text-anchor="middle">N</text>
+      </g>`;
+      out += `<g transform="translate(20, 18)" pointer-events="none">
+        <rect x="0" y="0" width="${(pBarW/2).toFixed(1)}" height="3.5" fill="#7dd3fc"/>
+        <rect x="${(pBarW/2).toFixed(1)}" y="0" width="${(pBarW/2).toFixed(1)}" height="3.5" fill="#1e293b" stroke="#7dd3fc" stroke-width="0.6"/>
+        <text x="0" y="12" fill="#94a3b8" font-size="7.5" text-anchor="middle">0</text>
+        <text x="${pBarW.toFixed(1)}" y="12" fill="#94a3b8" font-size="7.5" text-anchor="middle">${pBarM}m</text>
+      </g>`;
+      // Update Plan Quick Bar live stats & story badge
+      const _pBadge = document.getElementById('planStoryBadge');
+      if (_pBadge) _pBadge.textContent = `الطابق ${k + 1} / ${state.stories}`;
+      const _pStats = document.getElementById('planStatsPills');
+      if (_pStats) {
+        const _dcMax = Math.max(0, ...storyCols.map(c => Number(c.dc) || 0), ...storyBeams.map(b => Number(b.dc) || 0));
+        const _dcCls = _dcMax > 1 ? 'text-rose-300 border-rose-500/40 bg-rose-500/10' : 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10';
+        _pStats.innerHTML =
+          `<span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-sky-300">أعمدة: ${storyCols.length}</span>` +
+          `<span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-indigo-300">جوائز: ${storyBeams.length}</span>` +
+          `<span class="px-1.5 py-0.5 rounded border ${_dcCls}">أقصى D/C: ${fmt(_dcMax, 2)}</span>`;
+      }
       // Legend bottom
       out += `<g transform="translate(24, ${H - 14})">
         <rect x="0" y="-9" width="12" height="12" fill="#3b82f6" rx="2"/><text x="18" y="1" fill="#cbd5e1" font-size="11" font-family="Inter">C ${state.colCB}×${state.colCH}</text>
@@ -7528,6 +7610,7 @@
     // ELEVATION VIEW WITH BMD / SFD DIAGRAMS
     // =========================================================================
     function renderElevation() {
+      setTimeout(() => { const _b = document.getElementById("elevAxisBadge"); if (_b && typeof state !== "undefined") _b.textContent = "محور " + (state.activeElevAxis || "Y-1"); }, 0);
       if (!model) return;
       const svg = $('svgElev');
       const W = 880, H = 540;
@@ -19132,5 +19215,816 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 })();
 </script>
 
+
+<script id="v1239PlanStudioScript">
+(function () {
+  function initPlanStudio() {
+    const byId = id => document.getElementById(id);
+    const prev = byId('btnPlanStoryPrev');
+    const next = byId('btnPlanStoryNext');
+    const chkDC = byId('chkPlanColorDC');
+    const chkLbl = byId('chkPlanLabels');
+    const chk45 = byId('chkPlanLoad45');
+    const btnExp = byId('btnPlanExportSvg');
+
+    function syncCheckboxes() {
+      if (typeof state === 'undefined') return;
+      if (chkDC) chkDC.checked = !!state.colorByDC;
+      if (chkLbl) chkLbl.checked = state.showPlanPu !== false;
+      if (chk45) chk45.checked = !!state.showLoadDist;
+    }
+
+    if (prev) prev.addEventListener('click', () => {
+      if (typeof state === 'undefined') return;
+      state.activeStoryPlan = Math.max(0, (state.activeStoryPlan || 0) - 1);
+      const sel = byId('selStoryPlan');
+      if (sel) sel.value = String(state.activeStoryPlan);
+      if (typeof renderPlan === 'function') renderPlan();
+    });
+
+    if (next) next.addEventListener('click', () => {
+      if (typeof state === 'undefined') return;
+      state.activeStoryPlan = Math.min(Math.max(0, state.stories - 1), (state.activeStoryPlan || 0) + 1);
+      const sel = byId('selStoryPlan');
+      if (sel) sel.value = String(state.activeStoryPlan);
+      if (typeof renderPlan === 'function') renderPlan();
+    });
+
+    if (chkDC) chkDC.addEventListener('change', () => {
+      if (typeof state === 'undefined') return;
+      state.colorByDC = chkDC.checked;
+      if (typeof renderPlan === 'function') renderPlan();
+    });
+
+    if (chkLbl) chkLbl.addEventListener('change', () => {
+      if (typeof state === 'undefined') return;
+      state.showPlanPu = chkLbl.checked;
+      if (typeof renderPlan === 'function') renderPlan();
+    });
+
+    if (chk45) chk45.addEventListener('change', () => {
+      if (typeof state === 'undefined') return;
+      state.showLoadDist = chk45.checked;
+      if (typeof renderPlan === 'function') renderPlan();
+    });
+
+    if (btnExp) btnExp.addEventListener('click', () => {
+      const svg = byId('svgPlan');
+      if (!svg) return;
+      const raw = '<?xml version="1.0" encoding="UTF-8"?>\n' + svg.outerHTML;
+      const blob = new Blob([raw], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const stNum = (typeof state !== 'undefined' ? (state.activeStoryPlan || 0) + 1 : 1);
+      a.download = `SAAD_Structural_Plan_Story_${stNum}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (typeof showToast === 'function') showToast(`تم تصدير المسقط الأفقي للطابق ${stNum} بصيغة SVG`);
+    });
+
+    syncCheckboxes();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPlanStudio);
+  else initPlanStudio();
+})();
+</script>
+
+<!-- v12.40 EXECUTIVE REPORT & BOQ MODAL -->
+<div id="execBoqModal" class="hidden fixed inset-0 z-[9998] bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" dir="rtl">
+  <div class="w-full max-w-3xl max-h-[92vh] flex flex-col bg-slate-900 border border-amber-500/45 rounded-xl shadow-2xl overflow-hidden text-slate-100">
+    <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 bg-slate-800/90 border-b border-slate-700">
+      <div>
+        <h3 class="text-sm font-extrabold text-amber-300">التقرير التنفيذي وحصر الكميات والتكلفة (BOQ)</h3>
+        <p class="text-[10px] text-slate-400">محسوب تلقائياً من الموديل الإنشائي وجداول الغرف والفتحات المعمارية</p>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btnBoqCsv" type="button" class="px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white text-[10.5px] font-bold">⬇ CSV</button>
+        <button id="btnBoqPrint" type="button" class="px-2 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-[10.5px] font-bold">🖨️ طباعة التقرير</button>
+        <button id="btnBoqClose" type="button" class="px-2 py-1 rounded bg-rose-700 hover:bg-rose-600 text-white text-[10.5px] font-bold">✕</button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto p-3 space-y-3 text-[11px]">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <label class="bg-slate-950 border border-slate-700 rounded-lg p-2 space-y-0.5">
+          <span class="text-[9.5px] text-slate-400">سعر الخرسانة (لكل m³)</span>
+          <input id="boqPriceConc" type="number" step="10" min="0" value="120" class="w-full bg-slate-900 border border-slate-600 rounded px-1.5 py-1 text-white font-mono text-xs">
+        </label>
+        <label class="bg-slate-950 border border-slate-700 rounded-lg p-2 space-y-0.5">
+          <span class="text-[9.5px] text-slate-400">سعر الحديد (لكل طن)</span>
+          <input id="boqPriceSteel" type="number" step="50" min="0" value="950" class="w-full bg-slate-900 border border-slate-600 rounded px-1.5 py-1 text-white font-mono text-xs">
+        </label>
+        <label class="bg-slate-950 border border-slate-700 rounded-lg p-2 space-y-0.5">
+          <span class="text-[9.5px] text-slate-400">سعر المباني (لكل m²)</span>
+          <input id="boqPriceWall" type="number" step="5" min="0" value="25" class="w-full bg-slate-900 border border-slate-600 rounded px-1.5 py-1 text-white font-mono text-xs">
+        </label>
+        <label class="bg-slate-950 border border-slate-700 rounded-lg p-2 space-y-0.5">
+          <span class="text-[9.5px] text-slate-400">نسبة الهالك (%)</span>
+          <input id="boqWastePct" type="number" step="1" min="0" max="25" value="5" class="w-full bg-slate-900 border border-slate-600 rounded px-1.5 py-1 text-white font-mono text-xs">
+        </label>
+      </div>
+      <div id="boqBodyWrap" class="space-y-3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- v12.40 MOBILE TOUCH BOTTOM SHEET FOR SELECTED ELEMENT -->
+<div id="mobileElemSheet" class="hidden fixed bottom-2 inset-x-2 sm:left-auto sm:right-3 sm:w-80 z-[9995] bg-slate-900/95 border border-sky-400/50 rounded-xl shadow-2xl p-2.5 text-[11px] backdrop-blur-md" dir="rtl">
+  <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5 mb-1.5">
+    <div id="mesTitle" class="font-extrabold text-sky-300 truncate">عنصر محدد</div>
+    <span id="mesDcBadge" class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border">D/C</span>
+    <button id="btnMesClose" type="button" class="text-slate-400 hover:text-white px-1 font-bold">✕</button>
+  </div>
+  <div id="mesBody" class="grid grid-cols-3 gap-1.5 text-center font-mono text-[10px]"></div>
+  <div class="flex items-center gap-1.5 mt-2 pt-1.5 border-t border-slate-800">
+    <button id="btnMesGo3D" type="button" class="flex-1 py-1 rounded bg-sky-700/80 hover:bg-sky-600 text-white font-bold text-[10px]">🧊 عرض 3D</button>
+    <button id="btnMesBoq" type="button" class="flex-1 py-1 rounded bg-amber-600/80 hover:bg-amber-500 text-white font-bold text-[10px]">📋 BOQ</button>
+  </div>
+</div>
+
+<!-- v12.40 PRO SUITE SCRIPT -->
+<script id="v1240ProSuiteScript">
+(function () {
+  const byId = id => document.getElementById(id);
+
+  // ---------- A. ELEVATION AXIS SWITCHER, MAX FORCE KPIs & EXPORT SVG ----------
+  function updateElevExtras() {
+    const badge = byId('elevAxisBadge');
+    if (badge && typeof state !== 'undefined') badge.textContent = `محور ${state.activeElevAxis || 'Y-1'}`;
+    const strip = byId('elevMaxStrip');
+    if (!strip || typeof model === 'undefined' || !model) return;
+    const beams = Array.isArray(model.beams) ? model.beams : [];
+    const cols = Array.isArray(model.columns) ? model.columns : [];
+    let maxM = 0, maxV = 0, maxP = 0;
+    beams.forEach(b => {
+      const m = Math.max(Math.abs(Number(b.mU) || 0), Math.abs(Number(b.mPos) || 0), Math.abs(Number(b.mNeg) || 0));
+      const v = Math.abs(Number(b.vU) || 0);
+      if (m > maxM) maxM = m;
+      if (v > maxV) maxV = v;
+    });
+    cols.forEach(c => {
+      const p = Math.abs(Number(c.pU) || 0);
+      if (p > maxP) maxP = p;
+    });
+    strip.innerHTML =
+      `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/40 text-rose-200">M<sub>max</sub>: ${maxM.toFixed(1)} kN·m</span>` +
+      `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200">V<sub>max</sub>: ${maxV.toFixed(1)} kN</span>` +
+      `<span class="px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/40 text-sky-200">P<sub>max</sub>: ${maxP.toFixed(0)} kN</span>`;
+  }
+
+  function stepElevAxis(delta) {
+    const sel = byId('selElevAxis');
+    if (!sel || !sel.options.length || typeof state === 'undefined') return;
+    const idx = Math.max(0, sel.selectedIndex);
+    const nextIdx = (idx + delta + sel.options.length) % sel.options.length;
+    sel.selectedIndex = nextIdx;
+    state.activeElevAxis = sel.value;
+    if (typeof renderElevation === 'function') renderElevation();
+    updateElevExtras();
+  }
+
+  function exportElevSvg() {
+    const svg = byId('svgElev');
+    if (!svg) return;
+    const raw = '<?xml version="1.0" encoding="UTF-8"?>\n' + svg.outerHTML;
+    const blob = new Blob([raw], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const ax = (typeof state !== 'undefined' && state.activeElevAxis ? state.activeElevAxis : 'Y-1').replace(/[^a-zA-Z0-9-]/g, '_');
+    a.download = `SAAD_Elevation_${ax}.svg`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (typeof showToast === 'function') showToast(`تم تصدير المخطط الرأسي للمحور ${ax}`);
+  }
+
+  // ---------- B. ARCH -> STRUCTURAL LOADS SYNC ----------
+  const ROOM_LOADS = {
+    'Reception':   { ll: 2.0, dl: 2.0 },
+    'Living Room': { ll: 2.0, dl: 2.0 },
+    'Bed Room':    { ll: 1.5, dl: 1.8 },
+    'Kitchen':     { ll: 2.0, dl: 2.2 },
+    'Bath Room':   { ll: 2.0, dl: 2.5 },
+    'Entrance':    { ll: 3.0, dl: 2.2 },
+    'Terrace':     { ll: 3.5, dl: 2.0 },
+    'Hall':        { ll: 3.0, dl: 2.0 }
+  };
+
+  function syncArchLoadsToStructural() {
+    if (typeof state === 'undefined') return;
+    let bayRooms = {};
+    try { bayRooms = JSON.parse(localStorage.getItem('saad_arch_bay_rooms_v1') || '{}') || {}; } catch (e) {}
+    const keys = Object.keys(bayRooms).filter(k => bayRooms[k]);
+    if (!keys.length) {
+      if (typeof showToast === 'function') showToast('لا توجد غرف مخصصة في المعماري بعد — استخدم «✨ توزيع غرف مقترح» أولاً.', 'warn');
+      return;
+    }
+    const spX = Array.isArray(state.spacingsX) && state.spacingsX.length ? state.spacingsX : [3.82, 3.0, 3.06];
+    const spY = Array.isArray(state.spacingsY) && state.spacingsY.length ? state.spacingsY : [3.07, 3.55, 3.06];
+    let wArea = 0, sumLL = 0, sumDL = 0;
+    keys.forEach(k => {
+      const [i, j] = k.split(',').map(Number);
+      const area = Math.max(0.5, (Number(spX[i]) || 3) * (Number(spY[j]) || 3));
+      const spec = ROOM_LOADS[bayRooms[k]] || { ll: 2.0, dl: 2.0 };
+      wArea += area;
+      sumLL += spec.ll * area;
+      sumDL += spec.dl * area;
+    });
+    const avgLL = +(sumLL / wArea).toFixed(2);
+    const avgDL = +(sumDL / wArea).toFixed(2);
+    state.ll = avgLL;
+    state.dl = avgDL;
+    if (byId('inpLL')) byId('inpLL').value = String(avgLL);
+    if (byId('inpDL')) byId('inpDL').value = String(avgDL);
+    if (typeof analyzeAndRender === 'function') analyzeAndRender();
+    if (typeof showToast === 'function') {
+      showToast(`تمت مزامنة أحمال ${keys.length} غرفة: DL=${avgDL} · LL=${avgLL} kN/m² وأُعيد التحليل.`);
+    }
+  }
+
+  // ---------- C. EXECUTIVE BOQ & COST ESTIMATOR ----------
+  function computeBoqData() {
+    const st = typeof state !== 'undefined' ? state : {};
+    const m = typeof model !== 'undefined' && model ? model : null;
+    const nStories = Math.max(1, Number(st.stories) || 1);
+    const slabH_m = (Number(st.slabH) || 14) / 100;
+    const Lx = m ? m.totalLx : (Array.isArray(st.spacingsX) ? st.spacingsX.reduce((a, b) => a + Number(b || 0), 0) : 10);
+    const Ly = m ? m.totalLy : (Array.isArray(st.spacingsY) ? st.spacingsY.reduce((a, b) => a + Number(b || 0), 0) : 10);
+    const floorArea = Lx * Ly;
+    const cols = m && Array.isArray(m.columns) ? m.columns : [];
+    const beams = m && Array.isArray(m.beams) ? m.beams : [];
+    const storyH = Math.max(2.6, Number(st.storyH) || 3.2);
+
+    const vSlab = floorArea * slabH_m * nStories;
+    let vCols = 0;
+    if (cols.length) {
+      cols.forEach(c => {
+        const area = c.shape === 'circle'
+          ? Math.PI * Math.pow((Number(c.dCm) || 35) / 200, 2)
+          : ((Number(c.bCm) || 30) / 100) * ((Number(c.hCm) || 40) / 100);
+        vCols += area * storyH;
+      });
+    } else {
+      vCols = 0.09 * storyH * 12 * nStories;
+    }
+    let vBeams = 0;
+    const bw = (Number(st.beamB) || 25) / 100;
+    const bh = Math.max(0.15, (Number(st.beamH) || 50) / 100 - slabH_m);
+    if (beams.length) {
+      beams.forEach(b => {
+        const len = Math.hypot((Number(b.x2) || 0) - (Number(b.x1) || 0), (Number(b.y2) || 0) - (Number(b.y1) || 0));
+        vBeams += len * bw * bh;
+      });
+    } else {
+      vBeams = (Lx * 4 + Ly * 4) * bw * bh * nStories;
+    }
+
+    const totConc = vSlab + vCols + vBeams;
+    const steelTons = (vSlab * 0.095) + (vBeams * 0.13) + (vCols * 0.16);
+    let bayRooms = {};
+    try { bayRooms = JSON.parse(localStorage.getItem('saad_arch_bay_rooms_v1') || '{}') || {}; } catch (e) {}
+    const wallArea = (2 * (Lx + Ly) + (Lx + Ly)) * storyH * nStories * 0.85;
+    const doors = Object.values(bayRooms).filter(r => r && r !== 'Hall').length;
+    const windows = Object.values(bayRooms).filter(r => r && !['Hall', 'Entrance', 'Terrace'].includes(r)).length;
+
+    return { nStories, floorArea, vSlab, vCols, vBeams, totConc, steelTons, wallArea, doors, windows };
+  }
+
+  let lastBoqRows = [];
+  function renderBoqModal() {
+    const wrap = byId('boqBodyWrap');
+    if (!wrap) return;
+    const d = computeBoqData();
+    const pConc = Math.max(0, Number(byId('boqPriceConc')?.value) || 0);
+    const pSteel = Math.max(0, Number(byId('boqPriceSteel')?.value) || 0);
+    const pWall = Math.max(0, Number(byId('boqPriceWall')?.value) || 0);
+    const waste = 1 + (Math.max(0, Number(byId('boqWastePct')?.value) || 0) / 100);
+
+    const rows = [
+      ['خرسانة البلاطات والأسقف (Slabs)', 'm³', d.vSlab * waste, pConc],
+      ['خرسانة الجوائز/الكمرات (Beams)', 'm³', d.vBeams * waste, pConc],
+      ['خرسانة الأعمدة (Columns)', 'm³', d.vCols * waste, pConc],
+      ['حديد التسليح التقديري (Rebar)', 'طن', d.steelTons * waste, pSteel],
+      ['مباني وجدران تقديرية (Masonry)', 'm²', d.wallArea, pWall]
+    ];
+    lastBoqRows = rows;
+    const grandTotal = rows.reduce((s, r) => s + r[2] * r[3], 0);
+
+    wrap.innerHTML = `
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <div class="bg-slate-950 border border-slate-700 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">إجمالي الخرسانة</div><div class="font-mono font-extrabold text-sky-300 text-sm">${(d.totConc * waste).toFixed(1)} m³</div></div>
+        <div class="bg-slate-950 border border-slate-700 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">إجمالي الحديد</div><div class="font-mono font-extrabold text-emerald-300 text-sm">${(d.steelTons * waste).toFixed(2)} طن</div></div>
+        <div class="bg-slate-950 border border-slate-700 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">أبواب / شبابيك</div><div class="font-mono font-extrabold text-cyan-300 text-sm">${d.doors} / ${d.windows}</div></div>
+        <div class="bg-amber-950/40 border border-amber-500/40 rounded-lg p-2"><div class="text-[9.5px] text-amber-200">التكلفة التقديرية</div><div class="font-mono font-extrabold text-amber-300 text-sm">${grandTotal.toLocaleString('en-US', { maximumFractionDigits: 0 })}</div></div>
+      </div>
+      <div class="overflow-x-auto rounded-lg border border-slate-700 bg-slate-950">
+        <table class="w-full text-right border-collapse text-[11px]">
+          <thead><tr class="bg-slate-800 text-slate-300 border-b border-slate-700">
+            <th class="p-2">البند</th><th class="p-2">الوحدة</th><th class="p-2">الكمية (شامل الهالك)</th><th class="p-2">سعر الوحدة</th><th class="p-2">الإجمالي</th>
+          </tr></thead>
+          <tbody>${rows.map(r => `<tr class="border-b border-slate-800/80">
+            <td class="p-2 font-bold text-slate-200">${r[0]}</td>
+            <td class="p-2 font-mono text-slate-400">${r[1]}</td>
+            <td class="p-2 font-mono text-sky-300 font-bold">${r[2].toFixed(2)}</td>
+            <td class="p-2 font-mono">${r[3].toFixed(0)}</td>
+            <td class="p-2 font-mono text-emerald-300 font-bold">${(r[2] * r[3]).toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
+          </tr>`).join('')}
+          <tr class="bg-slate-900 font-extrabold text-amber-300">
+            <td class="p-2" colspan="4">الإجمالي التقديري للمشروع (${d.nStories} طابق · مساحة الدور ${d.floorArea.toFixed(1)} m²)</td>
+            <td class="p-2 font-mono">${grandTotal.toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
+          </tr></tbody>
+        </table>
+      </div>
+      <p class="text-[10px] text-slate-400">ملاحظة: نسب الحديد التقديرية (95 kg/m³ للبلاطات، 130 kg/m³ للجوائز، 160 kg/m³ للأعمدة) قابلة للاستخدام كحصر مبدئي سريع ويمكن تعديل أسعار الوحدات بالأعلى.</p>`;
+  }
+
+  function openBoq() {
+    renderBoqModal();
+    byId('execBoqModal')?.classList.remove('hidden');
+  }
+
+  function exportBoqCsv() {
+    const lines = ['البند,الوحدة,الكمية,سعر الوحدة,الإجمالي'];
+    lastBoqRows.forEach(r => lines.push(`"${r[0]}","${r[1]}",${r[2].toFixed(2)},${r[3].toFixed(0)},${(r[2]*r[3]).toFixed(0)}`));
+    const csv = '\uFEFF' + lines.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'SAAD_Project_BOQ.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (typeof showToast === 'function') showToast('تم تصدير جدول الكميات بصيغة CSV');
+  }
+
+  function printBoqReport() {
+    const body = byId('boqBodyWrap')?.innerHTML || '';
+    const dt = new Date().toLocaleDateString('en-GB');
+    const htmlDoc = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>التقرير التنفيذي وحصر الكميات</title><style>body{font-family:system-ui,Arial,sans-serif;background:#fff;color:#0f172a;padding:18px;}table{width:100%;border-collapse:collapse;margin-top:12px;}th,td{border:1px solid #cbd5e1;padding:6px;text-align:right;font-size:12px;}h2{margin:0 0 6px;}</style></head><body><h2>SAAD structLab pro — التقرير التنفيذي وحصر الكميات (BOQ)</h2><div style="font-size:11px;color:#475569;margin-bottom:12px;">تاريخ التقرير: ${dt}</div>${body}</body></html>`;
+    try {
+      const w = window.open('', '_blank');
+      if (w && w.document) { w.document.open(); w.document.write(htmlDoc); w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch(e){} }, 250); return; }
+    } catch (e) {}
+    if (typeof showToast === 'function') showToast('استخدم زر التصدير CSV أو افتح في نافذة جديدة للطباعة.', 'warn');
+  }
+
+  // ---------- D. MOBILE TOUCH BOTTOM SHEET FOR SELECTED PLAN ELEMENT ----------
+  function showMobileElemSheet(kind, id) {
+    if (typeof model === 'undefined' || !model) return;
+    const sheet = byId('mobileElemSheet');
+    const title = byId('mesTitle');
+    const badge = byId('mesDcBadge');
+    const body = byId('mesBody');
+    if (!sheet || !title || !badge || !body) return;
+    let obj = null;
+    if (kind === 'col') obj = (model.columns || []).find(c => String(c.id) === String(id));
+    if (kind === 'beam') obj = (model.beams || []).find(b => String(b.id) === String(id));
+    if (!obj) return;
+    const dc = Number(obj.dc) || 0;
+    badge.textContent = `D/C = ${dc.toFixed(2)}`;
+    badge.className = dc > 1
+      ? 'px-2 py-0.5 rounded font-mono text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/50'
+      : 'px-2 py-0.5 rounded font-mono text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/50';
+
+    if (kind === 'col') {
+      title.textContent = `عمود ${obj.label || obj.id} — طابق ${(Number(obj.story) || 0) + 1}`;
+      body.innerHTML =
+        `<div class="bg-slate-950 rounded p-1.5 border border-slate-800"><div class="text-slate-400 text-[9px]">المقطع</div><div class="text-white font-bold">${obj.shape === 'circle' ? 'Ø' + obj.dCm : (obj.bCm + '×' + obj.hCm)} cm</div></div>` +
+        `<div class="bg-slate-950 rounded p-1.5 border border-slate-800"><div class="text-slate-400 text-[9px]">الحمل Pu</div><div class="text-sky-300 font-bold">${(Number(obj.pU) || 0).toFixed(0)} kN</div></div>` +
+        `<div class="bg-slate-950 rounded p-1.5 border border-slate-800"><div class="text-slate-400 text-[9px]">الحالة</div><div class="${dc > 1 ? 'text-rose-300' : 'text-emerald-300'} font-bold">${dc > 1 ? 'غير آمن' : 'آمن ✓'}</div></div>`;
+    } else {
+      title.textContent = `جائز ${obj.label || obj.id} — طابق ${(Number(obj.story) || 0) + 1}`;
+      const len = Math.hypot((Number(obj.x2) || 0) - (Number(obj.x1) || 0), (Number(obj.y2) || 0) - (Number(obj.y1) || 0));
+      body.innerHTML =
+        `<div class="bg-slate-950 rounded p-1.5 border border-slate-800"><div class="text-slate-400 text-[9px]">الطول / الحمل</div><div class="text-white font-bold">${len.toFixed(2)}m · ${(Number(obj.wU) || 0).toFixed(1)}</div></div>` +
+        `<div class="bg-slate-950 rounded p-1.5 border border-slate-800"><div class="text-slate-400 text-[9px]">العزم Mu</div><div class="text-rose-300 font-bold">${(Math.max(Math.abs(Number(obj.mU)||0), Math.abs(Number(obj.mNeg)||0), Math.abs(Number(obj.mPos)||0))).toFixed(1)} kN·m</div></div>` +
+        `<div class="bg-slate-950 rounded p-1.5 border border-slate-800"><div class="text-slate-400 text-[9px]">القص Vu</div><div class="text-amber-300 font-bold">${(Math.abs(Number(obj.vU) || 0)).toFixed(1)} kN</div></div>`;
+    }
+    sheet.classList.remove('hidden');
+  }
+
+  function initV1240() {
+    // Elevation bindings
+    byId('btnElevAxisPrev')?.addEventListener('click', () => stepElevAxis(-1));
+    byId('btnElevAxisNext')?.addEventListener('click', () => stepElevAxis(1));
+    byId('btnElevExportSvg')?.addEventListener('click', exportElevSvg);
+    byId('selElevAxis')?.addEventListener('change', () => setTimeout(updateElevExtras, 50));
+    setTimeout(updateElevExtras, 350);
+
+    // Sync loads from Arch
+    byId('btnArchSyncLoads')?.addEventListener('click', syncArchLoadsToStructural);
+
+    // BOQ modal bindings
+    document.querySelectorAll('[data-open-boq]').forEach(btn => btn.addEventListener('click', openBoq));
+    byId('btnBoqClose')?.addEventListener('click', () => byId('execBoqModal')?.classList.add('hidden'));
+    byId('execBoqModal')?.addEventListener('click', e => { if (e.target.id === 'execBoqModal') byId('execBoqModal').classList.add('hidden'); });
+    ['boqPriceConc', 'boqPriceSteel', 'boqPriceWall', 'boqWastePct'].forEach(id => {
+      byId(id)?.addEventListener('input', renderBoqModal);
+    });
+    byId('btnBoqCsv')?.addEventListener('click', exportBoqCsv);
+    byId('btnBoqPrint')?.addEventListener('click', printBoqReport);
+
+    // Mobile Bottom Sheet bindings
+    byId('btnMesClose')?.addEventListener('click', () => byId('mobileElemSheet')?.classList.add('hidden'));
+    byId('btnMesBoq')?.addEventListener('click', openBoq);
+    byId('btnMesGo3D')?.addEventListener('click', () => {
+      byId('mobileElemSheet')?.classList.add('hidden');
+      document.querySelector('[data-view="3d"]')?.click();
+    });
+    byId('svgPlan')?.addEventListener('click', ev => {
+      const target = ev.target && ev.target.closest ? ev.target.closest('[data-pick]') : null;
+      if (!target) return;
+      const kind = target.getAttribute('data-pick');
+      const id = target.getAttribute('data-id');
+      if (kind && id && (typeof state === 'undefined' || !state.drawMode || state.drawMode === 'select')) {
+        setTimeout(() => showMobileElemSheet(kind, id), 60);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV1240);
+  else initV1240();
+})();
+</script>
+
+<!-- v12.41 ENGINEERING COMMAND HUB (DXF · Projects · Auto Footing · Story Drift) -->
+<div id="v1241HubModal" class="hidden fixed inset-0 z-[9998] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" dir="rtl">
+  <div class="w-full max-w-3xl max-h-[92vh] flex flex-col bg-slate-900 border border-sky-500/45 rounded-xl shadow-2xl overflow-hidden text-slate-100">
+    <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-800 border-b border-slate-700">
+      <div class="flex flex-wrap items-center gap-1 text-[11px]">
+        <button type="button" data-hub-tab="projects" class="hub-tab-btn px-2.5 py-1 rounded-lg font-bold bg-sky-600 text-white border border-sky-400">📁 المشاريع</button>
+        <button type="button" data-hub-tab="footing" class="hub-tab-btn px-2.5 py-1 rounded-lg font-bold bg-slate-900 text-slate-300 border border-slate-700">🧱 تحجيم الأساسات</button>
+        <button type="button" data-hub-tab="drift" class="hub-tab-btn px-2.5 py-1 rounded-lg font-bold bg-slate-900 text-slate-300 border border-slate-700">🌊 فحص الزلازل (Drift)</button>
+        <button type="button" data-export-dxf="1" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-700 hover:bg-indigo-600 text-white border border-indigo-400/60">⬇ تصدير DXF</button>
+      </div>
+      <button id="btnHubClose" type="button" class="px-2.5 py-1 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold">✕ إغلاق</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-3 space-y-3 text-[11px]">
+      <!-- TAB 1: PROJECT MANAGER -->
+      <div id="hubTabProjects" class="hub-panel space-y-2.5">
+        <div class="flex flex-wrap items-end gap-2 bg-slate-950 border border-slate-700 rounded-lg p-2.5">
+          <label class="flex-1 min-w-[160px] space-y-1">
+            <span class="text-[10px] text-slate-400">اسم المشروع لحفظه في المكتبة المحلية:</span>
+            <input id="pmProjName" type="text" placeholder="مثال: فيلا سكنية - طابقين" class="w-full px-2 py-1.5 rounded bg-slate-900 border border-slate-600 text-white text-xs">
+          </label>
+          <button id="btnPmSave" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">💾 حفظ الحالي</button>
+          <label class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold cursor-pointer">
+            ⬆ استيراد JSON
+            <input id="inpPmImport" type="file" accept=".json" class="hidden">
+          </label>
+        </div>
+        <div id="pmListWrap" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 2: AUTO FOOTING SIZING -->
+      <div id="hubTabFooting" class="hub-panel hidden space-y-3">
+        <div class="grid grid-cols-3 gap-2 bg-slate-950 border border-slate-700 rounded-lg p-2.5">
+          <label class="space-y-0.5"><span class="text-[10px] text-slate-400">قدرة التربة qa (kN/m²)</span><input id="afQa" type="number" step="10" min="50" value="150" class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+          <label class="space-y-0.5"><span class="text-[10px] text-slate-400">إجهاد الخرسانة f'c (MPa)</span><input id="afFc" type="number" step="5" min="15" value="25" class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+          <label class="space-y-0.5"><span class="text-[10px] text-slate-400">إجهاد الحديد fy (MPa)</span><input id="afFy" type="number" step="20" min="240" value="420" class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+        </div>
+        <div id="afResultWrap" class="space-y-2.5"></div>
+      </div>
+
+      <!-- TAB 3: STORY DRIFT & SEISMIC CHECK -->
+      <div id="hubTabDrift" class="hub-panel hidden space-y-3">
+        <div class="grid grid-cols-3 gap-2 bg-slate-950 border border-slate-700 rounded-lg p-2.5">
+          <label class="space-y-0.5"><span class="text-[10px] text-slate-400">معامل الزلازل Cs</span><input id="drCs" type="number" step="0.01" min="0.02" max="0.35" value="0.08" class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+          <label class="space-y-0.5"><span class="text-[10px] text-slate-400">حد الإزاحة (Δ/h max)</span><input id="drLimit" type="number" step="0.002" min="0.005" max="0.03" value="0.020" class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+          <label class="space-y-0.5"><span class="text-[10px] text-slate-400">معامل R (سلوك الهيكل)</span><input id="drR" type="number" step="0.5" min="1.5" max="8" value="4.5" class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white font-mono"></label>
+        </div>
+        <div id="drResultWrap" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="v1241CommandHubScript">
+(function () {
+  const byId = id => document.getElementById(id);
+  const PM_KEY = 'saad_projects_library_v1';
+
+  // ---------- 1. REAL ASCII DXF EXPORTER ----------
+  function dxfLine(x1, y1, x2, y2, layer) {
+    return `0\nLINE\n8\n${layer}\n10\n${x1.toFixed(3)}\n20\n${y1.toFixed(3)}\n30\n0.0\n11\n${x2.toFixed(3)}\n21\n${y2.toFixed(3)}\n31\n0.0\n`;
+  }
+  function dxfRect(x, y, w, h, layer) {
+    return dxfLine(x, y, x + w, y, layer) +
+      dxfLine(x + w, y, x + w, y + h, layer) +
+      dxfLine(x + w, y + h, x, y + h, layer) +
+      dxfLine(x, y + h, x, y, layer);
+  }
+  function dxfText(x, y, h, txt, layer) {
+    const clean = String(txt).replace(/[\r\n]/g, ' ');
+    return `0\nTEXT\n8\n${layer}\n10\n${x.toFixed(3)}\n20\n${y.toFixed(3)}\n30\n0.0\n40\n${h.toFixed(2)}\n1\n${clean}\n`;
+  }
+
+  function exportProjectDXF() {
+    const st = typeof state !== 'undefined' ? state : {};
+    const spX = Array.isArray(st.spacingsX) && st.spacingsX.length ? st.spacingsX.map(Number) : [3.82, 3.0, 3.06];
+    const spY = Array.isArray(st.spacingsY) && st.spacingsY.length ? st.spacingsY.map(Number) : [3.07, 3.55, 3.06];
+    const xs = [0], ys = [0];
+    spX.forEach(d => xs.push(xs[xs.length - 1] + d));
+    spY.forEach(d => ys.push(ys[ys.length - 1] + d));
+    const Lx = xs[xs.length - 1], Ly = ys[ys.length - 1];
+
+    let body = '';
+    // GRID layer
+    xs.forEach((x, i) => {
+      body += dxfLine(x, -1.0, x, Ly + 1.0, 'GRID');
+      body += dxfText(x - 0.12, Ly + 1.15, 0.35, String.fromCharCode(65 + i), 'TEXT');
+      body += dxfText(x - 0.12, -1.45, 0.35, String.fromCharCode(65 + i), 'TEXT');
+    });
+    ys.forEach((y, j) => {
+      body += dxfLine(-1.0, y, Lx + 1.0, y, 'GRID');
+      body += dxfText(-1.45, y - 0.12, 0.35, String(j + 1), 'TEXT');
+      body += dxfText(Lx + 1.15, y - 0.12, 0.35, String(j + 1), 'TEXT');
+    });
+    // DIMENSIONS text
+    spX.forEach((d, i) => body += dxfText(xs[i] + d / 2 - 0.25, -0.55, 0.22, d.toFixed(2) + 'm', 'DIMENSIONS'));
+    spY.forEach((d, j) => body += dxfText(Lx + 0.35, ys[j] + d / 2, 0.22, d.toFixed(2) + 'm', 'DIMENSIONS'));
+    // WALLS & BEAMS
+    xs.forEach(x => { body += dxfLine(x, 0, x, Ly, 'BEAMS'); body += dxfRect(x - 0.125, 0, 0.25, Ly, 'WALLS'); });
+    ys.forEach(y => { body += dxfLine(0, y, Lx, y, 'BEAMS'); body += dxfRect(0, y - 0.125, Lx, 0.25, 'WALLS'); });
+    // COLUMNS
+    const cols = (typeof model !== 'undefined' && model && Array.isArray(model.columns))
+      ? model.columns.filter(c => (c.story || 0) === (st.activeStoryPlan || 0))
+      : [];
+    if (cols.length) {
+      cols.forEach(c => {
+        const bw = (Number(c.bCm) || 30) / 100, bh = (Number(c.hCm) || 40) / 100;
+        body += dxfRect(c.x - bw / 2, c.y - bh / 2, bw, bh, 'COLUMNS');
+      });
+    } else {
+      xs.forEach(x => ys.forEach(y => { body += dxfRect(x - 0.15, y - 0.2, 0.3, 0.4, 'COLUMNS'); }));
+    }
+    // ROOM LABELS from Arch
+    let bayRooms = {};
+    try { bayRooms = JSON.parse(localStorage.getItem('saad_arch_bay_rooms_v1') || '{}') || {}; } catch (e) {}
+    spY.forEach((dy, j) => spX.forEach((dx, i) => {
+      const r = bayRooms[`${i},${j}`];
+      if (r) body += dxfText(xs[i] + dx / 2 - 0.5, ys[j] + dy / 2, 0.25, `${r} (${(dx*dy).toFixed(1)}m2)`, 'TEXT');
+    }));
+
+    const dxf = `0\nSECTION\n2\nHEADER\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n${body}0\nENDSEC\n0\nEOF\n`;
+    const blob = new Blob([dxf], { type: 'application/dxf;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const pname = (st.projectName || 'SAAD_Project').replace(/[^a-zA-Z0-9_-]/g, '_');
+    a.download = `${pname}_v12_41.dxf`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (typeof showToast === 'function') showToast('تم تصدير ملف AutoCAD DXF بالطبقات والمحاور بنجاح!');
+  }
+
+  // ---------- 2. LOCAL PROJECT MANAGER ----------
+  function readProjects() {
+    try { return JSON.parse(localStorage.getItem(PM_KEY) || '[]') || []; } catch (e) { return []; }
+  }
+  function writeProjects(list) {
+    try { localStorage.setItem(PM_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function snapshotCurrent(name) {
+    const st = typeof state !== 'undefined' ? JSON.parse(JSON.stringify(state)) : {};
+    if (name) st.projectName = name;
+    return {
+      id: 'prj_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      name: name || st.projectName || 'مشروع بدون اسم',
+      savedAt: new Date().toLocaleString('en-GB'),
+      stories: st.stories || 1,
+      area: ((Array.isArray(st.spacingsX) ? st.spacingsX.reduce((a,b)=>a+Number(b||0),0) : 10) *
+             (Array.isArray(st.spacingsY) ? st.spacingsY.reduce((a,b)=>a+Number(b||0),0) : 10)).toFixed(1),
+      state: st,
+      archRooms: localStorage.getItem('saad_arch_bay_rooms_v1') || '{}',
+      archCols: localStorage.getItem('saad_arch_manual_cols_v1') || '{}',
+      archFreeCad: localStorage.getItem('saad_arch_freecad_v1') || '{}',
+      archLayers: localStorage.getItem('saad_arch_layers_v1') || '{}'
+    };
+  }
+
+  function applySnapshot(snap) {
+    if (!snap) return;
+    if (typeof state !== 'undefined' && snap.state) {
+      Object.assign(state, snap.state);
+      if (typeof syncInputsFromState === 'function') try { syncInputsFromState(); } catch(e) {}
+    }
+    try { localStorage.setItem('saad_arch_bay_rooms_v1', snap.archRooms || '{}'); } catch (e) {}
+    try { localStorage.setItem('saad_arch_manual_cols_v1', snap.archCols || '{}'); } catch (e) {}
+    try { localStorage.setItem('saad_arch_freecad_v1', snap.archFreeCad || '{}'); } catch (e) {}
+    try { localStorage.setItem('saad_arch_layers_v1', snap.archLayers || '{}'); } catch (e) {}
+    if (typeof analyzeAndRender === 'function') try { analyzeAndRender(); } catch(e) {}
+    if (typeof window.renderArchSuite === 'function') try { window.renderArchSuite(); } catch(e) {}
+    if (typeof showToast === 'function') showToast(`تم تحميل المشروع: ${snap.name}`);
+    byId('v1241HubModal')?.classList.add('hidden');
+  }
+
+  function renderProjectList() {
+    const wrap = byId('pmListWrap');
+    if (!wrap) return;
+    const list = readProjects();
+    if (!list.length) {
+      wrap.innerHTML = `<div class="p-4 text-center text-slate-400 border border-dashed border-slate-700 rounded-lg">لا توجد مشاريع محفوظة في المكتبة المحلية بعد — اكتب اسماً واضغط «حفظ الحالي».</div>`;
+      return;
+    }
+    wrap.innerHTML = list.map((p, idx) => `
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950 border border-slate-700 rounded-lg p-2.5">
+        <div>
+          <div class="font-bold text-sky-300 text-xs">${String(p.name).replace(/</g,'&lt;')}</div>
+          <div class="text-[10px] text-slate-400 font-mono">${p.stories} طابق · ${p.area} m² · ${p.savedAt}</div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" data-pm-load="${idx}" class="px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px]">فتح</button>
+          <button type="button" data-pm-exp="${idx}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 font-bold text-[10px]">⬇ JSON</button>
+          <button type="button" data-pm-del="${idx}" class="px-2 py-1 rounded bg-rose-900/60 hover:bg-rose-800 text-rose-200 border border-rose-500/40 font-bold text-[10px]">حذف</button>
+        </div>
+      </div>`).join('');
+    wrap.querySelectorAll('[data-pm-load]').forEach(b => b.addEventListener('click', () => applySnapshot(readProjects()[Number(b.dataset.pmLoad)])));
+    wrap.querySelectorAll('[data-pm-del]').forEach(b => b.addEventListener('click', () => {
+      const l = readProjects(); l.splice(Number(b.dataset.pmDel), 1); writeProjects(l); renderProjectList();
+    }));
+    wrap.querySelectorAll('[data-pm-exp]').forEach(b => b.addEventListener('click', () => {
+      const p = readProjects()[Number(b.dataset.pmExp)]; if (!p) return;
+      const blob = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url;
+      a.download = `${String(p.name).replace(/[^a-zA-Z0-9_-]/g,'_')}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }));
+  }
+
+  // ---------- 3. AUTO FOOTING SIZING ----------
+  function renderAutoFooting() {
+    const wrap = byId('afResultWrap');
+    if (!wrap) return;
+    const qa = Math.max(40, Number(byId('afQa')?.value) || 150);
+    const fc = Math.max(15, Number(byId('afFc')?.value) || 25);
+    const fy = Math.max(240, Number(byId('afFy')?.value) || 420);
+    const cols = (typeof model !== 'undefined' && model && Array.isArray(model.columns)) ? model.columns : [];
+    const maxOf = pos => cols.filter(c => c.story === 0 && (c.pos === pos)).reduce((m, c) => Math.max(m, Number(c.pU) || 0), 0);
+    const fallbackMax = cols.reduce((m, c) => Math.max(m, Number(c.pU) || 0), 650);
+    const rows = [
+      ['ركنية (Corner - F1)', maxOf('corner') || fallbackMax * 0.65],
+      ['طرفية (Edge - F2)',   maxOf('edge')   || fallbackMax * 0.85],
+      ['داخلية (Interior - F3)', maxOf('int') || fallbackMax]
+    ].map(([name, pu]) => {
+      const ps = pu / 1.4; // approx service load
+      const aReq = ps / qa;
+      const b = Math.ceil((Math.sqrt(aReq) + 0.05) * 10) / 10; // round up to 10cm
+      const h = Math.max(0.40, Math.ceil((b * 0.28 + 0.12) * 20) / 20);
+      const qNet = pu / (b * b);
+      const cant = (b - 0.35) / 2;
+      const mu = qNet * b * cant * cant / 2;
+      const d = h - 0.075;
+      const asReq = Math.max(0.0018 * b * h * 1e6, (mu * 1e6) / (0.9 * fy * 0.9 * d * 1e3));
+      const nBars = Math.max(5, Math.ceil(asReq / 201)); // Ø16 = 201 mm²
+      return { name, pu, ps, b, h, nBars, ok: qNet / 1.4 <= qa * 1.05 };
+    });
+
+    wrap.innerHTML = `<div class="overflow-x-auto rounded-lg border border-slate-700 bg-slate-950">
+      <table class="w-full text-right border-collapse text-[11px]">
+        <thead><tr class="bg-slate-800 text-slate-300 border-b border-slate-700">
+          <th class="p-2">نوع القاعدة</th><th class="p-2">Pu (kN)</th><th class="p-2">الأبعاد B×B</th><th class="p-2">السماكة h</th><th class="p-2">التسليح بالاتجاهين</th><th class="p-2">الحالة</th>
+        </tr></thead>
+        <tbody>${rows.map(r => `<tr class="border-b border-slate-800">
+          <td class="p-2 font-bold text-orange-200">${r.name}</td>
+          <td class="p-2 font-mono text-sky-300">${r.pu.toFixed(0)}</td>
+          <td class="p-2 font-mono font-bold text-white">${(r.b*100).toFixed(0)}×${(r.b*100).toFixed(0)} cm</td>
+          <td class="p-2 font-mono">${(r.h*100).toFixed(0)} cm</td>
+          <td class="p-2 font-mono text-emerald-300 font-bold">${r.nBars}Ø16 / dir</td>
+          <td class="p-2 font-bold ${r.ok ? 'text-emerald-400' : 'text-rose-400'}">${r.ok ? 'آمن ✓' : 'كبّر ⚠'}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p class="text-[10px] text-slate-400">حساب تصميمي مبدئي مبني على أقصى أحمال الأعمدة في الطابق الأرضي (Ø16، غطاء 75mm، f'c=${fc} MPa).</p>`;
+  }
+
+  // ---------- 4. STORY DRIFT & SEISMIC QUICK CHECK ----------
+  function renderDriftCheck() {
+    const wrap = byId('drResultWrap');
+    if (!wrap) return;
+    const st = typeof state !== 'undefined' ? state : {};
+    const cs = Math.max(0.01, Number(byId('drCs')?.value) || 0.08);
+    const lim = Math.max(0.004, Number(byId('drLimit')?.value) || 0.020);
+    const R = Math.max(1.5, Number(byId('drR')?.value) || 4.5);
+    const nS = Math.max(1, Number(st.stories) || 1);
+    const hS = Math.max(2.6, Number(st.storyH) || 3.2);
+    const Lx = (typeof model !== 'undefined' && model) ? model.totalLx : 10;
+    const Ly = (typeof model !== 'undefined' && model) ? model.totalLy : 10;
+    const wFloor = (Lx * Ly) * (((Number(st.slabH) || 14) / 100 * 25) + (Number(st.dl) || 2) + 0.25 * (Number(st.ll) || 2));
+    const W = wFloor * nS;
+    const Vbase = cs * W;
+    const nCols = Math.max(4, (typeof model !== 'undefined' && model && model.columns) ? model.columns.filter(c => c.story === 0).length : 12);
+    const bM = (Number(st.colCB) || 30) / 100, hM = (Number(st.colCH) || 40) / 100;
+    const E = 4700 * Math.sqrt(Math.max(15, Number(st.fc) || 25)) * 1000; // kN/m²
+    const Kstory = nCols * (12 * E * (bM * Math.pow(hM, 3) / 12)) / Math.pow(hS, 3); // kN/m
+
+    let sumH = 0; for (let i = 1; i <= nS; i++) sumH += i;
+    const storyData = [];
+    for (let i = 1; i <= nS; i++) {
+      let Vi = 0;
+      for (let j = i; j <= nS; j++) Vi += Vbase * (j / sumH);
+      const deltaEl = Vi / Math.max(1, Kstory);
+      const driftRatio = (deltaEl * R * 0.7) / hS;
+      storyData.push({ s: i, Vi, driftRatio, ok: driftRatio <= lim });
+    }
+    const maxDr = Math.max(...storyData.map(x => x.driftRatio));
+    const allOk = maxDr <= lim;
+    const chartW = 460, chartH = 160, padL = 55, padB = 26, padT = 20, padR = 24;
+    const maxAxis = Math.max(lim * 1.35, maxDr * 1.15);
+    const xPos = v => padL + (v / maxAxis) * (chartW - padL - padR);
+
+    let svg = `<svg viewBox="0 0 ${chartW} ${chartH}" width="100%" style="background:#020617;border-radius:8px;border:1px solid #334155;">`;
+    // Limit line
+    const lx = xPos(lim);
+    svg += `<line x1="${lx.toFixed(1)}" y1="${padT}" x2="${lx.toFixed(1)}" y2="${chartH - padB}" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+    svg += `<text x="${lx.toFixed(1)}" y="${padT - 5}" fill="#fda4af" font-size="9" font-weight="700" text-anchor="middle">Limit ${(lim*100).toFixed(1)}%</text>`;
+    const rowH = Math.min(26, (chartH - padT - padB) / Math.max(1, nS));
+    storyData.forEach((d, idx) => {
+      const y = chartH - padB - (idx + 1) * rowH + 3;
+      const bw = Math.max(3, xPos(d.driftRatio) - padL);
+      svg += `<text x="${padL - 8}" y="${(y + rowH/2 + 2).toFixed(1)}" fill="#cbd5e1" font-size="9.5" text-anchor="end">S${d.s}</text>`;
+      svg += `<rect x="${padL}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(8, rowH - 7).toFixed(1)}" rx="3" fill="${d.ok ? '#10b981' : '#f43f5e'}"/>`;
+      svg += `<text x="${(padL + bw + 5).toFixed(1)}" y="${(y + rowH/2 + 2).toFixed(1)}" fill="${d.ok ? '#6ee7b7' : '#fda4af'}" font-size="9" font-weight="700">${(d.driftRatio*100).toFixed(2)}%</text>`;
+    });
+    svg += `</svg>`;
+
+    wrap.innerHTML = `
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-slate-950 border border-slate-700 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">الوزن الكلي W</div><div class="font-mono font-bold text-sky-300">${W.toFixed(0)} kN</div></div>
+        <div class="bg-slate-950 border border-slate-700 rounded-lg p-2"><div class="text-[9.5px] text-slate-400">قص القاعدة V</div><div class="font-mono font-bold text-amber-300">${Vbase.toFixed(0)} kN</div></div>
+        <div class="rounded-lg p-2 border ${allOk ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300' : 'bg-rose-950/40 border-rose-500/40 text-rose-300'}"><div class="text-[9.5px]">أقصى إزاحة Δ/h</div><div class="font-mono font-extrabold">${(maxDr*100).toFixed(2)}% ${allOk ? '✓' : '⚠'}</div></div>
+      </div>
+      ${svg}
+      <p class="text-[10px] text-slate-400">${allOk ? 'المبنى ضمن حد الإزاحة الجانبية المسموح مبدئياً.' : 'تجاوز حد الإزاحة الجانبية — يُنصح بتكبير قطاعات الأعمدة أو إضافة جدار قص (Shear Wall).'}</p>`;
+  }
+
+  // ---------- HUB WIRING ----------
+  function openHub(tab) {
+    byId('v1241HubModal')?.classList.remove('hidden');
+    document.querySelectorAll('.hub-panel').forEach(p => p.classList.add('hidden'));
+    document.querySelectorAll('.hub-tab-btn').forEach(b => {
+      const act = b.dataset.hubTab === tab;
+      b.className = act
+        ? 'hub-tab-btn px-2.5 py-1 rounded-lg font-bold bg-sky-600 text-white border border-sky-400'
+        : 'hub-tab-btn px-2.5 py-1 rounded-lg font-bold bg-slate-900 text-slate-300 border border-slate-700';
+    });
+    if (tab === 'projects') { byId('hubTabProjects')?.classList.remove('hidden'); renderProjectList(); }
+    if (tab === 'footing') { byId('hubTabFooting')?.classList.remove('hidden'); renderAutoFooting(); }
+    if (tab === 'drift') { byId('hubTabDrift')?.classList.remove('hidden'); renderDriftCheck(); }
+  }
+
+  function initHub() {
+    document.querySelectorAll('[data-open-hub]').forEach(b => b.addEventListener('click', () => openHub(b.dataset.openHub)));
+    document.querySelectorAll('.hub-tab-btn').forEach(b => b.addEventListener('click', () => openHub(b.dataset.hubTab)));
+    document.querySelectorAll('[data-export-dxf]').forEach(b => b.addEventListener('click', exportProjectDXF));
+    byId('btnHubClose')?.addEventListener('click', () => byId('v1241HubModal')?.classList.add('hidden'));
+    byId('v1241HubModal')?.addEventListener('click', e => { if (e.target.id === 'v1241HubModal') byId('v1241HubModal').classList.add('hidden'); });
+
+    byId('btnPmSave')?.addEventListener('click', () => {
+      const name = (byId('pmProjName')?.value || '').trim();
+      const snap = snapshotCurrent(name);
+      const list = readProjects();
+      list.unshift(snap);
+      writeProjects(list);
+      if (byId('pmProjName')) byId('pmProjName').value = '';
+      renderProjectList();
+      if (typeof showToast === 'function') showToast(`تم حفظ «${snap.name}» في مكتبة المشاريع`);
+    });
+
+    byId('inpPmImport')?.addEventListener('change', ev => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (data && data.state) {
+            const list = readProjects();
+            list.unshift(data);
+            writeProjects(list);
+            applySnapshot(data);
+          }
+        } catch (e) {
+          if (typeof showToast === 'function') showToast('ملف JSON غير صالح.', 'warn');
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    });
+
+    ['afQa', 'afFc', 'afFy'].forEach(id => byId(id)?.addEventListener('input', renderAutoFooting));
+    ['drCs', 'drLimit', 'drR'].forEach(id => byId(id)?.addEventListener('input', renderDriftCheck));
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHub);
+  else initHub();
+})();
+</script>
 </body>
 </html>
